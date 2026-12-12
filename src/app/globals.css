@@ -345,6 +345,18 @@
   html {
     scroll-padding-top: var(--header-h);
   }
+  /* PAS DE « REPÈRE » DE DÉFILEMENT (12/12/2026, demande d'Antonino).
+     Rafraîchie tout en haut, une page descendait seule de 12 à 154px, un
+     peu plus à chaque rafraîchissement (accueil, Services…). Au
+     rafraîchissement, Chrome ne remet pas seulement la position : il
+     replace aussi un élément repère, pris dans l'écran, à la même hauteur ;
+     or le contenu des heros est alors en pleine animation d'arrivée
+     (décalé), d'où le saut. Sans repère, le navigateur remet la position
+     telle quelle : tout en haut, on reste en haut ; plus bas, on revient au
+     même endroit (le bouton Retour aussi, voir `site-shell.tsx`). */
+  html {
+    overflow-anchor: none;
+  }
   section[id] {
     scroll-margin-top: calc(5.5rem - var(--header-h));
   }
