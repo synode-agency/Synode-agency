@@ -181,8 +181,9 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* 2. NOTRE APPROCHE, centrée, sans photos. */}
-      <ApproachScroll label={s.approach.label} text={s.approach.text} accents={s.approach.accents} centre />
+      {/* 2. NOTRE APPROCHE, centrée, sans photos : la phrase forte s'écrit
+          au défilement, la suite se lit tout de suite. */}
+      <ApproachScroll label={s.approach.label} phrase={s.approach.phrase} text={s.approach.text} accents={s.approach.accents} centre />
 
       {/* 3. LES QUATRE SERVICES. L'identifiant `services` est celui de la
           section des services de l'accueil : même en-tête, mêmes règles. */}

@@ -10,9 +10,10 @@ const SEUIL = 0.55;
 /**
  * LES QUATRE PRINCIPES (« Ce qui guide chaque projet », page À propos,
  * 29/11/2026) : à droite du titre qui reste à l'écran, le bloc qu'on lit
- * est net, les autres s'estompent (`data-actif`). Sans script, sur tablette
- * et téléphone, tous restent nets (la feuille de style ne les estompe
- * qu'avec `data-pret`, dès 1025px).
+ * porte un petit trait bleu sur son filet (`data-actif`). Tous restent nets
+ * (12/12/2026 : les autres s'estompaient avant, trop pâles pour être lus).
+ * Sans script, sur tablette et téléphone, pas de trait (la feuille de
+ * style ne le pose qu'avec `data-pret`, dès 1025px).
  */
 export function PrincipesActifs({ items }: { items: readonly { titre: string; sousTitre: string; texte: string }[] }) {
   const ref = useRef<HTMLOListElement>(null);

@@ -839,11 +839,6 @@ main > .appel {
     transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 0.6s ease;
 }
-/* Presque effacés tant que leur mot clé n'est pas allumé. */
-.conseilAside[data-pret] .conseilLigne:not([data-visible]) {
-  opacity: 0.12;
-  transform: translateY(10px);
-}
 .conseilBesoin {
   font-size: 15px;
   line-height: 1.45;
@@ -1453,12 +1448,11 @@ main > .appel {
   list-style: none;
 }
 .fluxBloc {
+  position: relative;
   min-height: 300px;
   padding: 30px 0 60px;
   border-top: 1px solid var(--z-filet);
-  transition:
-    opacity 0.6s ease,
-    border-color 0.6s ease;
+  transition: border-color 0.6s ease;
 }
 .fluxTitre {
   margin: 0;
@@ -1488,9 +1482,32 @@ main > .appel {
   text-wrap: pretty;
   transition: color 0.6s ease;
 }
+/* LE BLOC QU'ON LIT (12/12/2026, une seule phrase forte par page) : plus
+   d'estompage des autres (ils passaient à 35 % d'opacité, trop pâles pour
+   être lus) ; un petit trait bleu se pose sur le filet du bloc actif, celui
+   des trois traits des titres. Tous restent nets. Dès 1025px, avec le
+   script (`data-pret`). */
 @media (min-width: 1025px) {
-  .fluxBlocs[data-pret] .fluxBloc:not([data-actif]) {
-    opacity: 0.35;
+  .fluxBlocs[data-pret] .fluxBloc::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 36px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--z-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .fluxBlocs[data-pret] .fluxBloc[data-actif]::before {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fluxBlocs[data-pret] .fluxBloc::before {
+    transition: none;
   }
 }
 /* Tablette et téléphone : la photo au-dessus, comme une autre ; tous les

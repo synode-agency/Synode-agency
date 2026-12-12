@@ -27,12 +27,14 @@ export const services = {
     tilesLabel: "Les quatre services",
   },
 
-  /* « NOTRE APPROCHE », centrée, sans photos : le texte se remplit au
-     défilement, comme celui de l'accueil. Les mots en valeur suivent ceux de
+  /* « NOTRE APPROCHE », centrée, sans photos : la première phrase
+     (`phrase`) s'écrit au défilement, la suite (`text`) est lisible tout
+     de suite, comme sur l'accueil (12/12/2026). Les mots en valeur suivent ceux de
      l'accueil : « logiciels » et « intelligence artificielle ». */
   approach: {
     label: "Notre approche",
-    text: "Entreprise ou indépendant, chacun a ses outils, ses données et ses règles. On ne vend pas de solution toute faite : on développe des logiciels sur mesure, on connecte ce qui existe déjà et on ajoute de l’intelligence artificielle seulement quand elle apporte quelque chose.",
+    phrase: "Entreprise ou indépendant, chacun a ses outils, ses données et ses règles.",
+    text: "On ne vend pas de solution toute faite : on développe des logiciels sur mesure, on connecte ce qui existe déjà et on ajoute de l’intelligence artificielle seulement quand elle apporte quelque chose.",
     accents: ["logiciels", "intelligence", "artificielle"],
   },
 

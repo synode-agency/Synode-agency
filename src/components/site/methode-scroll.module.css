@@ -8,7 +8,6 @@
    après, en arrivant à l'appel final. Mêmes teintes que les réalisations
    sur blanc. */
 .section {
-  --m-eteint: #d5d9e0;
   --m-titre: #0b1424;
   --m-cle: #4a78c8;
   --m-desc: #5a6272;
@@ -18,8 +17,8 @@
      Antonino le 25/11/2026). Transparente en bleu nuit. */
   background: #ffffff;
   transition: background-color 0.6s ease;
-  /* La durée du blocage : environ un écran, puis la page reprend. */
-  height: 190vh;
+  /* (Plus de blocage depuis le 12/12/2026 : la section fait la hauteur de
+     son contenu ; 190vh avant.) */
   /* L'écart avec la section suivante (les témoignages, ou l'appel final
      sans eux) : `--ecart-sections`, comme partout, moins la marge du haut
      de celle-ci (`--pad-appel`, `refonte.css`). */
@@ -34,7 +33,6 @@
    (`#etapes[data-nuit]`), comme ceux des services et des réalisations. */
 .section[data-nuit] {
   background-color: transparent;
-  --m-eteint: #1e2a40;
   --m-titre: #ffffff;
   --m-cle: #4a78c8;
   /* La deuxième phrase de chaque étape, en BLANC comme le début
@@ -43,19 +41,15 @@
   --m-desc: #ffffff;
 }
 
-/* Le bloc fixé pendant que les mots s'éclairent. Son contenu commence à
+/* Le bloc du titre et du paragraphe. Son contenu commence à
    `--methode-haut` du haut de la section : l'écart avec les réalisations
-   est le même à toutes les tailles d'écran. UNE FOIS FIXÉ, IL EST CENTRÉ
-   (26/11/2026, demande d'Antonino) : il se fixe à `--methode-colle` (posé
-   par le script, souvent négatif), d'où autant d'air au-dessus du titre
-   que sous la dernière ligne.
+   est le même à toutes les tailles d'écran. (Il restait fixé à l'écran
+   pendant que les mots s'éclairaient, jusqu'au 12/12/2026.)
    Sur la colonne du site (`.col` : `--container-max`, `--band-pad-x`) :
    le titre part du même bord gauche que ceux des services et des
    réalisations, et l'étiquette s'arrête au même bord droit que leurs
    liens. */
 .pin {
-  position: sticky;
-  top: var(--methode-colle, 0px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -113,11 +107,11 @@
 .etape + .etape {
   margin-top: 0.42em;
 }
-/* Un mot : sa couleur éclairée vient de son type ; éteint, le script lui
-   donne `var(--m-eteint)`. */
+/* Un morceau d'étape : sa couleur vient de son type (début, mot clé ou
+   description) ; elle suit le passage au bleu nuit. */
 .mot {
   color: var(--m-titre);
-  transition: color 0.35s;
+  transition: color 0.6s ease;
 }
 /* Les mots clés : la police des mots en couleur, Instrument Serif
    italique (`--font-accent`, 27/11/2026). */
@@ -131,15 +125,9 @@
   color: var(--m-desc);
 }
 
-/* Sans mouvement : pas de blocage, tout est éclairé (le script). */
+/* Sans mouvement : le fond et les couleurs changent d'un coup. */
 @media (prefers-reduced-motion: reduce) {
-  .section {
-    height: auto;
-    transition: none;
-  }
-  .pin {
-    position: static;
-  }
+  .section,
   .mot {
     transition: none;
   }

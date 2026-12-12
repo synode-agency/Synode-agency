@@ -8,10 +8,11 @@ const SEUIL = 0.55;
 
 /**
  * LES TROIS FLUX (page Intégration, 28/11/2026), à côté de la photo qui
- * reste à l'écran : comme les services de l'ancienne page Services, le
- * bloc qu'on lit est net, les autres s'estompent (`data-actif`). Sans
- * script, sur tablette et téléphone, tous restent nets (la feuille de
- * style ne les estompe qu'avec `data-pret`, dès 1025px).
+ * reste à l'écran : le bloc qu'on lit porte un petit trait bleu sur son
+ * filet (`data-actif`). Tous restent nets (12/12/2026 : les autres
+ * s'estompaient avant, trop pâles pour être lus). Sans script, sur
+ * tablette et téléphone, pas de trait (la feuille de style ne le pose
+ * qu'avec `data-pret`, dès 1025px).
  */
 export function FluxBlocs({ blocs }: { blocs: readonly { titre: string; chaine: string; texte: string }[] }) {
   const ref = useRef<HTMLOListElement>(null);

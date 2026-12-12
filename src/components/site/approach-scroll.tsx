@@ -64,8 +64,13 @@ function decoupe(mot: string, accents: readonly string[]): ReactNode {
  * gauche, les trois photos de l'équipe à droite, en escalier.
  *
  * Sur ordinateur, la scène reste fixe à l'écran pendant que la section
- * défile. Le paragraphe se remplit mot par mot, du gris clair au bleu nuit
- * (« logiciel » et « IA » en bleu, en Castoro italique). En même temps, les
+ * défile. UNE SEULE PHRASE FORTE (12/12/2026, option 1 choisie par
+ * Antonino après un retour extérieur : un paragraphe entier en gris clair,
+ * lisible seulement mot par mot, ralentissait la lecture) : la première
+ * phrase (`phrase`), en grand, se remplit mot par mot, du gris clair au
+ * bleu nuit ; la suite (`text`) est en texte courant, lisible tout de
+ * suite, dessous (ses mots en valeur en Instrument Serif italique bleu).
+ * En même temps, les
  * photos montent l'une après l'autre, chacune dévoilée par le bas, puis
  * dérivent à des vitesses différentes. Chaque carte a les proportions de
  * sa photo : rien n'est rogné ni zoomé. La troisième se
@@ -79,12 +84,14 @@ function decoupe(mot: string, accents: readonly string[]): ReactNode {
  * mouvement (`prefers-reduced-motion`), il reste ainsi. Le texte reste du
  * vrai texte ; les photos ont leur description (`alt`, 04/12/2026).
  *
- * `centre` (page Services, 27/11/2026) : le paragraphe seul, centré et
- * plus étroit, sans photos, sous trois petits traits ; même remplissage au
- * défilement, même scène fixée sur ordinateur. L'accueil ne s'en sert pas.
+ * `centre` (page Services, 27/11/2026) : le texte seul, centré et plus
+ * étroit, sans photos, sous trois petits traits ; même phrase qui se
+ * remplit, même suite lisible, même scène fixée sur ordinateur. L'accueil
+ * ne s'en sert pas.
  */
 export function ApproachScroll({
   label,
+  phrase,
   text,
   accents,
   photos = [],
@@ -92,6 +99,9 @@ export function ApproachScroll({
   className,
 }: {
   label: string;
+  /** La phrase forte, qui s'écrit au défilement. */
+  phrase: string;
+  /** La suite, en texte courant, lisible tout de suite. */
   text: string;
   accents: readonly string[];
   /** Les photos et leur description (`alt`), de haut en bas. */
@@ -261,7 +271,8 @@ export function ApproachScroll({
     };
   }, []);
 
-  const motsTexte = text.split(" ");
+  const motsPhrase = phrase.split(" ");
+  const motsSuite = text.split(" ");
 
   return (
     /* ⚠ Un `div` (région nommée) et non une `section` : les bandes de
@@ -286,18 +297,29 @@ export function ApproachScroll({
             </div>
           ) : null}
           {/* Au défilement, le texte arrive par la gauche (`data-rv-bloc`,
-              voir `scroll-reveal.tsx`), ou par le bas quand il est centré,
-              puis se remplit mot par mot. */}
-          <p ref={texteRef} className="approach-text" data-rv-bloc={centre ? "bottom" : "left"} data-rv-vue={centre ? "" : undefined}>
-            {motsTexte.map((mot, i) => (
-              <Fragment key={i}>
-                {i > 0 ? " " : null}
-                <span className="approach-word" data-mot="">
+              voir `scroll-reveal.tsx`), ou par le bas quand il est centré ;
+              puis la phrase forte se remplit mot par mot. La suite ne
+              bouge plus. */}
+          <div className="approach-copie" data-rv-bloc={centre ? "bottom" : "left"} data-rv-vue={centre ? "" : undefined}>
+            <p ref={texteRef} className="approach-text">
+              {motsPhrase.map((mot, i) => (
+                <Fragment key={i}>
+                  {i > 0 ? " " : null}
+                  <span className="approach-word" data-mot="">
+                    {decoupe(mot, accents)}
+                  </span>
+                </Fragment>
+              ))}
+            </p>
+            <p className="approach-suite">
+              {motsSuite.map((mot, i) => (
+                <Fragment key={i}>
+                  {i > 0 ? " " : null}
                   {decoupe(mot, accents)}
-                </span>
-              </Fragment>
-            ))}
-          </p>
+                </Fragment>
+              ))}
+            </p>
+          </div>
           {photos.length > 0 ? (
             <div ref={trioRef} className="approach-trio">
               {photos.map(({ src, alt }, i) => (

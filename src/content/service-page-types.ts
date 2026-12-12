@@ -75,6 +75,9 @@ export type SectionRevele = {
   centre?: boolean;
   /** La taille du texte (40, 44 ou 48px sur 1440px). */
   taille: "m" | "l" | "xl";
+  /** `false` : la même typographie, lisible tout de suite, sans effet
+   *  (12/12/2026, une seule phrase forte par page : page Intégration). */
+  anime?: boolean;
 };
 
 /** Le texte qui s'éclaire, et à droite nos conseils, chacun révélé avec son mot clé (Développement). */

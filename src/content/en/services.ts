@@ -18,7 +18,8 @@ export const services = {
 
   approach: {
     label: "Our approach",
-    text: "Whether you’re a company or a freelancer, you have your own tools, data and rules. We don’t sell off-the-shelf solutions: we build custom software, connect what already exists and add artificial intelligence only when it genuinely helps.",
+    phrase: "Whether you’re a company or a freelancer, you have your own tools, data and rules.",
+    text: "We don’t sell off-the-shelf solutions: we build custom software, connect what already exists and add artificial intelligence only when it genuinely helps.",
     accents: ["software", "artificial", "intelligence"],
   },
 

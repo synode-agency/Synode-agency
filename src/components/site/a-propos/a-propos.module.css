@@ -188,8 +188,9 @@
 
 /* =====================================================================
    4. CE QUI GUIDE CHAQUE PROJET : le titre reste à l'écran (190px sous le
-   haut), les quatre principes défilent à droite ; celui qu'on lit est net,
-   les autres s'estompent (`PrincipesActifs`).
+   haut), les quatre principes défilent à droite ; celui qu'on lit porte un
+   petit trait bleu (`PrincipesActifs`, 12/12/2026 ; les autres
+   s'estompaient avant).
    ===================================================================== */
 .principesGrille {
   align-items: start;
@@ -219,14 +220,37 @@
   list-style: none;
 }
 .principe {
+  position: relative;
   min-height: 260px;
   padding: 30px 0 56px;
   border-top: 1px solid var(--z-filet);
-  transition: opacity 0.6s ease;
 }
+/* LE BLOC QU'ON LIT (12/12/2026, une seule phrase forte par page) : plus
+   d'estompage des autres (ils passaient à 35 % d'opacité, trop pâles pour
+   être lus) ; un petit trait bleu se pose sur le filet du bloc actif, celui
+   des trois traits des titres. Tous restent nets. Dès 1025px, avec le
+   script (`data-pret`). */
 @media (min-width: 1025px) {
-  .principes[data-pret] .principe:not([data-actif]) {
-    opacity: 0.35;
+  .principes[data-pret] .principe::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 36px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--z-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .principes[data-pret] .principe[data-actif]::before {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .principes[data-pret] .principe::before {
+    transition: none;
   }
 }
 .principeTitre {

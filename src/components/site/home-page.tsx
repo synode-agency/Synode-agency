@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Band, Shell } from "@/components/site/shell";
 import { Lede } from "@/components/site/lede";
 import { Hero } from "@/components/site/hero";
+import { PrimaryButton } from "@/components/site/primary-button";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { CaseShowcase } from "@/components/site/case-cards";
 import { AppelProjet } from "@/components/site/appel-projet";
@@ -158,10 +159,12 @@ export function HomePage({ locale }: { locale: Locale }) {
     <Shell locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      {/* Le hero de l'accueil : le titre et la description seuls, sur un
-          fond bleu nuit avec un halo bleu (le bouton de l'appel et sa
-          mention retirés le 26/11/2026, demande d'Antonino), et la petite
-          main « Défilez » au milieu, en bas. Pas de photo. */}
+      {/* Le hero de l'accueil : le titre, la description et DEUX BOUTONS
+          (12/12/2026, demande d'Antonino ; retirés le 26/11/2026, ils
+          reviennent) : « Prendre rendez-vous », le bouton plein, vers le
+          calendrier de la page Contact, et « Voir les réalisations », le
+          bouton à contour, côte à côte. Sur un fond bleu nuit avec un halo
+          bleu. Pas de photo. */}
       <Hero
         locale={locale}
         className={`home-page-hero home-hero ${accentFont.variable}`}
@@ -205,11 +208,21 @@ export function HomePage({ locale }: { locale: Locale }) {
             <ProofStrip proof={home.proof} />
           </div>
         }
-      />
+      >
+        <div className="btn-row hero-actions home-hero-actions">
+          <PrimaryButton locale={locale} icon={false}>
+            {home.hero.actions.rendezVous}
+          </PrimaryButton>
+          <Link className="btn btn--ghost" href={path(locale, ROUTES.work)}>
+            <span className="btn-lib">{home.hero.actions.realisations}</span>
+          </Link>
+        </div>
+      </Hero>
 
       {/* NOTRE APPROCHE (refaite le 25/11/2026, maquette « L'escalier »
-          validée par Antonino) : sur fond blanc, le paragraphe se remplit
-          au défilement, mot par mot, et les trois photos de l'équipe
+          validée par Antonino) : sur fond blanc, la phrase forte se remplit
+          au défilement, mot par mot (la suite se lit tout de suite, depuis
+          le 12/12/2026), et les trois photos de l'équipe
           arrivent en escalier à sa droite (`ApproachScroll`). En Manrope ;
           « logiciel » et « IA » en Castoro italique bleu.
           ⚠ Un `div` et non une `section`, comme le bandeau des logos : il
@@ -219,6 +232,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <ApproachScroll
         className={accentFont.variable}
         label={home.approach.label}
+        phrase={home.approach.phrase}
         text={home.approach.text}
         accents={home.approach.accents}
         photos={home.approach.photos}
@@ -271,8 +285,9 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </Band>
 
-      {/* « Notre méthode » : les trois étapes en une seule phrase qui
-          s'éclaire au défilement (fiche « 4a » d'Antonino, 25/11/2026). */}
+      {/* « Notre méthode » : les trois étapes en un seul paragraphe (fiche
+          « 4a » d'Antonino, 25/11/2026), lisible tout de suite depuis le
+          12/12/2026 (plus de mots qui s'éclairent ni de blocage). */}
       <MethodeScroll methode={home.methode} className={`${accentFont.variable}`} />
 
       {/* Les témoignages, sous « Notre méthode » (maquette « T1 » choisie par

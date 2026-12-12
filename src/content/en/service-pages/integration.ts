@@ -69,6 +69,7 @@ export const integration = {
       type: "revele",
       id: "one-system",
       taille: "l",
+      anime: false,
       texte:
         "Every company works with several pieces of software: a CRM, an accounting package, a shop, a calendar, sometimes an industry-specific tool. Our job is to make them *work together,* so that information flows on its own, to the right place at the right time, and your tools form *a single system* instead of each holding a piece of your data.",
     },

@@ -121,7 +121,7 @@ function Contenu({ section, locale }: { section: SectionService; locale: Locale 
       return (
         <div className={section.centre ? `${s.reveleBloc} ${s.reveleCentre}` : s.reveleBloc} data-rv-fixe="">
           {section.centre ? null : <Traits />}
-          <TexteRevele texte={section.texte} taille={section.taille} />
+          <TexteRevele texte={section.texte} taille={section.taille} anime={section.anime !== false} />
         </div>
       );
 

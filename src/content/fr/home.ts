@@ -34,6 +34,13 @@ export const home = {
       "Synode, agence de développement logiciel & IA à Bruxelles, conçoit et développe des logiciels, des sites web et des applications mobiles. Nous intégrons l’intelligence artificielle, connectons vos systèmes et automatisons vos processus pour accompagner la croissance de votre entreprise.",
     /* Le passage de la description en gras (sans italique). */
     emphasis: "agence de développement logiciel & IA à Bruxelles",
+    /* LES DEUX BOUTONS DU HERO (12/12/2026, demande d'Antonino) : le
+       rendez-vous (le bouton plein, vers le calendrier de la page Contact)
+       et les réalisations (le bouton à contour), côte à côte. */
+    actions: {
+      rendezVous: "Prendre rendez-vous",
+      realisations: "Voir les réalisations",
+    },
   },
 
   /* LA PREUVE, au bas du hero : le bandeau défilant des logos des clients
@@ -69,10 +76,14 @@ export const home = {
   approach: {
     /* Pas affiché : nomme la section pour les lecteurs d'écran. */
     label: "Notre approche",
-    /* Un seul paragraphe, qui se remplit au défilement (25/11/2026), à
-       côté des trois photos de l'équipe en escalier (`ApproachScroll`). */
-    /* Texte d'Antonino du 25/11/2026. */
-    text: "Chaque entreprise a ses ambitions, ses besoins et sa manière de fonctionner. Du développement de logiciels sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’intelligence artificielle et connectons vos systèmes pour simplifier vos processus et accompagner votre croissance.",
+    /* UNE SEULE PHRASE FORTE (12/12/2026, retour extérieur choisi par
+       Antonino, option 1 : le texte gris qui s'écrit mot par mot ralentit
+       la lecture). La première phrase (`phrase`) s'écrit au défilement,
+       en grand ; la suite (`text`) est lisible tout de suite, en texte
+       courant, dessous. À côté, les trois photos de l'équipe en escalier
+       (`ApproachScroll`). Texte d'Antonino du 25/11/2026, inchangé. */
+    phrase: "Chaque entreprise a ses ambitions, ses besoins et sa manière de fonctionner.",
+    text: "Du développement de logiciels sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’intelligence artificielle et connectons vos systèmes pour simplifier vos processus et accompagner votre croissance.",
     /* Les seuls mots en valeur, en Castoro italique bleu : « logiciels » et
        « intelligence artificielle » (comme « logiciel » et « IA » dans le
        texte d'avant). Dans « l’intelligence », seul « intelligence » change

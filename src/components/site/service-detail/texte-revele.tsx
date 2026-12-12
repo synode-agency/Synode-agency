@@ -19,18 +19,16 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
  * pose `data-pret`, qui éteint les mots pas encore atteints. Sans
  * mouvement, tout reste allumé.
  *
- * `surAllumage` reçoit le nombre de mots allumés à chaque changement (les
- * conseils de la page Développement s'en servent).
+ * UNE SEULE PHRASE FORTE PAR PAGE (12/12/2026, option 1 choisie par
+ * Antonino après un retour extérieur : un long texte gris clair, lisible
+ * seulement mot par mot, ralentit la lecture). L'effet reste sur un texte
+ * court et fort par page ; les autres textes ont la même typographie,
+ * lisibles tout de suite (`anime={false}`).
  */
-function useRevele(ref: RefObject<HTMLElement | null>, surAllumage?: (allumes: number) => void) {
-  const rappel = useRef(surAllumage);
-  useEffect(() => {
-    rappel.current = surAllumage;
-  });
-
+function useRevele(ref: RefObject<HTMLElement | null>, actif: boolean) {
   useEffect(() => {
     const texte = ref.current;
-    if (!texte) return;
+    if (!texte || !actif) return;
     const mots = Array.from(texte.querySelectorAll<HTMLElement>("[data-mot]"));
     const n = mots.length;
     const reduit = window.matchMedia(SANS_MOUVEMENT);
@@ -52,7 +50,6 @@ function useRevele(ref: RefObject<HTMLElement | null>, surAllumage?: (allumes: n
       if (allumes === dernier) return;
       dernier = allumes;
       mots.forEach((m, i) => m.toggleAttribute("data-allume", i < allumes));
-      rappel.current?.(allumes);
     };
     const demander = () => {
       if (!raf) raf = requestAnimationFrame(maj);
@@ -69,7 +66,7 @@ function useRevele(ref: RefObject<HTMLElement | null>, surAllumage?: (allumes: n
       cancelAnimationFrame(raf);
       texte.removeAttribute("data-pret");
     };
-  }, [ref]);
+  }, [ref, actif]);
 }
 
 /* Les mots, chacun dans son enveloppe ; ceux d'un passage entre
@@ -87,18 +84,21 @@ function lesMots(mots: readonly Mot[]) {
 
 const TAILLES = { m: s.reveleM, l: s.reveleL, xl: s.reveleXl } as const;
 
-/** Un texte qui s'éclaire au défilement. */
+/** Un texte qui s'éclaire au défilement ; avec `anime={false}`, la même
+ *  typographie, lisible tout de suite. */
 export function TexteRevele({
   texte,
   taille,
+  anime = true,
   className,
 }: {
   texte: string;
   taille: keyof typeof TAILLES;
+  anime?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  useRevele(ref);
+  useRevele(ref, anime);
   return (
     <p ref={ref} className={[s.revele, TAILLES[taille], className].filter(Boolean).join(" ")}>
       {lesMots(decouper(texte))}
@@ -118,11 +118,13 @@ export function Traits({ className }: { className?: string }) {
 }
 
 /**
- * LE TEXTE ET NOS CONSEILS (page Développement) : à gauche, le texte qui
- * s'éclaire ; à droite, quatre conseils, presque effacés, dont chacun
- * apparaît AU MOMENT où son mot clé s'allume (« outil du marché » → le
- * premier, « intégration » → le deuxième…). Les mots clés sont les
- * passages entre astérisques du texte, dans l'ordre des conseils.
+ * LE TEXTE ET NOS CONSEILS (page Développement) : à gauche, le texte ; à
+ * droite, quatre conseils. Les mots clés du texte (ses passages entre
+ * astérisques, en bleu) répondent aux conseils, dans l'ordre (« outil du
+ * marché » → le premier, « intégration » → le deuxième…).
+ * LISIBLE TOUT DE SUITE (12/12/2026, une seule phrase forte par page) :
+ * le texte ne s'éclaire plus mot par mot et les conseils ne sont plus
+ * presque effacés en attendant leur mot clé : tout se lit d'emblée.
  */
 export function ConseilRevele({
   texte,
@@ -133,39 +135,19 @@ export function ConseilRevele({
   etiquette: string;
   conseils: readonly { besoin: string; reponse: string }[];
 }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const lignes = useRef<(HTMLLIElement | null)[]>([]);
-  const asideRef = useRef<HTMLDivElement>(null);
   const mots = decouper(texte);
-  /* Le rang du dernier mot de chaque mot clé. */
-  const derniers = conseils.map((_, k) => mots.reduce((dernier, mot, i) => (mot.groupe === k ? i : dernier), -1));
-
-  useRevele(ref, (allumes) => {
-    const aside = asideRef.current;
-    if (!aside) return;
-    aside.toggleAttribute("data-pret", ref.current?.hasAttribute("data-pret") ?? false);
-    lignes.current.forEach((li, k) => li?.toggleAttribute("data-visible", derniers[k] >= 0 && derniers[k] < allumes));
-  });
 
   return (
     <div className={s.conseilGrille} data-rv-fixe="">
       <div className={s.conseilTexte}>
         <Traits />
-        <p ref={ref} className={`${s.revele} ${s.reveleM}`}>
-          {lesMots(mots)}
-        </p>
+        <p className={`${s.revele} ${s.reveleM}`}>{lesMots(mots)}</p>
       </div>
-      <div ref={asideRef} className={s.conseilAside}>
+      <div className={s.conseilAside}>
         <p className={s.petiteEtiquette}>{etiquette}</p>
         <ul className={s.conseilLignes}>
-          {conseils.map((c, k) => (
-            <li
-              key={c.besoin}
-              ref={(el) => {
-                lignes.current[k] = el;
-              }}
-              className={s.conseilLigne}
-            >
+          {conseils.map((c) => (
+            <li key={c.besoin} className={s.conseilLigne}>
               <span className={s.conseilBesoin}>{c.besoin}</span>
               <span className={s.conseilReponse}>
                 <span className={s.conseilFleche} aria-hidden="true">

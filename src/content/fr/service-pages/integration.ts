@@ -71,6 +71,9 @@ export const integration = {
       type: "revele",
       id: "systeme",
       taille: "l",
+      /* Lisible tout de suite (12/12/2026, une seule phrase forte par page :
+         ce texte est long, il ne s'écrit plus mot par mot). */
+      anime: false,
       texte:
         "Chaque entreprise travaille avec plusieurs logiciels : un CRM, une comptabilité, une boutique, un agenda, parfois un outil métier. Notre rôle est de les faire *travailler ensemble,* pour que l’information circule seule, au bon endroit et au bon moment, et que vos outils forment *un seul système* au lieu de garder chacun une partie de vos données.",
     },

@@ -14,6 +14,10 @@ export const home = {
     subtitle:
       "Synode, a software development & AI agency in Brussels, designs and builds software, websites and mobile apps. We integrate artificial intelligence, connect your systems and automate your processes to support your company’s growth.",
     emphasis: "software development & AI agency in Brussels",
+    actions: {
+      rendezVous: "Book an appointment",
+      realisations: "See our work",
+    },
   },
 
   proof: {
@@ -34,7 +38,8 @@ export const home = {
 
   approach: {
     label: "Our approach",
-    text: "Every company has its own ambitions, needs and way of working. From custom software development to websites and mobile apps, we design tools suited to your business, integrate artificial intelligence and connect your systems to simplify your processes and support your growth.",
+    phrase: "Every company has its own ambitions, needs and way of working.",
+    text: "From custom software development to websites and mobile apps, we design tools suited to your business, integrate artificial intelligence and connect your systems to simplify your processes and support your growth.",
     accents: ["software", "artificial", "intelligence"],
     photos: [
       { src: "/images/approche-equipe-bureau.jpg", alt: "Antonino and Killian, Synode’s two founders, working side by side at their screens" },

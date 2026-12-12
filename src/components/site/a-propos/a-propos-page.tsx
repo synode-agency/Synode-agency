@@ -113,7 +113,7 @@ export function AProposPage({ locale, page }: { locale: Locale; page: PageAPropo
             </p>
           </div>
           <div className={s.histoireTexte} data-rv-fixe="">
-            <TexteRevele texte={page.histoire.texte} taille="m" className={s.texteHistoire} />
+            <TexteRevele texte={page.histoire.texte} taille="m" anime={false} className={s.texteHistoire} />
           </div>
         </div>
       </Band>

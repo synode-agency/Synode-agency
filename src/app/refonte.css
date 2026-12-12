@@ -723,6 +723,28 @@ main > section.home-hero > .col:not(.studio-hero-inner) {
   color: #4a78c8;
   transition: color 0.25s linear;
 }
+/* LA SUITE DU TEXTE, EN TEXTE COURANT (12/12/2026, une seule phrase forte :
+   option 1 choisie par Antonino après un retour extérieur). Lisible tout
+   de suite, sans effet : 17 à 20px, ardoise sur blanc (6,2:1), sous la
+   phrase qui s'écrit. Ses mots en valeur gardent leur police (Instrument
+   Serif italique bleu). */
+.approach-copie {
+  min-width: 0;
+}
+.approach-suite {
+  max-width: 34em;
+  margin: clamp(24px, min(2.6vw, 4vh), 40px) 0 0;
+  font-family: var(--font-manrope), var(--font-sans), sans-serif;
+  font-size: clamp(17px, 0.95rem + 0.3vw, 20px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: #5a6272;
+  text-wrap: pretty;
+}
+.approach-suite .approach-accent {
+  font-size: 1.12em;
+}
 /* L'escalier : la première photo en haut à gauche, la deuxième à droite,
    la troisième par-dessus la deuxième, à côté d'elle et un peu plus haut
    que dans la maquette (demande d'Antonino du 25/11/2026).
@@ -2132,8 +2154,8 @@ main > section.home-hero .studio-hero-copy {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* Le surtitre, le titre, la description (27/11/2026 : le surtitre
-     ajouté, rangée 2). */
-  grid-template-rows: 1fr auto auto auto 1fr;
+     ajouté, rangée 2), puis les deux boutons (12/12/2026, rangée 5). */
+  grid-template-rows: 1fr auto auto auto auto 1fr;
   justify-items: center;
   gap: 0;
   max-width: none;
@@ -2282,6 +2304,53 @@ main > section.home-hero .studio-hero-copy > p {
     translate: 0 16px;
   }
 }
+/* LES DEUX BOUTONS DU HERO DE L'ACCUEIL (12/12/2026, demande d'Antonino) :
+   « Prendre rendez-vous » (le bouton plein) et « Voir les réalisations »
+   (le contour des heros sombres, `studio.css`), côte à côte, sous la
+   description. Ils arrivent comme elle, 150 ms après. Centrés sur
+   ordinateur, à gauche sur téléphone ; sur un petit téléphone, s'ils ne
+   tiennent plus sur une ligne, chacun prend toute la largeur. */
+main > section.home-hero .home-hero-actions {
+  grid-row: 5;
+  justify-content: center;
+  gap: 12px;
+  animation: hero-fade-up 800ms var(--anim-ease) 750ms both;
+}
+/* (Sélecteur long : la règle des heros centrés de `studio.css` remet les
+   marges de la rangée de boutons à zéro.) */
+.site-page main > section.studio-hero.home-hero.home-hero .studio-hero-copy > .home-hero-actions {
+  margin-top: clamp(1.75rem, 1.1rem + 1.4vw, 2.5rem);
+}
+main > section.home-hero .home-hero-actions .btn {
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  main > section.home-hero .home-hero-actions {
+    animation-name: hero-line-fade;
+  }
+}
+@media (min-width: 768px) {
+  main > section.home-hero .home-hero-actions {
+    grid-column: 2;
+  }
+  /* Un peu plus grands que les boutons des sections : 50px de haut, comme
+     l'ancien bouton du hero (le téléphone a déjà ses 16px, `studio.css`). */
+  main > section.home-hero .home-hero-actions .btn {
+    min-height: 3.125rem;
+    padding-inline: 1.6rem;
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 767px) {
+  main > section.home-hero .home-hero-actions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 479px) {
+  main > section.home-hero .home-hero-actions .btn {
+    flex: 1 1 auto;
+  }
+}
 /* Sur téléphone (24/11/2026, demande d'Antonino) : le hero prend tout
    l'écran, et le titre est nettement plus grand, pour dominer le
    paragraphe : 12,5 % de la largeur de la colonne, de 32 à 52px. */
@@ -2362,7 +2431,7 @@ main > section.home-hero .studio-hero-copy > p {
     grid-template-columns: minmax(80px, 1fr) auto minmax(80px, 1fr);
     /* Moins d'air au-dessus qu'en dessous : le bloc tombe au milieu, entre
        la barre et les logos. */
-    grid-template-rows: minmax(0, 0.7fr) auto auto auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0.7fr) auto auto auto auto minmax(0, 1fr);
     column-gap: clamp(24px, 3vw, 56px);
     justify-self: stretch;
     justify-items: center;
@@ -2853,6 +2922,7 @@ main > section.services-hero h1 .hero-title-line--2 {
 }
 .approach--centre .approach-text {
   max-width: 960px;
+  margin-inline: auto;
   font-size: clamp(24px, min(2.78vw, 4.45vh), 40px);
   line-height: 1.2;
   letter-spacing: -0.0325em;
@@ -2860,6 +2930,11 @@ main > section.services-hero h1 .hero-title-line--2 {
 }
 .approach--centre .approach-accent {
   letter-spacing: -0.0125em;
+}
+.approach--centre .approach-suite {
+  max-width: 38em;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 .approach-traits {
   display: flex;

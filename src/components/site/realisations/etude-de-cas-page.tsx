@@ -133,7 +133,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
         <div className={s.grille}>
           <div className={s.contexteTexte} data-rv-bloc="left">
             <p className={s.etiquetteHaut}>{etude.contexte.etiquette}</p>
-            <TexteRevele texte={etude.contexte.texte} taille="m" />
+            <TexteRevele texte={etude.contexte.texte} taille="m" anime={false} />
           </div>
           <div className={s.bref} data-rv-groupe="right" data-rv-pas="80">
             <p className={s.petiteEtiquette}>{etude.enBref.etiquette}</p>
