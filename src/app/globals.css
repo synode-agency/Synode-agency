@@ -1447,3 +1447,13 @@
 
    L'échelle typographique vit maintenant à un seul endroit : le bloc de
    jetons en haut de ce fichier. Ne pas la redéclarer ailleurs. */
+
+/* Le badge « Powered by Netlify ». Netlify l'ajoute lui-même à chaque page
+   des projets créés en offre gratuite depuis le 19/08/2026, dans un cadre
+   `#nl-badge-frame` en bas à droite. Le réglage qui l'enlève est verrouillé
+   sur ce compte (offre payante) : on masque donc le cadre. Le cadre porte un
+   style en ligne, mais sans `display`, d'où le `!important`. Si Netlify
+   change l'identifiant du cadre, le badge réapparaîtra. */
+#nl-badge-frame {
+  display: none !important;
+}
