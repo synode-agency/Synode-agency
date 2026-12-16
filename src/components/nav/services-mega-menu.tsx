@@ -1,28 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { NavLink } from "@/components/site/nav-link";
 import { ROUTES, path, type Locale } from "@/lib/routes";
 import type { HeaderCopy } from "@/content";
 import { cx } from "@/lib/cx";
-import { ServiceVisual, lienService } from "./menu-service";
+import { lienService } from "./menu-service";
 import s from "./services-mega-menu.module.css";
 
 type MenuServices = HeaderCopy["site"]["menuServices"];
 
 /**
- * LE MÉGA-MENU « SERVICES » DE LA BARRE, SYSTÈME « GROUPE B » (25/11/2026,
- * fiche d'Antonino), à partir de 1024px.
+ * LE MÉGA-MENU « SERVICES » DE LA BARRE, à partir de 1024px.
  *
  * Au survol de « Services » (ou au clavier : focus, puis Entrée), la barre
  * passe en clair (`data-mega` sur la barre, voir `refonte.css`) et un
- * panneau BLANC se déroule dessous, sur toute la largeur de l'écran : les
- * quatre services en cartes verticales, qui montent en cascade : leur
- * photo avec, POSÉS DESSUS (28/11/2026, maquette « C » choisie par
- * Antonino, comme sur l'accueil), le titre et la ligne courte du service
- * et une flèche dans un cercle ; au survol d'une carte, les trois autres
- * s'atténuent. Un voile sombre couvre la page derrière.
+ * panneau BLANC se déroule dessous, sur toute la largeur de l'écran. Un
+ * voile sombre couvre la page derrière.
+ *
+ * SON CONTENU, « INDEX ET APERÇU » (16/12/2026, maquette v6.12b, proposition
+ * A retenue par Antonino : le panneau précédent, une rangée de grandes
+ * photos, ressemblait trop à celui d'In The Pocket) : à gauche, les quatre
+ * services en liste, leur nom et leur ligne courte ; à droite, une grande
+ * photo et la phrase du service survolé (le premier par défaut) ; sous la
+ * liste, « Voir tous nos services » et l'appel de 30 minutes. Tout monte en
+ * cascade à l'ouverture.
  *
  * Il se ferme quand la souris quitte la barre et le panneau (elle bouge
  * alors sur le voile, ou sort de la fenêtre), au survol d'un autre lien de
@@ -35,6 +39,8 @@ export function ServicesMegaMenu({
   label,
   labelOuvrir,
   services,
+  tousLesServices,
+  appel,
 }: {
   locale: Locale;
   pathname: string;
@@ -42,8 +48,19 @@ export function ServicesMegaMenu({
   /** Le nom de la petite flèche, pour les lecteurs d'écran. */
   labelOuvrir: string;
   services: MenuServices;
+  /** « Voir tous nos services », sous la liste. */
+  tousLesServices: string;
+  /** Le libellé du bouton principal (« Réserver un appel de 30 min »). */
+  appel: string;
 }) {
   const [ouvert, setOuvert] = useState(false);
+  /* Le service montré à droite : le dernier survolé (ou atteint au
+     clavier), le premier à chaque ouverture. */
+  const [actif, setActif] = useState(0);
+  const ouvrir = () => {
+    if (!ouvert) setActif(0);
+    setOuvert(true);
+  };
   const racine = useRef<HTMLDivElement>(null);
   const declencheur = useRef<HTMLButtonElement>(null);
   /* Le type du dernier appui sur « Services » : à la souris, le survol a
@@ -105,7 +122,7 @@ export function ServicesMegaMenu({
       <div
         className={s.declencheur}
         onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") setOuvert(true);
+          if (e.pointerType === "mouse") ouvrir();
         }}
       >
         <NavLink
@@ -136,8 +153,8 @@ export function ServicesMegaMenu({
             dernierAppui.current = e.pointerType;
           }}
           onClick={() => {
-            if (dernierAppui.current === "mouse") setOuvert(true);
-            else setOuvert((o) => !o);
+            if (dernierAppui.current === "mouse" || !ouvert) ouvrir();
+            else setOuvert(false);
             dernierAppui.current = "";
           }}
         >
@@ -160,40 +177,54 @@ export function ServicesMegaMenu({
 
       <div id={id} className={cx(s.panneau, ouvert && s.ouvert)} inert={!ouvert}>
         <div className={s.contenu}>
-          <div className={s.grille}>
-            {services.map((service, i) => (
-              <NavLink
-                key={service.key}
-                href={lienService(locale, service.key)}
-                locale={locale}
-                onNavigate={() => setOuvert(false)}
-                className={s.carte}
-                style={{ "--i": i } as CSSProperties}
-              >
-                <ServiceVisual
-                  image={service.image}
-                  focus={service.focus}
-                  sizes="(max-width: 1440px) 25vw, 320px"
-                  className={s.visuel}
-                />
-                {/* Posés sur la photo, mais hors d'elle dans le code : la
-                    photo est cachée aux lecteurs d'écran, pas le titre. */}
-                <span className={s.rond} aria-hidden="true">
-                  <ArrowRight />
-                </span>
-                <span className={s.legende}>
-                  <span className={s.titre}>{service.title}</span>
-                  <span className={s.texte}>{service.text}</span>
-                  {/* La phrase du service, qui se déplie au survol : le
-                      titre et la ligne courte montent (28/11/2026). */}
-                  <span className={s.depli}>
-                    <span className={s.depliInterieur}>
-                      <span className={s.phrase}>{service.phrase}</span>
-                    </span>
+          <div className={s.index}>
+            <div className={s.liste}>
+              {services.map((service, i) => (
+                <NavLink
+                  key={service.key}
+                  href={lienService(locale, service.key)}
+                  locale={locale}
+                  onNavigate={() => setOuvert(false)}
+                  onPointerEnter={() => setActif(i)}
+                  onFocus={() => setActif(i)}
+                  className={cx(s.rang, i === actif && s.rangActif)}
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  <span>
+                    <span className={s.nom}>{service.title}</span>
+                    <span className={s.ligne}>{service.text}</span>
                   </span>
-                </span>
-              </NavLink>
-            ))}
+                  <ArrowRight aria-hidden />
+                </NavLink>
+              ))}
+              <div className={s.pied}>
+                <NavLink href={path(locale, ROUTES.services)} locale={locale} onNavigate={() => setOuvert(false)}>
+                  {tousLesServices}
+                  <ArrowRight aria-hidden />
+                </NavLink>
+                <NavLink href={path(locale, ROUTES.contact)} locale={locale} onNavigate={() => setOuvert(false)} className={s.appel}>
+                  {appel}
+                  <ArrowRight aria-hidden />
+                </NavLink>
+              </div>
+            </div>
+            {/* L'aperçu : la photo et la phrase du service actif. Décoratif,
+                la liste dit déjà tout. */}
+            <div className={s.apercu} aria-hidden="true">
+              {services.map((service, i) => (
+                <div key={service.key} className={cx(s.vue, i === actif && s.vueActive)}>
+                  <Image
+                    src={service.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1920px) 40vw, 770px"
+                    className={s.photo}
+                    style={{ objectPosition: service.focus }}
+                  />
+                  <p>{service.phrase}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

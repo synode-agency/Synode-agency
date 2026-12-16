@@ -1,7 +1,7 @@
 /* =====================================================================
-   LE MÉGA-MENU « SERVICES », SYSTÈME « GROUPE B » (25/11/2026, fiche
-   d'Antonino). Isolé dans ce module ; la barre claire est dans
-   `refonte.css` (`data-mega`).
+   LE MÉGA-MENU « SERVICES » (25/11/2026, fiche d'Antonino ; contenu
+   « index et aperçu » le 16/12/2026, maquette v6.12b). Isolé dans ce
+   module ; la barre claire est dans `refonte.css` (`data-mega`).
    ===================================================================== */
 
 .racine {
@@ -153,148 +153,179 @@
   margin-inline: auto;
   padding: 36px var(--band-pad-x) 40px;
 }
-.grille {
+/* L'INDEX ET L'APERÇU (16/12/2026, maquette v6.12b, proposition A) : la
+   liste des services à gauche, la grande photo à droite, alignées sur le
+   logo et sur « Contact » par la colonne du site. */
+.index {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(32px, 4.4vw, 64px);
 }
-
-/* Une carte : montée en cascade à l'ouverture, toutes ensemble à la
-   fermeture. */
-.carte {
-  position: relative;
+.liste {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  color: #ffffff;
+}
+
+/* Un service : son nom, sa ligne courte et une flèche. Le service actif
+   (survolé, atteint au clavier, ou le premier à l'ouverture) prend un fond
+   bleu très pâle et sa flèche glisse en place. */
+.rang {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  color: #0b1424;
   text-decoration: none;
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.5s ease,
-    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.3s ease;
 }
-.ouvert .carte {
-  opacity: 1;
-  transform: none;
-  transition-delay: calc(0.25s + var(--i) * 0.08s), calc(0.25s + var(--i) * 0.08s), 0s;
+.rang + .rang {
+  margin-top: 2px;
 }
-.carte:focus-visible {
-  outline: none;
+.rangActif {
+  background: #f2f5fa;
 }
-.carte:focus-visible .visuel {
+.rang:focus-visible {
   outline: 2px solid #4a78c8;
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
-/* Le survol (25/11/2026, demande d'Antonino) : la carte visée reste
-   pleine, les trois autres s'atténuent, comme les photos de « Nos
-   services » sur l'accueil, mais à 0,6 (à 0,4, sur ce fond blanc, elles
-   devenaient gris clair : il les veut plus sombres). L'atténuation porte
-   sur le contenu de la carte, pas sur la carte : l'opacité de la carte
-   sert déjà à la montée en cascade, dont les délais retarderaient
-   l'effet. À la souris seulement ; le même effet au clavier. */
-.carte > * {
-  transition: opacity 0.5s ease;
+.nom {
+  display: block;
+  font-size: clamp(18px, 1.46vw, 21px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.ligne {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5a6272;
+}
+.rang svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  translate: -6px 0;
+  transition:
+    opacity 0.2s ease,
+    translate 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.rangActif svg {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Sous la liste : la page Services, et l'appel de 30 minutes en bleu. */
+.pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding: 20px 22px 2px;
+  border-top: 1px solid #e3e7ee;
+}
+.pied a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #0b1424;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.pied a.appel {
+  color: #3a64ae;
 }
 @media (hover: hover) and (pointer: fine) {
-  .grille:hover .carte > * {
-    opacity: 0.6;
-  }
-  .grille .carte:hover > * {
-    opacity: 1;
+  .pied a:hover {
+    color: #26467d;
   }
 }
-.grille:has(.carte:focus-visible) .carte > * {
-  opacity: 0.6;
+.pied svg {
+  width: 16px;
+  height: 16px;
 }
-.grille:has(.carte:focus-visible) .carte:focus-visible > * {
+
+/* L'aperçu : les quatre photos l'une sur l'autre, celle du service actif
+   visible, sa phrase posée en bas sur un dégradé bleu nuit. */
+.apercu {
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0b1424;
+}
+.vue {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.vueActive {
   opacity: 1;
 }
-/* Le visuel : la photo du service, verticale, avec un voile bleu nuit
-   qui monte du bas, sous le titre (le même que sur l'accueil). */
-.visuel {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 20px;
-  clip-path: inset(0 round 20px);
-  transition:
-    clip-path 0.6s cubic-bezier(0.23, 1, 0.32, 1),
-    opacity 0.5s ease;
+.photo {
+  object-fit: cover;
 }
-.visuel::after {
+.vue::after {
   content: "";
   position: absolute;
   inset: 0;
+  background: linear-gradient(to top, rgb(9 15 31 / 88%) 0%, rgb(9 15 31 / 45%) 40%, rgb(9 15 31 / 0%) 70%);
+}
+.vue p {
+  position: absolute;
+  right: 28px;
+  bottom: 26px;
+  left: 28px;
   z-index: 1;
-  background: linear-gradient(
-    to top,
-    rgb(9 15 31 / 70%) 0%,
-    rgb(9 15 31 / 40%) 35%,
-    rgb(9 15 31 / 10%) 70%
-  );
-  pointer-events: none;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #e6ecf5;
+  text-wrap: pretty;
 }
-/* LE TITRE ET LA LIGNE COURTE, SUR LA PHOTO (28/11/2026, maquette « C ») :
-   en bas à gauche, en blanc, avec une ombre douce sous les lettres. */
-.legende {
-  position: absolute;
-  right: 22px;
-  bottom: 20px;
-  left: 22px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  text-shadow: 0 1px 16px rgb(9 15 31 / 55%);
-}
-.titre {
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-.texte {
-  margin-top: 6px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #c9d3e2;
-}
-/* La flèche dans un cercle, en haut à droite ; pleine au survol. */
-.rond {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgb(255 255 255 / 45%);
-  border-radius: 999px;
-  color: #ffffff;
+
+/* LA MONTÉE EN CASCADE : la photo, puis les services un à un, puis le
+   pied ; tout repart ensemble à la fermeture. */
+.rang,
+.pied,
+.apercu {
+  opacity: 0;
+  transform: translateY(14px);
   transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease,
-    opacity 0.5s ease;
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease;
 }
-.rond svg {
-  width: 14px;
-  height: 14px;
+.ouvert .rang,
+.ouvert .pied,
+.ouvert .apercu {
+  opacity: 1;
+  transform: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .carte:hover .rond {
-    border-color: #ffffff;
-    background: #ffffff;
-    color: #0b1424;
-  }
+.ouvert .apercu {
+  transition-delay: 0.2s, 0.2s, 0s;
+}
+.ouvert .rang {
+  transition-delay: calc(0.22s + var(--i) * 0.06s), calc(0.22s + var(--i) * 0.06s), 0s;
+}
+.ouvert .pied {
+  transition-delay: 0.46s, 0.46s, 0s;
 }
 
 /* Sans mouvement : pas de déroulé, ni de montée, ni de cascade ; des
    fondus de 0,2s. */
 @media (prefers-reduced-motion: reduce) {
-  .fleche svg {
+  .fleche svg,
+  .rang svg,
+  .vue {
     transition: none;
   }
   .voile {
@@ -309,87 +340,16 @@
   .panneau.ouvert {
     opacity: 1;
   }
-  .carte,
-  .ouvert .carte {
+  .rang,
+  .pied,
+  .apercu,
+  .ouvert .rang,
+  .ouvert .pied,
+  .ouvert .apercu {
     transform: none;
-    transition: opacity 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      background-color 0.2s ease;
     transition-delay: 0s;
-  }
-}
-
-/* LE PASSE-PARTOUT AU SURVOL (28/11/2026, demande d'Antonino : plus de
-   coins qui s'arrondissent, trop proche d'In The Pocket) : la photo se
-   retire de quelques pixels dans un fin cadre, comme une image qu'on
-   encadre, et s'approche à peine. Les coins de la carte ne bougent pas.
-   À la souris ; le même effet au clavier ; sans mouvement, rien ne bouge. */
-@media (hover: hover) and (pointer: fine) {
-  .carte:hover .visuel {
-    clip-path: inset(8px round 12px);
-  }
-}
-.carte:focus-visible .visuel {
-  clip-path: inset(8px round 12px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .visuel {
-    transition: opacity 0.2s ease;
-  }
-}
-
-/* LA PHRASE AU SURVOL (28/11/2026, demande d'Antonino) : au survol d'une
-   carte, sa photo s'assombrit et, sous le titre et la ligne courte, qui
-   montent, se déplie la phrase du service (celle de la page Services ;
-   l'accueil, lui, montre les livrables). Une rangée de grille qui passe de
-   0 à sa hauteur, puis le texte en fondu. À la souris ; le même effet au
-   clavier ; au doigt, la carte mène simplement au service. */
-.depli {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s cubic-bezier(0.23, 1, 0.32, 1);
-}
-.depliInterieur {
-  display: block;
-  min-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.phrase {
-  display: block;
-  padding-top: 12px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #dfe6f1;
-  text-wrap: pretty;
-}
-.visuel img {
-  transition: filter 0.5s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .carte:hover .depli {
-    grid-template-rows: 1fr;
-  }
-  .carte:hover .depliInterieur {
-    opacity: 1;
-    transition: opacity 0.4s ease 0.12s;
-  }
-  .carte:hover .visuel img {
-    filter: brightness(0.5);
-  }
-}
-.carte:focus-visible .depli {
-  grid-template-rows: 1fr;
-}
-.carte:focus-visible .depliInterieur {
-  opacity: 1;
-}
-.carte:focus-visible .visuel img {
-  filter: brightness(0.5);
-}
-@media (prefers-reduced-motion: reduce) {
-  .depli,
-  .depliInterieur,
-  .visuel img {
-    transition: none;
   }
 }

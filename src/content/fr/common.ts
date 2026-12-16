@@ -14,9 +14,6 @@ const nav = [
   { href: ROUTES.about, label: "À propos" },
 ] as const;
 
-/* Le pied de page : les mêmes, plus Contact (brief, 4.3). */
-const footerNav = [...nav, { href: ROUTES.contact, label: "Contact" }] as const;
-
 /** Le socle commun : nom, contact, menu, bouton, pied de page et appel final. */
 /* La phrase d'un service (celle de la page Services), pour le menu
    « Services » de la barre, où elle apparaît au survol (28/11/2026). Le
@@ -32,17 +29,33 @@ export const site = {
   /* Comment Synode se présente (décision d'Antonino du 24/11/2026). */
   agency: "Agence de développement logiciel & IA à Bruxelles",
   nav,
-  footerNav,
-  /* Sous le logo du pied de page (25/11/2026, demande d'Antonino) : les
-     quatre métiers, sans répéter le nom que le logo porte déjà. La ville
-     passe dans la colonne de contact (`location`), comme sur le site en
-     production. */
-  footerTagline: "Logiciel · IA · Systèmes · Web",
-  location: "Bruxelles, Belgique",
-  /* LES MENTIONS DEMANDÉES PAR SMART (mail du 04/12/2026, accord
-     d'Antonino le 05/12) : « sur rendez-vous », sous la ville, et la phrase
-     de la structure qui porte l'activité, sous le copyright. */
-  rendezVous: "Sur rendez-vous",
+  /* LE PIED DE PAGE (16/12/2026, refonte V2, maquette v6.12b) : la phrase
+     de l'agence et le bouton principal, puis trois colonnes, Services,
+     Agence et Contact. Les deux mentions demandées par Smart (mail du
+     04/12/2026, accord d'Antonino le 05/12) y restent : « sur
+     rendez-vous » avec la ville (`contact.lieu`), et la phrase de la
+     structure qui porte l'activité sous le copyright (`entite`). */
+  pied: {
+    phrase: "Agence de développement logiciel & IA à Bruxelles. Des indépendants aux grandes entreprises.",
+    services: {
+      titre: "Services",
+      liens: [
+        { key: "software", label: "Développement logiciel" },
+        { key: "ai", label: "IA & automatisation" },
+        { key: "connect", label: "Intégration" },
+        { key: "web", label: "Web & mobile" },
+      ],
+    },
+    agence: {
+      titre: "Agence",
+      liens: [
+        { href: ROUTES.work, label: "Réalisations" },
+        { href: ROUTES.about, label: "À propos" },
+        { href: ROUTES.contact, label: "Contact" },
+      ],
+    },
+    contact: { titre: "Contact", lieu: "Bruxelles, sur rendez-vous" },
+  },
   entite: "Un projet administré par Productions Associées ASBL, Rue Coenraets 72, 1060 Saint-Gilles, Belgique. Numéro d’entreprise 0896.755.397. TVA BE 0896.755.397.",
   cta: ctaLabel.fr,
   /* Le bouton de la barre (maquette du 24/11/2026) : « Contact », vers la
@@ -71,10 +84,6 @@ export const site = {
   skip: "Aller au contenu",
   langLabel: "Langue",
   navLabel: "Navigation principale",
-  /* Le titre de la colonne des liens du pied de page, comme en
-     production ; il nomme aussi cette navigation pour les lecteurs
-     d'écran. */
-  footerNavLabel: "Navigation",
   legalLabel: "Informations légales",
   legalLinks: { notice: "Mentions légales", privacy: "Confidentialité" },
   /* « Synode Agency » en toutes lettres dans le pied de page (01/12/2026) :

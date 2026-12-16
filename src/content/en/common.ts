@@ -11,8 +11,6 @@ const nav = [
   { href: ROUTES.about, label: "About" },
 ] as const;
 
-const footerNav = [...nav, { href: ROUTES.contact, label: "Contact" }] as const;
-
 /** Le socle commun : nom, contact, menu, bouton, pied de page et appel final. */
 /* La phrase d'un service (celle de la page Services), pour le menu
    « Services » de la barre, où elle apparaît au survol (28/11/2026). Le
@@ -26,10 +24,27 @@ export const site = {
   telephoneLien: `tel:${TELEPHONE_LIEN}`,
   agency: "Software development & AI agency in Brussels",
   nav,
-  footerNav,
-  footerTagline: "Software · AI · Systems · Web",
-  location: "Brussels, Belgium",
-  rendezVous: "By appointment",
+  pied: {
+    phrase: "Software development & AI agency in Brussels. From freelancers to large companies.",
+    services: {
+      titre: "Services",
+      liens: [
+        { key: "software", label: "Software development" },
+        { key: "ai", label: "AI & automation" },
+        { key: "connect", label: "Integration" },
+        { key: "web", label: "Web & mobile" },
+      ],
+    },
+    agence: {
+      titre: "Agency",
+      liens: [
+        { href: ROUTES.work, label: "Work" },
+        { href: ROUTES.about, label: "About" },
+        { href: ROUTES.contact, label: "Contact" },
+      ],
+    },
+    contact: { titre: "Contact", lieu: "Brussels, by appointment" },
+  },
   entite: "A project administered by Productions Associées ASBL, Rue Coenraets 72, 1060 Saint-Gilles, Belgium. Company number 0896.755.397. VAT BE 0896.755.397.",
   cta: ctaLabel.en,
   contactLabel: "Contact",
@@ -48,7 +63,6 @@ export const site = {
   skip: "Skip to content",
   langLabel: "Language",
   navLabel: "Main navigation",
-  footerNavLabel: "Navigation",
   legalLabel: "Legal",
   legalLinks: { notice: "Legal notice", privacy: "Privacy" },
   copyright: "Synode Agency",

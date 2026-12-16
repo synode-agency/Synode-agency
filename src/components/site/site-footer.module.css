@@ -1,165 +1,119 @@
 /* =====================================================================
-   LE PIED DE PAGE DE LA REFONTE (24/11/2026)
-
-   Sa propre feuille, pour ne rien hériter des anciennes règles
-   `.site-footer-*` de `globals.css` et `studio.css`, qui partent à
-   l'étape 11 de la refonte avec le reste du code mort.
+   LE PIED DE PAGE (16/12/2026, refonte V2, maquette v6.12b) : bleu nuit,
+   quatre colonnes, puis une ligne du bas.
    ===================================================================== */
 
-.footer {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2rem, 4vw, 3rem);
+.pied {
+  padding: clamp(64px, 7vw, 96px) 0 40px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  background-color: #090f1f;
+  color: #fff;
 }
-
-/* Le haut : trois colonnes comme sur le site en production (la marque,
-   la navigation, le contact) ; une seule sur téléphone. */
-.top {
+/* La colonne du site, comme `.wrap`. */
+.colonne {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 var(--gx);
+}
+.grille {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px 20px;
-}
-@media (min-width: 760px) {
-  .top {
-    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 4vw, 4rem);
-  }
+  grid-template-columns: minmax(0, 4fr) repeat(2, minmax(0, 2fr)) minmax(0, 3fr);
+  gap: 40px;
 }
 
-.brand {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-}
-
-/* Le logo recomposé (`LogoSynode`, `refonte.css`), son N à 30px de haut.
-   (Deux classes : passer devant la hauteur par défaut, `.logo-mot`.) */
-.logo:global(.logo-mot) {
-  --logo-h: 30px;
-}
-
-/* Sous le logo : les quatre métiers. */
-.tagline {
-  margin: 0;
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-  color: var(--muted-foreground);
-}
-
-/* Une colonne : les liens l'un sous l'autre. */
-.col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-}
-
-/* Le titre de la colonne des liens, petit et bleu, comme en production.
-   Bleu de marque sur blanc : 5,09:1. */
-.title {
-  margin: 0 0 0.35rem;
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--brand);
-}
-
-/* 24px de cible au moins (C53 de l'audit, WCAG 2.5.8). */
-.link {
+/* La marque : le logo complet en blanc (lettres et N blancs), la phrase de
+   l'agence, le bouton principal. */
+.logoLien {
   display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  font-size: var(--fs-small);
-  color: var(--muted-foreground);
-  transition: color 0.18s var(--anim-ease);
 }
-.link:hover {
-  color: var(--foreground);
+.logo {
+  --logo-h: 28px;
+  color: #fff;
 }
-.link[aria-current="page"] {
-  color: var(--foreground);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+.logo :global(.logo-mot-n-bleu) {
+  opacity: 0;
+}
+.phrase {
+  max-width: 340px;
+  margin-top: 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #a9b3c6;
+}
+.bouton {
+  margin-top: 28px;
 }
 
-/* L'adresse est le seul lien qu'on vient chercher ici : soulignée et en
-   bleu, sans avoir à la survoler pour la reconnaître. Bleu de marque sur
-   blanc : 5,09:1. */
-.mail,
-.mail:hover {
-  color: var(--brand);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* Les colonnes de liens. */
+.titre {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #8c97aa;
+}
+.liste {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.liste li,
+.liste a {
+  font-size: 15px;
+  color: #c9d3e2;
+  text-decoration: none;
+}
+.liste a {
+  transition: color 0.2s ease;
+}
+/* Un numéro de téléphone reste sur une ligne. */
+.numero {
   white-space: nowrap;
 }
-
-.place {
-  font-size: var(--fs-small);
-  color: var(--text-mono);
+.liste .lieu {
+  color: #a9b3c6;
 }
 
-/* Téléphone : des liens de 40px, faciles à toucher, et le contact collé à
-   la navigation, juste sous « Contact ». */
-@media (max-width: 759px) {
-  .col {
-    gap: 0;
-  }
-  .title {
-    margin-bottom: 0.25rem;
-  }
-  .link {
-    min-height: 40px;
-  }
-  .contact {
-    margin-top: -18px;
-  }
-}
-
-.bottom {
+/* La ligne du bas : copyright à gauche, pages légales à droite, puis la
+   mention de la structure, sur toute la largeur. */
+.bas {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.25rem;
-  padding-top: clamp(1.25rem, 2vw, 1.75rem);
-  border-top: 1px solid var(--hairline);
-  font-size: var(--fs-micro);
-  color: var(--text-mono);
+  gap: 16px;
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  font-size: 13px;
+  color: #8c97aa;
 }
-
-/* La phrase de Smart (Productions Associées asbl) : toute la largeur, sur
-   sa propre ligne sous le copyright et les liens légaux, plus petite que
-   le reste du bas de page (10,5px, demande d'Antonino du 05/12/2026). */
-.entite {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: 0.65625rem;
-  line-height: 1.5;
+.bas a {
+  color: #8c97aa;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
-
 .legal {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
+  gap: 24px;
+}
+.entite {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
-/* 24px au moins (WCAG 2.5.8, constat C53 de l'audit). */
-.legalLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  color: var(--text-mono);
-  transition: color 0.18s var(--anim-ease);
+@media (hover: hover) and (pointer: fine) {
+  .liste a:hover,
+  .bas a:hover {
+    color: #fff;
+  }
 }
-.legalLink:hover {
-  color: var(--foreground);
+@media (max-width: 1000px) {
+  .grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .link,
-  .legalLink {
-    transition: none;
+@media (max-width: 560px) {
+  .grille {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

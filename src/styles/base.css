@@ -1,0 +1,370 @@
+/* =====================================================================
+   LES BASES DE LA REFONTE V2 (16/12/2026, maquette v6.12b validée par
+   Antonino : « j'aime tout le site »).
+
+   Jetons, typographie, mise en page et boutons communs à toutes les pages
+   refaites. Ce qui n'appartient qu'à une page vit dans sa propre feuille,
+   dans ce dossier.
+
+   Les noms de classes sont ceux de la maquette, sauf neuf qui existaient
+   déjà dans les anciennes feuilles (`studio.css`, `refonte.css`) et
+   auraient mêlé les deux styles : `dark` → `nuit`, `btn` → `pill`,
+   `hero` → `heros`, `rows` → `rangs`, `step(s)` → `etape(s)`, `case` →
+   `cas`, `form` → `frm`, `band` → `bande`.
+
+   Les règles de BALISES (liens, titres) ne valent que sous `.v2`, posée
+   par chaque page refaite, et sans poids (`:where`) : la moindre classe
+   les remplace, et les pages pas encore refaites n'en voient rien.
+   ===================================================================== */
+
+:root {
+  /* La marge de côté du contenu, celle du site depuis le 24/11/2026
+     (`--band-pad-x` de `studio.css`) : 84px à 1440. */
+  --gx: calc(clamp(20px, 2.8vw, 44px) + 20px);
+}
+@media (min-width: 768px) {
+  :root {
+    --gx: calc(clamp(20px, 2.8vw, 44px) + 40px);
+  }
+}
+
+/* ---- Balises, dans les pages refaites ---- */
+.v2 {
+  color: #0b1424;
+}
+:where(.v2) a {
+  color: #3a64ae;
+  text-decoration: none;
+}
+:where(.v2) h1,
+:where(.v2) h2,
+:where(.v2) h3,
+:where(.v2) h4 {
+  letter-spacing: normal;
+}
+:where(.v2) h2,
+:where(.v2) h3 {
+  text-wrap: balance;
+}
+
+/* ---- Mots en couleur : Instrument Serif italique, en bleu ---- */
+.ac {
+  font-family: var(--font-accent), Georgia, serif;
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: #4a78c8;
+}
+.dim {
+  color: #8c97aa;
+}
+.dim-l {
+  color: #9aa3b2;
+}
+
+/* ---- Mise en page ---- */
+/* La colonne du site : 1920px au plus, les marges `--gx`. */
+.wrap {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 var(--gx);
+}
+.sec {
+  padding: clamp(88px, 9vw, 140px) 0;
+}
+.sec-s {
+  padding: clamp(64px, 7vw, 104px) 0;
+}
+/* Une section bleu nuit. */
+.nuit {
+  position: relative;
+  overflow: hidden;
+  background-color: #090f1f;
+  color: #fff;
+}
+/* Le halo bleu des sections bleu nuit : en haut au centre (`voile`), ou à
+   droite (`voile-d`). */
+.voile,
+.voile-d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 52% 46% at 50% 14%, rgb(74 89 119 / 46%) 0%, rgb(38 50 78 / 30%) 45%, transparent 75%);
+}
+.voile-d {
+  background: radial-gradient(ellipse 60% 70% at 68% 42%, rgb(74 89 119 / 46%) 0%, rgb(38 50 78 / 30%) 45%, transparent 75%);
+}
+.rel {
+  position: relative;
+}
+.center {
+  text-align: center;
+}
+.g2,
+.g3,
+.g4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.g4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 96px);
+}
+.wrap > .split {
+  padding: 0;
+}
+@media (max-width: 1000px) {
+  .g4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .g2,
+  .g3,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .g4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Typographie : les tailles du site en ligne (v6.9 et v6.10) ---- */
+.t-hero {
+  font-size: clamp(34px, 4.1vw, 59px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  color: #fff;
+  text-wrap: balance;
+}
+.t-sec {
+  font-size: clamp(32px, 3.6vw, 64px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.t-sub {
+  font-size: clamp(26px, 2.4vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.t-card {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.lead {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.6;
+  color: #5a6272;
+}
+.body {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #5a6272;
+}
+.small {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #5a6272;
+}
+/* Les petits libellés : du simple texte bleu, ni puce ni fond (règle du
+   15/12/2026). */
+.kicker {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #3a64ae;
+}
+.nuit .lead {
+  color: #b9c5d8;
+}
+.nuit .body,
+.nuit .small {
+  color: #a9b3c6;
+}
+.nuit .kicker {
+  color: #8fa9d6;
+}
+
+/* Un en-tête de section : libellé, titre, paragraphe dessous. */
+.head {
+  max-width: 1160px;
+}
+.head.center {
+  margin: 0 auto;
+}
+.head .t-sec {
+  margin-top: 18px;
+}
+.head > .t-sec:first-child {
+  margin-top: 0;
+}
+.kicker + .t-sec {
+  margin-top: 14px;
+}
+.head .lead {
+  max-width: 640px;
+  margin-top: 22px;
+}
+.head.center .lead {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* ---- Boutons : des pilules ---- */
+/* AIMANTÉS (règle du 25/11/2026, variante C) : à la souris, le bouton suit
+   un peu le curseur et son texte (`.pill-t`) un peu plus ;
+   `BoutonsAimantes` calcule les décalages (`--aimant-*`). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: translate(var(--aimant-x, 0px), var(--aimant-y, 0px));
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pill[data-aimant] {
+  transition-duration: 0.2s, 0.2s, 0.2s, 0.12s;
+}
+.pill:active {
+  transform: translate(var(--aimant-x, 0px), calc(var(--aimant-y, 0px) + 1px));
+}
+.pill-t {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  transform: translate(var(--aimant-lx, 0px), var(--aimant-ly, 0px));
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-aimant] > .pill-t {
+  transition-duration: 0.12s;
+}
+.pill svg,
+.lk svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Plein, bleu (#325CA4, #26467D au survol : 6,6:1 pour le texte blanc). */
+.bp {
+  background: #325ca4;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    0 12px 32px -12px rgb(74 120 200 / 60%);
+}
+/* Sur fond bleu nuit, le second bouton. */
+.bgd {
+  border-color: #35516f;
+  background: #10233a;
+  color: #fff;
+}
+/* Sur fond clair, le second bouton. */
+.bgl {
+  border-color: #d5d9e0;
+  background: #fff;
+  color: #0b1424;
+}
+/* Blanc plein. */
+.bw {
+  background: #fff;
+  color: #0b1424;
+}
+
+/* Un lien avec sa flèche. */
+.lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3a64ae;
+}
+.nuit .lk {
+  color: #c9d3e2;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.center .ctas {
+  justify-content: center;
+}
+.note {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #5a6272;
+}
+.nuit .note {
+  color: #a9b3c6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bp:hover {
+    background-color: #26467d;
+  }
+  .bgd:hover {
+    border-color: #4a78c8;
+  }
+  .bgl:hover {
+    border-color: #0b1424;
+  }
+  .bw:hover {
+    background-color: #e9eef6;
+  }
+  .lk:hover {
+    color: #26467d;
+  }
+  .nuit .lk:hover {
+    color: #fff;
+  }
+  .pill:hover svg,
+  .lk:hover svg {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 560px) {
+  .pill {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill-t,
+  .pill svg,
+  .lk svg {
+    transition: none;
+  }
+}

@@ -4,6 +4,10 @@ import "./globals.css";
 import "./studio.css";
 /* Les composants de la refonte du 24/11/2026, après les deux autres. */
 import "./refonte.css";
+/* LA REFONTE V2 (16/12/2026, maquette v6.12b) : ses bases, après tout le
+   reste. Les anciennes feuilles partiront quand toutes les pages seront
+   refaites. */
+import "@/styles/base.css";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { accentFont } from "@/lib/polices";
 
@@ -15,8 +19,10 @@ const sans = '"Helvetica Neue", Helvetica, Arial, sans-serif';
    aucun appel à Google côté visiteur. Licence libre (OFL). */
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
+/* LE TEXTE COURANT AUSSI EN MANROPE (16/12/2026, refonte V2 : la maquette
+   validée par Antonino est tout en Manrope ; Helvetica avant). */
 const fontAliases = {
-  "--font-sans": sans,
+  "--font-sans": `var(--font-manrope), ${sans}`,
   "--font-heading": `var(--font-manrope), ${sans}`,
   "--font-archivo": sans,
   "--font-plex": sans,

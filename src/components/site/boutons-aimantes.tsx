@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /* Les boutons du site qui suivent la souris. */
-const BOUTONS = ".btn, .site-header-contact, .services-index a";
+const BOUTONS = ".btn, .pill, .site-header-contact, .services-index a";
 
 /* Le décalage au bord du bouton, en px : le bouton lui-même, puis son texte
    EN PLUS (il suit donc un peu plus que le bouton, ce qui donne la
