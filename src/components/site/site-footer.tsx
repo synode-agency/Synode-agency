@@ -2,7 +2,7 @@ import Link from "next/link";
 import { NavLink } from "./nav-link";
 import { CurrentYear } from "./current-year";
 import { LogoSynode } from "./logo-synode";
-import { ROUTES, homePath, path, servicePageHref, type Locale } from "@/lib/routes";
+import { ROUTES, bookingHref, homePath, path, servicePageHref, type Locale } from "@/lib/routes";
 import type { SiteContent } from "@/content/types";
 import { organizationProfiles } from "@/lib/organization";
 import { cartes } from "@/lib/cartes";
@@ -39,8 +39,10 @@ export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent
               <LogoSynode className={s.logo} deuxN decoratif />
             </Link>
             <p className={s.phrase}>{pied.phrase}</p>
-            <Link href={path(locale, ROUTES.contact)} className={`pill bp ${s.bouton}`}>
-              <span className="pill-t">{site.cta}</span>
+            {/* « Prendre rendez-vous », vers le calendrier de la page
+                Contact, comme dans le héros et l'appel final. */}
+            <Link href={bookingHref(locale)} className={`pill bp ${s.bouton}`}>
+              <span className="pill-t">{site.rendezVous}</span>
             </Link>
           </div>
 

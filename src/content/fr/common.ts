@@ -58,6 +58,14 @@ export const site = {
   },
   entite: "Un projet administré par Productions Associées ASBL, Rue Coenraets 72, 1060 Saint-Gilles, Belgique. Numéro d’entreprise 0896.755.397. TVA BE 0896.755.397.",
   cta: ctaLabel.fr,
+  /* LES BOUTONS DES PAGES DE LA REFONTE V2 (maquette v6.12b) : « Prendre
+     rendez-vous » mène au calendrier de la page Contact (héros, appels
+     finaux, pied de page), « Écrire un message » à son formulaire. Les
+     menus gardent `cta`. */
+  rendezVous: "Prendre rendez-vous",
+  ecrire: "Écrire un message",
+  /* Sous les boutons de l'appel final, le même sur toutes les pages. */
+  appelNote: "Gratuit et sans engagement, avec les deux fondateurs. En français ou en anglais.",
   /* Le bouton de la barre (maquette du 24/11/2026) : « Contact », vers la
      page Contact. Le bouton principal reste dans les pages. */
   contactLabel: "Contact",

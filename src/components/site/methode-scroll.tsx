@@ -4,7 +4,9 @@ import { TitreAnime } from "@/components/site/titre-anime";
 import { cx } from "@/lib/cx";
 import s from "./methode-scroll.module.css";
 
-type Methode = SiteContent["home"]["methode"];
+/* Le « Comment nous chiffrons » de la page Services : l'ancienne méthode de
+   l'accueil, que la refonte V2 a remplacée par cinq étapes. */
+type Methode = SiteContent["services"]["pricing"];
 
 /* Un nombre reste avec son unité : « 30 min. » ne se coupe pas. */
 const insecable = (texte: string) => texte.replace(/(\d+) /g, "$1\u00a0");

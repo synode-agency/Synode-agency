@@ -47,6 +47,9 @@ export const site = {
   },
   entite: "A project administered by Productions Associées ASBL, Rue Coenraets 72, 1060 Saint-Gilles, Belgium. Company number 0896.755.397. VAT BE 0896.755.397.",
   cta: ctaLabel.en,
+  rendezVous: "Book an appointment",
+  ecrire: "Send a message",
+  appelNote: "Free and no-obligation, with both founders. In French or English.",
   contactLabel: "Contact",
   menuServices: [
     { key: "software", title: "Software development", text: "Desktop, web and SaaS software", image: "/images/services/service-logiciel.webp", focus: "50% 55%", phrase: phraseDe("software") },

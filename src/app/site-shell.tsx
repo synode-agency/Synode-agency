@@ -8,6 +8,10 @@ import "./refonte.css";
    reste. Les anciennes feuilles partiront quand toutes les pages seront
    refaites. */
 import "@/styles/base.css";
+import "@/styles/sections.css";
+/* Ce qui n'appartient qu'à une page, chargé ici aussi : l'ordre des
+   feuilles reste le même sur toutes les pages. */
+import "@/styles/accueil.css";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { accentFont } from "@/lib/polices";
 

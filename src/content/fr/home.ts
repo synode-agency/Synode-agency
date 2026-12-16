@@ -1,8 +1,12 @@
 /**
- * L'ACCUEIL (brief de la refonte, 6.1) : un hero, la preuve, le problème,
- * les trois services, les réalisations, les trois étapes, les fondateurs,
- * une FAQ courte et l'appel final. Les étapes et l'appel final sont
- * communs à plusieurs pages : ils vivent dans `common.ts`.
+ * L'ACCUEIL DE LA REFONTE V2 (16/12/2026, maquette v6.12b validée par
+ * Antonino, « Accueil C ») : le héros et sa vitrine, les logos des
+ * clients, notre approche, les quatre services, deux réalisations, la
+ * méthode en cinq étapes, les témoignages et l'appel final.
+ *
+ * Dans les titres et les textes : `*mot*` est un mot en couleur
+ * (Instrument Serif italique bleu) ; après `\n`, la suite du titre passe à
+ * la ligne, en gris (la « seconde voix » de la maquette).
  */
 export const home = {
   /* Titre et description pour Google (brief, section 10, avec les
@@ -11,40 +15,90 @@ export const home = {
   metaTitle: "Synode Agency · Agence de développement logiciel & IA à Bruxelles",
   metaDescription: "Logiciels sur mesure, agents IA, intégrations et sites web à Bruxelles, des indépendants aux grandes entreprises. Appel gratuit de 30 min.",
 
-  /* Le hero : un surtitre (le métier et la ville), le titre, la
-     description ; sans photo. */
-  hero: {
-    /* Le surtitre (27/11/2026, Antonino). Le « | » : une espace sur
-       ordinateur (une ligne), un retour à la ligne sur téléphone, en deux
-       lignes équilibrées (« Agence de développement / logiciel & IA ·
-       Bruxelles ») plutôt que « Bruxelles » seul (demande d'Antonino). */
-    eyebrow: "Agence de développement|logiciel & IA · Bruxelles",
-    /* LE TITRE DU 30/11/2026 (choix d'Antonino : « on est trop centré sur
-       les logiciels », il faut parler de tous les services ; avant : « On
-       développe vos logiciels. L’ IA les rend intelligents. »). Une ligne par
-       `\n` sur ordinateur ; chaque « | » : une espace sur ordinateur, un
-       retour à la ligne sur téléphone. « écosystème » et « intelligent »
-       dans la police des mots en couleur ; « numérique » en Manrope (demande
-       d'Antonino). */
-    title: "On construit votre|écosystème numérique.\nConnecté, automatisé,|intelligent.",
-    accents: ["écosystème", "intelligent"],
-    /* Le titre parle du bénéfice ; la description dit ce qu'est Synode, avec
-       les mots du référencement (demande d'Antonino, 24/11/2026). */
-    subtitle:
-      "Synode, agence de développement logiciel & IA à Bruxelles, conçoit et développe des logiciels, des sites web et des applications mobiles. Nous intégrons l’intelligence artificielle, connectons vos systèmes et automatisons vos processus pour accompagner la croissance de votre entreprise.",
-    /* Le passage de la description en gras (sans italique). */
-    emphasis: "agence de développement logiciel & IA à Bruxelles",
-    /* LES DEUX BOUTONS DU HERO (12/12/2026, demande d'Antonino) : le
-       rendez-vous (le bouton plein, vers le calendrier de la page Contact)
-       et les réalisations (le bouton à contour), côte à côte. */
-    actions: {
-      rendezVous: "Prendre rendez-vous",
-      realisations: "Voir les réalisations",
+  /* LE HÉROS : le surtitre est le H1 (audit SEO du 04/12/2026 : il dit le
+     métier et la ville) ; le titre en dessous est le slogan. Deux boutons :
+     « Prendre rendez-vous » (`site.rendezVous`) et les réalisations. */
+  heros: {
+    surtitre: "Agence de développement logiciel & IA à Bruxelles",
+    titre: "On construit votre *écosystème* numérique.\nConnecté, automatisé, *intelligent*.",
+    texte:
+      "Logiciels sur mesure, agents IA, intégrations, sites web et applications mobiles\u00a0: on conçoit vos outils et on les relie entre eux, des indépendants aux grandes entreprises.",
+    realisations: "Voir les réalisations",
+    note: "Appel de 30\u00a0min et cadrage écrit gratuits, sans engagement.",
+    /* LA VITRINE : cinq fenêtres de nos projets sur un plateau incliné.
+       Nexus et Coory changent d'écran tout seuls (onglets, cliquables) ;
+       les trois sites défilent dans leur fenêtre. `label` : le nom de
+       l'onglet ou de la fenêtre pour les lecteurs d'écran. */
+    vitrine: {
+      legende: "Écrans de nos projets\u00a0: changez d’écran ou faites défiler les sites. Nexus montre des données d’exemple.",
+      applications: [
+        {
+          nom: "Nexus",
+          ecrans: [
+            {
+              onglet: "Leads",
+              label: "Nexus, écran des leads",
+              image: { src: "/images/realisations/nexus-desk-leads.png", largeur: 2000, hauteur: 1036 },
+              alt: "Nexus, le tableau des entreprises repérées et qualifiées",
+            },
+            {
+              onglet: "Appels",
+              label: "Nexus, écran des appels",
+              image: { src: "/images/realisations/nexus-desk-appels.png", largeur: 2000, hauteur: 1031 },
+              alt: "Nexus, la liste des appels à passer",
+            },
+          ],
+        },
+        {
+          nom: "Coory",
+          ecrans: [
+            {
+              onglet: "Tableau de bord",
+              label: "Coory, tableau de bord",
+              image: { src: "/images/realisations/coory-dashboard.png", largeur: 2000, hauteur: 1038 },
+              alt: "Coory, le tableau de bord du coach",
+            },
+            {
+              onglet: "Programme",
+              label: "Coory, programme",
+              image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039 },
+              alt: "Coory, un programme d’entraînement",
+            },
+            {
+              onglet: "Assistant IA",
+              label: "Coory, assistant IA",
+              image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038 },
+              alt: "Coory, l’assistant IA du coach",
+            },
+          ],
+        },
+      ],
+      sites: [
+        {
+          domaine: "groupservices.be",
+          label: "Le site de Group Cleaning & Services, à faire défiler",
+          image: { src: "/images/realisations/groupservices-page.webp", largeur: 760, hauteur: 3296 },
+          alt: "La page d’accueil du site de Group Cleaning & Services, en entier",
+        },
+        {
+          domaine: "behybridrunclub.com",
+          label: "Le site de BEHYBRID Run Club, à faire défiler",
+          image: { src: "/images/realisations/behybridrunclub-page.webp", largeur: 760, hauteur: 2644 },
+          alt: "La page d’accueil du site de BEHYBRID Run Club, en entier",
+        },
+        {
+          domaine: "batisseursdespoir.be",
+          label: "Le site de Bâtisseurs d’Espoir, à faire défiler",
+          image: { src: "/images/realisations/batisseursdespoir-page.webp", largeur: 760, hauteur: 2177 },
+          alt: "La page d’accueil du site de Bâtisseurs d’Espoir, en entier",
+        },
+      ],
     },
   },
 
-  /* LA PREUVE, au bas du hero : le bandeau défilant des logos des clients
-     (24/11/2026 ; la ligne « Basés à Bruxelles… » a été retirée). Rien n'est inventé : un
+  /* LA PREUVE, au bas du héros : le bandeau défilant des logos des clients
+     (24/11/2026 ; la ligne « Basés à Bruxelles… » a été retirée ; dans la
+     V2, sous « Ils nous font confiance », aux 5/6 de `display`). Rien n'est inventé : un
      logo n'apparaît que s'il est dans cette liste, avec l'accord du client.
      [À COMPLÉTER] note Google ou Sortlist, citation d'un client. */
   proof: {
@@ -67,129 +121,127 @@ export const home = {
     quote: { text: "", author: "" },
   },
 
-  /* NOTRE APPROCHE (24/11/2026), à la place de « Ça vous parle ? ». Le
-     texte est celui d'Antonino, mot pour mot ; seule l'espace avant « : »
-     est insécable, pour que le deux-points ne parte pas seul à la ligne.
-     Un seul paragraphe, en deux temps (`ApproachScroll`) : la première
-     phrase (`lead`) s'écrit à l'arrivée de la section, la suite (`rest`)
-     par-dessus la photo. */
-  approach: {
-    /* Pas affiché : nomme la section pour les lecteurs d'écran. */
-    label: "Notre approche",
-    /* UNE SEULE PHRASE FORTE (12/12/2026, retour extérieur choisi par
-       Antonino, option 1 : le texte gris qui s'écrit mot par mot ralentit
-       la lecture). La première phrase (`phrase`) s'écrit au défilement,
-       en grand ; la suite (`text`) est lisible tout de suite, en texte
-       courant, dessous. À côté, les trois photos de l'équipe en escalier
-       (`ApproachScroll`). Texte d'Antonino du 25/11/2026, inchangé. */
-    phrase: "Chaque entreprise a ses ambitions, ses besoins et sa manière de fonctionner.",
-    text: "Du développement de logiciels sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’intelligence artificielle et connectons vos systèmes pour simplifier vos processus et accompagner votre croissance.",
-    /* Les seuls mots en valeur, en Castoro italique bleu : « logiciels » et
-       « intelligence artificielle » (comme « logiciel » et « IA » dans le
-       texte d'avant). Dans « l’intelligence », seul « intelligence » change
-       de style. */
-    accents: ["logiciels", "intelligence", "artificielle"],
-    /* Les trois photos de l'équipe, de haut en bas de l'escalier. Avec
-       leur description depuis le 04/12/2026 (audit SEO : décoratives
-       avant, Google ne savait pas qui elles montrent). Ce qu'on y voit,
-       sans dire qui est qui. */
+  /* NOTRE APPROCHE (piste 1 de la maquette, choisie par Antonino) : la
+     phrase en titre, centrée, le texte d'Antonino du 25/11/2026 dessous
+     (« logiciels » et « intelligence artificielle » en couleur), puis les
+     trois photos de l'équipe. Avec leur description depuis le 04/12/2026
+     (audit SEO) : ce qu'on y voit, sans dire qui est qui. */
+  approche: {
+    titre: "Chaque entreprise a ses *ambitions*,\nses besoins et sa manière de fonctionner.",
+    texte:
+      "Du développement de *logiciels* sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’*intelligence artificielle* et connectons vos systèmes pour simplifier vos processus et accompagner votre croissance.",
     photos: [
-      { src: "/images/approche-equipe-bureau.jpg", alt: "Antonino et Killian, les deux fondateurs de Synode, au travail côte à côte devant leurs écrans" },
-      { src: "/images/approche-equipe-debout.jpg", alt: "L’un des fondateurs de Synode explique à l’autre un schéma affiché à l’écran" },
-      { src: "/images/approche-tableau-blanc.jpg", alt: "Les deux fondateurs de Synode devant un tableau blanc où est dessinée l’architecture d’un projet" },
+      { src: "/images/approche-equipe-bureau.jpg", largeur: 1600, hauteur: 809, alt: "Antonino et Killian, les deux fondateurs de Synode, au travail côte à côte devant leurs écrans" },
+      { src: "/images/approche-equipe-debout.jpg", largeur: 796, hauteur: 672, alt: "L’un des fondateurs de Synode explique à l’autre un schéma affiché à l’écran" },
+      { src: "/images/approche-tableau-blanc.jpg", largeur: 798, hauteur: 608, alt: "Les deux fondateurs de Synode devant un tableau blanc où est dessinée l’architecture d’un projet" },
     ],
   },
 
+  /* LES QUATRE SERVICES, en tuiles photo : la ligne courte, le titre, la
+     phrase ; au survol, trois livrables se déplient (sur téléphone, ils
+     restent visibles). `key` mène à la page du service ; `focus` : le
+     point de la photo (celle du héros de la page du service) gardé au
+     cadrage. */
   services: {
-    /* L'EN-TÊTE ANIMÉ (25/11/2026, fiche d'Antonino, `ServicesIntro`) :
-       l'étiquette, puis « Conçus pour les » suivi d'un mot qui change en
-       boucle (`rotating`, dans cet ordre). `full` : la phrase entière, lue
-       par les lecteurs d'écran et affichée telle quelle sans mouvement.
-       Pour tout le monde, dit une fois (décision du 24/11/2026). */
-    /* À droite du titre, un simple mot, sans lien ni flèche (demande
-       d'Antonino du 26/11/2026 : les quatre services sont déjà là). */
     etiquette: "Nos services",
-    prefix: "Conçus pour les",
-    /* Deux mots seulement (demande d'Antonino du 26/11/2026) : « Conçus
-       pour les entreprises » et « Conçus pour les indépendants ». */
-    rotating: ["entreprises.", "indépendants."],
-    full: "Conçus pour les entreprises et les indépendants.",
-    /* La fin de `full`, en serif italique bleu sans mouvement. */
-    fullEnd: "entreprises et les indépendants.",
-    more: "En savoir plus",
-    /* LES QUATRE SERVICES : `key` mène au bloc du service sur la page
-       Services ; `image` : la photo de la carte (25/11/2026, photos
-       fournies par Antonino, en version bleutée), dans
-       `public/images/services/` ; `focus` : le point de la photo gardé au
-       milieu quand elle est recadrée. `text` : la LIGNE COURTE posée sur la
-       photo avec le titre (28/11/2026, maquette « C » choisie par
-       Antonino ; une phrase sous la photo avant), la même que sur la page
-       Services et dans le menu « Services ». */
+    titre: "Quatre expertises,\nune seule équipe pour *tout relier*.",
+    texte: "On construit ce qui manque, on relie ce qui existe et on ajoute de l’IA quand elle apporte vraiment quelque chose.",
+    decouvrir: "Découvrir ce service",
     items: [
       {
         key: "software",
-        title: "Développement logiciel",
-        text: "Logiciels de bureau, web et SaaS",
-        image: "/images/services/service-logiciel.webp",
-        focus: "50% 55%",
+        ligne: "Logiciels de bureau, web et SaaS",
+        titre: "Développement logiciel",
+        texte: "Le logiciel que vous imaginez, pour votre équipe, vos clients ou tout un marché\u00a0: solide, sécurisé et prêt à évoluer.",
+        livrables: ["Applications web métier et plateformes SaaS", "Outils internes et portails clients", "MVP pour tester une idée"],
+        image: "/images/services/hero-logiciel-blocs-ordinateur.webp",
+        alt: "Des mains assemblent des blocs de béton, dans la pénombre bleue",
+        focus: "62% 50%",
       },
       {
         key: "ai",
-        title: "Intelligence artificielle & automatisation",
-        text: "Automatisations, agents IA",
-        image: "/images/services/service-ia.webp",
-        focus: "55% 38%",
+        ligne: "Agents IA et automatisations",
+        titre: "IA & automatisation",
+        texte: "L’IA au travail sur vos vrais dossiers\u00a0: relances, devis, tri des demandes, avec une validation humaine au niveau que vous choisissez.",
+        livrables: ["Agents IA dans vos outils", "Automatisations intelligentes", "Analyses, rapports et formation"],
+        image: "/images/services/hero-ia-lumiere-ordinateur.webp",
+        alt: "Une silhouette traversée par un voile de lumière bleue",
+        focus: "70% 40%",
       },
       {
         key: "connect",
-        title: "Intégration & systèmes connectés",
-        text: "CRM, ERP, facturation, API",
-        image: "/images/services/service-integration.webp",
-        focus: "62% 52%",
+        ligne: "CRM, comptabilité, facturation, API",
+        titre: "Intégration & systèmes connectés",
+        texte: "Des outils qui se parlent enfin\u00a0: une information saisie une fois, juste partout, sans ressaisie ni export.",
+        livrables: ["CRM, ventes et comptabilité", "Facturation électronique Peppol", "Boutique en ligne et paiements"],
+        image: "/images/services/hero-integration-fibres-ordinateur.webp",
+        alt: "Des tubes de verre qui se croisent et se rejoignent, sur fond bleu nuit",
+        focus: "72% 50%",
       },
       {
         key: "web",
-        title: "Sites web & applications mobiles",
-        text: "Sites, iPhone et Android",
-        image: "/images/services/service-web.webp",
-        focus: "45% 42%",
+        ligne: "Sites, iPhone et Android",
+        titre: "Sites web & applications mobiles",
+        texte: "Des sites et des applications soignés, rapides et reliés à vos outils, pensés pour vos clients et construits pour durer.",
+        livrables: ["Sites vitrines et boutiques en ligne", "Réservation et espaces clients", "Applications iPhone et Android"],
+        image: "/images/services/hero-web-vitre-ordinateur.webp",
+        alt: "Un doigt effleure une vitre éclairée de bleu",
+        focus: "70% 50%",
       },
     ] as const,
   },
 
-  work: {
-    /* L'EN-TÊTE ANIMÉ, comme celui des services (25/11/2026, demande
-       d'Antonino) : l'étiquette, puis « Ce que nous avons » suivi d'un mot
-       qui change en boucle (`rotating`, dans cet ordre). `full` : la phrase
-       entière, lue par les lecteurs d'écran et affichée telle quelle sans
-       mouvement ; `fullEnd` : sa fin, en serif italique bleu. */
-    prefix: "Ce que nous avons",
-    rotating: ["développé.", "connecté.", "intégré.", "automatisé."],
-    full: "Ce que nous avons développé, connecté, intégré et automatisé.",
-    fullEnd: "développé, connecté, intégré et automatisé.",
-    link: "Toutes nos réalisations",
+  /* DEUX RÉALISATIONS, en cartes (les études de cas), puis les sites
+     faits pour les clients, en une ligne. `slug` : l'étude de cas, sous la
+     page Réalisations. `ajuste` : l'aperçu tient entier dans la carte, sur
+     le fond `fond`. */
+  realisations: {
+    etiquette: "Réalisations",
+    titre: "Ce que nous avons *construit*.\nDéveloppé, intégré, mis en ligne.",
+    cas: [
+      {
+        slug: "nexus",
+        categorie: "Notre outil interne · Prospection B2B",
+        titre: "Nexus, notre prospection *propulsée par l’IA*.",
+        texte: "Il repère les entreprises qui correspondent à nos solutions, les classe par pertinence et prépare un premier message. Chaque envoi est relu par une personne.",
+        tags: ["Logiciel sur mesure", "Agent IA", "Intégration"],
+        image: { src: "/images/realisations/apercu-nexus.png", largeur: 1736, hauteur: 980 },
+        alt: "Nexus sur ordinateur et téléphone",
+        fond: "#0f1a30",
+        ajuste: true,
+      },
+      {
+        slug: "coory",
+        categorie: "GLB Coaching · Plateforme coach",
+        titre: "Coory, tout le métier de coach *dans un seul outil*.",
+        texte: "Sportifs, programmes, agenda et paiements réunis, avec un assistant IA validé par le coach. L’espace coach est en bêta, utilisé chaque jour.",
+        tags: ["Plateforme SaaS", "Assistant IA", "Ordinateur et téléphone"],
+        image: { src: "/images/realisations/apercu-coory.png", largeur: 1708, hauteur: 1110 },
+        alt: "Coory sur ordinateur et téléphone",
+        fond: "#eef2f8",
+        ajuste: false,
+      },
+    ],
+    lien: "Voir l’étude de cas",
+    aussi: "Et aussi des sites web pour Group Cleaning & Services, BEHYBRID, Baert Antiquités et Bâtisseurs d’Espoir.",
+    toutes: "Voir toutes les réalisations",
   },
 
-  /* « Notre méthode », la section « Comment ça marche » (25/11/2026, fiche
-     « 4a · Une seule phrase » d'Antonino) : les trois étapes en un seul
-     paragraphe, dont les mots s'éclairent au défilement. Chaque étape : un
-     début de titre, un mot clé (en italique) et une description. */
+  /* NOTRE MÉTHODE : les cinq étapes, du premier appel au suivi. Chacune a
+     sa garantie, en bleu, en bas. Le cadrage est GRATUIT et le devis est
+     émis par Smart (règles du 07/12/2026). */
   methode: {
-    /* À droite du titre, comme « Tous nos services », sans lien. */
-    label: "Notre méthode",
-    /* Le titre animé, comme ceux des services et des réalisations : la fin
-       change en boucle (demande d'Antonino du 25/11/2026). */
-    title: {
-      prefix: "Construisons la suite,",
-      rotating: ["ensemble.", "pour votre entreprise.", "pas à pas."],
-      full: "Construisons la suite, ensemble, pour votre entreprise et pas à pas.",
-      fullEnd: "ensemble, pour votre entreprise et pas à pas.",
-    },
+    etiquette: "Notre méthode",
+    titre: "Du premier appel *au suivi*.\nRien ne démarre sans votre accord écrit.",
     etapes: [
-      { debut: "Un appel de", cle: "30 min.", description: "Vous nous présentez votre activité et ce que vous aimeriez améliorer." },
-      { debut: "Un cadrage", cle: "écrit.", description: "Gratuit : ce qu’on vous propose, comment, pourquoi, et le prix calculé en détail." },
-      { debut: "Livraison et", cle: "suivi.", description: "On installe, on forme votre équipe, puis la maintenance continue par abonnement." },
+      { titre: "Appel découverte", texte: "30 minutes en visio pour comprendre votre activité et votre besoin.", garantie: "Gratuit et sans engagement." },
+      { titre: "Cadrage écrit", texte: "Ce qu’on propose, comment, pourquoi, le délai et le prix, calcul à l’appui.", garantie: "Gratuit. Tout est écrit avant de commencer." },
+      { titre: "Devis signé", texte: "Émis par Smart\u00a0: le prix du projet et celui de la maintenance.", garantie: "Rien ne démarre avant votre signature." },
+      { titre: "Conception et développement", texte: "Vous validez les maquettes, puis vous testez au fur et à mesure.", garantie: "Une fois le projet payé, le code vous appartient." },
+      { titre: "Mise en ligne et suivi", texte: "Installation, formation, documentation, puis maintenance par abonnement.", garantie: "On reste là après la mise en ligne." },
     ],
+    equipe: "Vous parlez directement aux deux fondateurs, du premier appel au suivi.",
+    equipeLien: "Découvrir l’équipe",
   },
 
   /* LES TÉMOIGNAGES (25/11/2026, maquette « T1 · Une grande citation »
@@ -212,6 +264,11 @@ export const home = {
      (choix « B » d'Antonino sur maquettes, le 26/11/2026) ; il doit figurer
      tel quel dans le texte. */
   temoignages: {
+    /* La V2 : trois cartes côte à côte, sous l'étiquette et le titre. Le
+       titre, les flèches, les passages `cle` et les hauteurs `hauteur` ne
+       servent plus qu'à l'ancien slider des pages pas encore refaites. */
+    etiquette: "Témoignages",
+    titre: "Ce qu’en disent *nos clients*.",
     title: "Ce qu’en disent nos clients",
     /* En Castoro italique bleu, comme les mots en couleur des autres titres. */
     accent: "clients",
@@ -259,7 +316,15 @@ export const home = {
     }[],
   },
 
-  /* L'APPEL FINAL DE L'ACCUEIL (26/11/2026, maquette « 4A » choisie par
+  /* L'APPEL FINAL DE LA V2 : le titre et le texte ; les boutons et la
+     note sont communs (`site.rendezVous`, `site.ecrire`, `site.appelNote`). */
+  appelFinal: {
+    titre: "Qu’aimeriez-vous *construire*\u00a0?",
+    texte: "Décrivez votre projet en une phrase\u00a0: on en parle pendant 30\u00a0minutes, directement avec les deux fondateurs.",
+  },
+
+  /* L'ANCIEN APPEL FINAL, base de celui des pages pas encore refaites.
+     L'APPEL FINAL DE L'ACCUEIL (26/11/2026, maquette « 4A » choisie par
      Antonino) : une question ouverte à tous les métiers de Synode, et un champ
      où des exemples s'écrivent tout seuls. La phrase du visiteur suit sa
      réservation jusqu'à Cal.com (`@/lib/projet`). Exemples courts (34 signes
@@ -282,6 +347,7 @@ export const home = {
     ],
   },
 
+  /* (La FAQ part sur la page Contact avec sa refonte, tranche 6.) */
   faq: {
     title: "Questions fréquentes",
     /* En Castoro italique bleu (26/11/2026, demande d'Antonino). */

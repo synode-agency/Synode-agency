@@ -4,19 +4,78 @@ export const home = {
   metaTitle: "Synode Agency · Software development & AI agency in Brussels",
   metaDescription: "Custom software, AI agents, integrations and websites in Brussels, from freelancers to large companies. Free 30-min call.",
 
-  hero: {
-    /* « | » : a line break on phones only, a space on desktop (see
-       fr/home.ts). */
-    eyebrow: "Software development|& AI agency · Brussels",
-    /* The 30/11/2026 title (see the French file). */
-    title: "We build your|digital ecosystem.\nConnected, automated,|smart.",
-    accents: ["ecosystem", "smart"],
-    subtitle:
-      "Synode, a software development & AI agency in Brussels, designs and builds software, websites and mobile apps. We integrate artificial intelligence, connect your systems and automate your processes to support your company’s growth.",
-    emphasis: "software development & AI agency in Brussels",
-    actions: {
-      rendezVous: "Book an appointment",
-      realisations: "See our work",
+  /* The hero: the eyebrow is the H1 (see the French file). */
+  heros: {
+    surtitre: "Software development & AI agency in Brussels",
+    titre: "We build your digital *ecosystem*.\nConnected, automated, *smart*.",
+    texte:
+      "Custom software, AI agents, integrations, websites and mobile apps: we design your tools and connect them to one another, from freelancers to large companies.",
+    realisations: "See our work",
+    note: "Free 30-min call and written scope, with no obligation.",
+    vitrine: {
+      legende: "Screens from our projects: switch screens or scroll through the websites. Nexus shows sample data.",
+      applications: [
+        {
+          nom: "Nexus",
+          ecrans: [
+            {
+              onglet: "Leads",
+              label: "Nexus, leads screen",
+              image: { src: "/images/realisations/nexus-desk-leads.png", largeur: 2000, hauteur: 1036 },
+              alt: "Nexus, the table of companies found and qualified",
+            },
+            {
+              onglet: "Calls",
+              label: "Nexus, calls screen",
+              image: { src: "/images/realisations/nexus-desk-appels.png", largeur: 2000, hauteur: 1031 },
+              alt: "Nexus, the list of calls to make",
+            },
+          ],
+        },
+        {
+          nom: "Coory",
+          ecrans: [
+            {
+              onglet: "Dashboard",
+              label: "Coory, dashboard",
+              image: { src: "/images/realisations/coory-dashboard.png", largeur: 2000, hauteur: 1038 },
+              alt: "Coory, the coach’s dashboard",
+            },
+            {
+              onglet: "Programme",
+              label: "Coory, training programme",
+              image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039 },
+              alt: "Coory, a training programme",
+            },
+            {
+              onglet: "AI assistant",
+              label: "Coory, AI assistant",
+              image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038 },
+              alt: "Coory, the coach’s AI assistant",
+            },
+          ],
+        },
+      ],
+      sites: [
+        {
+          domaine: "groupservices.be",
+          label: "The Group Cleaning & Services website, scrollable",
+          image: { src: "/images/realisations/groupservices-page.webp", largeur: 760, hauteur: 3296 },
+          alt: "The full home page of the Group Cleaning & Services website",
+        },
+        {
+          domaine: "behybridrunclub.com",
+          label: "The BEHYBRID Run Club website, scrollable",
+          image: { src: "/images/realisations/behybridrunclub-page.webp", largeur: 760, hauteur: 2644 },
+          alt: "The full home page of the BEHYBRID Run Club website",
+        },
+        {
+          domaine: "batisseursdespoir.be",
+          label: "The Bâtisseurs d’Espoir website, scrollable",
+          image: { src: "/images/realisations/batisseursdespoir-page.webp", largeur: 760, hauteur: 2177 },
+          alt: "The full home page of the Bâtisseurs d’Espoir website",
+        },
+      ],
     },
   },
 
@@ -36,85 +95,118 @@ export const home = {
     quote: { text: "", author: "" },
   },
 
-  approach: {
-    label: "Our approach",
-    phrase: "Every company has its own ambitions, needs and way of working.",
-    text: "From custom software development to websites and mobile apps, we design tools suited to your business, integrate artificial intelligence and connect your systems to simplify your processes and support your growth.",
-    accents: ["software", "artificial", "intelligence"],
+  approche: {
+    titre: "Every company has its own *ambitions*,\nneeds and way of working.",
+    texte:
+      "From custom *software* development to websites and mobile apps, we design tools suited to your business, integrate *artificial intelligence* and connect your systems to simplify your processes and support your growth.",
     photos: [
-      { src: "/images/approche-equipe-bureau.jpg", alt: "Antonino and Killian, Synode’s two founders, working side by side at their screens" },
-      { src: "/images/approche-equipe-debout.jpg", alt: "One of Synode’s founders walks the other through a diagram on screen" },
-      { src: "/images/approche-tableau-blanc.jpg", alt: "Synode’s two founders at a whiteboard sketching out a project’s architecture" },
+      { src: "/images/approche-equipe-bureau.jpg", largeur: 1600, hauteur: 809, alt: "Antonino and Killian, Synode’s two founders, working side by side at their screens" },
+      { src: "/images/approche-equipe-debout.jpg", largeur: 796, hauteur: 672, alt: "One of Synode’s founders walks the other through a diagram on screen" },
+      { src: "/images/approche-tableau-blanc.jpg", largeur: 798, hauteur: 608, alt: "Synode’s two founders at a whiteboard sketching out a project’s architecture" },
     ],
   },
 
   services: {
-    /* À droite du titre, un simple mot, sans lien ni flèche (26/11/2026). */
     etiquette: "Our services",
-    prefix: "Built for",
-    rotating: ["businesses.", "freelancers."],
-    full: "Built for businesses and freelancers.",
-    fullEnd: "businesses and freelancers.",
-    more: "Learn more",
+    titre: "Four areas of expertise,\none team to *connect it all*.",
+    texte: "We build what’s missing, connect what already exists and add AI only when it genuinely helps.",
+    decouvrir: "Explore this service",
     items: [
       {
         key: "software",
-        title: "Software development",
-        text: "Desktop, web and SaaS software",
-        image: "/images/services/service-logiciel.webp",
-        focus: "50% 55%",
+        ligne: "Desktop, web and SaaS software",
+        titre: "Software development",
+        texte: "The software you have in mind, for your team, your clients or a whole market: robust, secure and ready to grow.",
+        livrables: ["Business web apps and SaaS platforms", "Internal tools and client portals", "MVPs to test an idea"],
+        image: "/images/services/hero-logiciel-blocs-ordinateur.webp",
+        alt: "Hands assembling concrete blocks in the blue half-light",
+        focus: "62% 50%",
       },
       {
         key: "ai",
-        title: "Artificial intelligence & automation",
-        text: "Automations, AI agents",
-        image: "/images/services/service-ia.webp",
-        focus: "55% 38%",
+        ligne: "AI agents and automations",
+        titre: "AI & automation",
+        texte: "AI at work on your real files: follow-ups, quotes, sorting requests, with human sign-off at whatever level you choose.",
+        livrables: ["AI agents in your tools", "Smart automations", "Analysis, reports and training"],
+        image: "/images/services/hero-ia-lumiere-ordinateur.webp",
+        alt: "A silhouette crossed by a veil of blue light",
+        focus: "70% 40%",
       },
       {
         key: "connect",
-        title: "Integration & connected systems",
-        text: "CRM, ERP, invoicing, APIs",
-        image: "/images/services/service-integration.webp",
-        focus: "62% 52%",
+        ligne: "CRM, accounting, invoicing, APIs",
+        titre: "Integration & connected systems",
+        texte: "Tools that finally talk to each other: information entered once and right everywhere, with no re-keying or exports.",
+        livrables: ["CRM, sales and accounting", "Peppol e-invoicing", "Online shop and payments"],
+        image: "/images/services/hero-integration-fibres-ordinateur.webp",
+        alt: "Glass tubes crossing and joining against a midnight-blue background",
+        focus: "72% 50%",
       },
       {
         key: "web",
-        title: "Websites & mobile apps",
-        text: "Websites, iPhone and Android",
-        image: "/images/services/service-web.webp",
-        focus: "45% 42%",
+        ligne: "Websites, iPhone and Android",
+        titre: "Websites & mobile apps",
+        texte: "Polished, fast websites and apps connected to your tools, designed for your clients and built to last.",
+        livrables: ["Showcase websites and online shops", "Bookings and client areas", "iPhone and Android apps"],
+        image: "/images/services/hero-web-vitre-ordinateur.webp",
+        alt: "A finger brushing a pane of glass lit in blue",
+        focus: "70% 50%",
       },
     ] as const,
   },
 
-  work: {
-    prefix: "What we’ve",
-    rotating: ["developed.", "connected.", "integrated.", "automated."],
-    full: "What we’ve developed, connected, integrated and automated.",
-    fullEnd: "developed, connected, integrated and automated.",
-    link: "All our work",
+  realisations: {
+    etiquette: "Our work",
+    titre: "What we’ve *built*.\nDeveloped, integrated, launched.",
+    cas: [
+      {
+        slug: "nexus",
+        categorie: "Our in-house tool · B2B prospecting",
+        titre: "Nexus, our *AI-powered* prospecting.",
+        texte: "It finds the companies that match our solutions, ranks them by relevance and drafts a first message. Every message is reviewed by a person.",
+        tags: ["Custom software", "AI agent", "Integration"],
+        image: { src: "/images/realisations/apercu-nexus.png", largeur: 1736, hauteur: 980 },
+        alt: "Nexus on desktop and phone",
+        fond: "#0f1a30",
+        ajuste: true,
+      },
+      {
+        slug: "coory",
+        categorie: "GLB Coaching · Coaching platform",
+        titre: "Coory, the whole coaching business *in one tool*.",
+        texte: "Athletes, programmes, calendar and payments in one place, with an AI assistant the coach signs off on. The coach area is in beta and used every day.",
+        tags: ["SaaS platform", "AI assistant", "Desktop and phone"],
+        image: { src: "/images/realisations/apercu-coory.png", largeur: 1708, hauteur: 1110 },
+        alt: "Coory on desktop and phone",
+        fond: "#eef2f8",
+        ajuste: false,
+      },
+    ],
+    lien: "View the case study",
+    aussi: "We’ve also built websites for Group Cleaning & Services, BEHYBRID, Baert Antiquités and Bâtisseurs d’Espoir.",
+    toutes: "See all our work",
   },
 
   methode: {
-    label: "Our method",
-    title: {
-      prefix: "Let’s build what’s next,",
-      rotating: ["together.", "for your business.", "step by step."],
-      full: "Let’s build what’s next, together, for your business and step by step.",
-      fullEnd: "together, for your business and step by step.",
-    },
+    etiquette: "Our method",
+    titre: "From the first call *to ongoing support*.\nNothing starts without your written agreement.",
     etapes: [
-      { debut: "A", cle: "30-min call.", description: "You tell us about your business and what you’d like to improve." },
-      { debut: "A", cle: "written scope.", description: "Free of charge: what we propose, how, why, and the price worked out in detail." },
-      { debut: "Delivery and", cle: "ongoing support.", description: "We set it up, train your team, then maintenance continues by subscription." },
+      { titre: "Discovery call", texte: "30 minutes by video call to understand your business and what you need.", garantie: "Free, with no obligation." },
+      { titre: "Written scope", texte: "What we propose, how, why, the timeline and the price, with the calculation shown.", garantie: "Free. Everything is in writing before we start." },
+      { titre: "Signed quote", texte: "Issued by Smart: the price of the project and of its maintenance.", garantie: "Nothing starts until you sign." },
+      { titre: "Design and development", texte: "You approve the mock-ups, then test as we go.", garantie: "Once the project is paid for, the code is yours." },
+      { titre: "Launch and support", texte: "Set-up, training, documentation, then maintenance by subscription.", garantie: "We’re still here after launch." },
     ],
+    equipe: "You speak directly to both founders, from the first call to ongoing support.",
+    equipeLien: "Meet the team",
   },
 
   /* The three texts are approved by the clients (29/11/2026): this is their
      English translation. A testimonial whose `valide` is false only shows
      locally: see the French content. */
   temoignages: {
+    etiquette: "Testimonials",
+    titre: "What *our clients* say.",
     title: "What our clients say",
     accent: "clients",
     precedent: "Previous testimonial",
@@ -151,6 +243,11 @@ export const home = {
         valide: true,
       },
     ],
+  },
+
+  appelFinal: {
+    titre: "What would you like to *build*?",
+    texte: "Describe your project in one sentence: we’ll talk it through for 30 minutes, directly with both founders.",
   },
 
   appel: {

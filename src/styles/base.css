@@ -31,6 +31,14 @@
 /* ---- Balises, dans les pages refaites ---- */
 .v2 {
   color: #0b1424;
+  /* L'interligne de la police, comme dans la maquette, là où un texte
+     n'en fixe pas. */
+  line-height: normal;
+}
+/* Les pages refaites sont sur du blanc pur (le fond de l'ancien site est
+   un gris très clair). */
+main > .v2 {
+  background-color: #fff;
 }
 :where(.v2) a {
   color: #3a64ae;

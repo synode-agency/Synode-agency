@@ -1,0 +1,644 @@
+/* =====================================================================
+   LES SECTIONS COMMUNES DE LA REFONTE V2 (16/12/2026, maquette v6.12b) :
+   les héros, les en-têtes de section, les tuiles des services, les cartes
+   des réalisations, les étapes de la méthode, les témoignages, le bandeau
+   des logos et l'appel final. Chaque page refaite s'en sert ; ce qui
+   n'appartient qu'à une page vit dans sa propre feuille.
+   (Noms de classes : voir `base.css`.)
+   ===================================================================== */
+
+/* ---- La première section de la page passe sous la barre, fixe et
+   transparente : elle commence sous ses 76px. ---- */
+main > .v2 > section:first-child {
+  padding-top: 76px;
+}
+
+/* ---- Héros ---- */
+/* (Dans la maquette validée, le héros n'a pas de marge interne en haut ni
+   en bas : le surtitre arrive juste sous la barre.) */
+.heros .t-hero {
+  margin-top: 22px;
+}
+.heros .lead {
+  max-width: 640px;
+  margin-top: 28px;
+}
+.heros.center .lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+.heros .ctas {
+  margin-top: 40px;
+}
+
+/* ---- Une section qui continue la précédente, sur le même fond ---- */
+.sec.suite {
+  padding-top: 0;
+}
+/* Son en-tête, sous un filet. */
+.head.filet {
+  padding-top: clamp(88px, 9vw, 140px);
+  border-top: 1px solid #e3e7ee;
+}
+
+/* ---- En-tête de section : le titre, puis son texte dessous ---- */
+.hrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px 48px;
+  align-items: end;
+}
+.hrow > .head {
+  grid-column: 1 / -1;
+  max-width: 1160px;
+}
+.hrow > .lead {
+  grid-column: 2;
+}
+.hrow > .pill,
+.hrow > .lk {
+  grid-column: 2;
+  justify-self: end;
+}
+/* Le texte prend la largeur du titre, sans jamais l'élargir. */
+.hrow.hrow-s {
+  grid-template-columns: fit-content(100%);
+  gap: 0;
+  align-items: start;
+}
+.hrow-s > .head {
+  grid-column: 1;
+}
+.hrow-s > .lead {
+  grid-column: 1;
+  width: 0;
+  min-width: min(100%, 840px);
+  max-width: none;
+  margin-top: 22px;
+}
+@media (max-width: 860px) {
+  .hrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hrow > .lead,
+  .hrow > .pill,
+  .hrow > .lk {
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+
+/* ---- L'alignement des titres (règle d'Antonino, v6.11) : centrés sur
+   les sections bleu nuit (`al-c`, sauf les appels à l'action), à gauche
+   sur les sections blanches qui les suivent (`al-l`). ---- */
+.al-c > .wrap > .head {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.al-c > .wrap > .head .lead {
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: pretty;
+}
+.al-c > .wrap > .hrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.al-c > .wrap > .hrow > .head {
+  margin-left: auto;
+  margin-right: auto;
+}
+.al-c > .wrap > .hrow > .lead {
+  width: auto;
+  min-width: 0;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: pretty;
+}
+.al-l > .wrap > .head.center {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+.al-l > .wrap > .head.center .lead {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* ---- Tuiles des services : la photo, le titre et la phrase ; au survol,
+   les livrables se déplient. ---- */
+.svc3-g {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 64px;
+  text-align: left;
+}
+.svc3x-g {
+  margin-top: 56px;
+}
+.svc3 {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 26px;
+  color: #fff;
+  clip-path: inset(0 round 26px);
+  transition: clip-path 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.svc3x {
+  aspect-ratio: 5 / 4;
+}
+.svc3 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.svc3x img {
+  transition:
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.5s ease;
+}
+.svc3::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(9 15 31 / 88%) 0%, rgb(9 15 31 / 45%) 42%, rgb(9 15 31 / 5%) 75%);
+}
+.svc3-b {
+  position: absolute;
+  left: 36px;
+  right: 36px;
+  bottom: 34px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.svc3-b > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b7c3d6;
+}
+.svc3-b h3 {
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.svc3-b > p {
+  max-width: 440px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #c9d3e2;
+}
+.svc3-b em {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  color: #fff;
+}
+.svc3-b em svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.svc3x .svc3-d {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -10px;
+  transition:
+    grid-template-rows 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+    margin-top 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.svc3x .svc3-di {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.svc3x .svc3-di ul {
+  margin-top: 4px;
+  border-bottom: 1px solid rgb(255 255 255 / 16%);
+}
+.svc3x .svc3-di li {
+  padding: 8px 0;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #e6ebf3;
+}
+.svc3x:is(:hover, :focus-visible) .svc3-d {
+  grid-template-rows: 1fr;
+  margin-top: 0;
+}
+.svc3x:is(:hover, :focus-visible) .svc3-di {
+  opacity: 1;
+  transition: opacity 0.35s ease 0.15s;
+}
+.svc3x:is(:hover, :focus-visible) img {
+  filter: brightness(0.62);
+}
+.svc3x:focus-visible {
+  outline: 2px solid #4a78c8;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .svc3:hover {
+    color: #fff;
+    clip-path: inset(10px round 18px);
+  }
+  .svc3:hover img {
+    transform: scale(1.04);
+  }
+  .svc3:hover em svg {
+    transform: translateX(3px);
+  }
+}
+/* Sans survol (téléphone, tablette) : les livrables restent visibles. */
+@media (hover: none), (max-width: 860px) {
+  .svc3x .svc3-d {
+    grid-template-rows: 1fr;
+    margin-top: 0;
+  }
+  .svc3x .svc3-di {
+    opacity: 1;
+  }
+  .svc3x img {
+    filter: brightness(0.62);
+  }
+}
+@media (max-width: 860px) {
+  .svc3-g {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc3 {
+    aspect-ratio: 4 / 5;
+  }
+  .svc3x {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 460px;
+    aspect-ratio: auto;
+  }
+  .svc3x .svc3-b {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 28px 24px;
+  }
+}
+
+/* ---- Cartes ---- */
+.card {
+  overflow: hidden;
+  border: 1px solid #e3e7ee;
+  border-radius: 24px;
+  background: #fff;
+}
+.nuit .card {
+  border-color: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 3%);
+}
+.card .ph {
+  overflow: hidden;
+}
+.card .ph img {
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Les études de cas : l'aperçu, puis la catégorie, le titre, le texte,
+   les étiquettes et le lien. */
+.cas-g {
+  margin-top: 56px;
+}
+.cas {
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+.cas .ph img {
+  height: clamp(240px, 26vw, 400px);
+  object-position: 50% 0;
+}
+.cas .ph.ph-fit img {
+  padding: clamp(18px, 2.2vw, 32px) clamp(12px, 1.5vw, 22px);
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+.case-b {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 32px 34px;
+}
+.case-b > .lk {
+  margin-top: 6px;
+}
+.case-c {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8c97aa;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .ph img {
+    transform: scale(1.03);
+  }
+  a.card:hover {
+    border-color: #c5cede;
+  }
+  .nuit a.card:hover {
+    border-color: rgb(255 255 255 / 22%);
+  }
+  .card.cas:hover {
+    color: #fff;
+  }
+}
+
+/* Les étiquettes. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #e3e7ee;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #5a6272;
+}
+.nuit .tag {
+  border-color: rgb(255 255 255 / 14%);
+  color: #b9c5d8;
+}
+
+/* « Et aussi… » : la ligne sous les cartes, avec son bouton. */
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: 40px;
+  padding: 28px 32px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 3%);
+}
+.more p {
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #c9d3e2;
+}
+
+/* ---- Les étapes de la méthode, numérotées ---- */
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 64px;
+  counter-reset: etape;
+}
+.etapes.s4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.etape {
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  counter-increment: etape;
+}
+.etape::before {
+  content: counter(etape, decimal-leading-zero);
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #4a78c8;
+}
+.etape h3 {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.etape > p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #a9b3c6;
+}
+.etapes.light .etape {
+  display: flex;
+  flex-direction: column;
+  border-color: #e3e7ee;
+}
+.etapes.light .etape h3 {
+  color: #0b1424;
+}
+.etapes.light .etape > p {
+  color: #5a6272;
+}
+.etapes.light .etape > p:not(.etape-g) {
+  margin-bottom: 18px;
+}
+/* La garantie de l'étape, en bas, sous un filet. */
+.etapes.light .etape > .etape-g {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e3e7ee;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #3a64ae;
+}
+@media (max-width: 1000px) {
+  .etapes,
+  .etapes.s4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+}
+@media (max-width: 560px) {
+  .etapes,
+  .etapes.s4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* La phrase sous les étapes, avec son lien. */
+.method-n {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+  margin-top: 56px;
+  font-size: 17px;
+  text-align: center;
+  color: #0b1424;
+}
+.al-l .method-n {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* ---- Témoignages ---- */
+.avis {
+  margin-top: 56px;
+}
+.quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 36px;
+  border: 1px solid #e3e7ee;
+  border-radius: 24px;
+  background: #fff;
+}
+.quote blockquote {
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: #0b1424;
+}
+.quote figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid #e3e7ee;
+}
+.quote figcaption b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.quote figcaption span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #5a6272;
+}
+/* Le logo en gris foncé, 26px de haut au plus ; un logo très large
+   (BEHYBRID) s'arrête à 120px de large. */
+.quote figcaption img {
+  width: auto;
+  height: auto;
+  max-width: 120px;
+  max-height: 26px;
+  filter: brightness(0);
+  opacity: 0.6;
+}
+
+/* ---- Le bandeau des logos des clients, qui défile ---- */
+.mq {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.mq-t {
+  display: flex;
+  width: max-content;
+  animation: mq 42s linear infinite;
+}
+.mq-s {
+  display: flex;
+  align-items: center;
+  gap: clamp(48px, 5.5vw, 88px);
+  padding-right: clamp(48px, 5.5vw, 88px);
+}
+.mq-s img {
+  flex: none;
+  width: auto;
+  max-width: none;
+}
+.mq-d img {
+  opacity: 0.78;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mq:hover .mq-t {
+    animation-play-state: paused;
+  }
+}
+.logos-t {
+  font-size: 14px;
+  text-align: center;
+  color: #8c97aa;
+}
+
+/* ---- L'appel final, en bas de chaque page ---- */
+.cta {
+  padding: clamp(88px, 9vw, 136px) 0;
+}
+.cta-box {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 72px);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 1.5%));
+  text-align: center;
+}
+.cta-box .lead {
+  max-width: 620px;
+  margin: 22px auto 0;
+}
+.cta-box .ctas {
+  justify-content: center;
+  margin-top: 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc3x .svc3-d,
+  .svc3x .svc3-di,
+  .svc3x img {
+    transition: none;
+  }
+  .mq-t {
+    width: auto;
+    justify-content: center;
+    animation: none;
+  }
+  .mq-s {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 28px;
+    padding: 0 24px;
+  }
+  .mq-s[aria-hidden] {
+    display: none;
+  }
+}
