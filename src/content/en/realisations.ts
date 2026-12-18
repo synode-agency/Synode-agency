@@ -112,9 +112,9 @@ export const pageRealisations = {
   },
 } satisfies PageRealisations;
 
-const ARIANE = { libelle: "Breadcrumb", realisations: "Work" };
-
-export const nexus: EtudeDeCas = {
+/* THE TWO CASE STUDIES (V2 redesign, mock-up v6.12b): one template, two
+   contents. */
+export const nexus = {
   slug: "nexus",
   nom: "Nexus",
   meta: {
@@ -122,18 +122,17 @@ export const nexus: EtudeDeCas = {
     description:
       "Nexus, Synode’s prospecting software: company research, AI qualification and a drafted first message, with every message approved by a person.",
   },
-  hero: {
-    ariane: ARIANE,
-    lignes: ["Our sales prospecting,", "*powered by AI.*"],
+  heros: {
+    etiquette: "Case study",
+    titre: "Our sales prospecting,\n*powered by AI*.",
     texte:
       "Nexus is the software we use every day to find new clients. It handles the research and qualification, and prepares a relevant first approach.",
     illustration: "Animated demo of Nexus on desktop and mobile",
-    apercu: "Nexus on desktop and mobile: the prospecting overview, with the number of companies found, qualified and contacted, and their breakdown by status.",
   },
   contexte: {
     etiquette: "The context",
     texte:
-      "A sales team spends hours looking for companies, understanding what they do and deciding who to contact. We built Nexus to do this *research* and *qualification* for us, and to prepare a *first* *approach* tailored to each company.",
+      "A sales team spends hours looking for companies, understanding what they do and deciding who to contact. We built Nexus to do this *research* and *qualification* for us, and to prepare a *first approach* tailored to each company.",
   },
   enBref: {
     etiquette: "At a glance",
@@ -145,93 +144,89 @@ export const nexus: EtudeDeCas = {
     ],
   },
   construit: {
-    titre: "What we *built.*",
-    lignes: [
-      {
-        titre: "Company research",
-        texte: "Finding companies whose business matches our solutions, using public business sources.",
-      },
-      {
-        titre: "AI qualification",
-        texte: "Gathering useful information, understanding what each company does and giving it a relevance score.",
-      },
-      {
-        titre: "First contact, prepared",
-        texte: "A personalised message drafted for each qualified company, ready to be reviewed.",
-      },
-      {
-        titre: "Pipeline tracking",
-        texte: "An overview of the whole journey, from discovery to first contact, with calls and follow-ups.",
-      },
+    titre: "What we *built*.",
+    items: [
+      { titre: "Company research", texte: "Finding companies whose business matches our solutions, using public business sources." },
+      { titre: "AI qualification", texte: "Gathering useful information, understanding what each company does and giving it a relevance score." },
+      { titre: "First contact, prepared", texte: "A personalised message drafted for each qualified company, ready to be reviewed." },
+      { titre: "Pipeline tracking", texte: "An overview of the whole journey, from discovery to first contact, with calls and follow-ups." },
     ],
   },
-  ecrans: {
-    principale: {
+  ecrans: [
+    {
       image: { src: "/images/realisations/nexus-desk-discovery.png", largeur: 2000, hauteur: 1032, alt: "Discovery screen in Nexus" },
       titre: "Discovery.",
       texte: "Searches run on demand or on a schedule, and you can watch the processing queue live.",
     },
-    telephone: {
-      etiquette: "On mobile",
-      titre: "The same tool, *everywhere.*",
-      texte: "Prospecting can be run from a phone too: leads, their status and the whole menu stay within reach.",
-      legendes: [
-        { titre: "Leads.", texte: "Every company with its score and status." },
-        { titre: "Menu.", texte: "Every step, from discovery to errors." },
-      ],
-      images: [
-        { src: "/images/realisations/nexus-phone-leads.png", largeur: 622, hauteur: 1247, alt: "Nexus leads on mobile" },
-        { src: "/images/realisations/nexus-phone-menu.png", largeur: 622, hauteur: 1247, alt: "Nexus menu on mobile" },
-      ],
+    {
+      image: { src: "/images/realisations/nexus-desk-leads.png", largeur: 2000, hauteur: 1036, alt: "List of leads in Nexus" },
+      titre: "Leads.",
+      texte: "The companies found, with their contact, ICP score and status, in one table.",
     },
-    escalier: [
+    {
+      image: { src: "/images/realisations/nexus-desk-appels.png", largeur: 2000, hauteur: 1031, alt: "Calls screen in Nexus" },
+      titre: "Calls.",
+      texte: "The best leads first, and one click records the outcome of the call.",
+    },
+  ],
+  telephone: {
+    etiquette: "On mobile",
+    titre: "The same tool, *everywhere*.",
+    texte: "Prospecting can be run from a phone too: leads, their status and the whole menu stay within reach.",
+    items: [
       {
-        image: { src: "/images/realisations/nexus-desk-leads.png", largeur: 2000, hauteur: 1036, alt: "List of leads in Nexus" },
+        image: { src: "/images/realisations/nexus-phone-leads.png", largeur: 622, hauteur: 1247, alt: "Nexus leads on mobile" },
         titre: "Leads.",
-        texte: "The companies found, with their contact, ICP score and status, in one table.",
+        texte: "Every company with its score and status.",
       },
       {
-        image: { src: "/images/realisations/nexus-desk-appels.png", largeur: 2000, hauteur: 1031, alt: "Calls screen in Nexus" },
-        titre: "Calls.",
-        texte: "The best leads first, and one click records the outcome of the call.",
+        image: { src: "/images/realisations/nexus-phone-menu.png", largeur: 622, hauteur: 1247, alt: "Nexus menu on mobile" },
+        titre: "Menu.",
+        texte: "Every step, from discovery to errors.",
       },
     ],
   },
   demo: {
     etiquette: "A demo preview",
-    titre: "A tool we *keep for ourselves.*",
+    titre: "A tool we *keep for ourselves*.",
     texte:
       "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo shows it with fictitious companies and people, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales team.",
     bouton: "Open the demo",
     nouvelOnglet: "(new tab)",
     lien: "https://demo.nexus.synode-agency.tech/",
+    adresse: "Email:",
+    motDePasse: "Password:",
   },
   ia: {
-    lignes: ["AI analyses,", "*a person approves.*"],
+    titre: "AI analyses,\n*a person approves*.",
     texte:
       "AI analyses and summarises the public information gathered about each company. It helps us understand what the company does, spot possible needs and prepare the first message.",
     citation: "A person always approves the decision to contact a company, and every message that goes out.",
   },
   objectifs: {
-    titre: "What we are *aiming for.*",
-    note: "These are goals, not measured results: nothing will be published until it has been measured in real-world conditions.",
+    titre: "What we are *aiming for*.",
     items: [
       "Spend less time preparing each first contact.",
       "Find the right companies and contacts faster.",
       "Avoid contacting companies where our work wouldn’t make sense.",
     ],
+    note: "These are goals, not measured results: nothing will be published until it has been measured in real-world conditions.",
   },
-  appel: {
-    titreAvant: "A prospecting tool for",
-    accent: "your\u00a0team",
-    titreApres: "?",
+  suivant: {
+    etiquette: "Next project",
+    slug: "coory",
+    nom: "Coory",
+    phrase: "A coach’s whole job, *in one tool*.",
+    lien: "Read the Coory case study",
+  },
+  appelFinal: {
+    titre: "A prospecting tool for *your\u00a0team*?",
     texte:
       "Your criteria, your sources, your CRM: describe how you prospect in one sentence and on a 30-minute call we’ll tell you what a custom tool could do.",
   },
-  suivant: { libelle: "Next project", slug: "coory", nom: "Coory" },
-};
+} satisfies EtudeDeCas;
 
-export const coory: EtudeDeCas = {
+export const coory = {
   slug: "coory",
   nom: "Coory",
   meta: {
@@ -239,18 +234,17 @@ export const coory: EtudeDeCas = {
     description:
       "Coory, GLB Coaching’s coach workspace built by Synode: athletes, programmes, calendar and payments in one place, with an AI assistant the coach approves.",
   },
-  hero: {
-    ariane: ARIANE,
-    lignes: ["A coach’s whole job,", "*in one tool.*"],
+  heros: {
+    etiquette: "Case study",
+    titre: "A coach’s whole job,\n*in one\u00a0tool*.",
     texte:
       "The idea came from GLB Coaching, a sports coach in Brussels, and we are building it for him. The coach workspace brings together his athletes, programmes, calendar and payments, with an AI assistant to help him every day. It is currently in beta.",
     illustration: "Animated demo of Coory on desktop and mobile",
-    apercu: "Coory on desktop and mobile: the coach’s task list and the AI assistant that has just created a 12-week running programme.",
   },
   contexte: {
     etiquette: "The context",
     texte:
-      "The coach built his programmes in *spreadsheets,* copied exercises, paces and loads by hand, then exported each programme to PDF. His sessions, athletes and payments lived in separate tools. GLB Coaching came up with Coory to bring all this work into *a* *single* *app,* with AI to save him time.",
+      "The coach built his programmes in *spreadsheets*, copied exercises, paces and loads by hand, then exported each programme to PDF. His sessions, athletes and payments lived in separate tools. GLB Coaching came up with Coory to bring all this work into *a single app*, with AI to save him time.",
   },
   enBref: {
     etiquette: "At a glance",
@@ -263,90 +257,86 @@ export const coory: EtudeDeCas = {
     ],
   },
   construit: {
-    titre: "What we *built.*",
-    lignes: [
-      {
-        titre: "Athlete profiles",
-        texte: "Goals, availability, pace and load benchmarks, history: everything you need to know about each athlete.",
-      },
-      {
-        titre: "Training programmes",
-        texte: "Strength, running, Hyrox or hybrid, built from templates and handed to the athlete as a PDF.",
-      },
-      {
-        titre: "Coach calendar",
-        texte: "One-to-one sessions, group sessions and appointments, several a day if needed.",
-      },
-      {
-        titre: "Payments and accounting",
-        texte: "Payments received, amounts due, expenses and daily tasks, all tracked in one place.",
-      },
+    titre: "What we *built*.",
+    items: [
+      { titre: "Athlete profiles", texte: "Goals, availability, pace and load benchmarks, history: everything you need to know about each athlete." },
+      { titre: "Training programmes", texte: "Strength, running, Hyrox or hybrid, built from templates and handed to the athlete as a PDF." },
+      { titre: "Coach calendar", texte: "One-to-one sessions, group sessions and appointments, several a day if needed." },
+      { titre: "Payments and accounting", texte: "Payments received, amounts due, expenses and daily tasks, all tracked in one place." },
     ],
   },
-  ecrans: {
-    principale: {
+  ecrans: [
+    {
       image: { src: "/images/realisations/coory-dashboard.png", largeur: 2000, hauteur: 1038, alt: "Coory dashboard" },
       titre: "Dashboard.",
       texte: "The next session, tasks, this week’s payments and upcoming sessions, at a glance.",
     },
-    telephone: {
-      etiquette: "On mobile",
-      titre: "The same app, *in your pocket.*",
-      texte: "Between sessions, the coach checks his week and his accounts without opening his laptop.",
-      legendes: [
-        { titre: "Calendar.", texte: "The week, session by session." },
-        { titre: "Accounting.", texte: "Income, expenses and the month’s net result." },
-      ],
-      images: [
-        { src: "/images/realisations/coory-phone-agenda.png", largeur: 622, hauteur: 1247, alt: "Coory calendar on mobile" },
-        { src: "/images/realisations/coory-phone-compta.png", largeur: 622, hauteur: 1247, alt: "Coory accounting on mobile" },
-      ],
+    {
+      image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039, alt: "Training programme in Coory" },
+      titre: "Programmes.",
+      texte: "A 12-week programme organised in phases, built session by session and exported to PDF.",
     },
-    escalier: [
+    {
+      image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038, alt: "Coory AI assistant" },
+      titre: "AI assistant.",
+      texte: "“I suggest, you decide”: the assistant prepares sessions, programmes and tasks, and the coach approves.",
+    },
+  ],
+  telephone: {
+    etiquette: "On mobile",
+    titre: "The same app, *in your pocket*.",
+    texte: "Between sessions, the coach checks his week and his accounts without opening his laptop.",
+    items: [
       {
-        image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039, alt: "Training programme in Coory" },
-        titre: "Programmes.",
-        texte: "A 12-week programme organised in phases, built session by session and exported to PDF.",
+        image: { src: "/images/realisations/coory-phone-agenda.png", largeur: 622, hauteur: 1247, alt: "Coory calendar on mobile" },
+        titre: "Calendar.",
+        texte: "The week, session by session.",
       },
       {
-        image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038, alt: "Coory AI assistant" },
-        titre: "AI assistant.",
-        texte: "“I suggest, you decide”: the assistant prepares sessions, programmes and tasks, and the coach approves.",
+        image: { src: "/images/realisations/coory-phone-compta.png", largeur: 622, hauteur: 1247, alt: "Coory accounting on mobile" },
+        titre: "Accounting.",
+        texte: "Income, expenses and the month’s net result.",
       },
     ],
   },
   demo: {
     etiquette: "Live demo",
-    titre: "Try Coory *for yourself.*",
-    texte: "A shared demo account, AI assistant included. Coory is currently available in French only. Don’t enter any real data: everything is reset every night.",
+    titre: "Try Coory *for yourself*.",
+    texte:
+      "A shared demo account, AI assistant included. Coory is currently available in French only. Don’t enter any real data: everything is reset every night.",
     bouton: "Open the demo",
     nouvelOnglet: "(new tab)",
     lien: "coory",
-    identifiants: { adresse: "Email:", motDePasse: "Password:" },
+    adresse: "Email:",
+    motDePasse: "Password:",
   },
   ia: {
-    lignes: ["An AI that suggests,", "*the coach decides.*"],
+    titre: "An AI that suggests,\n*the coach decides*.",
     texte:
       "The assistant helps the coach with everyday tasks: adding a session to the calendar, creating a task, finding information or drafting a programme from a simple request.",
     citation: "Every action the assistant prepares is reviewed and approved by the coach before it is saved.",
   },
   objectifs: {
-    titre: "What Coory *changes for the coach.*",
-    note: "Coory is a big app, still in development. GLB Coaching uses the beta every day and his feedback shapes what comes next. Figures will be published once they have been measured.",
+    titre: "What Coory *changes for the coach*.",
     items: [
       "Less time spent copying programmes and exporting PDFs.",
       "The whole business in one place: athletes, sessions, payments.",
       "In time, an app GLB Coaching can offer to other coaches, internationally and on the app stores.",
     ],
+    note: "Coory is a big app, still in development. GLB Coaching uses the beta every day and his feedback shapes what comes next. Figures will be published once they have been measured.",
   },
-  appel: {
-    titreAvant: "A similar platform for",
-    accent: "your\u00a0business",
-    titreApres: "?",
+  suivant: {
+    etiquette: "Previous project",
+    slug: "nexus",
+    nom: "Nexus",
+    phrase: "Our prospecting, *powered by AI*.",
+    lien: "Read the Nexus case study",
+  },
+  appelFinal: {
+    titre: "A similar platform for *your\u00a0business*?",
     texte:
       "A gym, a club or a coaching business that wants to run everything from one place: describe what you need in one sentence and we’ll talk it through on a 30-minute call.",
   },
-  suivant: { libelle: "Previous project", slug: "nexus", nom: "Nexus" },
-};
+} satisfies EtudeDeCas;
 
 export const etudes = [nexus, coory] as const;

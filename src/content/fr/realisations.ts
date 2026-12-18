@@ -1,5 +1,3 @@
-import type { EtudeDeCas } from "../realisations-types";
-
 /**
  * LES PAGES RÉALISATIONS EN FRANÇAIS : la page `/realisations` (refonte
  * V2, 18/12/2026, maquette v6.12b) puis les deux études de cas (fiche
@@ -114,9 +112,9 @@ export const pageRealisations = {
   },
 } as const;
 
-const ARIANE = { libelle: "Fil d’Ariane", realisations: "Réalisations" };
-
-export const nexus: EtudeDeCas = {
+/* LES DEUX ÉTUDES DE CAS (refonte V2, maquette v6.12b) : le même gabarit,
+   deux contenus. Les textes sont ceux de la fiche d'Antonino. */
+export const nexus = {
   slug: "nexus",
   nom: "Nexus",
   meta: {
@@ -124,18 +122,17 @@ export const nexus: EtudeDeCas = {
     description:
       "Nexus, le logiciel de prospection de Synode : veille des entreprises, qualification par l’IA et premier message préparé, chaque envoi validé par une personne.",
   },
-  hero: {
-    ariane: ARIANE,
-    lignes: ["Notre prospection commerciale,", "*propulsée par l’IA.*"],
+  heros: {
+    etiquette: "Étude de cas",
+    titre: "Notre prospection commerciale,\n*propulsée par l’IA*.",
     texte:
       "Nexus est le logiciel que nous utilisons chaque jour pour trouver de nouveaux clients. Il fait le travail de veille et de qualification, et prépare un premier contact pertinent.",
     illustration: "Démonstration animée de Nexus sur ordinateur et téléphone",
-    apercu: "Nexus sur ordinateur et téléphone : la vue d’ensemble de la prospection, avec le nombre d’entreprises repérées, qualifiées et contactées, et leur répartition par statut.",
   },
   contexte: {
     etiquette: "Le contexte",
     texte:
-      "Une équipe commerciale passe des heures à chercher des entreprises, à comprendre leur activité et à décider qui contacter. Nous avons construit Nexus pour faire ce travail de *veille* et de *qualification* à notre place, et pour préparer un *premier* *contact* adapté à chaque entreprise.",
+      "Une équipe commerciale passe des heures à chercher des entreprises, à comprendre leur activité et à décider qui contacter. Nous avons construit Nexus pour faire ce travail de *veille* et de *qualification* à notre place, et pour préparer un *premier contact* adapté à chaque entreprise.",
   },
   enBref: {
     etiquette: "En bref",
@@ -147,8 +144,8 @@ export const nexus: EtudeDeCas = {
     ],
   },
   construit: {
-    titre: "Ce qu’on a *construit.*",
-    lignes: [
+    titre: "Ce qu’on a *construit*.",
+    items: [
       {
         titre: "Veille des entreprises",
         texte: "Repérer les entreprises dont l’activité correspond à nos solutions, à partir de sources professionnelles publiques.",
@@ -167,71 +164,85 @@ export const nexus: EtudeDeCas = {
       },
     ],
   },
-  ecrans: {
-    principale: {
+  /* Les écrans : une grande capture, puis deux côte à côte (la seconde
+     plus bas). */
+  ecrans: [
+    {
       image: { src: "/images/realisations/nexus-desk-discovery.png", largeur: 2000, hauteur: 1032, alt: "Écran Discovery de Nexus" },
       titre: "Discovery.",
       texte: "Les recherches se lancent à la main ou selon un planning, et la file de traitement se suit en direct.",
     },
-    telephone: {
-      etiquette: "Sur téléphone",
-      titre: "Le même outil, *partout.*",
-      texte: `La prospection se pilote aussi depuis un téléphone${N}: les leads, leur statut et tout le menu restent à portée de main.`,
-      legendes: [
-        { titre: "Leads.", texte: "Chaque entreprise avec son score et son statut." },
-        { titre: "Menu.", texte: "Toutes les étapes, de la découverte aux erreurs." },
-      ],
-      images: [
-        { src: "/images/realisations/nexus-phone-leads.png", largeur: 622, hauteur: 1247, alt: "Leads de Nexus sur téléphone" },
-        { src: "/images/realisations/nexus-phone-menu.png", largeur: 622, hauteur: 1247, alt: "Menu de Nexus sur téléphone" },
-      ],
+    {
+      image: { src: "/images/realisations/nexus-desk-leads.png", largeur: 2000, hauteur: 1036, alt: "Liste des leads dans Nexus" },
+      titre: "Leads.",
+      texte: "Les entreprises trouvées, leur contact, leur score ICP et leur statut, dans un seul tableau.",
     },
-    escalier: [
+    {
+      image: { src: "/images/realisations/nexus-desk-appels.png", largeur: 2000, hauteur: 1031, alt: "Écran Appels de Nexus" },
+      titre: "Appels.",
+      texte: "Les meilleurs leads d’abord, et un clic enregistre le résultat de l’appel.",
+    },
+  ],
+  telephone: {
+    etiquette: "Sur téléphone",
+    titre: "Le même outil, *partout*.",
+    texte: `La prospection se pilote aussi depuis un téléphone${N}: les leads, leur statut et tout le menu restent à portée de main.`,
+    items: [
       {
-        image: { src: "/images/realisations/nexus-desk-leads.png", largeur: 2000, hauteur: 1036, alt: "Liste des leads dans Nexus" },
+        image: { src: "/images/realisations/nexus-phone-leads.png", largeur: 622, hauteur: 1247, alt: "Leads de Nexus sur téléphone" },
         titre: "Leads.",
-        texte: "Les entreprises trouvées, leur contact, leur score ICP et leur statut, dans un seul tableau.",
+        texte: "Chaque entreprise avec son score et son statut.",
       },
       {
-        image: { src: "/images/realisations/nexus-desk-appels.png", largeur: 2000, hauteur: 1031, alt: "Écran Appels de Nexus" },
-        titre: "Appels.",
-        texte: "Les meilleurs leads d’abord, et un clic enregistre le résultat de l’appel.",
+        image: { src: "/images/realisations/nexus-phone-menu.png", largeur: 622, hauteur: 1247, alt: "Menu de Nexus sur téléphone" },
+        titre: "Menu.",
+        texte: "Toutes les étapes, de la découverte aux erreurs.",
       },
     ],
   },
+  /* La démo : son adresse, ou `coory` (celle des variables Netlify,
+     `COORY_DEMO`, avec ses identifiants). */
   demo: {
     etiquette: "Un aperçu en démo",
-    titre: "Un outil que nous *gardons pour nous.*",
+    titre: "Un outil que nous *gardons pour nous*.",
     texte: `Nexus est notre propre logiciel de prospection${N}: nous l’utilisons pour notre activité et il n’est pas à vendre. La démo le présente avec des entreprises et des personnes fictives, et aucune action n’y est réellement envoyée. Une solution similaire peut en revanche être conçue sur mesure pour votre équipe commerciale.`,
     bouton: "Ouvrir la démo",
     nouvelOnglet: "(nouvel onglet)",
     lien: "https://demo.nexus.synode-agency.tech/",
+    adresse: `Adresse${N}:`,
+    motDePasse: `Mot de passe${N}:`,
   },
   ia: {
-    lignes: ["L’IA analyse,", "*une personne valide.*"],
+    titre: "L’IA analyse,\n*une personne valide*.",
     texte:
       "L’IA analyse et synthétise les informations publiques recueillies sur chaque entreprise. Elle aide à comprendre son activité, à repérer des besoins possibles et à préparer le premier message.",
     citation: "La décision de contacter une entreprise et chaque envoi restent toujours validés par une personne.",
   },
   objectifs: {
-    titre: "Ce que nous *cherchons à obtenir.*",
-    note: `Ce sont des objectifs, pas des résultats mesurés${N}: rien ne sera publié avant d’avoir été mesuré en conditions réelles.`,
+    titre: "Ce que nous *cherchons à obtenir*.",
     items: [
       "Réduire le temps passé à préparer une prise de contact.",
       "Identifier plus vite les entreprises et les contacts pertinents.",
       "Éviter de contacter des entreprises pour qui notre travail n’a pas de sens.",
     ],
+    note: `Ce sont des objectifs, pas des résultats mesurés${N}: rien ne sera publié avant d’avoir été mesuré en conditions réelles.`,
   },
-  appel: {
-    titreAvant: "Un outil de prospection pour",
-    accent: "votre équipe",
-    titreApres: `${N}?`,
+  /* L'autre étude de cas, en bas de page (son aperçu vient de la page
+     Réalisations). */
+  suivant: {
+    etiquette: "Projet suivant",
+    slug: "coory",
+    nom: "Coory",
+    phrase: "Tout le métier de coach, *dans un seul outil*.",
+    lien: "Voir l’étude de cas Coory",
+  },
+  appelFinal: {
+    titre: `Un outil de prospection pour *votre équipe*${N}?`,
     texte: `Vos critères, vos sources, votre CRM${N}: décrivez votre façon de prospecter en une phrase, on vous dit en 30${N}minutes ce qu’un outil sur mesure pourrait faire.`,
   },
-  suivant: { libelle: "Projet suivant", slug: "coory", nom: "Coory" },
-};
+} as const;
 
-export const coory: EtudeDeCas = {
+export const coory = {
   slug: "coory",
   nom: "Coory",
   meta: {
@@ -239,18 +250,17 @@ export const coory: EtudeDeCas = {
     description:
       "Coory, l’espace coach de GLB Coaching développé par Synode : sportifs, programmes, agenda et paiements réunis, avec un assistant IA validé par le coach.",
   },
-  hero: {
-    ariane: ARIANE,
-    lignes: ["Tout le métier de coach,", `*dans un seul${N}outil.*`],
+  heros: {
+    etiquette: "Étude de cas",
+    titre: `Tout le métier de coach,\n*dans un seul${N}outil*.`,
     texte:
       "Une idée de GLB Coaching, coach sportif à Bruxelles, que nous développons pour lui. L’espace coach réunit ses sportifs, ses programmes, son agenda et ses paiements, avec un assistant IA pour l’aider au quotidien. Il est aujourd’hui en bêta.",
     illustration: "Démonstration animée de Coory sur ordinateur et téléphone",
-    apercu: "Coory sur ordinateur et téléphone : la liste des tâches du coach et l’assistant IA qui vient de créer un programme running de 12 semaines.",
   },
   contexte: {
     etiquette: "Le contexte",
     texte:
-      "Le coach préparait ses programmes dans des *tableurs,* recopiait à la main les exercices, les allures et les charges, puis exportait chaque programme en PDF. Ses séances, ses sportifs et ses paiements vivaient dans des outils séparés. GLB Coaching a imaginé Coory pour rassembler tout ce travail dans *une* *seule* *application,* avec l’IA pour lui faire gagner du temps.",
+      "Le coach préparait ses programmes dans des *tableurs*, recopiait à la main les exercices, les allures et les charges, puis exportait chaque programme en PDF. Ses séances, ses sportifs et ses paiements vivaient dans des outils séparés. GLB Coaching a imaginé Coory pour rassembler tout ce travail dans *une seule application*, avec l’IA pour lui faire gagner du temps.",
   },
   enBref: {
     etiquette: "En bref",
@@ -263,8 +273,8 @@ export const coory: EtudeDeCas = {
     ],
   },
   construit: {
-    titre: "Ce qu’on a *construit.*",
-    lignes: [
+    titre: "Ce qu’on a *construit*.",
+    items: [
       {
         titre: "Fiches des sportifs",
         texte: `Objectifs, disponibilités, repères d’allure et de charge, historique${N}: tout ce qu’il faut savoir sur chaque sportif.`,
@@ -283,68 +293,75 @@ export const coory: EtudeDeCas = {
       },
     ],
   },
-  ecrans: {
-    principale: {
+  ecrans: [
+    {
       image: { src: "/images/realisations/coory-dashboard.png", largeur: 2000, hauteur: 1038, alt: "Tableau de bord de Coory" },
       titre: "Tableau de bord.",
       texte: "La prochaine séance, les tâches, les paiements de la semaine et les séances à venir, en un coup d’œil.",
     },
-    telephone: {
-      etiquette: "Sur téléphone",
-      titre: "La même application, *dans la poche.*",
-      texte: "Entre deux séances, le coach consulte sa semaine et ses comptes sans ouvrir l’ordinateur.",
-      legendes: [
-        { titre: "Agenda.", texte: "La semaine, séance par séance." },
-        { titre: "Comptabilité.", texte: "Gagné, dépensé et résultat du mois." },
-      ],
-      images: [
-        { src: "/images/realisations/coory-phone-agenda.png", largeur: 622, hauteur: 1247, alt: "Agenda de Coory sur téléphone" },
-        { src: "/images/realisations/coory-phone-compta.png", largeur: 622, hauteur: 1247, alt: "Comptabilité de Coory sur téléphone" },
-      ],
+    {
+      image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039, alt: "Programme d’entraînement dans Coory" },
+      titre: "Programmes.",
+      texte: "Un programme de 12 semaines organisé en phases, construit séance par séance et exporté en PDF.",
     },
-    escalier: [
+    {
+      image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038, alt: "Assistant IA de Coory" },
+      titre: "Assistant IA.",
+      texte: `«${N}Je propose, tu décides${N}»${N}: l’assistant prépare séances, programmes et tâches, le coach valide.`,
+    },
+  ],
+  telephone: {
+    etiquette: "Sur téléphone",
+    titre: "La même application, *dans la poche*.",
+    texte: "Entre deux séances, le coach consulte sa semaine et ses comptes sans ouvrir l’ordinateur.",
+    items: [
       {
-        image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039, alt: "Programme d’entraînement dans Coory" },
-        titre: "Programmes.",
-        texte: "Un programme de 12 semaines organisé en phases, construit séance par séance et exporté en PDF.",
+        image: { src: "/images/realisations/coory-phone-agenda.png", largeur: 622, hauteur: 1247, alt: "Agenda de Coory sur téléphone" },
+        titre: "Agenda.",
+        texte: "La semaine, séance par séance.",
       },
       {
-        image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038, alt: "Assistant IA de Coory" },
-        titre: "Assistant IA.",
-        texte: `«${N}Je propose, tu décides${N}»${N}: l’assistant prépare séances, programmes et tâches, le coach valide.`,
+        image: { src: "/images/realisations/coory-phone-compta.png", largeur: 622, hauteur: 1247, alt: "Comptabilité de Coory sur téléphone" },
+        titre: "Comptabilité.",
+        texte: "Gagné, dépensé et résultat du mois.",
       },
     ],
   },
   demo: {
     etiquette: "Démo en ligne",
-    titre: "Essayez Coory *vous-même.*",
+    titre: "Essayez Coory *vous-même*.",
     texte: `Un compte de démonstration partagé, avec l’assistant IA inclus. N’y mettez aucune donnée réelle${N}: tout est remis à zéro chaque nuit.`,
     bouton: "Ouvrir la démo",
     nouvelOnglet: "(nouvel onglet)",
     lien: "coory",
-    identifiants: { adresse: `Adresse${N}:`, motDePasse: `Mot de passe${N}:` },
+    adresse: `Adresse${N}:`,
+    motDePasse: `Mot de passe${N}:`,
   },
   ia: {
-    lignes: ["Une IA qui propose,", "*le coach décide.*"],
+    titre: "Une IA qui propose,\n*le coach décide*.",
     texte: `L’assistant aide le coach dans ses tâches courantes${N}: ajouter une séance à l’agenda, créer une tâche, retrouver une information ou préparer un brouillon de programme à partir d’une simple demande.`,
     citation: "Chaque action préparée par l’assistant est relue et validée par le coach avant d’être enregistrée.",
   },
   objectifs: {
-    titre: "Ce que Coory *change pour le coach.*",
-    note: "Coory est une grosse application, encore en développement. GLB Coaching utilise la bêta chaque jour et ses retours guident la suite. Les résultats chiffrés seront publiés une fois mesurés.",
+    titre: "Ce que Coory *change pour le coach*.",
     items: [
       "Moins de temps passé à recopier des programmes et à exporter des PDF.",
       `Toute l’activité au même endroit${N}: sportifs, séances, paiements.`,
       "À terme, une application que GLB Coaching pourra proposer à d’autres coachs, à l’international et sur les stores.",
     ],
+    note: "Coory est une grosse application, encore en développement. GLB Coaching utilise la bêta chaque jour et ses retours guident la suite. Les résultats chiffrés seront publiés une fois mesurés.",
   },
-  appel: {
-    titreAvant: "Une plateforme similaire pour",
-    accent: "votre activité",
-    titreApres: `${N}?`,
+  suivant: {
+    etiquette: "Projet précédent",
+    slug: "nexus",
+    nom: "Nexus",
+    phrase: "Notre prospection, *propulsée par l’IA*.",
+    lien: "Voir l’étude de cas Nexus",
+  },
+  appelFinal: {
+    titre: `Une plateforme similaire pour *votre activité*${N}?`,
     texte: `Une salle de sport, un club ou une structure de coaching qui veut centraliser son activité${N}: décrivez votre besoin en une phrase, on en parle pendant 30${N}minutes.`,
   },
-  suivant: { libelle: "Projet précédent", slug: "nexus", nom: "Nexus" },
-};
+} as const;
 
 export const etudes = [nexus, coory] as const;

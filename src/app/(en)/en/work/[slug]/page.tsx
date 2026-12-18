@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { EtudeDeCasPage } from "@/components/site/realisations/etude-de-cas-page";
+import { EtudeDeCasPage } from "@/components/realisations/etude-de-cas-page";
 import { ETUDES, ROUTES, findEtude } from "@/content";
 
 /* Seules les adresses générées existent. Une adresse inconnue est refusée
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   /* La carte de partage : la grande capture du projet, au format des cartes
      (1200 x 630, en JPEG léger : WhatsApp n'affiche pas l'aperçu d'une
      image trop lourde). */
-  const image = { url: `/images/realisations/partage-${etude.slug}.jpg`, width: 1200, height: 630, alt: etude.ecrans.principale.image.alt };
+  const image = { url: `/images/realisations/partage-${etude.slug}.jpg`, width: 1200, height: 630, alt: etude.ecrans[0].image.alt };
   return { ...base, openGraph: { ...base.openGraph, images: [image] }, twitter: { ...base.twitter, images: [image.url] } };
 }
 
