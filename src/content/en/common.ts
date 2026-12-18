@@ -13,9 +13,8 @@ const nav = [
 
 /** Le socle commun : nom, contact, menu, bouton, pied de page et appel final. */
 /* La phrase d'un service (celle de la page Services), pour le menu
-   « Services » de la barre, où elle apparaît au survol (28/11/2026). Le
-   retour à la ligne voulu pour la page Services n'y a pas sa place. */
-const phraseDe = (key: string) => services.items.find((item) => item.key === key)?.sentence.replace(/\n/g, " ") ?? "";
+   « Services » de la barre, où elle apparaît au survol (28/11/2026). */
+const phraseDe = (key: string) => services.items.find((item) => item.key === key)?.texte ?? "";
 
 export const site = {
   name: "Synode",

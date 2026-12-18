@@ -5,10 +5,30 @@ import { Fragment, type ReactNode } from "react";
  * - `*mot*` : un mot en couleur (`.ac`, Instrument Serif italique bleu) ;
  * - `\n` : la suite passe à la ligne, dans la classe `voix` si elle est
  *   donnée (la « seconde voix » grise des titres de la maquette : `dim`
- *   sur fond bleu nuit, `dim-l` ou `ap1-g` sur fond blanc).
+ *   sur fond bleu nuit, `dim-l` ou `ap1-g` sur fond blanc) ;
+ * - `~` : la seconde voix commence là, au milieu de la ligne, et va
+ *   jusqu'au bout du texte, retours à la ligne compris (page Services :
+ *   « Entreprise ou indépendant, ~chacun a\nses outils… »).
  * Sans composant client : servi tel quel, utilisable partout.
  */
 export function riche(texte: string, voix?: string): ReactNode {
+  const coupe = texte.indexOf("~");
+  if (coupe >= 0) {
+    const fin = texte.slice(coupe + 1).split("\n");
+    return (
+      <>
+        {accents(texte.slice(0, coupe))}
+        <span className={voix}>
+          {fin.map((ligne, i) => (
+            <Fragment key={i}>
+              {i > 0 && <br />}
+              {accents(ligne)}
+            </Fragment>
+          ))}
+        </span>
+      </>
+    );
+  }
   const [premiere, ...suite] = texte.split("\n");
   return (
     <>

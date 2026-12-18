@@ -31,6 +31,44 @@ main > .v2 > section:first-child {
   margin-top: 40px;
 }
 
+/* ---- Le héros plein écran des pages intérieures (Services, les pages des
+   services) : toute la hauteur de la fenêtre, le texte au milieu. ---- */
+.hsec {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  min-height: 600px;
+}
+.hsec .voile {
+  z-index: 1;
+}
+.hsec > .wrap {
+  z-index: 2;
+}
+.hsec > .wrap.heros {
+  flex: none;
+  padding-bottom: clamp(8px, 4vh, 48px);
+}
+/* Un titre plus large que le texte (1100px au plus), centré. */
+.l-1100 {
+  max-width: 1100px;
+  margin-right: auto;
+  margin-left: auto;
+}
+@media (min-height: 1600px) {
+  .hsec {
+    height: 900px;
+  }
+}
+@media (max-width: 860px) {
+  .hsec {
+    height: auto;
+    min-height: 100svh;
+  }
+}
+
 /* ---- Une section qui continue la précédente, sur le même fond ---- */
 .sec.suite {
   padding-top: 0;
@@ -508,6 +546,94 @@ main > .v2 > section:first-child {
   text-align: left;
 }
 
+/* ---- Une liste en lignes fines (règle du 15/12/2026 : ni puces ni
+   coches) ---- */
+.check {
+  border-top: 1px solid #e3e7ee;
+}
+.check li {
+  position: relative;
+  padding: 13px 0;
+  border-bottom: 1px solid #e3e7ee;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #0b1424;
+}
+.nuit .check,
+.nuit .check li {
+  border-color: rgb(255 255 255 / 12%);
+}
+.nuit .check li {
+  color: #dbe2ec;
+}
+
+/* ---- La FAQ : le titre à gauche (`faq-hd`), les questions à droite,
+   qui s'ouvrent (la première ouverte). ---- */
+.faq-hd .lead {
+  margin-top: 22px;
+}
+.faq-hd .pill {
+  margin-top: 28px;
+}
+.faq {
+  border-top: 1px solid #e3e7ee;
+}
+.faq details {
+  border-bottom: 1px solid #e3e7ee;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #0b1424;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+/* Le « + » dans un rond, qui tourne en « × » une fois ouvert : 38px
+   bordure comprise, comme dans la maquette. */
+.faq summary::after {
+  content: "";
+  flex: none;
+  box-sizing: content-box;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e3e7ee;
+  border-radius: 9999px;
+  background:
+    linear-gradient(#0b1424, #0b1424) center / 14px 1.6px no-repeat,
+    linear-gradient(#0b1424, #0b1424) center / 1.6px 14px no-repeat;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq details p {
+  max-width: 760px;
+  padding: 0 64px 28px 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #5a6272;
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq summary:hover::after {
+    border-color: #0b1424;
+  }
+}
+@media (max-width: 860px) {
+  .faq details p {
+    padding-right: 0;
+  }
+}
+
 /* ---- Témoignages ---- */
 .avis {
   margin-top: 56px;
@@ -622,6 +748,7 @@ main > .v2 > section:first-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .faq summary::after,
   .svc3x .svc3-d,
   .svc3x .svc3-di,
   .svc3x img {

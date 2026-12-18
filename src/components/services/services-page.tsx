@@ -1,0 +1,233 @@
+import Image from "next/image";
+import Link from "next/link";
+import { AppelFinal } from "@/components/sections/appel-final";
+import { Fleche } from "@/components/sections/fleche";
+import { riche } from "@/components/sections/riche";
+import { Shell } from "@/components/site/shell";
+import {
+  ANCHORS,
+  ROUTES,
+  bookingHref,
+  getContent,
+  homePath,
+  includedAnchor,
+  path,
+  serviceAnchor,
+  servicePageHref,
+  type Locale,
+} from "@/content";
+import { organizationName } from "@/lib/organization";
+import { siteUrl } from "@/lib/site-url";
+
+/**
+ * LA PAGE SERVICES DE LA REFONTE V2 (18/12/2026, maquette v6.12b,
+ * « Services C »).
+ *
+ * Dans l'ordre : le héros bleu nuit ; ce qu'on nous demande souvent et
+ * notre approche (centrés, comme le héros) ; les quatre services, photo et
+ * texte en alternance ; inclus dans chaque projet ; comment nous chiffrons
+ * (bleu nuit, centré) ; la FAQ (à gauche, après le bleu nuit) ; l'appel
+ * final. Tous les textes viennent de `src/content/{fr,en}/services.ts`.
+ */
+export function ServicesPage({ locale }: { locale: Locale }) {
+  const { services: s, site } = getContent(locale);
+  const { heros, demandes, approche, inclus, tarifs, faq, appelFinal } = s;
+
+  /* LES DONNÉES STRUCTURÉES (04/12/2026, audit SEO) : la page, une
+     collection (`CollectionPage`) des quatre services dans l'ordre de la
+     page, chacun vers sa page, rattachée au site et à l'agence de l'accueil
+     (mêmes `@id`) ; et le fil d'Ariane, Synode puis Services. */
+  const adresse = `${siteUrl}${path(locale, ROUTES.services)}`;
+  const libelle = site.nav.find((n) => n.href === ROUTES.services)?.label ?? "Services";
+  const donnees = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${adresse}#page`,
+        url: adresse,
+        name: s.metaTitle,
+        description: s.metaDescription,
+        inLanguage: locale === "fr" ? "fr-BE" : "en",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${siteUrl}/#organization` },
+        breadcrumb: { "@id": `${adresse}#fil` },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: s.items.map((item, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: item.nom.replace(/\n/g, " "),
+            url: `${siteUrl}${servicePageHref(locale, item.key)}`,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${adresse}#fil`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: organizationName, item: `${siteUrl}${homePath(locale)}` },
+          { "@type": "ListItem", position: 2, name: libelle, item: adresse },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <Shell locale={locale}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />
+      <div className="v2">
+        {/* LE HÉROS, toute la hauteur de la fenêtre. */}
+        <section className="nuit hsec">
+          <div className="voile" aria-hidden="true" />
+          <div className="wrap rel heros center">
+            <p className="kicker">{heros.etiquette}</p>
+            <h1 className="t-hero l-1100">{riche(heros.titre)}</h1>
+            <p className="lead">{heros.texte}</p>
+            <div className="ctas">
+              <Link href={bookingHref(locale)} className="pill bp">
+                <span className="pill-t">{site.rendezVous}</span>
+              </Link>
+              <Link href={path(locale, ROUTES.work)} className="pill bgd">
+                <span className="pill-t">{heros.realisations}</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* CE QU'ON NOUS DEMANDE SOUVENT, NOTRE APPROCHE, puis LES QUATRE
+            SERVICES, sur le même blanc. */}
+        <section className="sec">
+          <div className="wrap">
+            <p className="logos-t demandes-t">{demandes.titre}</p>
+            <div className="pills pills-l">
+              {demandes.items.map((demande) => (
+                <span key={demande}>{demande}</span>
+              ))}
+            </div>
+            <div className="head center">
+              <h2 className="t-sec">{riche(approche.titre, "dim-l")}</h2>
+              <p className="lead">{approche.texte}</p>
+            </div>
+
+            <div className="alts">
+              {s.items.map((item, i) => (
+                <article key={item.key} id={serviceAnchor(locale, item.key)} className={i % 2 ? "alt rev" : "alt"}>
+                  <div className="alt-ph">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 860px) 100vw, 46vw"
+                      style={{ objectFit: "cover", objectPosition: item.focus }}
+                    />
+                    <p className="alt-name">{riche(item.nom)}</p>
+                  </div>
+                  <div>
+                    <h2 className="t-sub">{riche(item.titre)}</h2>
+                    <p className="lead">{item.texte}</p>
+                    <ul className="check">
+                      {item.livrables.map((livrable) => (
+                        <li key={livrable}>{livrable}</li>
+                      ))}
+                    </ul>
+                    <p className="ideal">
+                      <b>{s.idealSi}</b> {item.ideal}
+                    </p>
+                    <div className="ctas">
+                      <Link href={servicePageHref(locale, item.key)} className="pill bgl">
+                        <span className="pill-t">
+                          {s.decouvrir}
+                          <Fleche />
+                        </span>
+                      </Link>
+                      {item.exemple && (
+                        <Link href={path(locale, item.exemple.route)} className="lk">
+                          {item.exemple.label}
+                          <Fleche />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* INCLUS DANS CHAQUE PROJET : sur le même blanc. */}
+        <section className="sec suite" id={includedAnchor(locale)}>
+          <div className="wrap">
+            <div className="hrow hrow-s">
+              <div className="head">
+                <p className="kicker">{inclus.etiquette}</p>
+                <h2 className="t-sec">{riche(inclus.titre)}</h2>
+              </div>
+              <p className="lead">{inclus.texte}</p>
+            </div>
+            <div className="g4 inc-g">
+              {inclus.items.map((carte) => (
+                <div key={carte.titre} className="card inc">
+                  <div className="ph">
+                    <Image src={carte.image} alt={carte.alt} width={1200} height={900} sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 25vw" />
+                  </div>
+                  <div className="inc-b">
+                    <h3>{carte.titre}</h3>
+                    <p>{carte.texte}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="body inc-n">{riche(inclus.abonnement)}</p>
+          </div>
+        </section>
+
+        {/* COMMENT NOUS CHIFFRONS, en bleu nuit, centré. */}
+        <section className="nuit sec">
+          <div className="voile" aria-hidden="true" />
+          <div className="wrap rel">
+            <div className="head center">
+              <p className="kicker">{tarifs.etiquette}</p>
+              <h2 className="t-sec">{riche(tarifs.titre)}</h2>
+              <p className="lead">{tarifs.texte}</p>
+            </div>
+            <ol className="price">
+              {tarifs.etapes.map((etape) => (
+                <li key={etape.titre}>
+                  <h3>{riche(etape.titre)}</h3>
+                  <p>{etape.texte}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* LA FAQ : blanc après le bleu nuit, titre à gauche. */}
+        <section className="sec">
+          <div className="wrap split">
+            <div className="faq-hd">
+              <h2 className="t-sec">{riche(faq.titre)}</h2>
+              <p className="lead">{faq.texte}</p>
+              <Link href={`${path(locale, ROUTES.contact)}#${ANCHORS.form}`} className="pill bgl">
+                <span className="pill-t">
+                  {faq.ecrire}
+                  <Fleche />
+                </span>
+              </Link>
+            </div>
+            <div className="faq">
+              {faq.items.map((item, i) => (
+                <details key={item.q} open={i === 0}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <AppelFinal locale={locale} titre={appelFinal.titre} texte={appelFinal.texte} />
+      </div>
+    </Shell>
+  );
+}

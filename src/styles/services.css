@@ -1,0 +1,183 @@
+/* =====================================================================
+   LA PAGE SERVICES DE LA REFONTE V2 (18/12/2026, maquette v6.12b,
+   « Services C »). Le héros (`hsec`), les listes (`check`) et la FAQ sont
+   dans `sections.css`, communs aux pages des services.
+   ===================================================================== */
+
+/* ---- Ce qu'on nous demande souvent : des pastilles ---- */
+.demandes-t {
+  color: #5a6272;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+.pills span {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 4%);
+  font-size: 15px;
+  font-weight: 500;
+  color: #dbe2ec;
+}
+/* Sur fond blanc, avant « Notre approche ». */
+.pills.pills-l {
+  margin-top: 20px;
+  margin-bottom: clamp(72px, 8vw, 112px);
+}
+.pills-l span {
+  border-color: #e3e7ee;
+  background: #fff;
+  color: #0b1424;
+}
+
+/* ---- Les quatre services : la photo et son nom d'un côté, le texte de
+   l'autre ; le côté change d'un service à l'autre (`rev`). ---- */
+.alts {
+  margin-top: clamp(88px, 9vw, 136px);
+}
+.alt {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: stretch;
+  gap: clamp(48px, 6vw, 96px);
+}
+.alt.rev {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+.alt + .alt {
+  margin-top: clamp(104px, 10vw, 152px);
+}
+.alt.rev > .alt-ph {
+  order: 2;
+}
+.alt > div:last-child {
+  align-self: center;
+}
+.alt-ph {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.alt-ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(9 15 31 / 76%) 0%, rgb(9 15 31 / 34%) 38%, rgb(9 15 31 / 4%) 70%);
+}
+.alt-name {
+  position: absolute;
+  right: 34px;
+  bottom: 30px;
+  left: 34px;
+  z-index: 2;
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.alt .lead {
+  margin-top: 20px;
+}
+.alt .check {
+  margin-top: 30px;
+}
+.alt .ctas {
+  align-items: center;
+  margin-top: 34px;
+}
+/* « Idéal si… », dans un encadré gris bleuté. */
+.ideal {
+  max-width: 560px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #f3f6fb;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #0b1424;
+}
+.ideal b {
+  font-weight: 600;
+  color: #3a64ae;
+}
+@media (max-width: 860px) {
+  .alt,
+  .alt.rev {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .alt.rev > .alt-ph {
+    order: 0;
+  }
+  .alt-ph {
+    min-height: 320px;
+  }
+}
+
+/* ---- Inclus dans chaque projet : quatre cartes, puis l'abonnement ---- */
+.inc-g {
+  margin-top: 56px;
+}
+.inc .ph img {
+  height: 210px;
+}
+.inc-b {
+  padding: 26px 26px 28px;
+}
+.inc-b h3 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.inc-b p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5a6272;
+}
+.inc-n {
+  max-width: 900px;
+  margin-top: 32px;
+}
+
+/* ---- Comment nous chiffrons : trois étapes, sur fond bleu nuit ---- */
+.price {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+.price li {
+  padding: 32px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 3%);
+}
+.price h3 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.price p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #a9b3c6;
+}
+@media (max-width: 860px) {
+  .price {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
