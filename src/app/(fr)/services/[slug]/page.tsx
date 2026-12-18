@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ServiceDetailPage } from "@/components/site/service-detail/service-detail-page";
 import { ServiceLogicielPage } from "@/components/services/service-logiciel";
 import { ServiceIaPage } from "@/components/services/service-ia";
+import { ServiceIntegrationPage } from "@/components/services/service-integration";
 import { SERVICE_KEYS, SERVICE_PAGES, findServiceKey, servicePageRoute, serviceSlug } from "@/content";
 
 /* LES PAGES DES QUATRE SERVICES (28/11/2026) : `/services/logiciel`,
@@ -32,5 +33,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
      leur composant, les autres gardent l'ancien gabarit. */
   if (key === "software") return <ServiceLogicielPage locale="fr" />;
   if (key === "ai") return <ServiceIaPage locale="fr" />;
+  if (key === "connect") return <ServiceIntegrationPage locale="fr" />;
   return <ServiceDetailPage locale="fr" page={SERVICE_PAGES.fr[key]} />;
 }

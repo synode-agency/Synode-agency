@@ -2,6 +2,7 @@ import type { ServiceKey } from "@/lib/routes";
 import type { Widen } from "./types";
 import type { logiciel } from "./fr/service-pages/logiciel";
 import type { ia } from "./fr/service-pages/ia";
+import type { integration } from "./fr/service-pages/integration";
 
 /**
  * LES PAGES DES SERVICES DE LA REFONTE V2 (18/12/2026, maquette v6.12b) :
@@ -11,6 +12,7 @@ import type { ia } from "./fr/service-pages/ia";
  */
 export type PageLogiciel = Widen<typeof logiciel>;
 export type PageIa = Widen<typeof ia>;
+export type PageIntegration = Widen<typeof integration>;
 
 /**
  * LA FORME D'UNE PAGE DE SERVICE (28/11/2026, fiche d'Antonino : une page

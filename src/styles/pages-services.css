@@ -566,3 +566,194 @@
 .nope li::after {
   transform: rotate(-45deg);
 }
+
+/* =====================================================================
+   PAGE INTÉGRATION & SYSTÈMES CONNECTÉS
+   ===================================================================== */
+
+/* ---- Ce qu'on relie : les outils de chaque offre, la carte d'appel ---- */
+.of-t {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+.of-t li {
+  padding: 7px 13px;
+  border: 1px solid #d5dce8;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0b1424;
+}
+.ofg .of-d {
+  border-color: #0b1424;
+  background: #0b1424 radial-gradient(ellipse 70% 80% at 0% 0%, rgb(74 89 119 / 45%) 0%, transparent 70%);
+  color: #fff;
+}
+.ofg .of-d h3 {
+  max-width: 520px;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.ofg .of-cta {
+  justify-content: space-between;
+}
+.ofg .of-cta h3 {
+  font-size: clamp(24px, 2vw, 30px);
+}
+.ofg .of-cta .pill {
+  align-self: flex-start;
+  margin-top: 28px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ofg .of-d:hover {
+    border-color: #0b1424;
+  }
+}
+
+/* ---- Le rôle de Synode, en une grande phrase ---- */
+.role {
+  max-width: 1040px;
+  margin: 0 auto;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.3;
+}
+
+/* ---- Peppol : le bouton, puis ce qu'on met en place ---- */
+.pp-b {
+  justify-content: center;
+  margin-top: 32px;
+}
+.pp-c {
+  max-width: 760px;
+  margin: 56px auto 0;
+  padding: clamp(28px, 3vw, 40px);
+  text-align: left;
+}
+.pp-c h3 {
+  font-size: 14px;
+  color: #8c97aa;
+}
+.pp-c .check {
+  margin-top: 22px;
+}
+
+/* ---- Les exemples de flux : une carte, un chemin en quatre étapes ---- */
+.flows {
+  margin-top: 56px;
+}
+.flowc {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border: 1px solid #e3e7ee;
+  border-radius: 24px;
+  background: #fff;
+}
+.flowc h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #0b1424;
+}
+.flowc > p {
+  margin-top: 10px;
+  margin-bottom: 28px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5a6272;
+}
+.fl {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid #e3e7ee;
+}
+.fl li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #0b1424;
+}
+.fl li i {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d5d9e0;
+  border-radius: 9999px;
+  background: #fff;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  color: #3a64ae;
+}
+/* Le trait qui relie une étape à la suivante. */
+.fl li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: 14.5px;
+  width: 1px;
+  height: 18px;
+  background: #d5d9e0;
+}
+.fl li.end i {
+  border-color: #325ca4;
+  background: #325ca4;
+  color: #fff;
+}
+.fl li.end span {
+  font-weight: 600;
+  color: #325ca4;
+}
+
+/* ---- Les outils : trois rangées de noms qui défilent ---- */
+.tools-l {
+  max-width: 640px;
+  margin: 22px auto 0;
+}
+.tools {
+  display: grid;
+  gap: 12px;
+  margin-top: 56px;
+}
+.mq-tools .mq-t {
+  animation-duration: 70s;
+}
+.mq-tools.rev .mq-t {
+  animation-direction: reverse;
+  animation-duration: 80s;
+}
+.mq-tools .mq-s {
+  gap: 10px;
+  padding-right: 10px;
+}
+.mq-tools span {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 4%);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #dbe2ec;
+}

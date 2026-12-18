@@ -121,6 +121,41 @@ const TRACES: Record<string, ReactNode> = {
       <path d="M21.5 9v5.5" />
     </>
   ),
+
+  /* Intégration & systèmes connectés : les offres. */
+  equipe: (
+    <>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 19.5c.8-3.2 3.2-5.2 6-5.2s5.2 2 6 5.2" />
+      <circle cx="17.5" cy="9" r="2.4" />
+      <path d="M16.8 14.2c2.3.2 3.9 1.9 4.5 4.6" />
+    </>
+  ),
+  recu: (
+    <>
+      <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" />
+      <path d="M9 8h6M9 11.5h6M9 15h3" />
+    </>
+  ),
+  carte: (
+    <>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.2" />
+      <path d="M3 10h18M7 14.5h3.5" />
+    </>
+  ),
+  agenda: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2.2" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
+  prise: (
+    <>
+      <path d="M9 3v5M15 3v5" />
+      <path d="M7 8h10v3a5 5 0 0 1-10 0z" />
+      <path d="M12 16v5" />
+    </>
+  ),
 };
 
 /** Un pictogramme dans sa pastille (`.of-i`). */
