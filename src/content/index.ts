@@ -32,7 +32,7 @@ import { nexus as nexusFr } from "./fr/cases/nexus";
 import { coory as cooryFr } from "./fr/cases/coory";
 import { nexus as nexusEn } from "./en/cases/nexus";
 import { coory as cooryEn } from "./en/cases/coory";
-import type { PageIa, PageIntegration, PageLogiciel, ServicePageContent } from "./service-page-types";
+import type { PageIa, PageIntegration, PageLogiciel, PageWeb } from "./service-page-types";
 import { logiciel as logicielFr } from "./fr/service-pages/logiciel";
 import { ia as iaFr } from "./fr/service-pages/ia";
 import { integration as integrationFr } from "./fr/service-pages/integration";
@@ -53,7 +53,7 @@ export { ANCHORS, ROUTES, bookingAnchor, bookingHref, homePath, includedAnchor, 
 export type { Locale, ServiceKey } from "@/lib/routes";
 export type { CaseCard, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
-export type { PageIa, PageIntegration, PageLogiciel, ServicePageContent, SectionService } from "./service-page-types";
+export type { PageIa, PageIntegration, PageLogiciel, PageWeb } from "./service-page-types";
 export type { EtudeDeCas, ImageRealisation, PageRealisations, ProjetPhare, SiteClient } from "./realisations-types";
 export type { Fondateur, PageAPropos } from "./a-propos-types";
 
@@ -96,7 +96,7 @@ export function findEtude(locale: Locale, slug: string) {
  * LES PAGES DES QUATRE SERVICES (28/11/2026), dans l'ordre de la page
  * Services. Leur adresse vient de `@/lib/routes` (`serviceSlug`).
  */
-type PagesServices = { software: PageLogiciel; ai: PageIa; connect: PageIntegration; web: ServicePageContent };
+type PagesServices = { software: PageLogiciel; ai: PageIa; connect: PageIntegration; web: PageWeb };
 export const SERVICE_PAGES: Record<Locale, PagesServices> = {
   fr: { software: logicielFr, ai: iaFr, connect: integrationFr, web: webFr },
   en: { software: softwareEn, ai: aiEn, connect: integrationEn, web: webEn },

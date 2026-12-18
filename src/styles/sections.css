@@ -181,6 +181,9 @@ main > .v2 > section:first-child {
   margin-right: auto;
   text-wrap: pretty;
 }
+.al-c > .wrap > .kicker {
+  text-align: center;
+}
 /* Une section en deux parties sur le bleu nuit : l'une sous l'autre, centrées. */
 .al-c > .wrap.split {
   grid-template-columns: minmax(0, 1fr);

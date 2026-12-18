@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { ServiceDetailPage } from "@/components/site/service-detail/service-detail-page";
 import { ServiceLogicielPage } from "@/components/services/service-logiciel";
 import { ServiceIaPage } from "@/components/services/service-ia";
 import { ServiceIntegrationPage } from "@/components/services/service-integration";
+import { ServiceWebPage } from "@/components/services/service-web";
 import { SERVICE_KEYS, SERVICE_PAGES, findServiceKey, servicePageRoute, serviceSlug } from "@/content";
 
 /* LES PAGES DES QUATRE SERVICES (28/11/2026) : `/services/logiciel`,
@@ -29,10 +29,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const key = findServiceKey("fr", slug);
   if (!key) notFound();
-  /* La refonte V2 (tranche 3), page par page : les pages déjà refaites ont
-     leur composant, les autres gardent l'ancien gabarit. */
+  /* Chaque service a sa page (refonte V2, maquette v6.12b). */
   if (key === "software") return <ServiceLogicielPage locale="fr" />;
   if (key === "ai") return <ServiceIaPage locale="fr" />;
   if (key === "connect") return <ServiceIntegrationPage locale="fr" />;
-  return <ServiceDetailPage locale="fr" page={SERVICE_PAGES.fr[key]} />;
+  return <ServiceWebPage locale="fr" />;
 }

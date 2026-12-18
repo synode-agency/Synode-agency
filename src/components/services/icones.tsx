@@ -156,6 +156,54 @@ const TRACES: Record<string, ReactNode> = {
       <path d="M12 16v5" />
     </>
   ),
+
+  /* Sites web & applications mobiles : les offres. */
+  vitrine: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <path d="M3 9h18" />
+      <path d="M7 13h7M7 16.5h4" />
+    </>
+  ),
+  sac: (
+    <>
+      <path d="M5 8h14l-1.2 12.5H6.2z" />
+      <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+    </>
+  ),
+  reservation: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2.2" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+      <path d="M9 15.2l2 2 4-4" />
+    </>
+  ),
+  profil: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="4" />
+      <circle cx="12" cy="10" r="3" />
+      <path d="M7 18c1-2.4 2.8-3.6 5-3.6s4 1.2 5 3.6" />
+    </>
+  ),
+  mobile: (
+    <>
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.6" />
+      <path d="M10.5 18.5h3" />
+    </>
+  ),
+  terrain: (
+    <>
+      <rect x="5" y="4" width="14" height="17" rx="2.2" />
+      <rect x="9" y="2.5" width="6" height="3.5" rx="1" />
+      <path d="M9 13.2l2 2 4-4" />
+    </>
+  ),
+  /* Un trait de 2, comme la maquette. */
+  coche: (
+    <g strokeWidth="2">
+      <path d="M20 6.5L9.5 17 4 11.5" />
+    </g>
+  ),
 };
 
 /** Un pictogramme dans sa pastille (`.of-i`). */

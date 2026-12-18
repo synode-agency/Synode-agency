@@ -12,11 +12,31 @@
   gap: 20px;
   margin-top: 56px;
 }
+/* La carte simple (ce que ça change, page web)… */
 .offer {
-  position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  padding: 30px;
+  border: 1px solid #e3e7ee;
+  border-radius: 24px;
+  background: #fff;
+}
+.offer h3 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #0b1424;
+}
+.offer p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5a6272;
+}
+/* … et la carte des offres, plus riche. */
+.ofg .offer {
+  position: relative;
+  isolation: isolate;
   gap: 12px;
   overflow: hidden;
   padding: 32px 32px 28px;
@@ -29,19 +49,19 @@
     box-shadow 0.4s ease,
     border-color 0.3s ease;
 }
-.offer h3 {
+.ofg .offer h3 {
   font-size: clamp(22px, 1.8vw, 26px);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.03em;
   color: #0b1424;
 }
-.offer p {
+.ofg .offer p {
   font-size: 15.5px;
   line-height: 1.6;
   color: #4a5466;
 }
-.offer .for {
+.ofg .offer .for {
   margin-top: auto;
   padding-top: 18px;
   border-top: 1px solid #e3e7ee;
@@ -49,7 +69,7 @@
   line-height: 1.5;
   color: #5a6272;
 }
-.offer .for b {
+.ofg .offer .for b {
   font-weight: 600;
   color: #0b1424;
 }
@@ -129,7 +149,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .offer {
+  .ofg .offer {
     transition: none;
   }
   .ofg .offer:hover {
@@ -756,4 +776,206 @@
   font-weight: 500;
   white-space: nowrap;
   color: #dbe2ec;
+}
+
+/* =====================================================================
+   PAGE SITES WEB & APPLICATIONS MOBILES
+   ===================================================================== */
+
+/* ---- Ce qui est toujours inclus : la carte bleu pâle des offres ---- */
+.ofg .of-inc {
+  border-color: #d5dfee;
+  background: linear-gradient(180deg, #eef3fb 0%, #e6edf8 100%);
+}
+.ofg .of-inc .of-t {
+  margin-top: 4px;
+  padding-top: 6px;
+}
+.ofg .of-inc p {
+  margin-top: auto;
+  font-size: 14px;
+}
+
+/* ---- Nos sites clients : deux cartes par ligne ---- */
+.work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.wk-g {
+  margin-top: 56px;
+}
+.wk {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e3e7ee;
+  border-radius: 24px;
+  background: #fff;
+  color: #0b1424;
+}
+.wk-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.wk-ph img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wk-b {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 32px 32px;
+}
+.wk-c {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a64ae;
+}
+.wk-b h3 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.wk-a,
+.wk-a:hover {
+  color: #0b1424;
+}
+.wk-a .lk {
+  margin-top: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wk-a:hover {
+    border-color: #cdd8ea;
+    box-shadow: 0 34px 60px -40px rgb(9 15 31 / 40%);
+  }
+  .wk:hover .wk-ph img {
+    transform: scale(1.02);
+  }
+  .wk-a:hover .lk svg {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 860px) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-ph img {
+    transition: none;
+  }
+  .wk:hover .wk-ph img {
+    transform: none;
+  }
+}
+
+/* ---- La première impression : la phrase en blanc sur le bleu nuit ---- */
+.nuit .role {
+  color: #fff;
+}
+
+/* ---- Ce que ça change : quatre cartes ---- */
+.gains {
+  margin-top: 56px;
+}
+
+/* ---- La refonte : ce qu'on garde → ce qu'on change ---- */
+.hrow-s.rf-hd > .lead {
+  min-width: min(100%, 640px);
+}
+.rf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 20px;
+  margin-top: 56px;
+}
+.rf-c {
+  padding: 36px 40px 30px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 28px;
+  background: rgb(255 255 255 / 4%);
+}
+.rf-n {
+  border-color: rgb(143 176 230 / 35%);
+  background: linear-gradient(160deg, #325ca4 0%, #1d3b72 100%);
+  box-shadow: 0 40px 80px -48px rgb(50 92 164 / 90%);
+}
+.rf-l {
+  font-size: 15px;
+  font-weight: 600;
+  color: #a9b3c6;
+}
+.rf-n .rf-l {
+  color: #dbe6f8;
+}
+.rf-c ul {
+  margin-top: 18px;
+}
+.rf-c li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.rf-n li {
+  border-color: rgb(255 255 255 / 20%);
+}
+.rf-c li span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+  color: #cfe0fa;
+}
+.rf-n li span {
+  background: #fff;
+  color: #325ca4;
+}
+.rf-c li svg {
+  width: 15px;
+  height: 15px;
+}
+.rf-ar {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 999px;
+  color: #fff;
+}
+.rf-ar svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 860px) {
+  .rf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rf-ar {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+  .rf-c {
+    padding: 28px 24px 22px;
+  }
 }
