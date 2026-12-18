@@ -1,0 +1,100 @@
+/* =====================================================================
+   LES PAGES RÉALISATIONS DE LA REFONTE V2 (18/12/2026, maquette v6.12b) :
+   la page `/realisations`. Les cartes `.work` / `.wk` viennent de la page
+   des sites web (`pages-services.css`).
+   ===================================================================== */
+
+/* ---- Le héros : le texte au milieu, les logos qui défilent en bas ---- */
+.hsec-mq > .wrap.heros {
+  margin-block: auto;
+}
+.hsec-mq > .wrap.rl-hd {
+  padding-bottom: 64px;
+}
+.hsec-mq > .rel {
+  flex: none;
+}
+.rl-mq {
+  padding-bottom: clamp(64px, 7vw, 96px);
+}
+
+/* ---- Une catégorie : son titre, sa description dessous, sous un filet ---- */
+.cat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 72px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e3e7ee;
+}
+.cat h3 {
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #0b1424;
+}
+.cat span {
+  font-size: 15px;
+  color: #5a6272;
+}
+
+/* ---- Un logiciel : une grande carte, l'aperçu à gauche, le texte à droite ---- */
+.wk.w {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-column: 1 / -1;
+  border-radius: 28px;
+}
+.wk.w .wk-ph img {
+  height: 100%;
+  min-height: 440px;
+  padding: clamp(16px, 2.4vw, 36px);
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+.wk.w .wk-b {
+  justify-content: center;
+  padding: clamp(32px, 4vw, 56px);
+}
+.wk.w .wk-b h3 {
+  font-size: clamp(26px, 2.4vw, 36px);
+  letter-spacing: -0.03em;
+}
+
+/* Ce qu'on a fait et le statut, sous un filet ; une note sur fond gris. */
+.wk-dl {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e3e7ee;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #5a6272;
+}
+.wk-dl dt,
+.wk-dl dd {
+  display: inline;
+}
+.wk-dl b {
+  font-weight: 600;
+  color: #0b1424;
+}
+.wk-note {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f3f6fa;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #5a6272;
+}
+
+@media (max-width: 860px) {
+  .wk.w {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wk.w .wk-ph img {
+    min-height: 240px;
+  }
+}

@@ -54,7 +54,7 @@ export type { Locale, ServiceKey } from "@/lib/routes";
 export type { CaseCard, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
 export type { PageIa, PageIntegration, PageLogiciel, PageWeb } from "./service-page-types";
-export type { EtudeDeCas, ImageRealisation, PageRealisations, ProjetPhare, SiteClient } from "./realisations-types";
+export type { EtudeDeCas, ImageRealisation, PageRealisations } from "./realisations-types";
 export type { Fondateur, PageAPropos } from "./a-propos-types";
 
 export const content: Record<Locale, SiteContent> = { fr, en };

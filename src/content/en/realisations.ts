@@ -1,112 +1,116 @@
 import type { EtudeDeCas, PageRealisations } from "../realisations-types";
 
 /**
- * THE WORK PAGES IN ENGLISH (28/11/2026): `/en/work` and the two case
- * studies, the same substance as the French pages. A passage between
- * asterisks is in colour.
+ * THE WORK PAGES IN ENGLISH: `/en/work` (V2 redesign, 18/12/2026,
+ * mock-up v6.12b) and the two case studies (28/11/2026), the same
+ * substance as the French pages. A passage between asterisks is in
+ * colour; `\n`, a line break.
  */
-export const pageRealisations: PageRealisations = {
+export const pageRealisations = {
   meta: {
     title: "Work · Software, AI and websites · Synode Agency",
     description:
       "Software, artificial intelligence and websites: Nexus, Coory and the sites Synode has built for its clients in Brussels.",
   },
-  hero: {
-    lignes: ["Tools in production,", "built for *real use.*"],
+  heros: {
+    etiquette: "Work",
+    titre: "Tools in service,\nbuilt for *real-world use*.",
     texte: "Software, artificial intelligence and websites: here is what we have built for our clients, starting with ourselves.",
+    logos: "They trust us",
   },
-  libelles: {
+  projets: {
+    titre: "Our projects, *by category*.",
+    texte: "Each project shows what we did: software, AI, integration or website.",
     fait: "What we did:",
     statut: "Status:",
-    voir: "Read the case study",
-    ouvrirSite: "Open the website of",
-    nouvelOnglet: "(new tab)",
   },
-  projets: [
-    {
-      slug: "nexus",
-      categorie: "Our in-house tool · B2B prospecting",
-      nom: "Nexus",
-      accroche: "Our prospecting, powered by AI.",
-      description:
-        "Our own prospecting software. It finds companies that match our solutions, gathers useful information, ranks them by relevance and drafts a first message. Every message is reviewed and approved by a person.",
-      fait: "custom software, AI agent, integration of public sources",
-      statut: "in production at Synode",
-      note: "Nexus is the tool we use for our own prospecting: it is not for sale. What you see is a demo, with fictitious companies and people.",
-      lienCarte: "Read the Nexus case study",
-    },
-    {
-      slug: "coory",
-      categorie: "Platform · Coach workspace",
-      nom: "Coory",
-      accroche: "A coach’s whole job, in one tool.",
-      description:
-        "GLB Coaching, a Brussels-based sports coach, came up with the idea, and we are building it for him. Coory brings together his athletes, programmes, calendar and payments, with an AI assistant to help him every day. The coach workspace is in beta: he uses it daily and his feedback shapes what comes next. In time, GLB Coaching wants to offer Coory to other coaches, internationally and on the app stores.",
-      fait: "coach workspace on desktop and mobile, AI assistant",
-      statut: "coach workspace in beta, in development",
-      lienCarte: "Read the Coory case study",
-    },
-  ],
-  sites: {
-    titre: {
-      prefix: "Websites for",
-      rotating: ["non-profits.", "shops.", "communities.", "companies."],
-      full: "Websites for non-profits, shops, communities and companies.",
-      fullEnd: "non-profits, shops, communities and companies.",
-    },
+  logiciels: {
+    titre: "Software",
+    texte: "Custom software, AI agents, integration",
     items: [
       {
-        nom: "Bâtisseurs d’Espoir",
-        image: { src: "/images/realisations/batisseursdespoir.png", largeur: 1425, hauteur: 891, alt: "Home page of Bâtisseurs d’Espoir" },
-        categorie: "Non-profit · Charity website",
-        domaine: "batisseursdespoir.be",
-        url: "https://batisseursdespoir.be/",
-        description:
-          "A non-profit that has been supporting vulnerable people in Belgium and Togo since 2008. The site presents its work and events, and makes donating easy.",
-        fait: "website in four languages, project and event pages, donation journey",
+        slug: "nexus",
+        nom: "Nexus",
+        categorie: "Our in-house tool · B2B prospecting",
+        titre: "Nexus, our prospecting *powered by AI*.",
+        texte:
+          "Our own prospecting software. It finds companies that match our solutions, gathers useful information, ranks them by relevance and drafts a first message. Every message is reviewed and approved by a person.",
+        tags: ["Custom software", "AI agent", "Integration"],
+        fait: "custom software, AI agent, integration of public sources",
+        statut: "in production at Synode",
+        note: "Nexus is the tool we use for our own prospecting: it is not for sale. The screens show sample data.",
+        lien: "Read the Nexus case study",
+        fond: "#0f1a30",
+        image: { src: "/images/realisations/apercu-nexus.png", largeur: 1736, hauteur: 980, alt: "Nexus on desktop and mobile" },
+      },
+      {
+        slug: "coory",
+        nom: "Coory",
+        categorie: "GLB Coaching · Coach platform",
+        titre: "Coory, a coach’s whole job *in one tool*.",
+        texte:
+          "GLB Coaching, a Brussels-based sports coach, came up with the idea, and we are building it for him. Coory brings together his athletes, programmes, calendar and payments, with an AI assistant to help him every day. The coach workspace is in beta: he uses it daily and his feedback shapes what comes next.",
+        tags: ["SaaS platform", "AI assistant", "Desktop and mobile"],
+        fait: "coach workspace on desktop and mobile, AI assistant",
+        statut: "coach workspace in beta, in development",
+        note: "",
+        lien: "Read the Coory case study",
+        fond: "#eef2f8",
+        image: { src: "/images/realisations/apercu-coory.png", largeur: 1708, hauteur: 1110, alt: "Coory on desktop and mobile" },
+      },
+    ],
+  },
+  sites: {
+    titre: "Websites",
+    texte: "Design, development and launch",
+    tag: "Website",
+    ouvrir: "Visit the website",
+    nouvelOnglet: "(new tab)",
+    items: [
+      {
+        nom: "Group Cleaning & Services",
+        categorie: "Company · Services website",
+        texte: "A professional cleaning company. Each service has its own page and a detailed quote form: surface area, frequency and timing.",
+        fait: "the whole website, from design to development, copywriting included: service pages, quote forms, multilingual site",
+        url: "https://www.groupservices.be/fr/",
+        image: { src: "/images/realisations/groupservices.png", largeur: 1425, hauteur: 891, alt: "Group Cleaning & Services website" },
       },
       {
         nom: "BEHYBRID Run Club",
-        image: { src: "/images/realisations/behybridrunclub.png", largeur: 1425, hauteur: 891, alt: "Home page of BEHYBRID Run Club" },
         categorie: "Community · Club website",
-        domaine: "behybridrunclub.com",
-        url: "https://www.behybridrunclub.com/",
-        description:
-          "A Brussels run club that brings runners of every level together each week. A site that captures the club’s energy, with its calendar of runs.",
+        texte: "A Brussels run club that brings runners of every level together each week. A site that captures the club’s energy, with its calendar of runs.",
         fait: "web identity, club website, events calendar, newsletter",
+        url: "https://www.behybridrunclub.com/",
+        image: { src: "/images/realisations/behybridrunclub.png", largeur: 1425, hauteur: 891, alt: "BEHYBRID Run Club website" },
       },
       {
         nom: "Baert Antiquités",
-        image: { src: "/images/realisations/baert.png", largeur: 1425, hauteur: 891, alt: "Home page of Baert Antiquités" },
-        categorie: "Shop · Brochure website",
-        domaine: "baert-antiquites.be",
-        url: "https://www.baert-antiquites.be/",
-        description:
+        categorie: "Shop · Trade website",
+        texte:
           "An antiques dealer specialising in valuing and buying antiques in Belgium. The site showcases its expertise and lets visitors request a valuation online.",
         fait: "bilingual FR/NL website, online valuation requests, content optimised for Google",
+        url: "https://www.baert-antiquites.be/",
+        image: { src: "/images/realisations/baert.png", largeur: 1425, hauteur: 891, alt: "Baert Antiquités website" },
       },
       {
-        nom: "Group Cleaning & Services",
-        image: { src: "/images/realisations/groupservices.png", largeur: 1425, hauteur: 891, alt: "Home page of Group Cleaning & Services" },
-        categorie: "Company · Services website",
-        domaine: "groupservices.be",
-        url: "https://www.groupservices.be/fr/",
-        description:
-          "A professional cleaning company. Each service has its own page and a detailed quote form: surface area, frequency and timing.",
-        fait: "the whole website, from design to development, copywriting included: service pages, quote forms, multilingual site",
+        nom: "Bâtisseurs d’Espoir",
+        categorie: "Non-profit · Charity website",
+        texte:
+          "A non-profit that has been supporting vulnerable people in Belgium and Togo since 2008. The site presents its work and events, and makes donating easy.",
+        fait: "website in four languages, project and event pages, donation journey",
+        url: "https://batisseursdespoir.be/",
+        image: { src: "/images/realisations/batisseursdespoir.png", largeur: 1425, hauteur: 891, alt: "Bâtisseurs d’Espoir website" },
       },
     ],
   },
   declaration:
-    "Behind every project is a *team* that works differently today. We don’t hand over a file and disappear: we *set it up,* we *explain it* and we’re still there when the tool needs to evolve.",
-  appel: {
-    titreAvant: "What if your project were",
-    accent: "the next one",
-    titreApres: "?",
+    "Behind every project is a *team* that now works differently. We don’t hand over a file and vanish: we *set it up*, we *explain it* and we stay on hand when the tool needs to evolve.",
+  appelFinal: {
+    titre: "What if your project were *the next one*?",
     texte:
       "Software, a website, an app, an AI agent or tools to connect: describe your project in one sentence and we’ll talk it through on a 30-minute call.",
   },
-};
+} satisfies PageRealisations;
 
 const ARIANE = { libelle: "Breadcrumb", realisations: "Work" };
 

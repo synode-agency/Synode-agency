@@ -6,6 +6,8 @@
  * Convention des textes : un passage entre astérisques est en Instrument
  * Serif italique, en bleu (`accentue`).
  */
+import type { Widen } from "./types";
+import type { pageRealisations } from "./fr/realisations";
 
 /** Le titre et la phrase de l'appel final (le champ et ses exemples sont ceux de l'accueil). */
 export type AppelRealisation = {
@@ -23,55 +25,8 @@ export type ImageRealisation = {
   alt: string;
 };
 
-/** Un des deux projets phares de la page Réalisations (Nexus, puis Coory). */
-export type ProjetPhare = {
-  slug: "nexus" | "coory";
-  categorie: string;
-  nom: string;
-  accroche: string;
-  description: string;
-  fait: string;
-  statut: string;
-  /** L'encadré sous le statut (Nexus seulement). */
-  note?: string;
-  /** Le nom lu par les lecteurs d'écran sur la carte animée (« Voir l'étude de cas Nexus »). */
-  lienCarte: string;
-};
-
-/** Un site client, sous sa capture. */
-export type SiteClient = {
-  nom: string;
-  image: ImageRealisation;
-  categorie: string;
-  domaine: string;
-  url: string;
-  description: string;
-  fait: string;
-};
-
-export type PageRealisations = {
-  meta: { title: string; description: string };
-  hero: {
-    /** Les deux lignes du titre. */
-    lignes: readonly [string, string];
-    texte: string;
-  };
-  libelles: {
-    fait: string;
-    statut: string;
-    voir: string;
-    /** « Ouvrir le site {nom} » : le nom suit. */
-    ouvrirSite: string;
-    nouvelOnglet: string;
-  };
-  projets: readonly ProjetPhare[];
-  sites: {
-    titre: { prefix: string; rotating: readonly string[]; full: string; fullEnd: string };
-    items: readonly SiteClient[];
-  };
-  declaration: string;
-  appel: AppelRealisation;
-};
+/** La page Réalisations de la refonte V2 : la forme du texte français. */
+export type PageRealisations = Widen<typeof pageRealisations>;
 
 /** Une étude de cas (Nexus ou Coory) : un seul gabarit, deux contenus. */
 export type EtudeDeCas = {
