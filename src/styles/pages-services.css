@@ -320,3 +320,249 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* =====================================================================
+   PAGE IA & AUTOMATISATION
+   ===================================================================== */
+
+/* ---- Les cas d'usage : les onglets, puis le cas choisi ---- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+.tabb {
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid #d5d9e0;
+  border-radius: 9999px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0b1424;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.tabb.on {
+  border-color: #0b1424;
+  background: #0b1424;
+  color: #fff;
+}
+/* Quatre onglets sur une ligne ; deux par ligne sur tablette ; une
+   bande qui défile sur téléphone. */
+.tabs.t4 .tabb {
+  flex: 1 1 auto;
+  height: 52px;
+  padding: 0 14px;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tabb:hover {
+    border-color: #0b1424;
+  }
+}
+@media (min-width: 861px) and (max-width: 1240px) {
+  .tabs.t4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .tabs.t4 {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs.t4 .tabb {
+    flex: 0 0 auto;
+  }
+}
+.casp {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  margin-top: 40px;
+  overflow: hidden;
+  border: 1px solid #e3e7ee;
+  border-radius: 24px;
+}
+.casp-a {
+  padding: clamp(28px, 3.4vw, 48px);
+}
+.casp-a h3 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.casp-a p {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #5a6272;
+}
+.casp-b {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  padding: clamp(28px, 3.4vw, 48px);
+  background-color: #090f1f;
+  color: #fff;
+}
+.casp-b h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8c97aa;
+}
+.casp-b p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #dbe2ec;
+}
+@media (max-width: 860px) {
+  .casp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Le contrôle humain : trois niveaux, un choisi ---- */
+.lvl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 64px;
+}
+.lvlb {
+  display: block;
+  width: 100%;
+  padding: 28px;
+  border: 1px solid #e3e7ee;
+  border-radius: 20px;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  color: #0b1424;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.lvlb i {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 20px;
+  border: 1.5px solid #c5cede;
+  border-radius: 9999px;
+  transition:
+    border-width 0.2s ease,
+    border-color 0.2s ease;
+}
+.lvlb b {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+}
+.lvlb span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5a6272;
+}
+.lvlb.on {
+  border-color: #0b1424;
+  background: #0b1424;
+  color: #fff;
+}
+.lvlb.on i {
+  border: 6px solid #4a78c8;
+  background: #fff;
+}
+.lvlb.on span {
+  color: #b9c5d8;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lvlb:hover {
+    border-color: #0b1424;
+  }
+}
+@media (max-width: 860px) {
+  .lvl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabb,
+  .lvlb,
+  .lvlb i {
+    transition: none;
+  }
+}
+
+/* ---- Le chemin d'une tâche : l'étape où vous décidez, en bleu ---- */
+.flow-t {
+  max-width: 760px;
+  margin-top: 152px;
+}
+.etapes.flow {
+  margin-top: 40px;
+}
+.etapes.light .etape.me {
+  border-top: 2px solid #325ca4;
+}
+.etapes.light .etape.me h3 {
+  color: #325ca4;
+}
+.flow-n {
+  margin-top: 40px;
+  font-size: clamp(19px, 1.6vw, 24px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: #0b1424;
+}
+
+/* ---- La phrase sous les étapes du démarrage ---- */
+.etapes-n {
+  max-width: 760px;
+  margin-top: 40px;
+}
+
+/* ---- Ce qu'on ne fera pas : une croix par ligne ---- */
+.nope-hd .lead {
+  margin-top: 22px;
+}
+.nope {
+  display: grid;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+.nope li {
+  position: relative;
+  padding: 22px 0 22px 40px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  font-size: 18px;
+  line-height: 1.5;
+  color: #dbe2ec;
+}
+.nope li::before,
+.nope li::after {
+  content: "";
+  position: absolute;
+  top: 33px;
+  left: 6px;
+  width: 16px;
+  height: 1.6px;
+  background: #8c97aa;
+  transform: rotate(45deg);
+}
+.nope li::after {
+  transform: rotate(-45deg);
+}

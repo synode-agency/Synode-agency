@@ -91,6 +91,36 @@ const TRACES: Record<string, ReactNode> = {
     </>
   ),
   code: <path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14" />,
+
+  /* IA & automatisation : les offres. */
+  etincelles: (
+    <>
+      <path d="M11 3.5l1.9 5.6 5.6 1.9-5.6 1.9L11 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z" />
+      <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+    </>
+  ),
+  flux: (
+    <>
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="18" cy="18" r="2.5" />
+      <rect x="15.5" y="3.5" width="5" height="5" rx="1.2" />
+      <path d="M8.5 6h7M18 8.5v7M6 8.5v6.5a3 3 0 0 0 3 3h6.5" />
+    </>
+  ),
+  /* Un trait de 2, comme la maquette. */
+  barres: (
+    <g strokeWidth="2">
+      <path d="M4 20.5h16" />
+      <path d="M7 17V11M12 17V6M17 17v-4" />
+    </g>
+  ),
+  formation: (
+    <>
+      <path d="M2.5 9L12 4.5 21.5 9 12 13.5z" />
+      <path d="M6.5 11v4.8c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11" />
+      <path d="M21.5 9v5.5" />
+    </>
+  ),
 };
 
 /** Un pictogramme dans sa pastille (`.of-i`). */
