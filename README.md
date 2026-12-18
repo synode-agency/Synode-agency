@@ -125,7 +125,7 @@ src/
 │   │                       cases/ (Nexus, Coory), legal.ts
 │   ├── cta.ts              Le libellé du bouton principal, le même partout
 │   ├── types.ts            Forme commune : l'anglais doit suivre le français
-│   ├── legal-shared.ts     Numéro d'activité Smart et règles d'écriture du légal
+│   ├── legal-shared.ts     Règles d'écriture des pages légales
 │   └── index.ts            getContent(locale) et le reste de l'accès aux textes
 └── lib/
     ├── routes.ts           Langues, adresses (et leur traduction), ancres

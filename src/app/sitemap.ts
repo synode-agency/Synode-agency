@@ -12,22 +12,22 @@ import { siteUrl } from "@/lib/site-url";
    (la même pour ses deux langues). Une page absente prend `PAR_DEFAUT`.
    Relevé du 04/12/2026 dans l'historique Git (le dernier changement de
    ses textes), plus les pages changées le jour même.
-   LE 05/12/2026, TOUTES LES PAGES ONT CHANGÉ : « Synode Agency » dans
-   chaque titre, la mention « Sur rendez-vous » et l'entité Smart dans le
-   pied de page (et, selon la page : le vocabulaire du rendez-vous, les
-   titres des services, l'image fixe des réalisations, les mentions). ---- */
-const PAR_DEFAUT = "2026-12-05";
+   LE 18/12/2026, TOUTES LES PAGES ONT CHANGÉ : la ligne de la structure
+   qui portait l'activité a quitté le pied de page (et, selon la page : les
+   vraies photos des fondateurs, la FAQ des services, les pages
+   légales). ---- */
+const PAR_DEFAUT = "2026-12-18";
 const DERNIERE_MODIFICATION: Record<string, string> = {
-  [ROUTES.home]: "2026-12-05",
-  [ROUTES.services]: "2026-12-05",
-  ...Object.fromEntries(SERVICE_KEYS.map((key) => [servicePageRoute(key), "2026-12-05"])),
-  [ROUTES.work]: "2026-12-05",
-  [`${ROUTES.work}/nexus`]: "2026-12-05",
-  [`${ROUTES.work}/coory`]: "2026-12-05",
-  [ROUTES.about]: "2026-12-05",
-  [ROUTES.contact]: "2026-12-05",
-  [ROUTES.legalNotice]: "2026-12-05",
-  [ROUTES.privacy]: "2026-12-05",
+  [ROUTES.home]: "2026-12-18",
+  [ROUTES.services]: "2026-12-18",
+  ...Object.fromEntries(SERVICE_KEYS.map((key) => [servicePageRoute(key), "2026-12-18"])),
+  [ROUTES.work]: "2026-12-18",
+  [`${ROUTES.work}/nexus`]: "2026-12-18",
+  [`${ROUTES.work}/coory`]: "2026-12-18",
+  [ROUTES.about]: "2026-12-18",
+  [ROUTES.contact]: "2026-12-18",
+  [ROUTES.legalNotice]: "2026-12-18",
+  [ROUTES.privacy]: "2026-12-18",
 };
 
 /**

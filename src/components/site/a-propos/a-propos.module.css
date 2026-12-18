@@ -144,8 +144,8 @@
   grid-column: 7 / span 5;
   margin-top: clamp(40px, 4.44vw, 64px);
 }
-/* La photo (détourée, fond transparent) dans un cadre carré, sur un
-   dégradé bleu très clair. */
+/* La photo des fondateurs (portrait sur fond bleu nuit, 18/12/2026) dans
+   un cadre carré. */
 .photo {
   position: relative;
   max-width: 460px;

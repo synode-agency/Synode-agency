@@ -183,10 +183,6 @@ export const services = {
         q: "Can the solution evolve?",
         a: "Yes. Each new feature gets its own quote, approved in writing before it’s built.",
       },
-      {
-        q: "Who do we sign with?",
-        a: "Contracts and invoices are issued by Productions Associées ASBL (Smart), which hosts Synode’s activity in Belgium. Day to day, you work directly with us.",
-      },
     ],
   },
 } as const satisfies SiteContent["services"];
