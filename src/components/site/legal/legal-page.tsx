@@ -16,9 +16,7 @@ import s from "./legal.module.css";
  * - Le texte, sur blanc : à gauche, le sommaire, qui reste à l'écran (sur
  *   ordinateur) ; à droite, les sections, chacune sous un fin filet.
  *
- * Le texte vit dans `src/content/{fr,en}/legal.ts`. Une page sans section
- * (les mentions légales, vides depuis le 18/12/2026 le temps de créer la
- * SRL) n'affiche que son titre.
+ * Le texte vit dans `src/content/{fr,en}/legal.ts`.
  */
 export function LegalPage({ locale, kind }: { locale: Locale; kind: "notice" | "privacy" }) {
   const { legal, site } = getContent(locale);
@@ -43,7 +41,6 @@ export function LegalPage({ locale, kind }: { locale: Locale; kind: "notice" | "
         </div>
       </section>
 
-      {sections.length > 0 ? (
       <Band id="texte" className={`svp-clair ${r.zone} ${s.zoneTexte}`}>
         <div className={`${r.grille} ${s.grille}`}>
           <nav className={s.sommaire} aria-label={legal.sommaire}>
@@ -85,7 +82,6 @@ export function LegalPage({ locale, kind }: { locale: Locale; kind: "notice" | "
           </div>
         </div>
       </Band>
-      ) : null}
     </Shell>
   );
 }
