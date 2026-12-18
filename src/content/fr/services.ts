@@ -224,6 +224,18 @@ export const services = {
     ],
   },
 
+  /* « NOS AUTRES SERVICES », en bas de chaque page de service : les trois
+     autres, leur nom et une ligne. */
+  autres: {
+    titre: "Nos autres *services*.",
+    items: [
+      { key: "software", nom: "Développement logiciel", ligne: "Logiciels de bureau, web et SaaS" },
+      { key: "ai", nom: "IA & automatisation", ligne: "Agents IA, automatisations" },
+      { key: "connect", nom: "Intégration & systèmes connectés", ligne: "CRM, comptabilité, facturation, API" },
+      { key: "web", nom: "Sites web & applications mobiles", ligne: "Sites, iPhone et Android" },
+    ],
+  },
+
   /* L'APPEL FINAL : la question et la phrase propres à cette page ; les
      boutons et la note sont communs (`AppelFinal`). */
   appelFinal: {

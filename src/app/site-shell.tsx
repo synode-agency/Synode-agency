@@ -13,6 +13,7 @@ import "@/styles/sections.css";
    feuilles reste le même sur toutes les pages. */
 import "@/styles/accueil.css";
 import "@/styles/services.css";
+import "@/styles/pages-services.css";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { accentFont } from "@/lib/polices";
 

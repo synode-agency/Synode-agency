@@ -32,7 +32,7 @@ import { nexus as nexusFr } from "./fr/cases/nexus";
 import { coory as cooryFr } from "./fr/cases/coory";
 import { nexus as nexusEn } from "./en/cases/nexus";
 import { coory as cooryEn } from "./en/cases/coory";
-import type { ServicePageContent } from "./service-page-types";
+import type { PageLogiciel, ServicePageContent } from "./service-page-types";
 import { logiciel as logicielFr } from "./fr/service-pages/logiciel";
 import { ia as iaFr } from "./fr/service-pages/ia";
 import { integration as integrationFr } from "./fr/service-pages/integration";
@@ -53,7 +53,7 @@ export { ANCHORS, ROUTES, bookingAnchor, bookingHref, homePath, includedAnchor, 
 export type { Locale, ServiceKey } from "@/lib/routes";
 export type { CaseCard, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
-export type { ServicePageContent, SectionService } from "./service-page-types";
+export type { PageLogiciel, ServicePageContent, SectionService } from "./service-page-types";
 export type { EtudeDeCas, ImageRealisation, PageRealisations, ProjetPhare, SiteClient } from "./realisations-types";
 export type { Fondateur, PageAPropos } from "./a-propos-types";
 
@@ -96,7 +96,8 @@ export function findEtude(locale: Locale, slug: string) {
  * LES PAGES DES QUATRE SERVICES (28/11/2026), dans l'ordre de la page
  * Services. Leur adresse vient de `@/lib/routes` (`serviceSlug`).
  */
-export const SERVICE_PAGES: Record<Locale, Record<ServiceKey, ServicePageContent>> = {
+type PagesServices = { software: PageLogiciel; ai: ServicePageContent; connect: ServicePageContent; web: ServicePageContent };
+export const SERVICE_PAGES: Record<Locale, PagesServices> = {
   fr: { software: logicielFr, ai: iaFr, connect: integrationFr, web: webFr },
   en: { software: softwareEn, ai: aiEn, connect: integrationEn, web: webEn },
 };
@@ -104,10 +105,9 @@ export const SERVICE_PAGES: Record<Locale, Record<ServiceKey, ServicePageContent
 /** Les clés des quatre services, dans l'ordre de la page Services. */
 export const SERVICE_KEYS: readonly ServiceKey[] = ["software", "ai", "connect", "web"];
 
-/** Une page de service par le dernier segment de son adresse (`logiciel`, `software`…), ou rien. */
-export function findServicePage(locale: Locale, slug: string) {
-  const key = SERVICE_KEYS.find((k) => serviceSlug(locale, k) === slug);
-  return key ? SERVICE_PAGES[locale][key] : undefined;
+/** Le service d'une page par le dernier segment de son adresse (`developpement-logiciel`, `software-development`…), ou rien. */
+export function findServiceKey(locale: Locale, slug: string) {
+  return SERVICE_KEYS.find((k) => serviceSlug(locale, k) === slug);
 }
 
 /**

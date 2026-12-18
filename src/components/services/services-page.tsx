@@ -3,9 +3,9 @@ import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
 import { Fleche } from "@/components/sections/fleche";
 import { riche } from "@/components/sections/riche";
+import { FaqSplit } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";
 import {
-  ANCHORS,
   ROUTES,
   bookingHref,
   getContent,
@@ -203,28 +203,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* LA FAQ : blanc après le bleu nuit, titre à gauche. */}
-        <section className="sec">
-          <div className="wrap split">
-            <div className="faq-hd">
-              <h2 className="t-sec">{riche(faq.titre)}</h2>
-              <p className="lead">{faq.texte}</p>
-              <Link href={`${path(locale, ROUTES.contact)}#${ANCHORS.form}`} className="pill bgl">
-                <span className="pill-t">
-                  {faq.ecrire}
-                  <Fleche />
-                </span>
-              </Link>
-            </div>
-            <div className="faq">
-              {faq.items.map((item, i) => (
-                <details key={item.q} open={i === 0}>
-                  <summary>{item.q}</summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqSplit locale={locale} items={faq.items} />
 
         <AppelFinal locale={locale} titre={appelFinal.titre} texte={appelFinal.texte} />
       </div>

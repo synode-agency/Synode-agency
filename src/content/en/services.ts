@@ -189,6 +189,16 @@ export const services = {
     ],
   },
 
+  autres: {
+    titre: "Our other *services*.",
+    items: [
+      { key: "software", nom: "Software development", ligne: "Desktop, web and SaaS software" },
+      { key: "ai", nom: "AI & automation", ligne: "AI agents, automations" },
+      { key: "connect", nom: "Integration & connected systems", ligne: "CRM, accounting, invoicing, APIs" },
+      { key: "web", nom: "Websites & mobile apps", ligne: "Websites, iPhone and Android" },
+    ],
+  },
+
   appelFinal: {
     titre: "Which service *to start with*?",
     texte:

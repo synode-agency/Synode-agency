@@ -1,4 +1,14 @@
 import type { ServiceKey } from "@/lib/routes";
+import type { Widen } from "./types";
+import type { logiciel } from "./fr/service-pages/logiciel";
+
+/**
+ * LES PAGES DES SERVICES DE LA REFONTE V2 (18/12/2026, maquette v6.12b) :
+ * chacune a sa forme, celle de sa version française (l'anglais la
+ * respecte, `satisfies`). Les pages pas encore refaites gardent
+ * `ServicePageContent`, ci-dessous, jusqu'à la fin de la tranche 3.
+ */
+export type PageLogiciel = Widen<typeof logiciel>;
 
 /**
  * LA FORME D'UNE PAGE DE SERVICE (28/11/2026, fiche d'Antonino : une page

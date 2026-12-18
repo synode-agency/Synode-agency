@@ -51,6 +51,26 @@ main > .v2 > section:first-child {
   flex: none;
   padding-bottom: clamp(8px, 4vh, 48px);
 }
+/* La photo du service en fond (pages des services), estompée vers le
+   haut, assombrie au centre sous le texte. */
+.hsec .hbg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hsec .hbg img {
+  object-fit: cover;
+  opacity: 0.4;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 70%) 22%, #000 42%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 70%) 22%, #000 42%);
+}
+.hsec .hbg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46% 40% at 50% 50%, rgb(9 15 31 / 74%) 0%, rgb(9 15 31 / 0%) 100%);
+}
 /* Un titre plus large que le texte (1100px au plus), centré. */
 .l-1100 {
   max-width: 1100px;
@@ -67,10 +87,14 @@ main > .v2 > section:first-child {
     height: auto;
     min-height: 100svh;
   }
+  .hsec .hbg img {
+    opacity: 0.34;
+  }
 }
 
 /* ---- Une section qui continue la précédente, sur le même fond ---- */
-.sec.suite {
+.sec.suite,
+.sec-s.suite {
   padding-top: 0;
 }
 /* Son en-tête, sous un filet. */
@@ -466,6 +490,11 @@ main > .v2 > section:first-child {
 .etapes.s4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+/* Six étapes : trois par ligne (pages des services). */
+.etapes.s6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 48px;
+}
 .etape {
   padding-top: 24px;
   border-top: 1px solid rgb(255 255 255 / 16%);
@@ -491,6 +520,9 @@ main > .v2 > section:first-child {
   font-size: 15px;
   line-height: 1.6;
   color: #a9b3c6;
+}
+.etape .tag {
+  margin-top: 16px;
 }
 .etapes.light .etape {
   display: flex;
@@ -521,6 +553,12 @@ main > .v2 > section:first-child {
   .etapes.s4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 40px;
+  }
+}
+@media (max-width: 640px) {
+  .etapes.s6 {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 36px;
   }
 }
 @media (max-width: 560px) {
