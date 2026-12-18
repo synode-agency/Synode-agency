@@ -1,8 +1,8 @@
 /**
  * LE TEXTE DES PAGES LÉGALES, EN FRANÇAIS ET EN ANGLAIS.
  *
- * Le 18/12/2026, à la demande d'Antonino, les mentions légales sont vides
- * le temps de créer la SRL de Synode. L'anglais en est la traduction
+ * Texte validé par Antonino le 23/11/2026, revu le 18/12/2026 en attendant
+ * la SRL de Synode. L'anglais en est la traduction
  * fidèle : les noms propres, les adresses, les numéros et les articles du
  * RGPD ne sont pas traduits.
  *

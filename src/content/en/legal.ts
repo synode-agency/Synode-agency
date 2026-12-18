@@ -1,10 +1,11 @@
 import type { LegalTexts } from "../legal-shared";
+import { TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
 import type { SiteContent } from "../types";
 
 /** Titres et descriptions des deux pages légales. */
 export const legal = {
   noticeTitle: "Legal notice",
-  noticeDescription: "Legal notice for the Synode website.",
+  noticeDescription: "Legal notice for the Synode website: who is responsible for the site, the legal framework, hosting and intellectual property.",
   privacyTitle: "Privacy policy",
   privacyDescription: "What personal data Synode processes, for what purposes, with which providers, for how long, and how you can exercise your rights.",
   updated: "Last updated",
@@ -21,7 +22,60 @@ export const legalTexts: LegalTexts = {
   updated: "18 December 2026",
 
   /* ------------------------------------------------------- Legal notice */
-  notice: [],
+  notice: [
+    {
+      title: "1. Website publisher and legal status",
+      blocks: [
+        `**Synode** is the trading name of an activity run by **Killian Schoebben** and **Antonino Lo Bianco**.`,
+        "Synode is not a company and does not have its own company number.",
+        `**Synode contact details**\nRue des Alcyons 86, 1082 Bruxelles, Belgium\nEmail: {email}\nPhone: <<${TELEPHONE}|tel:${TELEPHONE_LIEN}>>`,
+        "**People responsible for the website content:** Killian Schoebben and Antonino Lo Bianco.",
+      ],
+    },
+    {
+      title: "2. Activity",
+      blocks: [
+        "Synode provides services to businesses (B2B): software development, artificial intelligence and automation, integration and connected systems, websites and mobile apps.",
+        "These activities are not a regulated profession: they are not subject to any licence, professional body, code of conduct or specific regulator.",
+        "Meetings with Synode are by appointment. The first call and scoping are free of charge. No assignment starts until the client has signed a quote.",
+      ],
+    },
+    {
+      title: "3. Contracts and invoicing",
+      blocks: [
+        "The signed quote sets out the subject matter, the price and the specific terms of each assignment.",
+        "This website provides information about Synode’s activity. It cannot be used to place orders or make payments online.",
+      ],
+    },
+    {
+      title: "4. Hosting",
+      blocks: [
+        "This website is hosted by **Netlify, Inc.**, 101 2nd Street, San Francisco, CA 94105, United States.",
+      ],
+    },
+    {
+      title: "5. Intellectual property",
+      blocks: [
+        "The text, illustrations, graphic elements and logo on this website are protected by copyright. Any reproduction or reuse, in whole or in part, requires Synode’s prior written permission.",
+        "Once the project has been paid for, the rights to the deliverables produced for a client (code, software, documents) belong to the client. The terms are set out in the signed quote.",
+        "Third-party trademarks, logos and software mentioned on this website belong to their respective owners. Mentioning them does not imply any partnership.",
+      ],
+    },
+    {
+      title: "6. Liability and external links",
+      blocks: [
+        "The information on this website is provided for guidance only and may change. Synode endeavours to keep it up to date but cannot guarantee that it is complete. Links to third-party websites are provided for information; Synode is not responsible for their content.",
+      ],
+    },
+    {
+      title: "7. Personal data",
+      blocks: ["The processing of personal data is described in our <<privacy policy|@privacy>>."],
+    },
+    {
+      title: "8. Governing law",
+      blocks: ["This website and this legal notice are governed by Belgian law."],
+    },
+  ],
 
   /* ----------------------------------------------------- Privacy policy */
   privacy: [
