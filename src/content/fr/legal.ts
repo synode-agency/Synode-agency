@@ -1,10 +1,9 @@
-import { SMART_POLICY, type LegalTexts } from "../legal-shared";
-import { TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
+import type { LegalTexts } from "../legal-shared";
 
 /** Titres et descriptions des deux pages légales. */
 export const legal = {
   noticeTitle: "Mentions légales",
-  noticeDescription: "Mentions légales du site de Synode : responsables du site, cadre juridique et facturation via Smart, hébergement et propriété intellectuelle.",
+  noticeDescription: "Mentions légales du site de Synode.",
   privacyTitle: "Politique de confidentialité",
   privacyDescription: "Quelles données personnelles Synode traite, pour quelles finalités, avec quels prestataires, pendant combien de temps, et comment exercer vos droits.",
   updated: "Dernière mise à jour",
@@ -20,65 +19,10 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: "5 décembre 2026",
+  updated: "18 décembre 2026",
 
   /* --------------------------------------------------- Mentions légales */
-  notice: [
-    {
-      title: "1. Éditeur du site et statut juridique",
-      blocks: [
-        `**Synode** est le nom commercial d’une activité hébergée au sein de **Productions Associées ASBL** (Smart). L’activité est portée par **Killian Schoebben** et **Antonino Lo Bianco**.`,
-        "Synode n’est pas une société distincte et ne dispose pas d’un numéro d’entreprise propre. Les informations légales sont celles de la structure qui héberge l’activité :",
-        "**Productions Associées ASBL (Smart)**\nRue Coenraets 72, 1060 Saint-Gilles, Belgique\nN° d’entreprise : 0896.755.397\nN° de TVA : BE 0896.755.397",
-        `**Contact Synode**\nRue des Alcyons 86, 1082 Bruxelles, Belgique\nE-mail : {email}\nTéléphone : <<${TELEPHONE}|tel:${TELEPHONE_LIEN}>>`,
-        "**Responsables du contenu du site :** Killian Schoebben et Antonino Lo Bianco.",
-      ],
-    },
-    {
-      title: "2. Activité",
-      blocks: [
-        "Synode propose des services aux entreprises (B2B) : développement logiciel, intelligence artificielle et automatisation, intégration et systèmes connectés, sites web et applications mobiles.",
-        "Ces activités ne relèvent d’aucune profession réglementée : elles ne sont soumises à aucun agrément, ordre professionnel, code de déontologie ni organisme de régulation particulier.",
-        "Les échanges avec Synode se font sur rendez-vous. Le premier appel et le cadrage sont gratuits. Toute mission ne commence qu’après la signature d’un devis par le client.",
-      ],
-    },
-    {
-      title: "3. Contrats et facturation",
-      blocks: [
-        "Les devis, contrats et factures sont émis par Productions Associées ASBL, qui est le cocontractant des clients de Synode et en assure la facturation et le recouvrement.",
-        "Les conditions générales de Productions Associées ASBL (Smart) s’appliquent à la conclusion du contrat, à la facturation, aux délais de paiement et au recouvrement. Le devis signé précise l’objet, le prix et les conditions particulières de chaque mission ; il prime en cas de divergence.",
-        "Le site présente l’activité de Synode. Il ne permet ni commande ni paiement en ligne.",
-      ],
-    },
-    {
-      title: "4. Hébergement",
-      blocks: [
-        "Le site est hébergé par **Netlify, Inc.**, 101 2nd Street, San Francisco, CA 94105, États-Unis.",
-      ],
-    },
-    {
-      title: "5. Propriété intellectuelle",
-      blocks: [
-        "Les textes, illustrations, éléments graphiques et le logo présents sur ce site sont protégés par le droit d’auteur. Toute reproduction ou réutilisation, totale ou partielle, nécessite l’autorisation écrite préalable de Synode.",
-        "Une fois le projet payé, les droits sur les livrables réalisés pour un client (code, logiciels, documents) lui appartiennent. Les modalités figurent dans le devis signé.",
-        "Les marques, logos et logiciels de tiers cités sur le site appartiennent à leurs titulaires respectifs. Leur mention n’implique aucun partenariat.",
-      ],
-    },
-    {
-      title: "6. Responsabilité et liens externes",
-      blocks: [
-        "Les informations du site sont fournies à titre indicatif et peuvent évoluer. Synode s’efforce de les tenir à jour, sans pouvoir garantir leur exhaustivité. Les liens vers des sites tiers sont fournis pour information ; Synode n’est pas responsable de leur contenu.",
-      ],
-    },
-    {
-      title: "7. Données personnelles",
-      blocks: ["Le traitement des données personnelles est décrit dans notre <<politique de confidentialité|@privacy>>."],
-    },
-    {
-      title: "8. Droit applicable",
-      blocks: ["Le présent site et les présentes mentions légales sont soumis au droit belge."],
-    },
-  ],
+  notice: [],
 
   /* --------------------------------------- Politique de confidentialité */
   privacy: [
@@ -86,8 +30,6 @@ export const legalTexts: LegalTexts = {
       title: "1. Qui est responsable de vos données ?",
       blocks: [
         "**Pour les données collectées par ce site** (formulaire de contact, réservation d’un échange, e-mails) **et pour notre prospection** : Killian Schoebben et Antonino Lo Bianco, qui exercent sous le nom commercial **Synode**, sont responsables conjoints du traitement.\nContact : {email}, rue des Alcyons 86, 1082 Bruxelles, Belgique. Vous pouvez exercer vos droits auprès de l’un ou l’autre.",
-        `**Pour les données de contrat et de facturation** : Synode est une activité hébergée au sein de **Productions Associées ASBL** (Smart), rue Coenraets 72, 1060 Saint-Gilles, Belgique, n° d’entreprise et TVA BE 0896.755.397. Lorsqu’une demande aboutit à un devis, les données nécessaires (identité et coordonnées de facturation du client, de la personne de contact) sont transmises à Productions Associées ASBL, qui les traite en tant que responsable du traitement distinct pour l’établissement des devis, contrats et factures, le recouvrement et la comptabilité. Ce traitement est régi par la <<politique de protection des données de Smart|${SMART_POLICY}>>. Son délégué à la protection des données est joignable à <<dpo@smart.coop|mailto:dpo@smart.coop>>.`,
-        "Aucune autre donnée n’est transmise à Productions Associées ASBL.",
       ],
     },
     {
@@ -150,7 +92,7 @@ export const legalTexts: LegalTexts = {
           list: [
             "**Demandes, réservations et échanges** : 12 mois après le dernier échange, puis suppression dans Brevo, Cal.com, l’agenda et la boîte e-mail.",
             "**Prospection** : 12 mois après le dernier contact resté sans suite, puis suppression. Si vous vous opposez, vos données sont supprimées ; nous gardons seulement votre adresse e-mail ou votre numéro dans une liste d’opposition, pour ne plus vous contacter.",
-            "**Si un contrat est conclu** : les documents contractuels et comptables sont conservés par Productions Associées ASBL selon ses obligations légales et sa propre politique de protection des données.",
+            "**Si un contrat est conclu** : les documents contractuels et comptables sont conservés pendant la durée imposée par la loi.",
             "**Données de connexion** : selon la politique de Netlify.",
           ],
         },
@@ -173,7 +115,7 @@ export const legalTexts: LegalTexts = {
       title: "8. Vos droits",
       blocks: [
         "Vous pouvez demander l’accès à vos données (art. 15), leur rectification (art. 16), leur effacement (art. 17), la limitation du traitement (art. 18), la portabilité des données fournies dans le cadre de mesures précontractuelles (art. 20), et vous opposer aux traitements fondés sur l’intérêt légitime (art. 21).",
-        "Écrivez-nous à {email}. Nous répondons dans un délai d’un mois (art. 12) et pouvons demander une vérification d’identité en cas de doute. Pour les données de contrat et de facturation, vous pouvez aussi vous adresser directement à Smart (<<dpo@smart.coop|mailto:dpo@smart.coop>>).",
+        "Écrivez-nous à {email}. Nous répondons dans un délai d’un mois (art. 12) et pouvons demander une vérification d’identité en cas de doute.",
       ],
     },
     {

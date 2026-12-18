@@ -193,7 +193,7 @@ export const home = {
     etapes: [
       { titre: "Discovery call", texte: "30 minutes by video call to understand your business and what you need.", garantie: "Free, with no obligation." },
       { titre: "Written scope", texte: "What we propose, how, why, the timeline and the price, with the calculation shown.", garantie: "Free. Everything is in writing before we start." },
-      { titre: "Signed quote", texte: "Issued by Smart: the price of the project and of its maintenance.", garantie: "Nothing starts until you sign." },
+      { titre: "Signed quote", texte: "The price of the project and of its maintenance.", garantie: "Nothing starts until you sign." },
       { titre: "Design and development", texte: "You approve the mock-ups, then test as we go.", garantie: "Once the project is paid for, the code is yours." },
       { titre: "Launch and support", texte: "Set-up, training, documentation, then maintenance by subscription.", garantie: "We’re still here after launch." },
     ],

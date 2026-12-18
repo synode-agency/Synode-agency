@@ -19,8 +19,8 @@ const suivreRien = () => () => {};
 const rienCoteServeur = () => null;
 
 const PHOTOS = [
-  { src: "/equipe/AntoEquipe.webp", position: "50% 20%" },
-  { src: "/equipe/KillianEquipe.webp", position: "50% 15%" },
+  { src: "/equipe/antonino-lo-bianco.webp", position: "50% 30%" },
+  { src: "/equipe/killian-schoebben.webp", position: "50% 30%" },
 ] as const;
 
 /** L'espace de noms de l'agenda dans le script de Cal.com (un nouveau, numéroté, à chaque chargement). */

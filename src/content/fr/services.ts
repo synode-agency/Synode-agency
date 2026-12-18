@@ -252,10 +252,6 @@ export const services = {
         q: "La solution peut-elle évoluer ?",
         a: "Oui. Chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis, validé par écrit avant d’être développée.",
       },
-      {
-        q: "Avec qui signons-nous ?",
-        a: "Le contrat et les factures sont établis par Productions Associées ASBL (Smart), qui héberge l’activité de Synode, en Belgique. Au quotidien, vous travaillez directement avec nous.",
-      },
     ],
   },
 } as const;

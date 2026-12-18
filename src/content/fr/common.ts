@@ -31,10 +31,8 @@ export const site = {
   nav,
   /* LE PIED DE PAGE (16/12/2026, refonte V2, maquette v6.12b) : la phrase
      de l'agence et le bouton principal, puis trois colonnes, Services,
-     Agence et Contact. Les deux mentions demandées par Smart (mail du
-     04/12/2026, accord d'Antonino le 05/12) y restent : « sur
-     rendez-vous » avec la ville (`contact.lieu`), et la phrase de la
-     structure qui porte l'activité sous le copyright (`entite`). */
+     Agence et Contact. « Sur rendez-vous » reste avec la ville
+     (`contact.lieu`). */
   pied: {
     phrase: "Agence de développement logiciel & IA à Bruxelles. Des indépendants aux grandes entreprises.",
     services: {
@@ -56,7 +54,6 @@ export const site = {
     },
     contact: { titre: "Contact", lieu: "Bruxelles, sur rendez-vous" },
   },
-  entite: "Un projet administré par Productions Associées ASBL, Rue Coenraets 72, 1060 Saint-Gilles, Belgique. Numéro d’entreprise 0896.755.397. TVA BE 0896.755.397.",
   cta: ctaLabel.fr,
   /* LES BOUTONS DES PAGES DE LA REFONTE V2 (maquette v6.12b) : « Prendre
      rendez-vous » mène au calendrier de la page Contact (héros, appels

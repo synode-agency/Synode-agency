@@ -18,8 +18,7 @@ const linkedin = organizationProfiles.find((u) => u.includes("linkedin.com"));
  * Antonino) : bleu nuit. À gauche, le logo, la phrase de l'agence et le
  * bouton principal ; puis trois colonnes, Services, Agence et Contact (les
  * deux fondateurs joignables directement, numéros de `@/lib/cartes`). En
- * bas, le copyright, les pages légales et la mention de la structure qui
- * porte l'activité, demandée par Smart (absente de la maquette, gardée).
+ * bas, le copyright et les pages légales.
  */
 export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent["site"] }) {
   const year = new Date().getFullYear();
@@ -111,7 +110,6 @@ export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent
             <Link href={path(locale, ROUTES.legalNotice)}>{site.legalLinks.notice}</Link>
             <Link href={path(locale, ROUTES.privacy)}>{site.legalLinks.privacy}</Link>
           </nav>
-          <p className={s.entite}>{site.entite}</p>
         </div>
       </div>
     </footer>

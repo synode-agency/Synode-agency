@@ -36,11 +36,10 @@ export const contact = {
     agrandir: "Agrandir",
     /* Notre calendrier (29/11/2026) : le mois, les heures, puis le
        formulaire de Cal.com pour le créneau choisi.
-       LE VOCABULAIRE DU RENDEZ-VOUS (05/12/2026, mail de Smart, accord
-       d'Antonino) : ni « créneaux libres » ni « disponibilités » à l'écran.
-       Smart craint qu'un planning de disponibilités affiché ne serve à
-       requalifier l'activité en indépendant : l'agenda fixe un appel, sur
-       rendez-vous, et le travail ne commence qu'après un cadrage accepté. */
+       LE VOCABULAIRE DU RENDEZ-VOUS (05/12/2026, accord d'Antonino) : ni
+       « créneaux libres » ni « disponibilités » à l'écran : l'agenda fixe un
+       appel, sur rendez-vous, et le travail ne commence qu'après un cadrage
+       accepté. */
     chargementCreneaux: "Recherche des heures de rendez-vous…",
     moisPrecedent: "Mois précédent",
     moisSuivant: "Mois suivant",

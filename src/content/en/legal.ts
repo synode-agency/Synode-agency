@@ -1,11 +1,10 @@
-import { SMART_POLICY, type LegalTexts } from "../legal-shared";
-import { TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
+import type { LegalTexts } from "../legal-shared";
 import type { SiteContent } from "../types";
 
 /** Titres et descriptions des deux pages légales. */
 export const legal = {
   noticeTitle: "Legal notice",
-  noticeDescription: "Legal notice for the Synode website: who is responsible for the site, the legal framework and invoicing through Smart, hosting and intellectual property.",
+  noticeDescription: "Legal notice for the Synode website.",
   privacyTitle: "Privacy policy",
   privacyDescription: "What personal data Synode processes, for what purposes, with which providers, for how long, and how you can exercise your rights.",
   updated: "Last updated",
@@ -19,65 +18,10 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: "5 December 2026",
+  updated: "18 December 2026",
 
   /* ------------------------------------------------------- Legal notice */
-  notice: [
-    {
-      title: "1. Website publisher and legal status",
-      blocks: [
-        `**Synode** is the trading name of an activity hosted within **Productions Associées ASBL** (Smart). The activity is run by **Killian Schoebben** and **Antonino Lo Bianco**.`,
-        "Synode is not a separate company and does not have its own company number. The legal details are those of the organisation that hosts the activity:",
-        "**Productions Associées ASBL (Smart)**\nRue Coenraets 72, 1060 Saint-Gilles, Belgium\nCompany number: 0896.755.397\nVAT number: BE 0896.755.397",
-        `**Synode contact details**\nRue des Alcyons 86, 1082 Bruxelles, Belgium\nEmail: {email}\nPhone: <<${TELEPHONE}|tel:${TELEPHONE_LIEN}>>`,
-        "**People responsible for the website content:** Killian Schoebben and Antonino Lo Bianco.",
-      ],
-    },
-    {
-      title: "2. Activity",
-      blocks: [
-        "Synode provides services to businesses (B2B): software development, artificial intelligence and automation, integration and connected systems, websites and mobile apps.",
-        "These activities are not a regulated profession: they are not subject to any licence, professional body, code of conduct or specific regulator.",
-        "Meetings with Synode are by appointment. The first call and scoping are free of charge. No assignment starts until the client has signed a quote.",
-      ],
-    },
-    {
-      title: "3. Contracts and invoicing",
-      blocks: [
-        "Quotes, contracts and invoices are issued by Productions Associées ASBL, which is the contracting party for Synode’s clients and handles invoicing and debt collection.",
-        "The general terms and conditions of Productions Associées ASBL (Smart) apply to the conclusion of the contract, invoicing, payment terms and debt collection. The signed quote sets out the subject matter, the price and the specific terms of each assignment; it prevails in the event of any discrepancy.",
-        "This website provides information about Synode’s activity. It cannot be used to place orders or make payments online.",
-      ],
-    },
-    {
-      title: "4. Hosting",
-      blocks: [
-        "This website is hosted by **Netlify, Inc.**, 101 2nd Street, San Francisco, CA 94105, United States.",
-      ],
-    },
-    {
-      title: "5. Intellectual property",
-      blocks: [
-        "The text, illustrations, graphic elements and logo on this website are protected by copyright. Any reproduction or reuse, in whole or in part, requires Synode’s prior written permission.",
-        "Once the project has been paid for, the rights to the deliverables produced for a client (code, software, documents) belong to the client. The terms are set out in the signed quote.",
-        "Third-party trademarks, logos and software mentioned on this website belong to their respective owners. Mentioning them does not imply any partnership.",
-      ],
-    },
-    {
-      title: "6. Liability and external links",
-      blocks: [
-        "The information on this website is provided for guidance only and may change. Synode endeavours to keep it up to date but cannot guarantee that it is complete. Links to third-party websites are provided for information; Synode is not responsible for their content.",
-      ],
-    },
-    {
-      title: "7. Personal data",
-      blocks: ["The processing of personal data is described in our <<privacy policy|@privacy>>."],
-    },
-    {
-      title: "8. Governing law",
-      blocks: ["This website and this legal notice are governed by Belgian law."],
-    },
-  ],
+  notice: [],
 
   /* ----------------------------------------------------- Privacy policy */
   privacy: [
@@ -85,8 +29,6 @@ export const legalTexts: LegalTexts = {
       title: "1. Who is responsible for your data?",
       blocks: [
         "**For data collected by this website** (contact form, call booking, emails) **and for our prospecting**: Killian Schoebben and Antonino Lo Bianco, trading as **Synode**, are joint controllers.\nContact: {email}, rue des Alcyons 86, 1082 Bruxelles, Belgium. You can exercise your rights with either of them.",
-        `**For contract and invoicing data**: Synode is an activity hosted within **Productions Associées ASBL** (Smart), rue Coenraets 72, 1060 Saint-Gilles, Belgium, company and VAT number BE 0896.755.397. When a request leads to a quote, the necessary data (identity and billing details of the client and of the contact person) is passed to Productions Associées ASBL, which processes it as a separate controller for preparing quotes, contracts and invoices, debt collection and accounting. This processing is governed by <<Smart’s data protection policy|${SMART_POLICY}>> (in French). Smart’s data protection officer can be reached at <<dpo@smart.coop|mailto:dpo@smart.coop>>.`,
-        "No other data is passed to Productions Associées ASBL.",
       ],
     },
     {
@@ -149,7 +91,7 @@ export const legalTexts: LegalTexts = {
           list: [
             "**Requests, bookings and exchanges**: 12 months after the last exchange, then deleted from Brevo, Cal.com, the calendar and the mailbox.",
             "**Prospecting**: 12 months after the last contact with no follow-up, then deleted. If you object, your data is deleted; we keep only your email address or phone number in an opt-out list, so that we do not contact you again.",
-            "**If a contract is concluded**: contractual and accounting documents are kept by Productions Associées ASBL in line with its legal obligations and its own data protection policy.",
+            "**If a contract is concluded**: contractual and accounting documents are kept for the period required by law.",
             "**Connection data**: according to Netlify’s policy.",
           ],
         },
@@ -172,7 +114,7 @@ export const legalTexts: LegalTexts = {
       title: "8. Your rights",
       blocks: [
         "You can request access to your data (art. 15), its rectification (art. 16), its erasure (art. 17), the restriction of processing (art. 18), the portability of the data provided as part of pre-contractual steps (art. 20), and object to processing based on legitimate interest (art. 21).",
-        "Write to us at {email}. We reply within one month (art. 12) and may ask you to verify your identity if there is any doubt. For contract and invoicing data, you can also contact Smart directly (<<dpo@smart.coop|mailto:dpo@smart.coop>>).",
+        "Write to us at {email}. We reply within one month (art. 12) and may ask you to verify your identity if there is any doubt.",
       ],
     },
     {

@@ -228,15 +228,15 @@ export const home = {
   },
 
   /* NOTRE MÉTHODE : les cinq étapes, du premier appel au suivi. Chacune a
-     sa garantie, en bleu, en bas. Le cadrage est GRATUIT et le devis est
-     émis par Smart (règles du 07/12/2026). */
+     sa garantie, en bleu, en bas. Le cadrage est GRATUIT et le devis donne
+     le prix du projet et celui de la maintenance (règles du 07/12/2026). */
   methode: {
     etiquette: "Notre méthode",
     titre: "Du premier appel *au suivi*.\nRien ne démarre sans votre accord écrit.",
     etapes: [
       { titre: "Appel découverte", texte: "30 minutes en visio pour comprendre votre activité et votre besoin.", garantie: "Gratuit et sans engagement." },
       { titre: "Cadrage écrit", texte: "Ce qu’on propose, comment, pourquoi, le délai et le prix, calcul à l’appui.", garantie: "Gratuit. Tout est écrit avant de commencer." },
-      { titre: "Devis signé", texte: "Émis par Smart\u00a0: le prix du projet et celui de la maintenance.", garantie: "Rien ne démarre avant votre signature." },
+      { titre: "Devis signé", texte: "Le prix du projet et celui de la maintenance.", garantie: "Rien ne démarre avant votre signature." },
       { titre: "Conception et développement", texte: "Vous validez les maquettes, puis vous testez au fur et à mesure.", garantie: "Une fois le projet payé, le code vous appartient." },
       { titre: "Mise en ligne et suivi", texte: "Installation, formation, documentation, puis maintenance par abonnement.", garantie: "On reste là après la mise en ligne." },
     ],

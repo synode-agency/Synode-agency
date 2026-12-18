@@ -95,11 +95,6 @@
   display: flex;
   gap: 24px;
 }
-.entite {
-  flex-basis: 100%;
-  font-size: 12px;
-  line-height: 1.55;
-}
 
 @media (hover: hover) and (pointer: fine) {
   .liste a:hover,

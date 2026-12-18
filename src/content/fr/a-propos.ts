@@ -31,7 +31,7 @@ export const aPropos: PageAPropos = {
       {
         prenom: "Antonino",
         nom: "Lo Bianco",
-        photo: { src: "/equipe/AntoEquipe.webp", largeur: 1100, hauteur: 1100, position: "50% 18%" },
+        photo: { src: "/equipe/antonino-lo-bianco.webp", largeur: 1100, hauteur: 1100, position: "50% 30%" },
         alt: "Antonino Lo Bianco, cofondateur de Synode",
         role: "Cofondateur · Développeur logiciel, applications mobiles & sites web",
         texte:
@@ -40,7 +40,7 @@ export const aPropos: PageAPropos = {
       {
         prenom: "Killian",
         nom: "Schoebben",
-        photo: { src: "/equipe/KillianEquipe.webp", largeur: 1100, hauteur: 971, position: "50% 12%" },
+        photo: { src: "/equipe/killian-schoebben.webp", largeur: 1100, hauteur: 1100, position: "50% 30%" },
         alt: "Killian Schoebben, cofondateur de Synode",
         role: "Cofondateur · Développeur logiciel, agents IA, automatisation & data",
         texte:
