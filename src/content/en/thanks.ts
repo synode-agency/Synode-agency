@@ -1,26 +1,23 @@
-import { ctaLabel } from "../cta";
 import type { SiteContent } from "../types";
 
-/** La page affichée après l'envoi du formulaire (`/thanks`, hors index). */
+/** THE THANK-YOU PAGE IN ENGLISH (V2 redesign, 19/12/2026), shown after the form is sent (`/en/thanks`, not indexed). */
 export const thanks = {
   metaTitle: "Message received",
-  title: "Your message has been received.",
-  accents: ["message"],
-  text: "We’ve saved it. Here’s what happens next.",
-  steps: [
+  titre: "Your *message* has been received.",
+  texte: "We’ve saved it. Here’s what happens next.",
+  accueil: "Back to home",
+  etapes: [
     {
-      title: "An acknowledgement",
-      text: "A confirmation email is on its way to the address you gave.",
+      titre: "An acknowledgement",
+      texte: "A confirmation email is on its way to the address you gave.",
     },
     {
-      title: "Our reply",
-      text: "We’ll read your request and get back to you as soon as possible.",
+      titre: "Our reply",
+      texte: "We’ll read your request and get back to you as soon as possible.",
     },
     {
-      title: "If it’s urgent",
-      text: "Email us at contact@synode-agency.com. You can also book a call directly.",
+      titre: "If it’s urgent",
+      texte: "Email us at {email}. You can also book a call directly.",
     },
   ],
-  bookCta: ctaLabel.en,
-  homeCta: "Back to home",
 } as const satisfies SiteContent["thanks"];
