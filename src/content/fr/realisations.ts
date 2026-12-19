@@ -14,7 +14,7 @@ export const pageRealisations = {
   },
   heros: {
     etiquette: "Réalisations",
-    titre: "Des outils en service,\nconstruits pour *un vrai usage*.",
+    titre: "Des outils qui servent,\nconstruits pour *un vrai usage*.",
     texte: `Logiciels, intelligence artificielle et sites web${N}: voici ce que nous avons conçu pour nos clients, à commencer par nous-mêmes.`,
     logos: "Ils nous font confiance",
   },
@@ -97,9 +97,10 @@ export const pageRealisations = {
       {
         nom: "Bâtisseurs d’Espoir",
         categorie: "ASBL · Site associatif",
-        texte:
-          "Une ASBL qui agit depuis 2008 aux côtés des personnes vulnérables, en Belgique et au Togo. Le site présente ses actions et ses événements, et facilite les dons.",
-        fait: "site web en quatre langues, pages projets et événements, parcours de don",
+        /* Audit du 15/12/2026 : seulement la photo du site, sans
+           description ni « ce qu’on a fait ». */
+        texte: null,
+        fait: null,
         url: "https://batisseursdespoir.be/",
         image: { src: "/images/realisations/batisseursdespoir.png", largeur: 1425, hauteur: 891, alt: "Site de Bâtisseurs d’Espoir" },
       },
@@ -175,7 +176,7 @@ export const nexus = {
     {
       image: { src: "/images/realisations/nexus-desk-leads.png", largeur: 2000, hauteur: 1036, alt: "Liste des leads dans Nexus" },
       titre: "Leads.",
-      texte: "Les entreprises trouvées, leur contact, leur score ICP et leur statut, dans un seul tableau.",
+      texte: "Les entreprises trouvées, leur contact, leur score de pertinence et leur statut, dans un seul tableau.",
     },
     {
       image: { src: "/images/realisations/nexus-desk-appels.png", largeur: 2000, hauteur: 1031, alt: "Écran Appels de Nexus" },
@@ -205,7 +206,7 @@ export const nexus = {
   demo: {
     etiquette: "Un aperçu en démo",
     titre: "Un outil que nous *gardons pour nous*.",
-    texte: `Nexus est notre propre logiciel de prospection${N}: nous l’utilisons pour notre activité et il n’est pas à vendre. La démo le présente avec des entreprises et des personnes fictives, et aucune action n’y est réellement envoyée. Une solution similaire peut en revanche être conçue sur mesure pour votre équipe commerciale.`,
+    texte: `Nexus est notre propre logiciel de prospection${N}: nous l’utilisons pour notre activité et il n’est pas à vendre. La démo le présente avec des données d’exemple, et aucune action n’y est réellement envoyée. Une solution similaire peut en revanche être conçue sur mesure pour votre équipe commerciale.`,
     bouton: "Ouvrir la démo",
     nouvelOnglet: "(nouvel onglet)",
     lien: "https://demo.nexus.synode-agency.tech/",
@@ -248,7 +249,7 @@ export const coory = {
   meta: {
     title: "Coory, plateforme de coaching sportif avec IA · Synode Agency",
     description:
-      "Coory, l’espace coach de GLB Coaching développé par Synode : sportifs, programmes, agenda et paiements réunis, avec un assistant IA validé par le coach.",
+      "Coory, l’espace coach de GLB Coaching développé par Synode : sportifs, programmes, agenda et paiements réunis, avec un assistant IA dont le coach valide chaque action.",
   },
   heros: {
     etiquette: "Étude de cas",
@@ -269,7 +270,7 @@ export const coory = {
       { libelle: "Statut", valeur: "Espace coach en bêta" },
       { libelle: "Disciplines", valeur: "Musculation, running, Hyrox, hybride" },
       { libelle: "Utilisé sur", valeur: "Ordinateur et téléphone" },
-      { libelle: "Intelligence artificielle", valeur: "Assistant validé par le coach" },
+      { libelle: "Intelligence artificielle", valeur: "Assistant dont le coach valide chaque action" },
     ],
   },
   construit: {

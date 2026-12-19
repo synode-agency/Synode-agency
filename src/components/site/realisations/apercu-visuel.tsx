@@ -22,7 +22,8 @@ import a from "./apercu-visuel.module.css";
  */
 
 /* LES IMAGES, capturées le 05/12/2026 sur `/realisations` (racine de 796px,
-   écran 1920 en densité 2), sur fond transparent : leurs ombres dépassent
+   écran 1920 en densité 2 ; Coory recapturée le 20/12/2026 après l'audit,
+   sans adresse ni tâche en double), sur fond transparent : leurs ombres dépassent
    de la racine, d'où les marges, en px pour cette largeur de 796. */
 const BASE = 796;
 const APERCUS = {

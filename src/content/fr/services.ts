@@ -215,7 +215,7 @@ export const services = {
       },
       {
         q: "Et si l’IA se trompe\u00a0?",
-        a: "Vous choisissez le niveau de contrôle\u00a0: valider chaque action, seulement les actions sensibles, ou laisser l’IA gérer.",
+        a: "Vous choisissez le niveau de contrôle\u00a0: valider chaque action, seulement les actions sensibles, ou laisser l’IA gérer dans les limites que vous fixez.",
       },
       {
         q: "La solution peut-elle évoluer\u00a0?",

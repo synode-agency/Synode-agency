@@ -17,10 +17,14 @@
  * Synode ». (Retirée du 23/11 au 30/11/2026 ; l'ancienne reste dans
  * l'historique Git : `git show df67a8c:src/lib/ack-email.ts`.)
  *
+ * EN CAS D'URGENCE (audit du 15/12/2026) : le téléphone de Synode
+ * (`coordonnees.ts`) plutôt que « écrivez-nous », comme sur la page Merci.
+ *
  * ⚠ Toute retouche de ce fichier coûte un déploiement, soit 15 crédits
  * Netlify.
  */
 
+import { TELEPHONE } from "@/content/coordonnees";
 import { ctaLabel } from "@/content/cta";
 import { signatureHtml, signatureTexte } from "./signature-email";
 
@@ -48,7 +52,7 @@ const COPY: Record<"fr" | "en", Copy> = {
     subject: "Nous avons bien reçu votre demande",
     hello: "Bonjour,",
     received: "Merci pour votre message. Il nous est bien parvenu et nous vous recontactons dans les plus brefs délais.",
-    urgent: "Si c’est urgent, écrivez-nous à contact@synode-agency.com ou réservez directement un appel de 30 minutes :",
+    urgent: `Si c’est urgent, appelez-nous au ${TELEPHONE} ou réservez directement un appel de 30 minutes :`,
     button: ctaLabel.fr,
     bookingUrl: `${SITE}/contact#reserver`,
     reply: "Pour compléter votre demande, répondez simplement à cet e-mail.",
@@ -59,7 +63,7 @@ const COPY: Record<"fr" | "en", Copy> = {
     subject: "We have received your request",
     hello: "Hello,",
     received: "Thank you for your message. It has reached us and we will get back to you as soon as possible.",
-    urgent: "If it’s urgent, email us at contact@synode-agency.com or book a 30-minute call directly:",
+    urgent: `If it’s urgent, call us on ${TELEPHONE} or book a 30-minute call directly:`,
     button: ctaLabel.en,
     bookingUrl: `${SITE}/en/contact#book`,
     reply: "To add anything to your request, simply reply to this email.",

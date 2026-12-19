@@ -635,6 +635,7 @@
 }
 .ty-s .body a {
   color: #c9d3e2;
+  white-space: nowrap;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;

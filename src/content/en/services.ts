@@ -180,7 +180,7 @@ export const services = {
       },
       {
         q: "What if the AI gets it wrong?",
-        a: "You choose the level of control: approve every action, only sensitive ones, or let the AI handle it.",
+        a: "You choose the level of control: approve every action, only sensitive ones, or let the AI handle it within the limits you set.",
       },
       {
         q: "Can the solution evolve?",

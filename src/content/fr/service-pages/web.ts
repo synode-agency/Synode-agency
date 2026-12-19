@@ -126,7 +126,7 @@ export const web = {
       {
         nom: "Bâtisseurs d’Espoir",
         categorie: "ASBL, site associatif",
-        texte: "Site en quatre langues, pages projets et événements, parcours de don.",
+        texte: null,
         image: "/images/realisations/batisseursdespoir.png",
         alt: "Site de Bâtisseurs d’Espoir",
       },
@@ -170,7 +170,7 @@ export const web = {
       "On les reconstruit sans perdre ce qui fonctionne\u00a0: vos anciennes adresses sont redirigées, vos utilisateurs retrouvent leurs comptes.",
     garde: {
       titre: "Ce qu’on garde",
-      items: ["Vos contenus qui fonctionnent", "Votre place sur Google", "Les comptes de vos utilisateurs"],
+      items: ["Vos contenus qui fonctionnent", "Vos anciennes adresses", "Les comptes de vos utilisateurs"],
     },
     change: {
       titre: "Ce qu’on change",

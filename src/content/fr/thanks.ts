@@ -2,7 +2,8 @@
  * LA PAGE MERCI DE LA REFONTE V2 (19/12/2026, maquette v6.12b), affichée
  * après l'envoi du formulaire (`/merci`, hors index) : le message au
  * centre, puis les trois étapes qui suivent. `*mot*` en couleur ;
- * `{email}` devient l'adresse de contact, en lien.
+ * `{telephone}` devient le numéro de Synode, en lien `tel:` (audit du
+ * 15/12 : en cas d'urgence, on donne le téléphone plutôt qu'un e-mail).
  *
  * Aucun délai de réponse n'est promis tant qu'il n'est pas tenable.
  * L'accusé de réception part par Brevo après l'enregistrement
@@ -24,7 +25,7 @@ export const thanks = {
     },
     {
       titre: "Si c’est urgent",
-      texte: "Écrivez-nous à {email}. Vous pouvez aussi réserver directement un appel.",
+      texte: "Appelez-nous au {telephone}. Vous pouvez aussi réserver directement un appel.",
     },
   ],
 } as const;

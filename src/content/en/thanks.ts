@@ -17,7 +17,7 @@ export const thanks = {
     },
     {
       titre: "If it’s urgent",
-      texte: "Email us at {email}. You can also book a call directly.",
+      texte: "Call us on {telephone}. You can also book a call directly.",
     },
   ],
 } as const satisfies SiteContent["thanks"];

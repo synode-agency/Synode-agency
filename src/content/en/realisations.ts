@@ -14,7 +14,7 @@ export const pageRealisations = {
   },
   heros: {
     etiquette: "Work",
-    titre: "Tools already at work,\nbuilt for *real-world use*.",
+    titre: "Tools already in use,\nbuilt for *real needs*.",
     texte: "Software, artificial intelligence and websites: here is what we have built for our clients, starting with ourselves.",
     logos: "Clients who trust us",
   },
@@ -95,9 +95,8 @@ export const pageRealisations = {
       {
         nom: "Bâtisseurs d’Espoir",
         categorie: "Non-profit · Charity website",
-        texte:
-          "A non-profit that has been supporting vulnerable people in Belgium and Togo since 2008. The site presents its work and events, and makes donating easy.",
-        fait: "website in four languages, project and event pages, donation journey",
+        texte: null,
+        fait: null,
         url: "https://batisseursdespoir.be/",
         image: { src: "/images/realisations/batisseursdespoir.png", largeur: 1425, hauteur: 891, alt: "Bâtisseurs d’Espoir website" },
       },
@@ -161,7 +160,7 @@ export const nexus = {
     {
       image: { src: "/images/realisations/nexus-desk-leads.png", largeur: 2000, hauteur: 1036, alt: "List of leads in Nexus" },
       titre: "Leads.",
-      texte: "The companies found, with their contact, ICP score and status, in one table.",
+      texte: "The companies found, with their contact, relevance score and status, in one table.",
     },
     {
       image: { src: "/images/realisations/nexus-desk-appels.png", largeur: 2000, hauteur: 1031, alt: "Calls screen in Nexus" },
@@ -190,7 +189,7 @@ export const nexus = {
     etiquette: "A demo preview",
     titre: "A tool we *keep for ourselves*.",
     texte:
-      "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo is in French only: it shows Nexus with fictitious companies and people, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales team.",
+      "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo is in French only: it shows Nexus with sample data, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales team.",
     bouton: "Open the demo",
     nouvelOnglet: "(new tab)",
     lien: "https://demo.nexus.synode-agency.tech/",
@@ -232,7 +231,7 @@ export const coory = {
   meta: {
     title: "Coory, a coaching platform with an AI assistant · Synode Agency",
     description:
-      "Coory, GLB Coaching’s coach workspace built by Synode: athletes, programmes, calendar and payments in one place, with an AI assistant the coach approves.",
+      "Coory, GLB Coaching’s coach workspace built by Synode: athletes, programmes, calendar and payments in one place, with an AI assistant whose every action the coach approves.",
   },
   heros: {
     etiquette: "Case study",
@@ -253,7 +252,7 @@ export const coory = {
       { libelle: "Status", valeur: "Coach workspace in beta" },
       { libelle: "Disciplines", valeur: "Strength, running, Hyrox, hybrid" },
       { libelle: "Used on", valeur: "Desktop and mobile" },
-      { libelle: "Artificial intelligence", valeur: "Coach-approved assistant" },
+      { libelle: "Artificial intelligence", valeur: "Every action approved by the coach" },
     ],
   },
   construit: {

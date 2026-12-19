@@ -84,7 +84,7 @@ export const software = {
     categorie: "GLB Coaching · Coaching platform",
     nom: "Coory, a coach’s whole job *in one tool*.",
     texte:
-      "The platform we’re building for GLB Coaching: athletes, programmes, calendar and payments in one place, with an AI assistant the coach signs off on.",
+      "The platform we’re building for GLB Coaching: athletes, programmes, calendar and payments in one place, with an AI assistant whose every action the coach approves.",
     points: ["Coach workspace on desktop and mobile", "Programmes exported as PDF", "In beta, used every day by the coach"],
     etude: "Read the case study",
     nexus: "Nexus, our in-house tool",
@@ -114,7 +114,7 @@ export const software = {
       { icone: "base", titre: "Automatic backups", texte: "Your data is copied every day. If something goes wrong, it can be restored." },
       { icone: "historique", titre: "Change history", texte: "You know who changed what, and when. A mistake is easy to find and fix." },
       { icone: "cadenas", titre: "Secure sign-in", texte: "Protected passwords, two-factor authentication if needed and encrypted communications." },
-      { icone: "bouclier", titre: "Tests before every update", texte: "A new version doesn’t break what already worked." },
+      { icone: "bouclier", titre: "Tests before every update", texte: "We check that a new version doesn’t break what already worked." },
       { icone: "code", titre: "Clear, documented code", texte: "Another developer can take over your software without relearning everything." },
     ],
     propriete:
@@ -145,7 +145,7 @@ export const software = {
     },
     {
       q: "How much does custom software cost?",
-      a: "It depends on the scope. The written scope, free of charge, details what we build, the timeline and the price, with the workings shown. The quote confirms it before any development starts.",
+      a: "It depends on the scope. The written scope, free of charge, details what we build, the timeline and the price, with the workings shown. The signed quote then fixes the price, before any development starts.",
     },
     {
       q: "Can we start small?",

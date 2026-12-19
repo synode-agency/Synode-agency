@@ -6,7 +6,7 @@ import { bookingHref, getContent, homePath, type Locale } from "@/content";
 /**
  * LA PAGE MERCI DE LA REFONTE V2 (19/12/2026, maquette v6.12b) : le
  * message au centre du bleu nuit, « Revenir à l'accueil », puis les trois
- * étapes qui suivent, la dernière avec l'adresse et le bouton de l'appel.
+ * étapes qui suivent, la dernière avec le téléphone et le bouton de l'appel.
  *
  * Elle n'est atteinte qu'APRÈS un enregistrement réussi : le formulaire
  * n'y mène que sur une réponse `ok` du serveur. Textes :
@@ -33,7 +33,7 @@ export function MerciPage({ locale }: { locale: Locale }) {
             </div>
             <ol className="ty-s">
               {thanks.etapes.map((etape, i) => {
-                const [avant, apres] = etape.texte.split("{email}");
+                const [avant, apres] = etape.texte.split("{telephone}");
                 return (
                   <li key={etape.titre}>
                     <span className="ty-n" aria-hidden="true">
@@ -45,7 +45,7 @@ export function MerciPage({ locale }: { locale: Locale }) {
                         {avant}
                         {apres !== undefined ? (
                           <>
-                            <a href={`mailto:${site.email}`}>{site.email}</a>
+                            <a href={site.telephoneLien}>{site.telephone}</a>
                             {apres}
                           </>
                         ) : null}

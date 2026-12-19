@@ -72,13 +72,13 @@ export const aPropos = {
         titre: "Everything is in writing before we start.",
         sousTitre: "What we build, the timeline, the price.",
         texte:
-          "Scoping, free of charge, sets everything out in writing. The signed quote confirms it before the first line of code, and every change is quoted separately.",
+          "Scoping, free of charge, sets out our proposal in writing. The signed quote is what fixes the price, before the first line of code.",
       },
       {
         titre: "We stick around.",
         sousTitre: "Launch, training and ongoing support.",
         texte:
-          "We install the solution, train your team and stay easy to reach. Maintenance continues by subscription, and each new feature gets its own quote.",
+          "We install the solution, train your team if needed and stay easy to reach. Maintenance continues by subscription, and each new feature gets its own quote.",
       },
     ],
   },

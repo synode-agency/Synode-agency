@@ -170,11 +170,11 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
                   <div className="wk-b">
                     <p className="wk-c">{client.categorie}</p>
                     <h3>{client.nom}</h3>
-                    <p className="body">{client.texte}</p>
+                    {client.texte ? <p className="body">{client.texte}</p> : null}
                     <div className="tags">
                       <span className="tag">{sites.tag}</span>
                     </div>
-                    <Fait libelles={projets} fait={client.fait} />
+                    {client.fait ? <Fait libelles={projets} fait={client.fait} /> : null}
                     <a href={client.url} target="_blank" rel="noopener" className="lk">
                       {sites.ouvrir}
                       <span className="sr-only">

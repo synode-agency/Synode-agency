@@ -9,8 +9,9 @@
  * Dans les titres : `*mot*` en couleur, `\n` un retour à la ligne.
  * `icone` : le nom d'un pictogramme de `components/services/icones.tsx`.
  *
- * ⚠ Les outils qui défilent (`outils.rangees`) sont ceux de la maquette :
- * à confirmer par Synode, ne garder que ceux qu'on sait relier.
+ * Les outils qui défilent (`outils.rangees`) sont ceux de la maquette.
+ * Depuis l'audit du 15/12/2026, le titre dit « des outils que nous
+ * pouvons relier » : il ne promet pas qu'ils sont déjà tous reliés.
  */
 export const integration = {
   key: "connect",
@@ -127,7 +128,7 @@ export const integration = {
   /* LES OUTILS : trois rangées qui défilent (la deuxième en sens inverse). */
   outils: {
     etiquette: "Outils",
-    titre: "Vos outils, reliés, *synchronisés* et documentés.",
+    titre: "Des outils que nous pouvons *relier*.",
     texte: "Et si le vôtre n’est pas dans la liste, même un logiciel complexe ou ancien, on construit le pont qui manque.",
     rangees: [
       [

@@ -113,7 +113,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
                   <div className="wk-b">
                     <p className="wk-c">{site.categorie}</p>
                     <h3>{site.nom}</h3>
-                    <p className="body">{site.texte}</p>
+                    {site.texte ? <p className="body">{site.texte}</p> : null}
                     <span className="lk">
                       {sites.voir}
                       <Fleche />

@@ -73,13 +73,13 @@ export const aPropos = {
         titre: "Tout est écrit avant de commencer.",
         sousTitre: "Ce qu’on construit, le délai, le prix.",
         texte:
-          "Le cadrage, gratuit, détaille tout par écrit. Le devis signé le confirme avant la première ligne de code, et chaque changement est chiffré à part.",
+          "Le cadrage, gratuit, propose tout par écrit. C’est le devis signé qui fixe le prix, avant la première ligne de code.",
       },
       {
         titre: "On reste là après.",
         sousTitre: "Mise en ligne, formation et suivi.",
         texte:
-          "Nous installons la solution, formons votre équipe et restons joignables. La maintenance continue par abonnement, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
+          "Nous installons la solution, formons votre équipe si besoin et restons joignables. La maintenance continue par abonnement, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
       },
     ],
   },

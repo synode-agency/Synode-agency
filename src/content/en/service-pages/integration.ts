@@ -4,8 +4,9 @@ import type { PageIntegration } from "../../service-page-types";
  * THE “INTEGRATION & CONNECTED SYSTEMS” PAGE (`/en/services/integration-connected-systems`),
  * the English version of `fr/service-pages/integration.ts`.
  *
- * ⚠ The scrolling tools (`outils.rangees`) are the mockup’s: to be confirmed
- * by Synode, keep only the ones we know how to connect.
+ * The scrolling tools (`outils.rangees`) are the mockup’s. Since the audit
+ * of 15/12/2026, the title says “tools we can connect”: it does not claim
+ * they are all connected already.
  */
 export const integration = {
   key: "connect",
@@ -112,7 +113,7 @@ export const integration = {
 
   outils: {
     etiquette: "Tools",
-    titre: "Your tools, connected, *in sync* and documented.",
+    titre: "Tools we can *connect*.",
     texte: "And if yours isn’t on the list, even complex or older software, we build the missing bridge.",
     rangees: [
       [

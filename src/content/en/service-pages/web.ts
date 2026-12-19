@@ -106,7 +106,7 @@ export const web = {
       {
         nom: "Bâtisseurs d’Espoir",
         categorie: "Non-profit, charity website",
-        texte: "A website in four languages, project and event pages, a donation journey.",
+        texte: null,
         image: "/images/realisations/batisseursdespoir.png",
         alt: "Bâtisseurs d’Espoir website",
       },
@@ -145,7 +145,7 @@ export const web = {
     texte: "We rebuild it without losing what works: your old links are redirected and your users keep their accounts.",
     garde: {
       titre: "What we keep",
-      items: ["Your content that works", "Your Google ranking", "Your users’ accounts"],
+      items: ["Your content that works", "Your existing web addresses", "Your users’ accounts"],
     },
     change: {
       titre: "What we change",

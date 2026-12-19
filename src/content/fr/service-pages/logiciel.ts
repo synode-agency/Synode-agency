@@ -103,7 +103,7 @@ export const logiciel = {
     categorie: "GLB Coaching · Plateforme coach",
     nom: "Coory, tout le métier de coach *dans un seul outil*.",
     texte:
-      "La plateforme que nous développons pour GLB Coaching\u00a0: sportifs, programmes, agenda et paiements au même endroit, avec un assistant IA validé par le coach.",
+      "La plateforme que nous développons pour GLB Coaching\u00a0: sportifs, programmes, agenda et paiements au même endroit, avec un assistant IA dont le coach valide chaque action.",
     points: ["Espace coach sur ordinateur et téléphone", "Programmes exportés en PDF", "En bêta, utilisé chaque jour par le coach"],
     etude: "Voir l’étude de cas",
     nexus: "Nexus, notre outil interne",
@@ -142,7 +142,7 @@ export const logiciel = {
         texte: "Vous savez qui a changé quoi, et quand. Une erreur se retrouve et se corrige facilement.",
       },
       { icone: "cadenas", titre: "Une connexion sécurisée", texte: "Mots de passe protégés, double authentification si besoin et échanges chiffrés." },
-      { icone: "bouclier", titre: "Des tests avant chaque mise à jour", texte: "Une nouvelle version ne casse pas ce qui fonctionnait déjà." },
+      { icone: "bouclier", titre: "Des tests avant chaque mise à jour", texte: "On vérifie qu’une nouvelle version ne casse pas ce qui fonctionnait déjà." },
       { icone: "code", titre: "Un code clair et documenté", texte: "Un autre développeur peut reprendre votre logiciel sans tout réapprendre." },
     ],
     propriete:
@@ -188,7 +188,7 @@ export const logiciel = {
     },
     {
       q: "Combien coûte un logiciel sur mesure\u00a0?",
-      a: "Cela dépend du périmètre. Le cadrage écrit, gratuit, détaille ce qu’on construit, le délai et le prix, calcul à l’appui. Le devis le confirme avant le moindre développement.",
+      a: "Cela dépend du périmètre. Le cadrage écrit, gratuit, détaille ce qu’on construit, le délai et le prix, calcul à l’appui. Le devis signé fixe ensuite le prix, avant le moindre développement.",
     },
     {
       q: "Peut-on commencer petit\u00a0?",

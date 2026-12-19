@@ -245,7 +245,6 @@ function valeurs(t: number) {
   ];
 
   return {
-    path: agenda ? "agenda" : tasks ? "taches" : "",
     nav,
     isDash: !agenda && !tasks,
     isAgenda: agenda,
@@ -259,8 +258,10 @@ function valeurs(t: number) {
     liCaret: blink,
     tCount: (taskMade ? 3 : 2) + " tâches",
     tasks: taskRows.map(([tt, i, p, c, l, isNew]) => ({ t: tt, i, p, c, l, bg: isNew && inr(17.5, 19.5) ? "#F6F3FF" : "#FFFFFF" })),
-    ntText: nt || "Nouvelle tâche",
-    ntC: nt ? "#1C1C28" : "#9A9DAA",
+    /* Une fois la tâche créée, le champ se vide (audit du 15/12/2026 :
+       elle apparaissait deux fois, dans la liste et dans le champ). */
+    ntText: (!taskMade && nt) || "Nouvelle tâche",
+    ntC: !taskMade && nt ? "#1C1C28" : "#9A9DAA",
     ntCaret: inr(15.4, 17.45) ? blink : 0,
     aiOp: ai ? 1 : 0,
     aiTf: ai ? "translateY(0)" : "translateY(12px)",
@@ -994,7 +995,9 @@ function Scene({ racine, onPret }: { racine: RefObject<HTMLDivElement | null>; o
             <span className={s.feu} />
             <span className={s.feu} />
             <span className={s.feu} />
-            <span className={s.adresse}>app.coory.be/coach/{v.path}</span>
+            {/* Sans adresse (audit du 15/12/2026 : app.coory.be n'existe
+                pas) : le nom de l'espace, comme un titre d'onglet. */}
+            <span className={s.adresse}>Coory, espace coach</span>
           </div>
           <Menu nav={v.nav} />
           <div className={s.contenu}>

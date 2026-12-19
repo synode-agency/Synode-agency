@@ -96,7 +96,7 @@ export const ai = {
           "Supplier invoices, purchase orders, contracts, scanned forms: the agent reads each document, extracts the information, checks it against the order and the delivery, then enters it into your accounting system, within the limits you set.",
         savoir:
           "Different formats, poor-quality scans, duplicates, amounts that don’t match: the agent must spot anomalies and set questionable cases aside for human review.",
-        exemple: "No more re-keying, and every discrepancy caught before payment.",
+        exemple: "No more re-keying, and discrepancies flagged before payment.",
       },
     ],
   },
@@ -130,7 +130,7 @@ export const ai = {
         { titre: "It prepares", texte: "The reply, the document or the action, ready to go.", vous: false },
         {
           titre: "You decide",
-          texte: "At the level chosen above: approve everything, only what’s sensitive, or let the agent handle it.",
+          texte: "At the level chosen above: approve everything, only what’s sensitive, or let the agent handle it within the limits you set.",
           vous: true,
         },
         { titre: "The action goes out", texte: "It is logged and can be reviewed at any time.", vous: false },
@@ -205,7 +205,7 @@ export const ai = {
     },
     {
       q: "How much does AI cost day to day?",
-      a: "AI usage costs are listed separately from development in the quote. You know in advance what it will cost to run each month.",
+      a: "AI usage costs are listed separately from development in the quote. The quote gives an estimate of what it will cost to run each month.",
     },
   ],
 

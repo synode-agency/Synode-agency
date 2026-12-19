@@ -110,7 +110,7 @@ export const ia = {
           "Factures fournisseurs, bons de commande, contrats, formulaires scannés\u00a0: l’agent lit chaque document, extrait les informations, les compare à la commande et à la livraison, puis les enregistre dans votre comptabilité, dans les limites que vous fixez.",
         savoir:
           "Formats différents, scans de mauvaise qualité, doublons, montants qui ne correspondent pas\u00a0: l’agent doit repérer les anomalies et mettre de côté les cas douteux pour une vérification humaine.",
-        exemple: "Plus de ressaisie, et chaque écart repéré avant le paiement.",
+        exemple: "Plus de ressaisie, et les écarts signalés avant le paiement.",
       },
     ],
   },
@@ -147,7 +147,7 @@ export const ia = {
         { titre: "Il prépare", texte: "La réponse, le document ou l’action, prêts à partir.", vous: false },
         {
           titre: "Vous décidez",
-          texte: "Au niveau choisi plus haut\u00a0: tout valider, seulement le sensible, ou laisser l’agent gérer.",
+          texte: "Au niveau choisi plus haut\u00a0: tout valider, seulement le sensible, ou laisser l’agent gérer dans les limites que vous fixez.",
           vous: true,
         },
         { titre: "L’action part", texte: "Elle est enregistrée et peut être revue à tout moment.", vous: false },
@@ -226,7 +226,7 @@ export const ia = {
     },
     {
       q: "Combien coûte l’IA au quotidien\u00a0?",
-      a: "Les frais d’usage de l’IA sont séparés du développement dans le devis. Vous savez à l’avance ce que coûte chaque mois de fonctionnement.",
+      a: "Les frais d’usage de l’IA sont séparés du développement dans le devis. Le devis donne une estimation de ce que coûte chaque mois de fonctionnement.",
     },
   ],
 
