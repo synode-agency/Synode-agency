@@ -16,7 +16,7 @@ export function PageIntrouvable({ locale }: { locale: Locale }) {
   const { notFound } = getContent(locale);
 
   return (
-    <Shell locale={locale}>
+    <Shell locale={locale} introuvable>
       <div className="v2">
         <section className="nuit hsec er">
           <div className="voile" aria-hidden="true" />

@@ -76,9 +76,13 @@ function luminanceSous(x: number, y: number) {
   if (document.querySelector(".fond-nuit[data-nuit]")) return 0;
   return luminance(getComputedStyle(document.body).backgroundColor) ?? 1;
 }
-export function SiteHeader({ locale, copy }: { locale: Locale; copy: HeaderCopy }) {
+export function SiteHeader({ locale, copy, introuvable = false }: { locale: Locale; copy: HeaderCopy; introuvable?: boolean }) {
   const { site } = copy;
   const pathname = usePathname();
+  /* Sur la page 404, l'adresse affichée est celle demandée, qui n'existe
+     pas : traduite, elle mènerait à une autre 404. Le « FR / EN » renvoie
+     alors à l'accueil de la langue visée (voir `localePath`). */
+  const cheminLangue = introuvable ? "/_not-found" : pathname;
   /* Le menu retient la page sur laquelle il a été ouvert, et il est
      considéré ouvert tant qu'on y est encore. Une navigation le referme donc
      TOUTE SEULE, sans effet ni `setState` à surveiller : c'est de l'état
@@ -230,7 +234,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: HeaderCopy 
 
   const closeMenu = () => { setOpen(false); burgerRef.current?.focus(); };
   /* La même page dans les deux langues, pour le « FR / EN » des menus. */
-  const langues = { fr: localePath("fr", pathname), en: localePath("en", pathname) };
+  const langues = { fr: localePath("fr", cheminLangue), en: localePath("en", cheminLangue) };
   const isCurrent = (href: string) => {
     const full = path(locale, href);
     return pathname === full || (href !== ROUTES.home && pathname.startsWith(`${full}/`));
@@ -285,7 +289,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: HeaderCopy 
         </nav>
 
         <div className="site-header-end">
-          <LangSwitch locale={locale} pathname={pathname} label={site.langLabel} />
+          <LangSwitch locale={locale} pathname={cheminLangue} label={site.langLabel} />
           {/* « Contact », en blanc, visible aussi sur téléphone hors du
               menu ☰. Le bouton principal (« Réserver un appel de 30 min »)
               reste dans les pages. */}

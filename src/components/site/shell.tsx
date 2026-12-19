@@ -18,7 +18,7 @@ import { SITE_THEME } from "@/lib/site-theme";
  * quelqu'un au clavier ne doit pas traverser cinq entrées de navigation à
  * chaque page pour atteindre le contenu.
  */
-export function Shell({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function Shell({ locale, children, introuvable = false }: { locale: Locale; children: ReactNode; introuvable?: boolean }) {
   const { site } = getContent(locale);
 
   return (
@@ -27,7 +27,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
       <a href="#contenu" className="skip">
         {site.skip}
       </a>
-      <SiteHeader locale={locale} copy={headerCopy(locale)} />
+      <SiteHeader locale={locale} copy={headerCopy(locale)} introuvable={introuvable} />
       {/* Les boutons qui suivent la souris, sur tout le site. */}
       <BoutonsAimantes />
       <main id="contenu">{children}</main>
