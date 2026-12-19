@@ -1,9 +1,7 @@
-/** La page 404 (maquette « A », choisie par Antonino le 28/11/2026). */
+/** LA PAGE 404 DE LA REFONTE V2 (19/12/2026, maquette v6.12b). `*mot*` en couleur. */
 export const notFound = {
-  eyebrow: "Erreur 404",
-  title: "Cette page n’existe pas.",
-  /* Le mot en couleur du titre, en Instrument Serif. */
-  accents: ["n’existe"],
-  text: "Le lien est peut-être ancien, ou l’adresse comporte une faute.",
-  homeCta: "Revenir à l’accueil",
+  etiquette: "Erreur 404",
+  titre: "Cette page *n’existe* pas.",
+  texte: "Le lien est peut-être ancien, ou l’adresse comporte une faute.",
+  accueil: "Revenir à l’accueil",
 } as const;

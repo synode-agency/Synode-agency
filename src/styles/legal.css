@@ -1,0 +1,16 @@
+/* =====================================================================
+   REFONTE V2 (maquette v6.12b) : les pages système et légales.
+   La 404 et la page d'erreur (`.er`), puis les mentions légales et la
+   politique de confidentialité (`.lg-*`).
+   ===================================================================== */
+
+/* ---- 404 et erreur : le héros plein écran, centré. ---- */
+.er .heros .ctas {
+  margin-top: 36px;
+}
+.er .lead a {
+  color: #c9d3e2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}

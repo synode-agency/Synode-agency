@@ -17,6 +17,7 @@ import "@/styles/pages-services.css";
 import "@/styles/realisations.css";
 import "@/styles/a-propos.css";
 import "@/styles/contact.css";
+import "@/styles/legal.css";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import { accentFont } from "@/lib/polices";
 
