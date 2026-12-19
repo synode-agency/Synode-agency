@@ -14,3 +14,98 @@
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
+
+/* ---- Mentions légales et confidentialité : le héros, moins haut que les
+   autres (pas plein écran), puis le sommaire et le texte. ---- */
+.lg-hd > .wrap.heros {
+  padding: clamp(150px, 15vw, 200px) var(--gx) clamp(72px, 8vw, 110px);
+}
+.lg-up {
+  margin-top: 22px;
+  font-size: 15px;
+  color: #a9b3c6;
+}
+.lg-g {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 780px);
+  gap: clamp(48px, 7vw, 120px);
+  align-items: start;
+}
+.lg-nav {
+  position: sticky;
+  top: 110px;
+}
+.lg-nav ol {
+  margin-top: 16px;
+  border-top: 1px solid #e3e7ee;
+}
+.lg-nav li {
+  border-bottom: 1px solid #e3e7ee;
+}
+.lg-nav a {
+  display: block;
+  padding: 11px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #5a6272;
+}
+.lg-nav a:hover {
+  color: #0b1424;
+}
+.lg-s {
+  scroll-margin-top: 110px;
+}
+.lg-s + .lg-s {
+  margin-top: 56px;
+  padding-top: 56px;
+  border-top: 1px solid #e3e7ee;
+}
+.lg-s h2 {
+  font-size: clamp(22px, 1.8vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #0b1424;
+}
+.lg-s h2 span {
+  color: #3a64ae;
+}
+.lg-s p,
+.lg-s li {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: #4a5262;
+}
+.lg-s p {
+  margin-top: 16px;
+}
+.lg-s h2 + p,
+.lg-s h2 + ul {
+  margin-top: 20px;
+}
+.lg-s strong {
+  font-weight: 600;
+  color: #0b1424;
+}
+.lg-s ul {
+  margin-top: 16px;
+  border-top: 1px solid #e3e7ee;
+}
+.lg-s li {
+  padding: 14px 0;
+  border-bottom: 1px solid #e3e7ee;
+}
+.lg-s a {
+  color: #3a64ae;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+@media (max-width: 860px) {
+  .lg-g {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lg-nav {
+    position: static;
+  }
+}

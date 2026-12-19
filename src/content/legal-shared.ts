@@ -6,7 +6,7 @@
  * fidèle : les noms propres, les adresses, les numéros et les articles du
  * RGPD ne sont pas traduits.
  *
- * Écriture des paragraphes (lue par `LegalText`, dans `simple-pages.tsx`) :
+ * Écriture des paragraphes (lue par `TexteLegal`, dans `components/legal/page-legale.tsx`) :
  *   **texte**            texte en gras
  *   {email}              l'adresse de contact du site, en lien mailto
  *   <<libellé|https://>> lien externe (ou mailto:, ou tel:)

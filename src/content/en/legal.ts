@@ -9,8 +9,8 @@ export const legal = {
   privacyTitle: "Privacy policy",
   privacyDescription: "What personal data Synode processes, for what purposes, with which providers, for how long, and how you can exercise your rights.",
   updated: "Last updated",
-  noticeLignes: ["Legal *notice.*"],
-  privacyLignes: ["Privacy", "*policy.*"],
+  noticeTitre: "Legal *notice*.",
+  privacyTitre: "Privacy\n*policy*.",
   sommaire: "Contents",
 } as const satisfies SiteContent["legal"];
 
@@ -19,7 +19,7 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: "18 December 2026",
+  updated: "19 December 2026",
 
   /* ------------------------------------------------------- Legal notice */
   notice: [
@@ -90,7 +90,7 @@ export const legalTexts: LegalTexts = {
       blocks: [
         {
           list: [
-            "**Contact form**: name, email and message (required). The date of the request and the language of the page are also included.",
+            "**Contact form**: name, email and message (required); company and project topic (optional). The date of the request and the language of the page are also included.",
             "**Booking a call (Cal.com)**: at a minimum, your name, email and the date and time of the appointment, plus the sentence describing your project, if you wrote one on the site.",
             "**Emails** you exchange with us.",
             "**Technical data**: our host Netlify processes connection data, including the IP address. Our server uses the IP address temporarily, in memory and without storing it, to limit repeated form submissions. It holds the email address in the same way, so that only one acknowledgement of receipt is sent per day.",
@@ -158,7 +158,7 @@ export const legalTexts: LegalTexts = {
         {
           list: [
             "**Session storage**: the sentence describing your project, typed into the “Your project in one sentence” field, stays in your browser until you close the tab; it is only sent to Cal.com when you open its booking form (see below).",
-            "**Cal.com**: nothing is requested from Cal.com until you click “Book an appointment”. Your browser then asks it for the available appointment times, without cookies; as with any connection, Cal.com receives your IP address and technical information about your browser. Its booking form only loads once you choose a time: Cal.com then sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. If these times cannot be read, the full Cal.com calendar loads as soon as you click, with the same cookies.",
+            "**Cal.com**: nothing is requested from Cal.com until you click “Show the calendar”. Your browser then asks it for the available appointment times, without cookies; as with any connection, Cal.com receives your IP address and technical information about your browser. Its booking form only loads once you choose and confirm a time: Cal.com then sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. If these times cannot be read, the full Cal.com calendar loads as soon as you click, with the same cookies.",
             "**Emails**: Brevo measures opens and clicks in anonymised form, without linking them to your address.",
           ],
         },
