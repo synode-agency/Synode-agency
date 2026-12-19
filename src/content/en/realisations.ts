@@ -14,9 +14,9 @@ export const pageRealisations = {
   },
   heros: {
     etiquette: "Work",
-    titre: "Tools in service,\nbuilt for *real-world use*.",
+    titre: "Tools already at work,\nbuilt for *real-world use*.",
     texte: "Software, artificial intelligence and websites: here is what we have built for our clients, starting with ourselves.",
-    logos: "They trust us",
+    logos: "Clients who trust us",
   },
   projets: {
     titre: "Our projects, *by category*.",
@@ -32,7 +32,7 @@ export const pageRealisations = {
         slug: "nexus",
         nom: "Nexus",
         categorie: "Our in-house tool · B2B prospecting",
-        titre: "Nexus, our prospecting *powered by AI*.",
+        titre: "Nexus, our *AI-powered* prospecting.",
         texte:
           "Our own prospecting software. It finds companies that match our solutions, gathers useful information, ranks them by relevance and drafts a first message. Every message is reviewed and approved by a person.",
         tags: ["Custom software", "AI agent", "Integration"],
@@ -46,7 +46,7 @@ export const pageRealisations = {
       {
         slug: "coory",
         nom: "Coory",
-        categorie: "GLB Coaching · Coach platform",
+        categorie: "GLB Coaching · Coaching platform",
         titre: "Coory, a coach’s whole job *in one tool*.",
         texte:
           "GLB Coaching, a Brussels-based sports coach, came up with the idea, and we are building it for him. Coory brings together his athletes, programmes, calendar and payments, with an AI assistant to help him every day. The coach workspace is in beta: he uses it daily and his feedback shapes what comes next.",
@@ -323,7 +323,7 @@ export const coory = {
       "The whole business in one place: athletes, sessions, payments.",
       "In time, an app GLB Coaching can offer to other coaches, internationally and on the app stores.",
     ],
-    note: "Coory is a big app, still in development. GLB Coaching uses the beta every day and his feedback shapes what comes next. Figures will be published once they have been measured.",
+    note: "Coory is a large app, still in development. GLB Coaching uses the beta every day and his feedback shapes what comes next. Figures will be published once they have been measured.",
   },
   suivant: {
     etiquette: "Previous project",

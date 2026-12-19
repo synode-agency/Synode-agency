@@ -13,7 +13,7 @@ export const thanks = {
     },
     {
       titre: "Our reply",
-      texte: "We’ll read your request and get back to you as soon as possible.",
+      texte: "We’ll read your enquiry and get back to you as soon as possible.",
     },
     {
       titre: "If it’s urgent",

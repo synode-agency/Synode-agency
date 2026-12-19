@@ -80,12 +80,12 @@ export const software = {
 
   exemple: {
     id: "example",
-    titre: "Software in service, *used every day*.",
-    categorie: "GLB Coaching · Coach platform",
-    nom: "Coory, the whole coaching job *in one tool*.",
+    titre: "Live software, *used every day*.",
+    categorie: "GLB Coaching · Coaching platform",
+    nom: "Coory, a coach’s whole job *in one tool*.",
     texte:
-      "The platform we’re building for GLB Coaching: athletes, programmes, calendar and payments in one place, with an AI assistant approved by the coach.",
-    points: ["Coach workspace on computer and phone", "Programmes exported as PDF", "In beta, used every day by the coach"],
+      "The platform we’re building for GLB Coaching: athletes, programmes, calendar and payments in one place, with an AI assistant the coach signs off on.",
+    points: ["Coach workspace on desktop and mobile", "Programmes exported as PDF", "In beta, used every day by the coach"],
     etude: "Read the case study",
     nexus: "Nexus, our in-house tool",
     image: { src: "/images/realisations/apercu-coory.png", largeur: 1708, hauteur: 1110, alt: "Coory on a computer and a phone", fond: "#eef2f8" },
@@ -131,10 +131,10 @@ export const software = {
         etiquette: "Free",
       },
       { titre: "Signed quote", texte: "The price of the project and of its maintenance. Nothing starts until you sign.", etiquette: null },
-      { titre: "Mockups", texte: "You see the screens before development and approve them with your team.", etiquette: null },
+      { titre: "Mock-ups", texte: "You see the screens before development and approve them with your team.", etiquette: null },
       { titre: "Development", texte: "We move forward in stages and you test each part as we go, on your real cases.", etiquette: null },
       { titre: "Go-live", texte: "We install the software, import your data and train the people who will use it.", etiquette: null },
-      { titre: "Ongoing development", texte: "Maintenance and updates by subscription, new features on a quote.", etiquette: null },
+      { titre: "Ongoing development", texte: "Maintenance and updates by subscription, new features quoted separately.", etiquette: null },
     ],
   },
 

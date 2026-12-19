@@ -36,7 +36,7 @@ export const legalTexts: LegalTexts = {
       title: "2. Activity",
       blocks: [
         "Synode provides services to businesses (B2B): software development, artificial intelligence and automation, integration and connected systems, websites and mobile apps.",
-        "These activities are not a regulated profession: they are not subject to any licence, professional body, code of conduct or specific regulator.",
+        "These activities do not fall under any regulated profession: they are not subject to any licence, professional body, code of conduct or specific regulator.",
         "Meetings with Synode are by appointment. The first call and scoping are free of charge. No assignment starts until the client has signed a quote.",
       ],
     },
@@ -128,7 +128,7 @@ export const legalTexts: LegalTexts = {
             "**Supabase** (Singapore): the database for our prospecting tool.",
           ],
         },
-        "Your data is neither sold nor handed over.",
+        "Your data is neither sold nor passed on.",
       ],
     },
     {
@@ -156,7 +156,7 @@ export const legalTexts: LegalTexts = {
         "This website sets no cookies and uses no analytics, no advertising and no social media plugins. It therefore does not display a cookie banner.",
         {
           list: [
-            "**Cal.com**: nothing is requested from Cal.com until you click “Show the calendar”. Your browser then asks it for the available appointment times, without cookies; as with any connection, Cal.com receives your IP address and technical information about your browser. Its booking form only loads once you choose and confirm a time: Cal.com then sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. If these times cannot be read, the full Cal.com calendar loads as soon as you click, with the same cookies.",
+            "**Cal.com**: nothing is requested from Cal.com until you click “Show the calendar”. Your browser then asks it for the available appointment times, without cookies; as with any connection, Cal.com receives your IP address and technical information about your browser. Its booking form only loads once you choose and confirm a time: Cal.com then sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. If these times cannot be retrieved, the full Cal.com calendar loads as soon as you click, with the same cookies.",
             "**Emails**: Brevo measures opens and clicks in anonymised form, without linking them to your address.",
           ],
         },

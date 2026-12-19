@@ -92,7 +92,7 @@ export const web = {
       {
         nom: "BEHYBRID Run Club",
         categorie: "Community, club website",
-        texte: "Web identity, the club’s website, a run calendar and a newsletter, with the club’s energy.",
+        texte: "Web identity, the club’s website, a run calendar and a newsletter, capturing the club’s energy.",
         image: "/images/realisations/behybridrunclub.png",
         alt: "BEHYBRID Run Club website",
       },
@@ -168,7 +168,7 @@ export const web = {
         texte: "The price of the project and of its maintenance. Nothing starts until you sign.",
         etiquette: null,
       },
-      { titre: "Mockups", texte: "You see each screen before development and approve it.", etiquette: null },
+      { titre: "Mock-ups", texte: "You see each screen before development and approve it.", etiquette: null },
       { titre: "Development", texte: "The website or app takes shape, and you test it as we go.", etiquette: null },
       { titre: "Launch", texte: "Website go-live or publishing on the app stores, redirects and handover.", etiquette: null },
       {

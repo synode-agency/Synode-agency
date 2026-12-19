@@ -50,7 +50,7 @@ export const aPropos = {
     date: "Founded in 2026",
     lieu: "in Brussels.",
     texte:
-      "It all started with a conversation between two friends, both developers. As we talked about technology and our work, one thing became clear: many companies have the same problems. Tools that aren’t connected, no dedicated software, processes done by hand and a website that doesn’t reflect who they are. That’s where the idea came from to bring our *neurons* together and form a *strong node*: Synode, a blend of *synapse* and *node*.",
+      "It all started with a conversation between two friends, both developers. As we talked about technology and our work, one thing became clear: many companies have the same problems. Tools that aren’t connected, no dedicated software, processes done by hand and a website that doesn’t reflect who they are. That’s how the idea was born: bring our *neurons* together and form a *strong node*. Synode, a blend of *synapse* and *node*.",
   },
   principes: {
     etiquette: "Our principles",
@@ -115,16 +115,16 @@ export const aPropos = {
       titre: "Not the right fit if",
       items: [
         "Off-the-shelf software already does what you need: we will tell you during scoping.",
-        "You want to start without written scoping or a signed quote.",
+        "You want to start without a written scope or a signed quote.",
         "You are only looking for the lowest price: we build tools made to last.",
       ],
     },
   },
   engagement:
-    "When you call Synode, you talk to *the people who build*. No middleman between you and the code: the two founders stay with your project from the first call to launch, and *beyond*.",
+    "When you call Synode, you talk to *the people who build it*. No middleman between you and the code: the two founders stay with your project from the first call to launch, and *beyond*.",
   confiance: "Clients who trust us",
   appelFinal: {
     titre: "What if we built *your next project*?",
-    texte: "Software, an app, a website or AI: describe your project in one sentence and we’ll talk it through in 30 minutes.",
+    texte: "Software, an app, a website or AI: describe your project in one sentence and we’ll talk it through on a 30-minute call.",
   },
 } as const satisfies PageAPropos;

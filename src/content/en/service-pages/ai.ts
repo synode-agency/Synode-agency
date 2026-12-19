@@ -30,12 +30,12 @@ export const ai = {
         titre: "AI agents",
         texte:
           "They carry out a task from start to finish in your tools, and hand control back to you when a decision is yours to make. An AI agent can also answer your team’s questions using your own information.",
-        pour: "teams swamped by repetitive tasks or searching for information",
+        pour: "teams swamped by repetitive tasks or endless searches for information",
       },
       {
         icone: "flux",
         forme: "normale",
-        titre: "Intelligent automations",
+        titre: "Smart automations",
         texte: "Workflows where AI makes the simple decisions and leaves the rest to you.",
         pour: "companies and freelancers",
       },
@@ -145,7 +145,7 @@ export const ai = {
     nom: "Nexus, our *AI-powered* prospecting.",
     texte:
       "AI finds and qualifies companies, then drafts a first message. The decision to contact a company and every message sent are still approved by a person.",
-    points: ["Monitoring and qualification by AI", "First message drafted, reviewed before sending", "In production at Synode"],
+    points: ["Company research and qualification by AI", "First message drafted, reviewed before sending", "In production at Synode"],
     etude: "Read the case study",
     coory: "Coory’s AI assistant",
     image: { src: "/images/realisations/apercu-nexus.png", largeur: 1736, hauteur: 980, alt: "Nexus on a computer and a phone" },
@@ -185,7 +185,7 @@ export const ai = {
     texte: "That’s also why every project starts with a written scope.",
     items: [
       "Connect an AI to all your data without limiting its access.",
-      "Promise you it never makes mistakes.",
+      "Promise you it will never make mistakes.",
       "Add AI where a simple rule is enough.",
     ],
   },

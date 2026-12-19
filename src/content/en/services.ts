@@ -41,7 +41,7 @@ export const services = {
       nom: "Software development",
       titre: "Software built for *the people who use it*.",
       texte:
-        "For your team, your clients or an entire market, we build the desktop software, web app or SaaS platform you have in mind, solid and secure.",
+        "For your team, your clients or an entire market, we build the desktop software, web app or SaaS platform you have in mind: robust and secure.",
       livrables: [
         "Desktop software, web apps, SaaS platforms",
         "Internal tools, client portals, MVPs",
@@ -77,7 +77,7 @@ export const services = {
       texte:
         "CRM, accounting, online shop, calendar: we connect your tools so your data is accurate everywhere, with no double entry. And your invoicing moves to Peppol.",
       livrables: [
-        "API, CRM, ERP and invoicing links",
+        "API, CRM, ERP and invoicing connections",
         "Duplicates and errors handled, alerts when a flow gets stuck",
         "Every flow documented",
       ],
@@ -143,7 +143,7 @@ export const services = {
   tarifs: {
     etiquette: "Pricing",
     titre: "How we price *your project*.",
-    texte: "No guesswork: every project is priced to measure, in writing, before we start.",
+    texte: "No guesswork: every project is priced individually, in writing, before we start.",
     etapes: [
       {
         titre: "A first call, *free of charge*.",

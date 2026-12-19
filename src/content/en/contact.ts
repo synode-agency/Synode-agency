@@ -3,13 +3,13 @@ import type { SiteContent } from "../types";
 /** THE CONTACT PAGE IN ENGLISH (V2 redesign, 19/12/2026): the same substance as the French page. */
 export const contact = {
   metaTitle: "Contact · Book a free 30-minute call · Synode Agency",
-  metaDescription: "A 30-minute video call to understand your needs and see whether we can help. Free, with no commitment.",
+  metaDescription: "A 30-minute video call to understand your needs and see whether we can help. Free, with no obligation.",
 
   heros: {
     etiquette: "Contact",
     titre: "Let’s talk about *your project*.",
-    texte: "A 30-minute video call to understand your needs and see whether we can help. Free, with no commitment.",
-    faits: ["30-minute video call", "Free, no commitment", "In French or English"],
+    texte: "A 30-minute video call to understand your needs and see whether we can help. Free, with no obligation.",
+    faits: ["30-minute video call", "Free, no obligation", "In French or English"],
   },
 
   agenda: {
@@ -65,16 +65,16 @@ export const contact = {
     },
     submit: "Send my message",
     sending: "Sending…",
-    privacyNote: "Your details are used only to handle your request and are kept for 12 months after the last exchange. Data controllers: Antonino Lo Bianco and Killian Schoebben (Synode). No newsletter, no reselling.",
+    privacyNote: "Your details are used only to handle your enquiry and are kept for 12 months after the last exchange. Data controllers: Antonino Lo Bianco and Killian Schoebben (Synode). No newsletter, no reselling.",
     privacyLink: "How we handle your data",
     errors: {
       name: "Please enter your name.",
       email: "Please enter an email address.",
-      emailInvalid: "That email address looks wrong.",
+      emailInvalid: "That email address doesn’t look right.",
       need: "Tell us what you need in a few words (10 characters minimum).",
       tooLong: "This field is too long.",
-      rateLimited: "You have just sent a request. Give it a moment before trying again.",
-      server: "We couldn’t save your request. Your text is still here, so please try again in a moment.",
+      rateLimited: "You’ve just sent a message. Please wait a moment before trying again.",
+      server: "We couldn’t send your message. Your text is still here, so please try again in a moment.",
       notConfigured:
         "Sending messages isn’t switched on yet in this version of the site. Your text is still below; in the meantime, email us directly at contact@synode-agency.com.",
     },
@@ -94,7 +94,7 @@ export const contact = {
       },
       {
         titre: "We propose a scope.",
-        texte: "Free of charge, it sets out in writing what we propose, how, why, the timeline and the price, with the calculation.",
+        texte: "Free of charge, it sets out in writing what we propose, how, why, the timeline and the price, with the workings shown.",
         tag: "Free",
       },
       {
@@ -107,7 +107,7 @@ export const contact = {
   faq: {
     titre: "Common *questions*.",
     texte: "Another question? Ask it on the call, or write to us.",
-    rdv: "Book a call",
+    rdv: "Book an appointment",
     items: [
       {
         q: "Do we have to replace the software we already use?",
@@ -115,7 +115,7 @@ export const contact = {
       },
       {
         q: "How much does a project cost?",
-        a: "The first call and scoping are free of charge. The scope tells you what we propose, how, why and at what price, with the full calculation. The quote then sets the price of the project and of its maintenance, by subscription. Supplier subscriptions (hosting, AI) are shown separately.",
+        a: "The first call and scoping are free of charge. The scope tells you what we propose, how, why and at what price, with all the workings shown. The quote then sets the price of the project and of its maintenance, by subscription. Supplier subscriptions (hosting, AI) are shown separately.",
       },
       {
         q: "How long does it take?",

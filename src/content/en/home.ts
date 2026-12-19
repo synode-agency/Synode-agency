@@ -126,7 +126,7 @@ export const home = {
         key: "ai",
         ligne: "AI agents and automations",
         titre: "AI & automation",
-        texte: "AI at work on your real files: follow-ups, quotes, sorting requests, with human sign-off at whatever level you choose.",
+        texte: "AI at work on your real files: follow-ups, quotes, sorting enquiries, with human sign-off at whatever level you choose.",
         livrables: ["AI agents in your tools", "Smart automations", "Analysis, reports and training"],
         image: "/images/services/hero-ia-lumiere-ordinateur.webp",
         alt: "A silhouette crossed by a veil of blue light",
@@ -136,7 +136,7 @@ export const home = {
         key: "connect",
         ligne: "CRM, accounting, invoicing, APIs",
         titre: "Integration & connected systems",
-        texte: "Tools that finally talk to each other: information entered once and right everywhere, with no re-keying or exports.",
+        texte: "Tools that finally talk to each other: information entered once and accurate everywhere, with no re-keying or exports.",
         livrables: ["CRM, sales and accounting", "Peppol e-invoicing", "Online shop and payments"],
         image: "/images/services/hero-integration-fibres-ordinateur.webp",
         alt: "Glass tubes crossing and joining against a midnight-blue background",
@@ -147,7 +147,7 @@ export const home = {
         ligne: "Websites, iPhone and Android",
         titre: "Websites & mobile apps",
         texte: "Polished, fast websites and apps connected to your tools, designed for your clients and built to last.",
-        livrables: ["Showcase websites and online shops", "Bookings and client areas", "iPhone and Android apps"],
+        livrables: ["Brochure websites and online shops", "Bookings and client areas", "iPhone and Android apps"],
         image: "/images/services/hero-web-vitre-ordinateur.webp",
         alt: "A finger brushing a pane of glass lit in blue",
         focus: "70% 50%",
@@ -173,16 +173,16 @@ export const home = {
       {
         slug: "coory",
         categorie: "GLB Coaching · Coaching platform",
-        titre: "Coory, the whole coaching business *in one tool*.",
+        titre: "Coory, a coach’s whole job *in one tool*.",
         texte: "Athletes, programmes, calendar and payments in one place, with an AI assistant the coach signs off on. The coach area is in beta and used every day.",
-        tags: ["SaaS platform", "AI assistant", "Desktop and phone"],
+        tags: ["SaaS platform", "AI assistant", "Desktop and mobile"],
         image: { src: "/images/realisations/apercu-coory.png", largeur: 1708, hauteur: 1110 },
         alt: "Coory on desktop and phone",
         fond: "#eef2f8",
         ajuste: false,
       },
     ],
-    lien: "View the case study",
+    lien: "Read the case study",
     aussi: "We’ve also built websites for Group Cleaning & Services, BEHYBRID, Baert Antiquités and Bâtisseurs d’Espoir.",
     toutes: "See all our work",
   },
@@ -191,8 +191,8 @@ export const home = {
     etiquette: "Our method",
     titre: "From the first call *to ongoing support*.\nNothing starts without your written agreement.",
     etapes: [
-      { titre: "Discovery call", texte: "30 minutes by video call to understand your business and what you need.", garantie: "Free, with no obligation." },
-      { titre: "Written scope", texte: "What we propose, how, why, the timeline and the price, with the calculation shown.", garantie: "Free. Everything is in writing before we start." },
+      { titre: "Discovery call", texte: "A 30-minute video call to understand your business and what you need.", garantie: "Free, with no obligation." },
+      { titre: "Written scope", texte: "What we propose, how, why, the timeline and the price, with the workings shown.", garantie: "Free. Everything is in writing before we start." },
       { titre: "Signed quote", texte: "The price of the project and of its maintenance.", garantie: "Nothing starts until you sign." },
       { titre: "Design and development", texte: "You approve the mock-ups, then test as we go.", garantie: "Once the project is paid for, the code is yours." },
       { titre: "Launch and support", texte: "Set-up, training, documentation, then maintenance by subscription.", garantie: "We’re still here after launch." },
@@ -214,7 +214,7 @@ export const home = {
     items: [
       {
         texte:
-          "Synode took the time to understand our trade before suggesting anything. Our quotes and our job sites are finally tracked in one place.",
+          "Synode took the time to understand our trade before suggesting anything. Our quotes and our building sites are finally tracked in one place.",
         cle: "in one place",
         nom: "Salvatore B.",
         poste: "Entrepreneur",
@@ -247,7 +247,7 @@ export const home = {
 
   appelFinal: {
     titre: "What would you like to *build*?",
-    texte: "Describe your project in one sentence: we’ll talk it through for 30 minutes, directly with both founders.",
+    texte: "Describe your project in one sentence: we’ll talk it through on a 30-minute call, directly with both founders.",
   },
 
   faq: {

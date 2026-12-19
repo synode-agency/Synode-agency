@@ -11,13 +11,13 @@ export const integration = {
   key: "connect",
   metaTitle: "Software integration, APIs and Peppol in Brussels · Synode Agency",
   metaDescription:
-    "Synode connects HubSpot, Teamleader, Odoo, Exact, Yuki or Shopify so information entered once is right everywhere, and links your invoicing to Peppol.",
+    "Synode connects HubSpot, Teamleader, Odoo, Exact, Yuki or Shopify so information entered once is accurate everywhere, and links your invoicing to Peppol.",
 
   heros: {
     etiquette: "Integration & connected systems",
     titre: "Tools that\n*finally talk to each other*.",
     texte:
-      "CRM, accounting, online shop, calendar: we connect your software so that information entered once is correct everywhere, with no re-keying or exports.",
+      "CRM, accounting, online shop, calendar: we connect your software so that information entered once is accurate everywhere, with no re-keying or exports.",
     peppol: "Peppol e-invoicing",
     image: "/images/services/hero-integration-fibres-ordinateur.webp",
     alt: "Glass tubes crossing and joining against a midnight blue background",
@@ -61,7 +61,7 @@ export const integration = {
       },
     ],
     appel: {
-      titre: "List your software, *we’ll tell you what can flow on its own*.",
+      titre: "List your software: *we’ll tell you what can flow on its own*.",
       bouton: "Book an appointment",
     },
   },
