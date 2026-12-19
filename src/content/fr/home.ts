@@ -323,30 +323,6 @@ export const home = {
     texte: "Décrivez votre projet en une phrase\u00a0: on en parle pendant 30\u00a0minutes, directement avec les deux fondateurs.",
   },
 
-  /* L'ANCIEN APPEL FINAL, base de celui des pages pas encore refaites.
-     L'APPEL FINAL DE L'ACCUEIL (26/11/2026, maquette « 4A » choisie par
-     Antonino) : une question ouverte à tous les métiers de Synode, et un champ
-     où des exemples s'écrivent tout seuls. La phrase du visiteur suit sa
-     réservation jusqu'à Cal.com (`@/lib/projet`). Exemples courts (34 signes
-     au plus) : ils doivent tenir en entier dans le champ sur téléphone. */
-  appel: {
-    titreAvant: "Qu’aimeriez-vous",
-    accent: "construire",
-    titreApres: "\u00a0?",
-    texte:
-      "Un logiciel, un site, une application, un agent IA ou des outils enfin reliés\u00a0: décrivez votre projet en une phrase, on en parle pendant 30\u00a0minutes.",
-    label: "Votre projet en une phrase",
-    attente: "Décrivez votre projet en une phrase",
-    exemples: [
-      "Un logiciel pour gérer nos devis",
-      "Un site qui nous amène des clients",
-      "Une application pour nos membres",
-      "Un agent IA qui répond aux clients",
-      "Relier notre CRM et nos factures",
-      "Automatiser nos relances",
-    ],
-  },
-
   /* (La FAQ part sur la page Contact avec sa refonte, tranche 6.) */
   faq: {
     title: "Questions fréquentes",

@@ -7,7 +7,6 @@ import { path, ROUTES, type Locale } from "@/lib/routes";
 import { bookingUrl, lienCal } from "@/lib/cal-lien";
 import { agendaCal } from "@/lib/cal-embed";
 import { creneauxDuMois, lireLienCal, type JoursLibres } from "@/lib/cal-creneaux";
-import { CHAMP_CAL_PROJET, lireProjet } from "@/lib/projet";
 import { ChevronDroite, ChevronGauche, IconeDuree, IconeLangues, IconeVisio } from "./icones";
 
 /* Lu dans le navigateur seulement (rien côté serveur) : la page est
@@ -70,15 +69,12 @@ type Choix = { debut: string; libelle: string };
  *   autre heure » y revient ;
  * - si les heures ne viennent pas (Cal.com injoignable, son API changée),
  *   l'agenda complet de Cal.com prend la place (vue « secours »).
- * Le lien est celui de la langue de la page (`lienCal`) ; la phrase du
- * projet, si le visiteur en a écrit une, est transmise à Cal.com.
+ * Le lien est celui de la langue de la page (`lienCal`).
  */
 export function AgendaContact({ locale, copy, id }: { locale: Locale; copy: AgendaCopy; id: string }) {
   const fr = locale === "fr";
   const langue = fr ? "fr-BE" : "en-GB";
   const url = bookingUrl(lienCal(locale));
-  const projet = useSyncExternalStore(suivreRien, lireProjet, rienCoteServeur);
-  if (url && projet) url.searchParams.set(CHAMP_CAL_PROJET, projet);
   /* Le chemin de l'événement (« synode/30min »), sans `/embed`. */
   const lien = url ? url.pathname.replace(/^\/+|\/+$/g, "").replace(/\/embed$/, "") : "";
   const compteCal = lien ? lireLienCal(lien) : null;
@@ -189,14 +185,14 @@ export function AgendaContact({ locale, copy, id }: { locale: Locale; copy: Agen
       cal("inline", {
         elementOrSelector: el,
         calLink: lien,
-        config: { layout: "month_view", theme: "light", ...heure, ...(projet ? { [CHAMP_CAL_PROJET]: projet } : {}) },
+        config: { layout: "month_view", theme: "light", ...heure },
       });
       cal("ui", { theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: { light: COULEURS } });
     }
     /* Filet : si Cal.com ne prévient pas, son cadre s'affiche quand même. */
     const filet = window.setTimeout(() => setCalPret(true), 10000);
     return () => window.clearTimeout(filet);
-  }, [vue, choix, lien, projet, fuseau]);
+  }, [vue, choix, lien, fuseau]);
 
   const ouvert = vue === "calendrier";
   const jours = mois ? donnees[mois] : undefined;

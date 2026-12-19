@@ -250,24 +250,6 @@ export const home = {
     texte: "Describe your project in one sentence: we’ll talk it through for 30 minutes, directly with both founders.",
   },
 
-  appel: {
-    titreAvant: "What would you like to",
-    accent: "build",
-    titreApres: "?",
-    texte:
-      "Whether it’s software, a website, an app, an AI agent or tools that finally work together, describe your project in one sentence and we’ll talk it through on a 30-minute call.",
-    label: "Your project in one sentence",
-    attente: "Describe your project in one sentence",
-    exemples: [
-      "Software to manage our quotes",
-      "A website that brings in clients",
-      "An app for our members",
-      "An AI agent that answers clients",
-      "Connect our CRM to our invoicing",
-      "Automate our follow-ups",
-    ],
-  },
-
   faq: {
     title: "Common questions",
     accent: "Common",
