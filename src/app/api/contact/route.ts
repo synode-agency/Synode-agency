@@ -27,6 +27,7 @@ const LIMITS = {
   name: 120,
   email: 200,
   company: 160,
+  topic: 60,
   phone: 40,
   website: 300,
   timeline: 60,
@@ -218,6 +219,10 @@ export async function POST(request: Request) {
     email,
     need,
     company: clean(body.company, LIMITS.company) || undefined,
+    /* Le sujet des pastilles (page Contact, 19/12/2026) : dans la
+       notification et la note Brevo seulement, pas dans un attribut du
+       contact (un attribut inconnu de Brevo ferait échouer l'envoi). */
+    topic: clean(body.topic, LIMITS.topic) || undefined,
     phone: clean(body.phone, LIMITS.phone) || undefined,
     website: website || undefined,
     timeline: clean(body.timeline, LIMITS.timeline) || undefined,

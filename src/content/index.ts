@@ -119,5 +119,5 @@ export function headerCopy(locale: Locale) {
   return { site: getContent(locale).site };
 }
 export type HeaderCopy = ReturnType<typeof headerCopy>;
-export type BookingCopy = SiteContent["contact"]["booking"];
+export type AgendaCopy = SiteContent["contact"]["agenda"];
 export type ContactFormCopy = SiteContent["contact"]["form"];

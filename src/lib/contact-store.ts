@@ -43,6 +43,8 @@ export type ContactRequest = {
   email: string;
   need: string;
   company?: string;
+  /** Le sujet choisi dans les pastilles de la page Contact (« Un logiciel »…), dans la langue du visiteur. */
+  topic?: string;
   phone?: string;
   website?: string;
   timeline?: string;
@@ -149,7 +151,7 @@ function brevoNoteText(req: ContactRequest) {
   return [
     `<p><b>Demande du formulaire, ${escapeHtml(req.receivedAt.slice(0, 16).replace("T", " à "))} UTC (${escapeHtml(req.locale)})</b></p>`,
     `<p>${escapeHtml(req.need).replace(/\r?\n/g, "<br />")}</p>`,
-    `<p>${[line("Nom", req.name), line("Entreprise", req.company), line("Téléphone", req.phone), line("Site", req.website), line("Échéance", req.timeline), line("Budget", req.budget)].join("<br />")}</p>`,
+    `<p>${[line("Nom", req.name), line("Entreprise", req.company), line("Sujet", req.topic), line("Téléphone", req.phone), line("Site", req.website), line("Échéance", req.timeline), line("Budget", req.budget)].join("<br />")}</p>`,
   ].join("");
 }
 
@@ -316,6 +318,7 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
     `Nom       : ${req.name}`,
     `Email     : ${req.email}`,
     req.company && `Entreprise: ${req.company}`,
+    req.topic && `Sujet     : ${req.topic}`,
     req.phone && `Téléphone : ${req.phone}`,
     req.website && `Site      : ${req.website}`,
     req.timeline && `Échéance  : ${req.timeline}`,
