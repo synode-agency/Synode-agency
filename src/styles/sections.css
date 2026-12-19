@@ -768,6 +768,10 @@ main > .v2 > section:first-child {
 .mq-d img {
   opacity: 0.78;
 }
+.mq-l img {
+  filter: brightness(0);
+  opacity: 0.55;
+}
 @keyframes mq {
   to {
     transform: translateX(-50%);

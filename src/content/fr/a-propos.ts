@@ -1,55 +1,62 @@
-import type { PageAPropos } from "../a-propos-types";
-
 /**
- * LA PAGE À PROPOS EN FRANÇAIS (29/11/2026, fiche « Page À propos de
- * Synode » d'Antonino) : les textes de la fiche, mot pour mot. Un passage
- * entre astérisques est en couleur.
+ * LA PAGE À PROPOS EN FRANÇAIS (refonte V2, maquette v6.12b validée le
+ * 16/12/2026). Un passage entre astérisques est en couleur, `\n` passe à
+ * la ligne (`riche`). Les liens LinkedIn et les adresses e-mail des
+ * fondateurs viennent des cartes de visite (`src/lib/cartes.ts`, par leur `key`).
  */
-const N = " ";
+const N = "\u00a0";
 
-export const aPropos: PageAPropos = {
+export const aPropos = {
   meta: {
     title: "À propos · Développement logiciel & IA à Bruxelles · Synode Agency",
     description:
       "Agence de développement logiciel et d’IA fondée à Bruxelles par deux développeurs. Nous concevons, construisons et maintenons nous-mêmes chaque solution.",
   },
-  hero: {
-    lignes: ["Des neurones connectés", "*au service de vos projets.*"],
+  heros: {
+    etiquette: "À propos",
+    titre: "Des neurones connectés\n*au service de vos projets*.",
     texte:
-      "Synode est une agence de développement logiciel et d’IA fondée en 2026 à Bruxelles par deux développeurs passionnés. Nous concevons, construisons et maintenons nous-mêmes chaque solution. Nous travaillons en français et en anglais, et nous nous déplaçons chez vous pour comprendre votre activité.",
+      "Synode est une agence de développement logiciel et d’IA fondée en 2026 à Bruxelles par deux développeurs. Nous concevons, construisons et maintenons nous-mêmes chaque solution, en français et en anglais, et nous nous déplaçons chez vous pour comprendre votre activité.",
+    equipe: "Rencontrer l’équipe",
   },
-  histoire: {
-    etiquette: "Notre histoire",
-    date: ["Fondée en 2026", "à Bruxelles"],
-    texte: `Tout est parti d’une discussion entre deux amis, tous deux développeurs. En parlant de technologie et de nos métiers, un constat s’est imposé${N}: beaucoup d’entreprises ont les mêmes problèmes. Des outils qui ne sont pas connectés, pas de logiciel dédié, des processus faits à la main et un site qui ne leur ressemble pas. C’est là qu’est née l’idée de rassembler nos *neurones* et de former un *nœud solide*${N}: Synode, le mélange de *synapse* et de *node.*`,
-  },
-  fondateurs: {
-    titre: "Ceux qui construisent *vos outils.*",
-    phrase:
-      "Du premier appel au suivi, vous parlez directement aux deux fondateurs. Ce sont eux qui conçoivent et développent votre projet.",
+  equipe: {
+    /** L'ancre de la section, visée par « Rencontrer l’équipe ». */
+    ancre: "equipe",
+    etiquette: "L’équipe",
+    titre: "Ceux qui construisent *vos outils*.",
+    texte: "Du premier appel au suivi, vous parlez directement aux deux fondateurs. Ce sont eux qui conçoivent et développent votre projet.",
+    linkedin: "LinkedIn",
+    nouvelOnglet: "(nouvel onglet)",
     personnes: [
       {
-        prenom: "Antonino",
-        nom: "Lo Bianco",
-        photo: { src: "/equipe/antonino-lo-bianco.webp", largeur: 1100, hauteur: 1100, position: "50% 30%" },
-        alt: "Antonino Lo Bianco, cofondateur de Synode",
-        role: "Cofondateur · Développeur logiciel, applications mobiles & sites web",
+        key: "antonino",
+        nom: "Antonino Lo Bianco",
+        role: "Cofondateur",
+        specialites: "Logiciels, applications mobiles & sites web",
         texte:
           "Antonino développe les logiciels, les applications mobiles et les sites web de nos clients. Il part de vos processus pour livrer une solution intégrée à votre environnement.",
+        photo: { src: "/equipe/antonino-lo-bianco.webp", largeur: 1100, hauteur: 1100, alt: "Portrait d’Antonino Lo Bianco" },
       },
       {
-        prenom: "Killian",
-        nom: "Schoebben",
-        photo: { src: "/equipe/killian-schoebben.webp", largeur: 1100, hauteur: 1100, position: "50% 30%" },
-        alt: "Killian Schoebben, cofondateur de Synode",
-        role: "Cofondateur · Développeur logiciel, agents IA, automatisation & data",
+        key: "killian",
+        nom: "Killian Schoebben",
+        role: "Cofondateur",
+        specialites: "Logiciels, agents IA, automatisation & data",
         texte:
-          "Killian développe des logiciels, conçoit les agents IA, automatise les tâches répétitives et exploite vos données pour en tirer des tableaux de bord utiles. Il transforme le besoin cadré en une solution testée et adaptée à votre activité.",
+          "Killian développe des logiciels, conçoit les agents IA, automatise les tâches répétitives et exploite vos données pour en tirer des tableaux de bord utiles. Il transforme le besoin cadré en une solution testée.",
+        photo: { src: "/equipe/killian-schoebben.webp", largeur: 1100, hauteur: 1100, alt: "Portrait de Killian Schoebben" },
       },
     ],
   },
+  histoire: {
+    etiquette: "Notre histoire",
+    date: "Fondée en 2026",
+    lieu: "à Bruxelles.",
+    texte: `Tout est parti d’une discussion entre deux amis, tous deux développeurs. En parlant de technologie et de nos métiers, un constat s’est imposé${N}: beaucoup d’entreprises ont les mêmes problèmes. Des outils qui ne sont pas connectés, pas de logiciel dédié, des processus faits à la main et un site qui ne leur ressemble pas. C’est là qu’est née l’idée de rassembler nos *neurones* et de former un *nœud solide*${N}: Synode, le mélange de *synapse* et de *node*.`,
+  },
   principes: {
-    titre: ["Ce qui guide", "*chaque projet.*"],
+    etiquette: "Nos principes",
+    titre: "Ce qui guide *chaque projet*.",
     texte: "Quatre principes qu’on applique du premier appel au suivi, quelle que soit la taille du projet.",
     items: [
       {
@@ -66,7 +73,7 @@ export const aPropos: PageAPropos = {
         titre: "Tout est écrit avant de commencer.",
         sousTitre: "Ce qu’on construit, le délai, le prix.",
         texte:
-          "Le cadrage, gratuit, fixe tout par écrit. Vous le validez avant la première ligne de code, et chaque changement est chiffré à part.",
+          "Le cadrage, gratuit, détaille tout par écrit. Le devis signé le confirme avant la première ligne de code, et chaque changement est chiffré à part.",
       },
       {
         titre: "On reste là après.",
@@ -76,40 +83,55 @@ export const aPropos: PageAPropos = {
       },
     ],
   },
+  /* Les tuiles reprennent la photo et sa description de l'accueil
+     (`home.services`, même `key`). */
   metiers: {
-    titre: {
-      prefix: "Quatre métiers pour",
-      rotating: ["vos logiciels.", "votre IA.", "vos outils.", "votre site."],
-      full: "Quatre métiers pour vos logiciels, votre IA, vos outils et votre site.",
-      fullEnd: "vos logiciels, votre IA, vos outils et votre site.",
-    },
     etiquette: "Ce que nous faisons",
-    lien: "Découvrir",
+    titre: "Quatre métiers pour vos logiciels, *votre IA*, vos outils et votre site.",
+    decouvrir: "Découvrir ce service",
     items: [
-      { service: "software", titre: "Développement logiciel", texte: "Des logiciels sur mesure, sur ordinateur, sur le web ou en SaaS." },
+      { key: "software", ligne: "Logiciels de bureau, web et SaaS", titre: "Développement logiciel", texte: "Des logiciels sur mesure, sur ordinateur, sur le web ou en SaaS." },
       {
-        service: "ai",
-        titre: "Intelligence artificielle & automatisation",
-        texte: "Des agents IA qui trient, rédigent et répondent, avec un accès limité et une validation humaine, au niveau que vous choisissez.",
+        key: "ai",
+        ligne: "Agents IA, automatisations",
+        titre: "IA & automatisation",
+        texte: "Des agents IA qui trient, rédigent et répondent, avec une validation humaine.",
       },
       {
-        service: "connect",
-        titre: "Intégration & systèmes connectés",
+        key: "connect",
+        ligne: "CRM, comptabilité, facturation, API",
+        titre: "Intégration",
         texte: `Vos outils reliés entre eux${N}: CRM, ERP, facturation, avec des flux documentés.`,
       },
-      {
-        service: "web",
-        titre: "Sites web & applications mobiles",
-        texte: "Des sites et des applications iPhone et Android soignés, construits pour durer.",
-      },
+      { key: "web", ligne: "Sites, iPhone et Android", titre: "Web & mobile", texte: "Des sites et des applications iPhone et Android soignés, construits pour durer." },
     ],
   },
-  engagement: `Quand vous appelez Synode, vous parlez à *ceux qui construisent.* Pas d’intermédiaire entre vous et le code${N}: les deux fondateurs suivent votre projet du premier appel à la mise en ligne, et *après.*`,
+  ensemble: {
+    etiquette: "Avant de se lancer",
+    titre: `Est-ce qu’on est faits pour *travailler ensemble*${N}?`,
+    texte: "Mieux vaut le savoir dès le premier appel. Voici, honnêtement, quand nous sommes le bon choix, et quand nous ne le sommes pas.",
+    oui: {
+      titre: "Plutôt oui si",
+      items: [
+        "Vous voulez un outil construit pour votre façon de travailler.",
+        "Vous préférez parler directement à ceux qui le construisent.",
+        "Vous voulez connaître le prix exact avant de commencer.",
+        "Vous voulez que le code vous appartienne une fois le projet payé.",
+      ],
+    },
+    non: {
+      titre: "Plutôt non si",
+      items: [
+        `Un logiciel du marché fait déjà ce qu’il vous faut${N}: on vous le dira au cadrage.`,
+        "Vous voulez démarrer sans cadrage écrit ni devis signé.",
+        `Vous cherchez seulement le prix le plus bas${N}: on construit des outils faits pour durer.`,
+      ],
+    },
+  },
+  engagement: `Quand vous appelez Synode, vous parlez à *ceux qui construisent*. Pas d’intermédiaire entre vous et le code${N}: les deux fondateurs suivent votre projet du premier appel à la mise en ligne, et *après*.`,
   confiance: "Ils nous font confiance",
-  appel: {
-    titreAvant: "Et si on construisait",
-    accent: "votre prochain projet",
-    titreApres: `${N}?`,
+  appelFinal: {
+    titre: `Et si on construisait *votre prochain projet*${N}?`,
     texte: `Un logiciel, une application, un site web ou de l’IA${N}: décrivez votre projet en une phrase, on en parle pendant 30${N}minutes.`,
   },
-};
+} as const;

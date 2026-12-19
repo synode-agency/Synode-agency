@@ -55,7 +55,7 @@ export type { CaseCard, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
 export type { PageIa, PageIntegration, PageLogiciel, PageWeb } from "./service-page-types";
 export type { EtudeDeCas, PageRealisations } from "./realisations-types";
-export type { Fondateur, PageAPropos } from "./a-propos-types";
+export type { PageAPropos } from "./a-propos-types";
 
 export const content: Record<Locale, SiteContent> = { fr, en };
 
@@ -83,7 +83,7 @@ export const CASES: Record<Locale, readonly CaseCard[]> = {
 export const REALISATIONS: Record<Locale, PageRealisations> = { fr: realisationsFr, en: realisationsEn };
 export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = { fr: etudesFr, en: etudesEn };
 
-/** LA PAGE À PROPOS (29/11/2026, fiche d'Antonino). (`about`, dans
+/** LA PAGE À PROPOS (refonte V2, maquette v6.12b). (`about`, dans
     `SiteContent`, reste la source des fondateurs du JSON-LD de l'accueil.) */
 export const A_PROPOS: Record<Locale, PageAPropos> = { fr: aProposFr, en: aProposEn };
 

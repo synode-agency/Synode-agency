@@ -8,9 +8,10 @@ type Logo = SiteContent["home"]["proof"]["logos"][number];
  * séries identiques, la seconde cachée aux lecteurs d'écran), s'arrête au
  * survol, et se range en lignes quand les animations sont réduites. Les
  * logos sont aux 5/6 de leur hauteur de référence (`display`), comme dans
- * la maquette.
+ * la maquette. `clair` : sur le blanc, les logos en gris foncé ; `label` :
+ * le nom du bandeau pour les lecteurs d'écran.
  */
-export function LogosClients({ logos }: { logos: readonly Logo[] }) {
+export function LogosClients({ logos, clair = false, label }: { logos: readonly Logo[]; clair?: boolean; label?: string }) {
   const serie = (copie: boolean) => (
     <div className="mq-s" aria-hidden={copie || undefined}>
       {logos.map((logo) => {
@@ -31,7 +32,7 @@ export function LogosClients({ logos }: { logos: readonly Logo[] }) {
     </div>
   );
   return (
-    <div className="mq mq-d">
+    <div className={clair ? "mq mq-l" : "mq mq-d"} role={label ? "group" : undefined} aria-label={label}>
       <div className="mq-t">
         {serie(false)}
         {serie(true)}

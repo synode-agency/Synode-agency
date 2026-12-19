@@ -1,0 +1,223 @@
+/* =====================================================================
+   LA PAGE À PROPOS DE LA REFONTE V2 (19/12/2026, maquette v6.12b).
+   Les tuiles des services (`.svc3`), la liste en lignes (`.check`) et le
+   bandeau des logos (`.mq`) viennent de `sections.css`.
+   ===================================================================== */
+
+/* ---- L'équipe : les deux fondateurs côte à côte ---- */
+.eq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 56px;
+  text-align: left;
+}
+.eq-ph {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  background: #0c1227;
+}
+/* Les vraies photos (carrées, sur fond bleu nuit) remplissent le cadre ;
+   la maquette avait des portraits détourés. */
+.eq-ph img {
+  object-fit: cover;
+  transform-origin: 50% 100%;
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eq-b {
+  padding-top: 28px;
+}
+.eq-r {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3a64ae;
+}
+.eq-b h3 {
+  margin-top: 8px;
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: #0b1424;
+}
+.eq-s {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #0b1424;
+}
+.eq-b .body {
+  max-width: 540px;
+  margin-top: 18px;
+}
+.eq-l {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #e3e7ee;
+}
+.eq-l a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #0b1424;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.eq-l svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #3a64ae;
+}
+@media (hover: hover) and (pointer: fine) {
+  .eq-p:hover .eq-ph img {
+    transform: scale(1.03);
+  }
+  .eq-l a:hover {
+    color: #3a64ae;
+  }
+}
+@media (min-width: 761px) {
+  .eq-ph {
+    aspect-ratio: 1 / 1;
+  }
+}
+@media (max-width: 760px) {
+  .eq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    margin-top: 40px;
+  }
+  .eq-ph {
+    border-radius: 20px;
+  }
+  .eq-b {
+    padding-top: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq-ph img {
+    transition: none;
+  }
+}
+
+/* ---- Notre histoire : la date, puis le récit, centrés ---- */
+.al-c > .wrap.st-s {
+  text-align: center;
+}
+.st-s > .lead {
+  max-width: 780px;
+  margin-top: 32px;
+}
+.al-c > .wrap.st-s > .lead {
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: pretty;
+}
+.date {
+  margin-top: 26px;
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.nuit .lead.ap-hist {
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.65;
+  color: #c9d3e2;
+}
+
+/* ---- Nos principes : quatre cases sous des filets ---- */
+.prin {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 56px;
+  border-top: 1px solid #e3e7ee;
+}
+.prin li {
+  padding: 36px 40px 40px 0;
+  border-bottom: 1px solid #e3e7ee;
+}
+.prin li:nth-child(odd) {
+  border-right: 1px solid #e3e7ee;
+}
+.prin li:nth-child(even) {
+  padding-left: 40px;
+  padding-right: 0;
+}
+.prin h3 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.prin .st {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3a64ae;
+}
+.prin p.body {
+  margin-top: 14px;
+}
+@media (max-width: 860px) {
+  .prin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* (`:nth-child(odd)` aussi : sans lui, la règle des écrans larges garde
+     le filet de droite des cases impaires, comme dans la maquette.) */
+  .prin li,
+  .prin li:nth-child(odd),
+  .prin li:nth-child(even) {
+    padding: 28px 0;
+    border-right: none;
+  }
+}
+
+/* ---- Avant de se lancer : « plutôt oui si » / « plutôt non si » ---- */
+.vs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 56px;
+}
+.vs > div {
+  padding: 30px;
+  border: 1px solid #e3e7ee;
+  border-radius: 20px;
+  background: #f6f8fb;
+}
+.vs h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a6272;
+}
+.vs .check {
+  margin-top: 18px;
+}
+@media (max-width: 860px) {
+  .vs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- L'engagement, puis les logos des clients sur le blanc ---- */
+.sec.ap-eng {
+  padding-top: 0;
+}
+.t-sub.ap-eng-t {
+  max-width: 1040px;
+  margin: 0 auto;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.3;
+}
+.logos-t.ap-logos-t {
+  margin: 88px 0 36px;
+}

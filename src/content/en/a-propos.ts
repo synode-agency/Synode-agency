@@ -1,52 +1,60 @@
 import type { PageAPropos } from "../a-propos-types";
 
 /**
- * THE ABOUT PAGE IN ENGLISH (29/11/2026): the same substance as the French
- * page. A passage between asterisks is in colour.
+ * THE ABOUT PAGE IN ENGLISH (V2 redesign, mock-up v6.12b): the same
+ * substance as the French page, in British English. A passage between
+ * asterisks is in colour, `\n` starts a new line (`riche`).
  */
-export const aPropos: PageAPropos = {
+export const aPropos = {
   meta: {
     title: "About · Software development & AI in Brussels · Synode Agency",
     description:
       "Synode is a software development and AI agency founded in Brussels in 2026 by two developers. We design, build and maintain every solution ourselves.",
   },
-  hero: {
-    lignes: ["Connected neurons", "*working on your projects.*"],
+  heros: {
+    etiquette: "About",
+    titre: "Connected neurons\n*working on your projects*.",
     texte:
-      "Synode is a software development and AI agency founded in Brussels in 2026 by two passionate developers. We design, build and maintain every solution ourselves. We work in French and English, and we come to you to understand your business.",
+      "Synode is a software development and AI agency founded in Brussels in 2026 by two developers. We design, build and maintain every solution ourselves, in French and English, and we come to you to understand your business.",
+    equipe: "Meet the team",
   },
-  histoire: {
-    etiquette: "Our story",
-    date: ["Founded in 2026", "in Brussels"],
-    texte:
-      "It all started with a conversation between two friends, both developers. As we talked about technology and our work, one thing became clear: many companies have the same problems. Tools that aren’t connected, no dedicated software, processes done by hand and a website that doesn’t reflect who they are. That’s where the idea of bringing our *neurons* together to form a *strong node* came from: Synode, a blend of *synapse* and *node.*",
-  },
-  fondateurs: {
-    titre: "The people who build *your tools.*",
-    phrase: "From the first call to ongoing support, you deal directly with the two founders. They are the ones who design and develop your project.",
+  equipe: {
+    ancre: "team",
+    etiquette: "The team",
+    titre: "The people who build *your tools*.",
+    texte: "From the first call to ongoing support, you deal directly with the two founders. They are the ones who design and develop your project.",
+    linkedin: "LinkedIn",
+    nouvelOnglet: "(new tab)",
     personnes: [
       {
-        prenom: "Antonino",
-        nom: "Lo Bianco",
-        photo: { src: "/equipe/antonino-lo-bianco.webp", largeur: 1100, hauteur: 1100, position: "50% 30%" },
-        alt: "Antonino Lo Bianco, co-founder of Synode",
-        role: "Co-founder · Software, mobile app & website developer",
-        texte:
-          "Antonino builds our clients’ software, mobile apps and websites. He starts with your processes and delivers a solution that fits into your environment.",
+        key: "antonino",
+        nom: "Antonino Lo Bianco",
+        role: "Co-founder",
+        specialites: "Software, mobile apps & websites",
+        texte: "Antonino builds our clients’ software, mobile apps and websites. He starts from your processes and delivers a solution that fits into your environment.",
+        photo: { src: "/equipe/antonino-lo-bianco.webp", largeur: 1100, hauteur: 1100, alt: "Portrait of Antonino Lo Bianco" },
       },
       {
-        prenom: "Killian",
-        nom: "Schoebben",
-        photo: { src: "/equipe/killian-schoebben.webp", largeur: 1100, hauteur: 1100, position: "50% 30%" },
-        alt: "Killian Schoebben, co-founder of Synode",
-        role: "Co-founder · Software developer, AI agents, automation & data",
+        key: "killian",
+        nom: "Killian Schoebben",
+        role: "Co-founder",
+        specialites: "Software, AI agents, automation & data",
         texte:
-          "Killian builds software, designs AI agents, automates repetitive tasks and puts your data to work in useful dashboards. He turns the need defined during scoping into a tested solution tailored to your business.",
+          "Killian builds software, designs AI agents, automates repetitive tasks and puts your data to work in useful dashboards. He turns the need defined during scoping into a tested solution.",
+        photo: { src: "/equipe/killian-schoebben.webp", largeur: 1100, hauteur: 1100, alt: "Portrait of Killian Schoebben" },
       },
     ],
   },
+  histoire: {
+    etiquette: "Our story",
+    date: "Founded in 2026",
+    lieu: "in Brussels.",
+    texte:
+      "It all started with a conversation between two friends, both developers. As we talked about technology and our work, one thing became clear: many companies have the same problems. Tools that aren’t connected, no dedicated software, processes done by hand and a website that doesn’t reflect who they are. That’s where the idea came from to bring our *neurons* together and form a *strong node*: Synode, a blend of *synapse* and *node*.",
+  },
   principes: {
-    titre: ["What guides", "*every project.*"],
+    etiquette: "Our principles",
+    titre: "What guides *every project*.",
     texte: "Four principles we stick to, from the first call to ongoing support, whatever the size of the project.",
     items: [
       {
@@ -63,50 +71,60 @@ export const aPropos: PageAPropos = {
       {
         titre: "Everything is in writing before we start.",
         sousTitre: "What we build, the timeline, the price.",
-        texte: "Scoping, free of charge, sets everything out in writing. You approve it before the first line of code is written, and every change is quoted separately.",
+        texte:
+          "Scoping, free of charge, sets everything out in writing. The signed quote confirms it before the first line of code, and every change is quoted separately.",
       },
       {
         titre: "We stick around.",
         sousTitre: "Launch, training and ongoing support.",
-        texte: "We install the solution, train your team and stay easy to reach. Maintenance continues by subscription, and each new feature gets its own quote.",
+        texte:
+          "We install the solution, train your team and stay easy to reach. Maintenance continues by subscription, and each new feature gets its own quote.",
       },
     ],
   },
   metiers: {
-    titre: {
-      prefix: "Four specialisms for",
-      rotating: ["your software.", "your AI.", "your tools.", "your website."],
-      full: "Four specialisms for your software, your AI, your tools and your website.",
-      fullEnd: "your software, your AI, your tools and your website.",
-    },
     etiquette: "What we do",
-    lien: "Explore",
+    titre: "Four specialisms for your software, *your AI*, your tools and your website.",
+    decouvrir: "Explore this service",
     items: [
-      { service: "software", titre: "Software development", texte: "Custom software for desktop, the web or as SaaS." },
+      { key: "software", ligne: "Desktop, web and SaaS software", titre: "Software development", texte: "Custom software for desktop, the web or as SaaS." },
+      { key: "ai", ligne: "AI agents, automations", titre: "AI & automation", texte: "AI agents that sort, draft and reply, with human sign-off." },
       {
-        service: "ai",
-        titre: "Artificial intelligence & automation",
-        texte: "AI agents that sort, draft and reply, with limited access and human approval at the level you choose.",
-      },
-      {
-        service: "connect",
-        titre: "Integration & connected systems",
+        key: "connect",
+        ligne: "CRM, accounting, invoicing, APIs",
+        titre: "Integration",
         texte: "Your tools connected to each other: CRM, ERP, invoicing, with documented flows.",
       },
-      {
-        service: "web",
-        titre: "Websites & mobile apps",
-        texte: "Polished websites and iPhone and Android apps, built to last.",
-      },
+      { key: "web", ligne: "Websites, iPhone and Android", titre: "Web & mobile", texte: "Polished websites and iPhone and Android apps, built to last." },
     ],
   },
-  engagement:
-    "When you call Synode, you talk to *the people who build.* No middleman between you and the code: the two founders stay with your project from the first call to launch, and *beyond.*",
-  confiance: "Clients who trust us",
-  appel: {
-    titreAvant: "What if we built",
-    accent: "your next project",
-    titreApres: "?",
-    texte: "Software, an app, a website or AI: describe your project in one sentence and we’ll talk it through on a 30-minute call.",
+  ensemble: {
+    etiquette: "Before we start",
+    titre: "Are we the right fit to *work together*?",
+    texte: "Better to know from the first call. Here, honestly, is when we are the right choice, and when we are not.",
+    oui: {
+      titre: "A good fit if",
+      items: [
+        "You want a tool built around the way you work.",
+        "You would rather talk directly to the people who build it.",
+        "You want to know the exact price before we start.",
+        "You want to own the code once the project is paid for.",
+      ],
+    },
+    non: {
+      titre: "Not the right fit if",
+      items: [
+        "Off-the-shelf software already does what you need: we will tell you during scoping.",
+        "You want to start without written scoping or a signed quote.",
+        "You are only looking for the lowest price: we build tools made to last.",
+      ],
+    },
   },
-};
+  engagement:
+    "When you call Synode, you talk to *the people who build*. No middleman between you and the code: the two founders stay with your project from the first call to launch, and *beyond*.",
+  confiance: "Clients who trust us",
+  appelFinal: {
+    titre: "What if we built *your next project*?",
+    texte: "Software, an app, a website or AI: describe your project in one sentence and we’ll talk it through in 30 minutes.",
+  },
+} as const satisfies PageAPropos;
