@@ -190,7 +190,7 @@ export const nexus = {
     etiquette: "A demo preview",
     titre: "A tool we *keep for ourselves*.",
     texte:
-      "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo shows it with fictitious companies and people, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales team.",
+      "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo is in French only: it shows Nexus with fictitious companies and people, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales team.",
     bouton: "Open the demo",
     nouvelOnglet: "(new tab)",
     lien: "https://demo.nexus.synode-agency.tech/",
