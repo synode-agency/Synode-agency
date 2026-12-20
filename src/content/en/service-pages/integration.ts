@@ -63,7 +63,7 @@ export const integration = {
     ],
     appel: {
       titre: "List your software: *we’ll tell you what can flow on its own*.",
-      bouton: "Book an appointment",
+      bouton: "Book a call",
     },
   },
 

@@ -72,7 +72,7 @@ export const integration = {
     ],
     appel: {
       titre: "Listez vos logiciels, *on vous dit ce qui peut circuler seul*.",
-      bouton: "Prendre rendez-vous",
+      bouton: "Réserver un appel",
     },
   },
 

@@ -17,7 +17,7 @@ export const home = {
 
   /* LE HÉROS : le surtitre est le H1 (audit SEO du 04/12/2026 : il dit le
      métier et la ville) ; le titre en dessous est le slogan. Deux boutons :
-     « Prendre rendez-vous » (`site.rendezVous`) et les réalisations. */
+     « Réserver un appel » (`site.rendezVous`) et les réalisations. */
   heros: {
     surtitre: "Agence de développement logiciel & IA à Bruxelles",
     titre: "On construit votre *écosystème* numérique.\nConnecté, automatisé, *intelligent*.",
@@ -296,14 +296,18 @@ export const home = {
         valide: true,
       },
       {
+        /* NOUVEAU TEXTE DU 20/12/2026 (demande d'Antonino : parler du
+           site, plus du temps gagné). PAS ENCORE VALIDÉ PAR PAOLO : il ne
+           s'affiche qu'en local. Passer `valide` à `true` dès son accord
+           écrit. */
         texte:
-          "Pour une ASBL comme la nôtre, chaque heure compte. Synode a créé notre site en quatre langues, simple à faire vivre, sans jamais nous compliquer la vie.",
-        cle: "chaque heure compte",
+          "Synode a créé notre site en quatre langues, à notre image. Nos projets et nos événements y sont clairs, et faire un don ne prend que quelques clics.",
+        cle: "à notre image",
         nom: "Paolo L.",
         poste: "Fondateur",
         entreprise: "Bâtisseurs d’Espoir",
         logo: { src: "/clients/batisseurs-espoir.png", width: 460, height: 160, hauteur: 28 },
-        valide: true,
+        valide: false,
       },
     ] as readonly {
       texte: string;

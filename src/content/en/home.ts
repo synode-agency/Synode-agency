@@ -233,14 +233,15 @@ export const home = {
         valide: true,
       },
       {
+        /* New text (20/12/2026), not yet approved by Paolo: local only until `valide` is `true`. */
         texte:
-          "For a non-profit like ours, every hour counts. Synode built our website in four languages, easy to keep up to date, without ever making things complicated.",
-        cle: "every hour counts",
+          "Synode built our website in four languages, and it reflects who we are. Our projects and events are clear, and donating takes a few clicks.",
+        cle: "reflects who we are",
         nom: "Paolo L.",
         poste: "Founder",
         entreprise: "Bâtisseurs d’Espoir",
         logo: { src: "/clients/batisseurs-espoir.png", width: 460, height: 160, hauteur: 28 },
-        valide: true,
+        valide: false,
       },
     ],
   },

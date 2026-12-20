@@ -54,11 +54,11 @@ export const site = {
     contact: { titre: "Contact", lieu: "Bruxelles, sur rendez-vous" },
   },
   cta: ctaLabel.fr,
-  /* LES BOUTONS DES PAGES DE LA REFONTE V2 (maquette v6.12b) : « Prendre
-     rendez-vous » mène au calendrier de la page Contact (héros, appels
-     finaux, pied de page), « Écrire un message » à son formulaire. Les
-     menus gardent `cta`. */
-  rendezVous: "Prendre rendez-vous",
+  /* LES BOUTONS DES PAGES DE LA REFONTE V2 (maquette v6.12b) : « Réserver
+     un appel » (choix d'Antonino du 20/12/2026, audit du 15/12) mène au
+     calendrier de la page Contact (héros, appels finaux, pied de page),
+     « Écrire un message » à son formulaire. Les menus gardent `cta`. */
+  rendezVous: "Réserver un appel",
   ecrire: "Écrire un message",
   /* Sous les boutons de l'appel final, le même sur toutes les pages. */
   appelNote: "Gratuit et sans engagement, avec les deux fondateurs. En français ou en anglais.",

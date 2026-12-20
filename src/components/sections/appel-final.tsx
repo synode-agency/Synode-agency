@@ -5,7 +5,7 @@ import { ANCHORS, ROUTES, bookingHref, getContent, path, type Locale } from "@/c
 /**
  * L'APPEL FINAL DE LA REFONTE V2 (maquette v6.12b), en bas de chaque page :
  * le titre et le texte de la page, puis les mêmes boutons partout,
- * « Prendre rendez-vous » (le calendrier de la page Contact) et « Écrire un
+ * « Réserver un appel » (le calendrier de la page Contact) et « Écrire un
  * message » (son formulaire), et la même note. Sur fond bleu nuit, centré.
  */
 export function AppelFinal({ locale, titre, texte }: { locale: Locale; titre: string; texte: string }) {

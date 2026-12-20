@@ -38,7 +38,7 @@ export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent
               <LogoSynode className={s.logo} deuxN decoratif />
             </Link>
             <p className={s.phrase}>{pied.phrase}</p>
-            {/* « Prendre rendez-vous », vers le calendrier de la page
+            {/* « Réserver un appel », vers le calendrier de la page
                 Contact, comme dans le héros et l'appel final. */}
             <Link href={bookingHref(locale)} className={`pill bp ${s.bouton}`}>
               <span className="pill-t">{site.rendezVous}</span>

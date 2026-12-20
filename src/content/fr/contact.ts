@@ -128,7 +128,7 @@ export const contact = {
   faq: {
     titre: "Questions *fréquentes*.",
     texte: `Une autre question${N}? Posez-la pendant l’appel, ou écrivez-nous.`,
-    rdv: "Prendre rendez-vous",
+    rdv: "Réserver un appel",
     items: [
       {
         q: `Faut-il changer nos logiciels${N}?`,

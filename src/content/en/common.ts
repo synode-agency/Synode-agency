@@ -45,7 +45,7 @@ export const site = {
     contact: { titre: "Contact", lieu: "Brussels, by appointment" },
   },
   cta: ctaLabel.en,
-  rendezVous: "Book an appointment",
+  rendezVous: "Book a call",
   ecrire: "Send a message",
   appelNote: "Free and no-obligation, with both founders. In French or English.",
   contactLabel: "Contact",

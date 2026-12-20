@@ -15,7 +15,7 @@ type Heros = { etiquette: string; titre: string; texte: string; image: string; a
 /**
  * LE HÉROS D'UNE PAGE DE SERVICE : toute la hauteur de la fenêtre, la
  * photo du service en fond (estompée vers le haut), le nom du service, le
- * titre, le texte et deux boutons, « Prendre rendez-vous » et `second`.
+ * titre, le texte et deux boutons, « Réserver un appel » et `second`.
  */
 export function HerosService({ locale, heros, second }: { locale: Locale; heros: Heros; second: { label: string; href: string } }) {
   const { site } = getContent(locale);
