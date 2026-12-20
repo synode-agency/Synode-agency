@@ -77,10 +77,13 @@ export function AccueilPage({ locale }: { locale: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <div className="v2">
         {/* LE HÉROS : le surtitre est le H1 (audit SEO du 04/12/2026), le
-            slogan en dessous ; puis la vitrine et les logos des clients. */}
-        <section className="nuit">
+            slogan en dessous ; puis la vitrine et les logos des clients.
+            (20/12/2026, demande d'Antonino) Le texte se centre dans l'écran
+            au-dessus de la vitrine, qui dépasse en bas, posée à plat, et se
+            redresse au défilement (`.ah`, `accueil.css`). */}
+        <section className="nuit ah">
           <div className="voile" aria-hidden="true" />
-          <div className="wrap rel heros center">
+          <div className="wrap rel heros center ah-t">
             <h1 className="kicker">{heros.surtitre}</h1>
             <p className="t-hero">{riche(heros.titre, "dim")}</p>
             <p className="lead">{heros.texte}</p>
@@ -111,7 +114,9 @@ export function AccueilPage({ locale }: { locale: Locale }) {
               <h2 className="t-sec">{riche(approche.titre, "ap1-g")}</h2>
               <p className="lead">{riche(approche.texte)}</p>
             </div>
-            <div className="ap1-ph">
+            {/* Les trois photos se dévoilent l'une après l'autre, de gauche à
+                droite (`data-rv-groupe`, voir `ScrollReveal`). */}
+            <div className="ap1-ph" data-rv-groupe="photo" data-rv-pas="220">
               {approche.photos.map((photo, i) => (
                 <Image
                   key={photo.src}

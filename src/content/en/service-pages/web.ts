@@ -106,7 +106,7 @@ export const web = {
       {
         nom: "Bâtisseurs d’Espoir",
         categorie: "Non-profit, charity website",
-        texte: null,
+        texte: "A website in four languages, project and event pages, a donation journey.",
         image: "/images/realisations/batisseursdespoir.png",
         alt: "Bâtisseurs d’Espoir website",
       },

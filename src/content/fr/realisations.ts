@@ -97,10 +97,11 @@ export const pageRealisations = {
       {
         nom: "Bâtisseurs d’Espoir",
         categorie: "ASBL · Site associatif",
-        /* Audit du 15/12/2026 : seulement la photo du site, sans
-           description ni « ce qu’on a fait ». */
-        texte: null,
-        fait: null,
+        /* Sa légende, retirée à l'audit du 15/12/2026, remise le 20/12/2026
+           à la demande d'Antonino. */
+        texte:
+          "Une ASBL qui agit depuis 2008 aux côtés des personnes vulnérables, en Belgique et au Togo. Le site présente ses actions et ses événements, et facilite les dons.",
+        fait: "site web en quatre langues, pages projets et événements, parcours de don",
         url: "https://batisseursdespoir.be/",
         image: { src: "/images/realisations/batisseursdespoir.png", largeur: 1425, hauteur: 891, alt: "Site de Bâtisseurs d’Espoir" },
       },

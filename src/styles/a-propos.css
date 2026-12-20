@@ -4,19 +4,27 @@
    bandeau des logos (`.mq`) viennent de `sections.css`.
    ===================================================================== */
 
-/* ---- L'équipe : les deux fondateurs côte à côte ---- */
+/* ---- L'équipe : les deux fondateurs côte à côte. (20/12/2026, demande
+   d'Antonino : des photos beaucoup plus petites.) Chacun en ligne : sa
+   photo, petite et carrée, puis son texte à côté. ---- */
 .eq {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
+  gap: 48px 56px;
   margin-top: 56px;
   text-align: left;
+}
+.eq-p {
+  display: grid;
+  grid-template-columns: clamp(140px, 14vw, 200px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
 }
 .eq-ph {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: 24px;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
   background: #0c1227;
 }
 /* Les vraies photos (carrées, sur fond bleu nuit) remplissent le cadre ;
@@ -27,7 +35,7 @@
   transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .eq-b {
-  padding-top: 28px;
+  padding-top: 2px;
 }
 .eq-r {
   font-size: 14px;
@@ -35,8 +43,8 @@
   color: #3a64ae;
 }
 .eq-b h3 {
-  margin-top: 8px;
-  font-size: clamp(26px, 2.4vw, 34px);
+  margin-top: 6px;
+  font-size: clamp(22px, 1.9vw, 28px);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -83,22 +91,27 @@
     color: #3a64ae;
   }
 }
-@media (min-width: 761px) {
-  .eq-ph {
-    aspect-ratio: 1 / 1;
+/* Sous 1180px, les deux fondateurs l'un sous l'autre : côte à côte, leur
+   texte serait trop étroit à côté de la photo. */
+@media (max-width: 1180px) {
+  .eq {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+    margin-inline: auto;
   }
 }
 @media (max-width: 760px) {
   .eq {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
+    gap: 48px;
     margin-top: 40px;
   }
-  .eq-ph {
-    border-radius: 20px;
+  .eq-p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
-  .eq-b {
-    padding-top: 22px;
+  .eq-ph {
+    width: 160px;
+    border-radius: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

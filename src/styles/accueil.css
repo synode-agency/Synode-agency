@@ -3,8 +3,51 @@
    et « Notre approche » de la piste 1) : ce qui n'appartient qu'à lui.
    ===================================================================== */
 
-/* ---- Le héros : sous la vitrine, sa légende, puis les logos des
-   clients sur toute la largeur. ---- */
+/* ---- Le héros (20/12/2026, demande d'Antonino) : comme sur le site en
+   ligne, le texte au milieu de l'écran, plus petit (le titre reste sur deux
+   lignes) ; sous lui, la vitrine dépasse du bas de l'écran, posée à plat, et
+   se redresse au défilement (comme FounderOS). `--ah-vitrine` : la hauteur
+   de vitrine visible à l'arrivée ; le texte se centre dans le reste, sous
+   la barre (76px). ---- */
+.ah {
+  --ah-vitrine: clamp(150px, 26svh, 290px);
+}
+.ah > .wrap.ah-t {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - 76px - var(--ah-vitrine));
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.ah-t .t-hero {
+  margin-top: 18px;
+  font-size: clamp(32px, 3.4vw, 50px);
+}
+.ah-t .lead {
+  max-width: 600px;
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.ah-t .ctas {
+  margin-top: 32px;
+}
+.ah-t .note {
+  margin-top: 16px;
+}
+@media (max-width: 860px) {
+  .ah {
+    --ah-vitrine: clamp(120px, 20svh, 200px);
+  }
+  .ah-t .lead {
+    font-size: 16px;
+  }
+}
+
+/* ---- Sous la vitrine, sa légende, puis les logos des clients sur toute
+   la largeur. ---- */
 .legende {
   margin-top: 28px;
 }
@@ -16,34 +59,57 @@
   color: #b7c3d6;
 }
 
-/* ---- La vitrine du héros : cinq fenêtres de nos projets, sur un plateau
-   incliné. Nexus et Coory changent d'écran tout seuls (onglets) ; les
-   trois sites défilent (`Vitrine`). ---- */
+/* ---- La vitrine du héros : cinq fenêtres de nos projets, sur un plateau.
+   Nexus et Coory changent d'écran tout seuls (onglets) ; les trois sites
+   défilent (`Vitrine`).
+   LE PLATEAU SE REDRESSE (20/12/2026, demande d'Antonino, d'après
+   FounderOS) : à l'arrivée, il est posé à plat devant nous, incliné de 45°
+   vers l'arrière autour de son bord du bas, comme une feuille sur une
+   table ; au défilement, il se relève jusqu'à être droit, face à nous.
+   `Vitrine` calcule l'angle à chaque image ; la perspective est ici. ---- */
 .show {
   position: relative;
   max-width: 1160px;
-  margin: clamp(56px, 6vw, 84px) auto 0;
-  perspective: 2600px;
+  margin: 0 auto;
+  perspective: 1600px;
 }
-/* Le bas du plateau se fond dans le bleu nuit. */
-.show::after {
+/* La lueur au-dessus du plateau (avant : son ombre portée, qu'effacerait
+   le masque du bas). */
+.show::before {
   content: "";
   position: absolute;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  height: 16%;
-  background: linear-gradient(180deg, rgb(9 15 31 / 0%), #090f1f);
+  top: -80px;
+  left: 8%;
+  right: 8%;
+  height: 280px;
+  background: radial-gradient(ellipse 50% 55% at 50% 55%, rgb(74 120 200 / 30%), transparent 72%);
+  filter: blur(24px);
   pointer-events: none;
 }
 .show-f {
+  position: relative;
   padding: clamp(10px, 1.3vw, 16px);
   border: 1px solid rgb(255 255 255 / 11%);
   border-radius: 26px;
   background: linear-gradient(180deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 1.5%));
-  box-shadow: 0 -40px 140px -50px rgb(74 120 200 / 55%);
-  transform: rotateX(12deg);
-  transform-origin: 50% 0;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  /* Le bas du plateau se fond dans le bleu nuit : un masque sur le plateau
+     ENTIER, bordure et angles compris. (Avant : un dégradé posé par-dessus,
+     de la largeur du plateau à plat ; le plateau incliné, plus large en bas,
+     en dépassait, et ses angles du bas restaient visibles.) */
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+}
+/* Posé à plat dès le premier affichage, avant que `Vitrine` ne prenne la
+   main (à peu près sa première image) ; sans JavaScript, il reste droit. */
+html[data-js] .show-f {
+  transform: translateY(-42%) rotateX(45deg);
+}
+@media (max-width: 860px) {
+  html[data-js] .show-f {
+    transform: translateY(-38%) rotateX(45deg);
+  }
 }
 .show-g {
   display: grid;
@@ -334,6 +400,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html[data-js] .show-f {
+    transform: none;
+  }
   .win-v .win-s,
   .win-tab {
     animation: none !important;

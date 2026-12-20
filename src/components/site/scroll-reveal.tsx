@@ -90,6 +90,57 @@ const HEROS_BOUTONS = ".studio-hero-copy > .btn-row, .studio-hero-copy > .hero-r
 /** Les deux temps du héros. Lents exprès : on doit les voir arriver. */
 const TEMPS_HEROS = { texte: 250, boutons: 750 };
 
+/* ---- LES PAGES DE LA REFONTE V2 (20/12/2026, demande d'Antonino : « des
+   animations reveal un peu partout, sur toutes les pages ») ----
+   Elles n'ont plus les sections ci-dessus (`main > .v2 > section`) : leurs
+   propres règles, ici.
+   - LE HÉROS (la première section) : le surtitre et le titre sont là
+     d'emblée, comme sur les anciennes pages ; puis le paragraphe (et les
+     promesses de Contact) ; puis les boutons et leur note ; puis ce qui
+     suit (la vitrine de l'accueil, l'illustration d'une étude de cas, les
+     logos).
+   - LES SECTIONS : les en-têtes (surtitre, titre, paragraphe) arrivent
+     l'un après l'autre, les titres en sortant d'un léger flou (« titre ») ;
+     les grilles de cartes, en cascade ; un groupe marqué (`data-rv-groupe`)
+     impose sa variante à ses enfants (les photos de « Notre approche » :
+     « photo », de gauche à droite). Tout le reste monte par le bas. Elles
+     apparaissent quand leur haut passe 88 % de la hauteur de l'écran, pour
+     qu'on les voie arriver. */
+const V2_HEROS = "main > .v2 > section:first-child";
+const V2_HEROS_TEMPS: Array<[string, number]> = [
+  [":scope > .heros > .lead, :scope > .heros > .facts", 250],
+  [":scope > .heros > .ctas, :scope > .heros > .note", 600],
+  [":scope > .wrap > .show, :scope > .wrap > .legende, :scope > .logos-heros, :scope > .cs-ill-w, :scope > .rl-mq", 850],
+];
+const V2_SECTIONS = "main > .v2 > section:not(:first-child)";
+const V2_ENTETE = ".head, .hrow, .cat, .cs-telt, .faq-hd, .nope-hd, .cs-ctx, .cs-bref, .ct2-hd";
+const V2_TITRE = "h1, h2, .t-sec, .t-sub, .t-hero";
+const V2_GRILLE = ".g2, .g3, .g4, .svc3-g, .work, .cs-two, .cs-tels, .etapes, .eq, .ofg, .next, .rf, .lvl, .vs, .feat, .casp, .cs-obj, .nope, .prin, .price, .split";
+/* Ce qui ne bouge pas : le texte des pages légales et leur sommaire collant. */
+const V2_FIXE = ".lg-a, .lg-nav, .voile, .voile-d, script, [data-rv-non]";
+const V2_MARGE = "0px 0px -12% 0px";
+
+/* Les blocs d'une section V2, chacun avec sa variante. */
+function unitesV2(bloc: Element, out: Array<[HTMLElement, string]>) {
+  for (const enfant of Array.from(bloc.children)) {
+    if (!(enfant instanceof HTMLElement) || enfant.matches(V2_FIXE)) continue;
+    if (enfant.matches(GROUPE)) {
+      const sens = enfant.dataset.rvGroupe || "bottom";
+      for (const membre of Array.from(enfant.children)) if (membre instanceof HTMLElement) out.push([membre, sens]);
+      continue;
+    }
+    if (enfant.matches(V2_ENTETE)) {
+      unitesV2(enfant, out);
+      continue;
+    }
+    if (enfant.matches(V2_GRILLE)) {
+      for (const membre of Array.from(enfant.children)) if (membre instanceof HTMLElement) out.push([membre, "bottom"]);
+      continue;
+    }
+    out.push([enfant, enfant.matches(V2_TITRE) ? "titre" : "bottom"]);
+  }
+}
+
 /** Le décalage entre deux blocs qui arrivent ensemble, et son plafond. */
 const PAS = 120;
 const PLAFOND = 360;
@@ -159,7 +210,10 @@ function lancer(el: HTMLElement, delai: number) {
      bloc lui-même, sinon un visuel animé à l'intérieur ferait tomber
      l'attribut en pleine apparition. */
   const fin = (ev: TransitionEvent) => {
-    if (ev.target !== el) return;
+    /* La transformation est la plus longue des transitions (les titres
+       finissent leur flou avant, les photos leur fondu) : on attend la
+       sienne, pour ne rien couper en route. */
+    if (ev.target !== el || ev.propertyName !== "transform") return;
     el.removeEventListener("transitionend", fin);
     nettoyer(el);
   };
@@ -210,6 +264,20 @@ export function ScrollReveal() {
         });
       }
     }
+    /* Le héros d'une page V2, même règle. */
+    const herosV2 = document.querySelector<HTMLElement>(V2_HEROS);
+    if (herosV2 && (!premier || "rvHero" in html.dataset)) {
+      for (const [sel, delai] of V2_HEROS_TEMPS) {
+        herosV2.querySelectorAll<HTMLElement>(sel).forEach(el => {
+          if (!visible(el)) return;
+          el.dataset.rvFrom = "bottom";
+          el.dataset.rv = "pending";
+          tous.push(el);
+          if (el.getBoundingClientRect().top < pli) sequence.push([el, delai]);
+          else surveilles.push(el);
+        });
+      }
+    }
     /* Les blocs du héros tiennent maintenant leur propre état masqué : la
        garde de `<html>` peut tomber sans rien laisser paraître. */
     delete html.dataset.rvHero;
@@ -235,6 +303,20 @@ export function ScrollReveal() {
       surveilles.push(el);
     }
 
+    /* ---- 3 · Les sections des pages V2, même principe ---- */
+    const surveillesV2: HTMLElement[] = [];
+    const unitesSectionsV2: Array<[HTMLElement, string]> = [];
+    document.querySelectorAll(V2_SECTIONS).forEach(section => {
+      section.querySelectorAll(":scope > .wrap").forEach(w => unitesV2(w, unitesSectionsV2));
+    });
+    for (const [el, sens] of unitesSectionsV2) {
+      if (!visible(el) || el.getBoundingClientRect().top <= pli || (cibleInitiale && el.contains(cibleInitiale))) continue;
+      el.dataset.rvFrom = sens;
+      el.dataset.rv = "pending";
+      tous.push(el);
+      surveillesV2.push(el);
+    }
+
     /* Le héros part deux images plus tard : il faut que l'état masqué ait
        été peint une fois, sinon la transition n'aurait pas de départ. */
     const image = requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -256,6 +338,8 @@ export function ScrollReveal() {
     const io = new IntersectionObserver(arrivee, { threshold: 0 });
     const ioVue = new IntersectionObserver(arrivee, { threshold: 0, rootMargin: MARGE_VUE });
     surveilles.forEach(el => (el.closest(VUE) ? ioVue : io).observe(el));
+    const ioV2 = new IntersectionObserver(arrivee, { threshold: 0, rootMargin: V2_MARGE });
+    surveillesV2.forEach(el => ioV2.observe(el));
 
     /* Un clic sur une ancre de la page (la barre des services du hero) :
        le bloc masqué qui contient la cible apparaît sur-le-champ, AVANT que
@@ -266,6 +350,7 @@ export function ScrollReveal() {
         if (el.dataset.rv !== "pending" || !el.contains(cible)) continue;
         io.unobserve(el);
         ioVue.unobserve(el);
+        ioV2.unobserve(el);
         nettoyer(el);
       }
     };
@@ -286,6 +371,7 @@ export function ScrollReveal() {
       cancelAnimationFrame(image);
       io.disconnect();
       ioVue.disconnect();
+      ioV2.disconnect();
       document.removeEventListener("click", surClic, true);
       window.removeEventListener("hashchange", surHash);
       window.removeEventListener("beforeprint", toutMontrer);

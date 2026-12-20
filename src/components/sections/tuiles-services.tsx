@@ -15,7 +15,9 @@ export function TuilesServices({ locale, services }: { locale: Locale; services:
   return (
     <div className="svc3-g svc3x-g">
       {services.items.map((item) => (
-        <Link key={item.key} href={servicePageHref(locale, item.key)} className="svc3 svc3x">
+        /* `data-teinte` : la photo est sombre, le logo de la barre passe en
+           blanc au-dessus (voir `SiteHeader`). */
+        <Link key={item.key} href={servicePageHref(locale, item.key)} className="svc3 svc3x" data-teinte="sombre">
           <Image src={item.image} alt={item.alt} fill sizes="(max-width: 860px) 100vw, 46vw" style={{ objectPosition: item.focus }} />
           <div className="svc3-b">
             <span>{item.ligne}</span>

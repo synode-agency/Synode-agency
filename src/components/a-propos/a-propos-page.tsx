@@ -119,7 +119,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
                 return (
                   <article key={personne.key} className="eq-p">
                     <div className="eq-ph">
-                      <Image src={personne.photo.src} alt={personne.photo.alt} fill sizes="(max-width: 760px) 92vw, 600px" />
+                      <Image src={personne.photo.src} alt={personne.photo.alt} fill sizes="200px" />
                     </div>
                     <div className="eq-b">
                       <p className="eq-r">{personne.role}</p>

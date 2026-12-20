@@ -49,28 +49,116 @@ function gauche(element: HTMLElement) {
   return x;
 }
 
-/* La luminance d'une couleur calculée (« rgb(…) » ou « rgba(…) »), ou
-   `null` si elle est transparente (moins de 50 % d'opacité). */
-function luminance(couleur: string) {
-  const valeurs = couleur.match(/[\d.]+/g)?.map(Number);
-  if (!valeurs || valeurs.length < 3) return null;
-  if ((valeurs[3] ?? 1) < 0.5) return null;
-  const [r, g, b] = valeurs.slice(0, 3).map(c => {
+/* La luminance d'une couleur (r, g, b de 0 à 255). */
+function luminanceRgb(rouge: number, vert: number, bleu: number) {
+  const [r, g, b] = [rouge, vert, bleu].map(c => {
     const v = c / 255;
     return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/* Le fond sous un point de l'écran, hors de la barre : le premier fond
-   opaque en remontant depuis l'élément qui s'y trouve. Une section qui
-   passe en bleu nuit (`data-nuit`) devient transparente : on la saute, et
-   c'est alors le calque bleu nuit (`.fond-nuit`) qui fait le fond. */
+/* La luminance d'une couleur calculée (« rgb(…) » ou « rgba(…) »), ou
+   `null` si elle est transparente (moins de 50 % d'opacité). */
+function luminance(couleur: string) {
+  const valeurs = couleur.match(/[\d.]+/g)?.map(Number);
+  if (!valeurs || valeurs.length < 3) return null;
+  if ((valeurs[3] ?? 1) < 0.5) return null;
+  return luminanceRgb(valeurs[0], valeurs[1], valeurs[2]);
+}
+
+/* Le fond d'un élément : sa couleur, ou la moyenne des couleurs opaques de
+   son dégradé ; `null` s'il n'en a pas. */
+function luminanceFond(element: Element) {
+  const style = getComputedStyle(element);
+  const couleur = luminance(style.backgroundColor);
+  if (couleur !== null) return couleur;
+  if (!style.backgroundImage.includes("gradient")) return null;
+  const valeurs = (style.backgroundImage.match(/rgba?\([^)]+\)/g) ?? []).map(luminance).filter((l): l is number => l !== null);
+  return valeurs.length ? valeurs.reduce((a, b) => a + b, 0) / valeurs.length : null;
+}
+
+/* Une position de `object-position` (« 50% », « 12px ») sur la marge à
+   répartir. */
+function decalage(valeur: string | undefined, marge: number) {
+  if (!valeur) return marge / 2;
+  return valeur.endsWith("%") ? (marge * parseFloat(valeur)) / 100 : parseFloat(valeur) || 0;
+}
+
+/* LA LUMINANCE D'UNE IMAGE SOUS UN POINT (20/12/2026) : une capture d'écran
+   sombre posée sur une carte blanche doit faire passer le logo en blanc.
+   L'image est lue une fois, en petit (48px de large), puis on regarde le
+   pixel sous le point, `object-fit` et `object-position` compris. Une
+   image presque transparente (un fond estompé) ne compte pas. */
+const imagesLues = new WeakMap<HTMLImageElement, { src: string; pixels: Uint8ClampedArray | null; largeur: number; hauteur: number }>();
+function luminanceImage(image: HTMLImageElement, x: number, y: number) {
+  if (!image.complete || !image.naturalWidth) return null;
+  const style = getComputedStyle(image);
+  if (Number(style.opacity) < 0.75) return null;
+  let lue = imagesLues.get(image);
+  if (!lue || lue.src !== image.currentSrc) {
+    lue = { src: image.currentSrc, pixels: null, largeur: 0, hauteur: 0 };
+    try {
+      const largeur = 48;
+      const hauteur = Math.max(1, Math.round((largeur * image.naturalHeight) / image.naturalWidth));
+      const toile = document.createElement("canvas");
+      toile.width = largeur;
+      toile.height = hauteur;
+      const contexte = toile.getContext("2d", { willReadFrequently: true });
+      if (contexte) {
+        contexte.drawImage(image, 0, 0, largeur, hauteur);
+        lue = { src: image.currentSrc, pixels: contexte.getImageData(0, 0, largeur, hauteur).data, largeur, hauteur };
+      }
+    } catch {
+      /* Une image d'une autre origine ne se lit pas : on passe au fond. */
+    }
+    imagesLues.set(image, lue);
+  }
+  if (!lue.pixels) return null;
+  const r = image.getBoundingClientRect();
+  let ex = r.width / image.naturalWidth;
+  let ey = r.height / image.naturalHeight;
+  if (style.objectFit === "cover") ex = ey = Math.max(ex, ey);
+  else if (style.objectFit === "contain" || style.objectFit === "scale-down") ex = ey = Math.min(ex, ey);
+  const [px, py] = style.objectPosition.split(" ");
+  const u = (x - r.left - decalage(px, r.width - image.naturalWidth * ex)) / (image.naturalWidth * ex);
+  const v = (y - r.top - decalage(py, r.height - image.naturalHeight * ey)) / (image.naturalHeight * ey);
+  if (u < 0 || u > 1 || v < 0 || v > 1) return null;
+  const i = (Math.min(lue.hauteur - 1, Math.floor(v * lue.hauteur)) * lue.largeur + Math.min(lue.largeur - 1, Math.floor(u * lue.largeur))) * 4;
+  if (lue.pixels[i + 3] < 128) return null;
+  return luminanceRgb(lue.pixels[i], lue.pixels[i + 1], lue.pixels[i + 2]);
+}
+
+/* Le fond sous un point de l'écran, hors de la barre (refait le
+   20/12/2026, demande d'Antonino : le logo et le ☰ passent en blanc sur
+   TOUT fond sombre).
+   1. Un élément qui dit lui-même sa teinte (`data-teinte="sombre"` ou
+      « clair ») et couvre le point l'emporte, même s'il ignore la souris :
+      une photo de tuile, une illustration. Le dernier de la page, posé
+      au-dessus des autres.
+   2. Sinon, la pile des éléments réellement sous le point, du dessus vers
+      le dessous (et non leurs parents : une carte qui chevauche le héros
+      sombre se remonterait jusqu'au blanc de la page) : la première image
+      lisible ou le premier fond opaque. Une section qui passe en bleu nuit
+      (`data-nuit`) devient transparente : on la saute, et c'est alors le
+      calque bleu nuit (`.fond-nuit`) qui fait le fond. */
 function luminanceSous(x: number, y: number) {
-  const dessous = document.elementsFromPoint(x, y).find(element => !element.closest(".site-header"));
-  for (let n: Element | null = dessous ?? null; n && n !== document.body && n.tagName !== "MAIN"; n = n.parentElement) {
+  let marque: Element | null = null;
+  document.querySelectorAll("[data-teinte]").forEach(element => {
+    if (element.closest(".site-header")) return;
+    const r = element.getBoundingClientRect();
+    if (r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) marque = element;
+  });
+  if (marque) return (marque as Element).getAttribute("data-teinte") === "sombre" ? 0 : 1;
+  for (const n of document.elementsFromPoint(x, y)) {
+    if (n.closest(".site-header")) continue;
+    if (n instanceof HTMLImageElement) {
+      const l = luminanceImage(n, x, y);
+      if (l !== null) return l;
+      continue;
+    }
     if (n.hasAttribute("data-nuit")) continue;
-    const l = luminance(getComputedStyle(n).backgroundColor);
+    const l = luminanceFond(n);
     if (l !== null) return l;
   }
   if (document.querySelector(".fond-nuit[data-nuit]")) return 0;

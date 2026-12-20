@@ -105,7 +105,12 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
             </div>
           </div>
           <div className="wrap cs-ill-w">
-            <div className={nexus ? "cs-ill cs-ill-nexus" : "cs-ill cs-ill-coory"}>
+            {/* `data-teinte` (Nexus seulement) : son illustration, sombre,
+                ignore la souris ; elle le dit donc à la barre, dont le logo et
+                le ☰ passent en blanc au-dessus (voir `SiteHeader`). Celle de
+                Coory a des zones vides sur le haut sombre : sans marque, la
+                barre lit le fond réel. */}
+            <div className={nexus ? "cs-ill cs-ill-nexus" : "cs-ill cs-ill-coory"} data-teinte={nexus ? "sombre" : undefined}>
               {nexus ? <NexusShowcase label={heros.illustration} /> : <CooryVisuel label={heros.illustration} adaptable />}
             </div>
           </div>

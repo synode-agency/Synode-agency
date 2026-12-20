@@ -95,8 +95,9 @@ export const pageRealisations = {
       {
         nom: "Bâtisseurs d’Espoir",
         categorie: "Non-profit · Charity website",
-        texte: null,
-        fait: null,
+        texte:
+          "A non-profit that has been supporting vulnerable people in Belgium and Togo since 2008. The site presents its work and events, and makes donating easy.",
+        fait: "website in four languages, project and event pages, donation journey",
         url: "https://batisseursdespoir.be/",
         image: { src: "/images/realisations/batisseursdespoir.png", largeur: 1425, hauteur: 891, alt: "Bâtisseurs d’Espoir website" },
       },

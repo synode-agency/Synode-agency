@@ -83,11 +83,13 @@ export function SiteShell({ lang, children }: { lang: string; children: ReactNod
             pas si le visiteur a demandé moins de mouvement, et il rend la
             main au bout de 2,5s quoi qu'il arrive : si le script de la page
             n'a pas démarré d'ici là, le héros s'affiche normalement. Sans
-            JavaScript, il ne tourne pas et rien n'est masqué. */}
+            JavaScript, il ne tourne pas et rien n'est masqué. Il pose aussi
+            `data-js` (20/12/2026) : la vitrine de l'accueil s'affiche alors
+            posée à plat dès le premier affichage, et droite sans JavaScript. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.setAttribute('data-rv-hero','');setTimeout(function(){h.removeAttribute('data-rv-hero')},2500)}}catch(e){}",
+              "try{var h=document.documentElement;h.setAttribute('data-js','');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.setAttribute('data-rv-hero','');setTimeout(function(){h.removeAttribute('data-rv-hero')},2500)}}catch(e){}",
           }}
         />
         <noscript>
