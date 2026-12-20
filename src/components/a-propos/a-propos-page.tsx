@@ -38,6 +38,15 @@ function IconeEmail() {
  * l'engagement et les logos des clients ; l'appel final.
  * Textes : `src/content/{fr,en}/a-propos.ts`.
  */
+/* Les spécialités d'un fondateur en pastilles : « Logiciels, agents IA,
+   automatisation & data » en donne quatre, chacune avec sa majuscule. */
+function pastilles(texte: string) {
+  return texte
+    .split(/\s*(?:,|&)\s*/)
+    .filter(Boolean)
+    .map((morceau) => morceau.charAt(0).toUpperCase() + morceau.slice(1));
+}
+
 export function AProposPage({ locale }: { locale: Locale }) {
   const page = A_PROPOS[locale];
   const { home, site } = getContent(locale);
@@ -117,34 +126,45 @@ export function AProposPage({ locale }: { locale: Locale }) {
               {equipe.personnes.map((personne) => {
                 const carte = cartes[personne.key];
                 return (
+                  /* LA CARTE PROFIL (20/12/2026, demande d'Antonino : « plus
+                     design ») : un bandeau bleu nuit, la photo qui le
+                     chevauche, le nom et le rôle à côté ; les spécialités
+                     en pastilles, le texte, puis les deux liens. */
                   <article key={personne.key} className="eq-p">
-                    <div className="eq-ph">
-                      <Image src={personne.photo.src} alt={personne.photo.alt} fill sizes="200px" />
+                    <div className="eq-cv" aria-hidden="true" />
+                    <div className="eq-id">
+                      <div className="eq-ph">
+                        <Image src={personne.photo.src} alt={personne.photo.alt} fill sizes="168px" />
+                      </div>
+                      <div className="eq-nm">
+                        <p className="eq-r">{personne.role}</p>
+                        <h3>{personne.nom}</h3>
+                      </div>
                     </div>
-                    <div className="eq-b">
-                      <p className="eq-r">{personne.role}</p>
-                      <h3>{personne.nom}</h3>
-                      <p className="eq-s">{personne.specialites}</p>
-                      <p className="body">{personne.texte}</p>
-                      <ul className="eq-l">
-                        <li>
-                          <a href={carte.linkedin} target="_blank" rel="noopener">
-                            <IconeLinkedin />
-                            {equipe.linkedin}
-                            <span className="sr-only">
-                              {" "}
-                              {personne.nom} {equipe.nouvelOnglet}
-                            </span>
-                          </a>
-                        </li>
-                        <li>
-                          <a href={`mailto:${carte.email}`}>
-                            <IconeEmail />
-                            {carte.email}
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
+                    <ul className="eq-sp" aria-label={personne.specialites}>
+                      {pastilles(personne.specialites).map((specialite) => (
+                        <li key={specialite}>{specialite}</li>
+                      ))}
+                    </ul>
+                    <p className="body">{personne.texte}</p>
+                    <ul className="eq-l">
+                      <li>
+                        <a href={carte.linkedin} target="_blank" rel="noopener">
+                          <IconeLinkedin />
+                          {equipe.linkedin}
+                          <span className="sr-only">
+                            {" "}
+                            {personne.nom} {equipe.nouvelOnglet}
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href={`mailto:${carte.email}`}>
+                          <IconeEmail />
+                          {carte.email}
+                        </a>
+                      </li>
+                    </ul>
                   </article>
                 );
               })}

@@ -545,6 +545,35 @@ main > .v2 > section:first-child {
 .etape .tag {
   margin-top: 16px;
 }
+/* Le titre d'une étape et son étiquette (« Gratuit ») juste à côté, en
+   petit, comme une pastille posée sur la carte (20/12/2026, demande
+   d'Antonino : sous le texte, elle s'étirait sur toute la largeur). */
+.etape-t {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 18px;
+}
+.etape .etape-t h3 {
+  margin-top: 0;
+}
+.etape-l {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 9999px;
+  background: #e6eefb;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #2f5cae;
+}
+.nuit .etape-l {
+  background: rgb(74 120 200 / 22%);
+  color: #c9d8f2;
+}
 .etapes.light .etape {
   display: flex;
   flex-direction: column;

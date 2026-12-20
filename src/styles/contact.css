@@ -28,14 +28,14 @@
   padding-left: 28px;
   border-left: 1px solid rgb(255 255 255 / 16%);
 }
-/* La carte de l'agenda monte sur le bas du héros. (20/12/2026, demande
-   d'Antonino : le texte du héros se centre dans l'écran, comme sur les
-   autres pages.) Le héros s'allonge de la hauteur sur laquelle la carte
-   monte : elle reste sous l'écran à l'arrivée, et le texte a tout l'écran
-   sous la barre pour se centrer. */
+/* La carte de l'agenda monte sur le bas du héros. (20/12/2026, demandes
+   d'Antonino : le texte du héros se centre dans l'écran, puis « remonte la
+   card un peu plus haut, qu'on voie qu'il faut scroller ».) La carte monte
+   de 160px sur le héros, dont 130px dans l'écran à l'arrivée : le héros
+   dépasse l'écran de 30px. */
 .hsec.hpeek {
-  height: calc(100svh + 160px);
-  min-height: 760px;
+  height: calc(100svh + 30px);
+  min-height: 630px;
   padding-bottom: 160px;
 }
 .ct-up {
@@ -46,7 +46,7 @@
 }
 @media (min-height: 1600px) {
   .hsec.hpeek {
-    height: 1060px;
+    height: 930px;
   }
 }
 
@@ -555,7 +555,7 @@
 @media (max-width: 860px) {
   .hsec.hpeek {
     height: auto;
-    min-height: calc(100svh + 120px);
+    min-height: calc(100svh + 10px);
     padding-bottom: 120px;
   }
   .ct-up {

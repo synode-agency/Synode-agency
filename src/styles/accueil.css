@@ -10,7 +10,9 @@
    de vitrine visible à l'arrivée ; le texte se centre dans le reste, sous
    la barre (76px). ---- */
 .ah {
-  --ah-vitrine: clamp(150px, 26svh, 290px);
+  /* (20/12/2026, 2e passe) Moins de vitrine à l'arrivée, pour descendre le
+     texte et le centrer plus bas : environ 160px sur un écran de 900px. */
+  --ah-vitrine: clamp(120px, 18svh, 210px);
 }
 .ah > .wrap.ah-t {
   display: flex;
@@ -39,7 +41,7 @@
 }
 @media (max-width: 860px) {
   .ah {
-    --ah-vitrine: clamp(120px, 20svh, 200px);
+    --ah-vitrine: clamp(100px, 15svh, 160px);
   }
   .ah-t .lead {
     font-size: 16px;

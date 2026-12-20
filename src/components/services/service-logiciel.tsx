@@ -163,9 +163,12 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
             <ol className="etapes s6 light">
               {deroule.etapes.map((etape) => (
                 <li key={etape.titre} className="etape">
-                  <h3>{etape.titre}</h3>
+                  {/* L'étiquette (« Gratuit ») à côté du titre, en petit (`.etape-l`). */}
+                  <div className="etape-t">
+                    <h3>{etape.titre}</h3>
+                    {etape.etiquette && <span className="etape-l">{etape.etiquette}</span>}
+                  </div>
                   <p>{etape.texte}</p>
-                  {etape.etiquette && <span className="tag">{etape.etiquette}</span>}
                 </li>
               ))}
             </ol>
