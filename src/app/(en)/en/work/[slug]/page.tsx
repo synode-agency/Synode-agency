@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { imagePartage, ogAltDe } from "@/lib/og-image";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { EtudeDeCasPage } from "@/components/realisations/etude-de-cas-page";
@@ -19,10 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const etude = findEtude("en", slug);
   if (!etude) return {};
   const base = pageMetadata({ locale: "en", route: `${ROUTES.work}/${slug}`, title: etude.meta.title, description: etude.meta.description });
-  /* La carte de partage : la grande capture du projet, au format des cartes
-     (1200 x 630, en JPEG léger : WhatsApp n'affiche pas l'aperçu d'une
-     image trop lourde). */
-  const image = { url: `/images/realisations/partage-${etude.slug}.jpg`, width: 1200, height: 630, alt: etude.ecrans[0].image.alt };
+  /* La carte de partage de l'étude de cas (voir `@/lib/og-image`). */
+  const nom = imagePartage("en", `etude-${etude.slug}`);
+  const image = { url: `/og/${nom}.jpg`, width: 1200, height: 630, alt: ogAltDe(nom) };
   return { ...base, openGraph: { ...base.openGraph, images: [image] }, twitter: { ...base.twitter, images: [image.url] } };
 }
 

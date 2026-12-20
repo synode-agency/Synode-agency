@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { ogAltDe } from "@/lib/og-image";
 import { pageMetadata } from "@/lib/seo";
 import { RealisationsPage } from "@/components/realisations/realisations-page";
 import { ROUTES, REALISATIONS } from "@/content";
 
 const page = REALISATIONS["fr"];
 const base = pageMetadata({ locale: "fr", route: ROUTES.work, title: page.meta.title, description: page.meta.description });
-/* La carte de partage : une capture de Nexus, le premier projet, au format
-   des cartes (1200 x 630, en JPEG léger : WhatsApp n'affiche pas l'aperçu
-   d'une image trop lourde). */
-const image = { url: "/images/realisations/partage-nexus.jpg", width: 1200, height: 630, alt: page.logiciels.items[0].nom };
+/* La carte de partage de la page (voir `@/lib/og-image`). */
+const image = { url: "/og/fr-realisations.jpg", width: 1200, height: 630, alt: ogAltDe("fr-realisations") };
 
 export const metadata: Metadata = {
   ...base,
