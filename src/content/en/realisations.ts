@@ -174,12 +174,12 @@ export const nexus = {
     texte: "Prospecting can be run from a phone too: leads, their status and the whole menu stay within reach.",
     items: [
       {
-        image: { src: "/images/realisations/nexus-phone-leads.png", largeur: 622, hauteur: 1247, alt: "Nexus leads on mobile" },
+        image: { src: "/images/realisations/nexus-phone-leads.png", largeur: 1260, hauteur: 2512, alt: "Nexus leads on mobile" },
         titre: "Leads.",
         texte: "Every company with its score and status.",
       },
       {
-        image: { src: "/images/realisations/nexus-phone-menu.png", largeur: 622, hauteur: 1247, alt: "Nexus menu on mobile" },
+        image: { src: "/images/realisations/nexus-phone-menu.png", largeur: 1260, hauteur: 2512, alt: "Nexus menu on mobile" },
         titre: "Menu.",
         texte: "Every step, from discovery to errors.",
       },
@@ -266,17 +266,17 @@ export const coory = {
   },
   ecrans: [
     {
-      image: { src: "/images/realisations/coory-dashboard.png", largeur: 2000, hauteur: 1038, alt: "Coory dashboard" },
+      image: { src: "/images/realisations/coory-dashboard.png", largeur: 2560, hauteur: 1328, alt: "Coory dashboard" },
       titre: "Dashboard.",
       texte: "The next session, tasks, this week’s payments and upcoming sessions, at a glance.",
     },
     {
-      image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039, alt: "Training programme in Coory" },
+      image: { src: "/images/realisations/coory-programme.png", largeur: 2560, hauteur: 1328, alt: "Training programme in Coory" },
       titre: "Programmes.",
       texte: "A 12-week programme organised in phases, built session by session and exported to PDF.",
     },
     {
-      image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038, alt: "Coory AI assistant" },
+      image: { src: "/images/realisations/coory-assistant.png", largeur: 2560, hauteur: 1328, alt: "Coory AI assistant" },
       titre: "AI assistant.",
       texte: "“I suggest, you decide”: the assistant prepares sessions, programmes and tasks, and the coach approves.",
     },
@@ -287,12 +287,12 @@ export const coory = {
     texte: "Between sessions, the coach checks his week and his accounts without opening his laptop.",
     items: [
       {
-        image: { src: "/images/realisations/coory-phone-agenda.png", largeur: 622, hauteur: 1247, alt: "Coory calendar on mobile" },
+        image: { src: "/images/realisations/coory-phone-agenda.png", largeur: 1260, hauteur: 2512, alt: "Coory calendar on mobile" },
         titre: "Calendar.",
         texte: "The week, session by session.",
       },
       {
-        image: { src: "/images/realisations/coory-phone-compta.png", largeur: 622, hauteur: 1247, alt: "Coory accounting on mobile" },
+        image: { src: "/images/realisations/coory-phone-compta.png", largeur: 1260, hauteur: 2512, alt: "Coory accounting on mobile" },
         titre: "Accounting.",
         texte: "Income, expenses and the month’s net result.",
       },

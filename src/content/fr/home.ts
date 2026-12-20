@@ -55,19 +55,19 @@ export const home = {
             {
               onglet: "Tableau de bord",
               label: "Coory, tableau de bord",
-              image: { src: "/images/realisations/coory-dashboard.png", largeur: 2000, hauteur: 1038 },
+              image: { src: "/images/realisations/coory-dashboard.png", largeur: 2560, hauteur: 1328 },
               alt: "Coory, le tableau de bord du coach",
             },
             {
               onglet: "Programme",
               label: "Coory, programme",
-              image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039 },
+              image: { src: "/images/realisations/coory-programme.png", largeur: 2560, hauteur: 1328 },
               alt: "Coory, un programme d’entraînement",
             },
             {
               onglet: "Assistant IA",
               label: "Coory, assistant IA",
-              image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038 },
+              image: { src: "/images/realisations/coory-assistant.png", largeur: 2560, hauteur: 1328 },
               alt: "Coory, l’assistant IA du coach",
             },
           ],

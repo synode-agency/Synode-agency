@@ -190,12 +190,12 @@ export const nexus = {
     texte: `La prospection se pilote aussi depuis un téléphone${N}: les leads, leur statut et tout le menu restent à portée de main.`,
     items: [
       {
-        image: { src: "/images/realisations/nexus-phone-leads.png", largeur: 622, hauteur: 1247, alt: "Leads de Nexus sur téléphone" },
+        image: { src: "/images/realisations/nexus-phone-leads.png", largeur: 1260, hauteur: 2512, alt: "Leads de Nexus sur téléphone" },
         titre: "Leads.",
         texte: "Chaque entreprise avec son score et son statut.",
       },
       {
-        image: { src: "/images/realisations/nexus-phone-menu.png", largeur: 622, hauteur: 1247, alt: "Menu de Nexus sur téléphone" },
+        image: { src: "/images/realisations/nexus-phone-menu.png", largeur: 1260, hauteur: 2512, alt: "Menu de Nexus sur téléphone" },
         titre: "Menu.",
         texte: "Toutes les étapes, de la découverte aux erreurs.",
       },
@@ -296,17 +296,17 @@ export const coory = {
   },
   ecrans: [
     {
-      image: { src: "/images/realisations/coory-dashboard.png", largeur: 2000, hauteur: 1038, alt: "Tableau de bord de Coory" },
+      image: { src: "/images/realisations/coory-dashboard.png", largeur: 2560, hauteur: 1328, alt: "Tableau de bord de Coory" },
       titre: "Tableau de bord.",
       texte: "La prochaine séance, les tâches, les paiements de la semaine et les séances à venir, en un coup d’œil.",
     },
     {
-      image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039, alt: "Programme d’entraînement dans Coory" },
+      image: { src: "/images/realisations/coory-programme.png", largeur: 2560, hauteur: 1328, alt: "Programme d’entraînement dans Coory" },
       titre: "Programmes.",
       texte: "Un programme de 12 semaines organisé en phases, construit séance par séance et exporté en PDF.",
     },
     {
-      image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038, alt: "Assistant IA de Coory" },
+      image: { src: "/images/realisations/coory-assistant.png", largeur: 2560, hauteur: 1328, alt: "Assistant IA de Coory" },
       titre: "Assistant IA.",
       texte: `«${N}Je propose, tu décides${N}»${N}: l’assistant prépare séances, programmes et tâches, le coach valide.`,
     },
@@ -317,12 +317,12 @@ export const coory = {
     texte: "Entre deux séances, le coach consulte sa semaine et ses comptes sans ouvrir l’ordinateur.",
     items: [
       {
-        image: { src: "/images/realisations/coory-phone-agenda.png", largeur: 622, hauteur: 1247, alt: "Agenda de Coory sur téléphone" },
+        image: { src: "/images/realisations/coory-phone-agenda.png", largeur: 1260, hauteur: 2512, alt: "Agenda de Coory sur téléphone" },
         titre: "Agenda.",
         texte: "La semaine, séance par séance.",
       },
       {
-        image: { src: "/images/realisations/coory-phone-compta.png", largeur: 622, hauteur: 1247, alt: "Comptabilité de Coory sur téléphone" },
+        image: { src: "/images/realisations/coory-phone-compta.png", largeur: 1260, hauteur: 2512, alt: "Comptabilité de Coory sur téléphone" },
         titre: "Comptabilité.",
         texte: "Gagné, dépensé et résultat du mois.",
       },

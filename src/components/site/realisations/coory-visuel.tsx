@@ -305,9 +305,11 @@ function valeurs(t: number) {
     menuOp: menu ? 1 : 0,
     menuTf: menu ? "translateX(0)" : "translateX(-14px)",
     pmenu: PM.map(([n, ic], i) => ({ t: n, ic, bg: i === pmOn ? "#F1EEFF" : "transparent", c: i === pmOn ? "#7C5CFA" : "#4A4D5A" })),
-    result: "+" + eur(3220 + 120 * k),
+    /* Les mêmes chiffres que les captures de Coory (20/12/2026, audit du
+       15/12) : le mois et la semaine, avant le paiement ajouté ici. */
+    result: "+" + eur(4090 + 120 * k),
     resC: inr(8.0, 10) ? "#1F8A4C" : "#1C1C28",
-    gained: eur(3825 + 120 * k),
+    gained: eur(4695 + 120 * k),
     week: eur(3395 + 120 * k),
     bars,
     fabTf: inr(4.15, 4.35) ? "scale(.9)" : "scale(1)",
@@ -411,7 +413,7 @@ const TableauDeBord = memo(function TableauDeBord({ upcoming }: Pick<Valeurs, "u
           <div className={s.etiquette}>ENCAISSÉS CETTE SEMAINE</div>
           <div className={s.montant}>3 395,00 €</div>
           <div className={s.carteNote}>6 paiements</div>
-          <span className={s.prevus}>715,00 € prévus</span>
+          <span className={s.prevus}>845,00 € prévus</span>
         </div>
       </div>
       <div className={s.aVenir}>

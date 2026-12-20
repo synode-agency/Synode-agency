@@ -38,19 +38,19 @@ export const home = {
             {
               onglet: "Dashboard",
               label: "Coory, dashboard",
-              image: { src: "/images/realisations/coory-dashboard.png", largeur: 2000, hauteur: 1038 },
+              image: { src: "/images/realisations/coory-dashboard.png", largeur: 2560, hauteur: 1328 },
               alt: "Coory, the coach’s dashboard",
             },
             {
               onglet: "Programme",
               label: "Coory, training programme",
-              image: { src: "/images/realisations/coory-programme.png", largeur: 2000, hauteur: 1039 },
+              image: { src: "/images/realisations/coory-programme.png", largeur: 2560, hauteur: 1328 },
               alt: "Coory, a training programme",
             },
             {
               onglet: "AI assistant",
               label: "Coory, AI assistant",
-              image: { src: "/images/realisations/coory-assistant.png", largeur: 2000, hauteur: 1038 },
+              image: { src: "/images/realisations/coory-assistant.png", largeur: 2560, hauteur: 1328 },
               alt: "Coory, the coach’s AI assistant",
             },
           ],
