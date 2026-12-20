@@ -155,7 +155,9 @@ export function AccueilPage({ locale }: { locale: Locale }) {
                 <h2 className="t-sec">{riche(realisations.titre, "dim")}</h2>
               </div>
             </div>
-            <div className="g2 cas-g">
+            {/* Les deux réalisations montent l'une après l'autre (« carte »,
+                voir `ScrollReveal`). */}
+            <div className="g2 cas-g" data-rv-groupe="carte" data-rv-pas="350">
               {realisations.cas.map((cas) => (
                 <Link key={cas.slug} href={path(locale, `${ROUTES.work}/${cas.slug}`)} className="card cas">
                   <div className={cas.ajuste ? "ph ph-fit" : "ph"} style={{ background: cas.fond }}>

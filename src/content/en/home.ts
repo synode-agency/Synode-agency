@@ -13,7 +13,7 @@ export const home = {
     realisations: "See our work",
     note: "Free 30-min call and written scope, with no obligation.",
     vitrine: {
-      legende: "Screens from our projects: switch screens or scroll through the websites. Nexus shows sample data.",
+      legende: "Screens from our projects. Nexus shows sample data.",
       applications: [
         {
           nom: "Nexus",

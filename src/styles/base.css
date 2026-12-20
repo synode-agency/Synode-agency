@@ -431,3 +431,14 @@ html[data-rv-hero] main > .v2 > section:first-child :is(.heros > .lead, .heros >
     clip-path: none !important;
   }
 }
+/* - « carte » (20/12/2026, demande d'Antonino) : une grande carte monte
+     franchement du bas vers le haut ; les deux réalisations de l'accueil et
+     de la page Réalisations arrivent ainsi l'une après l'autre. */
+[data-rv="pending"][data-rv-from="carte"] {
+  transform: translateY(96px) !important;
+}
+[data-rv="in"][data-rv-from="carte"] {
+  transition:
+    opacity 900ms cubic-bezier(0.16, 0.8, 0.24, 1),
+    transform 1150ms cubic-bezier(0.16, 0.8, 0.24, 1);
+}

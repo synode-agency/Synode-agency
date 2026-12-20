@@ -30,7 +30,7 @@ export const home = {
        les trois sites défilent dans leur fenêtre. `label` : le nom de
        l'onglet ou de la fenêtre pour les lecteurs d'écran. */
     vitrine: {
-      legende: "Écrans de nos projets\u00a0: changez d’écran ou faites défiler les sites. Nexus montre des données d’exemple.",
+      legende: "Écrans de nos projets. Nexus montre des données d’exemple.",
       applications: [
         {
           nom: "Nexus",

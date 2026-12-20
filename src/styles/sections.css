@@ -806,11 +806,7 @@ main > .v2 > section:first-child {
     transform: translateX(-50%);
   }
 }
-@media (hover: hover) and (pointer: fine) {
-  .mq:hover .mq-t {
-    animation-play-state: paused;
-  }
-}
+/* (Il ne s'arrête plus au survol : 20/12/2026, demande d'Antonino.) */
 .logos-t {
   font-size: 14px;
   text-align: center;

@@ -27,6 +27,16 @@ export const aPropos = {
     texte: "Du premier appel au suivi, vous parlez directement aux deux fondateurs. Ce sont eux qui conçoivent et développent votre projet.",
     linkedin: "LinkedIn",
     nouvelOnglet: "(nouvel onglet)",
+    /* LA CARTE PROFIL FAÇON LINKEDIN (20/12/2026, demande d'Antonino) :
+       l'entreprise, le lieu, le lien des coordonnées et celui du profil,
+       le titre de la présentation, et les services du bandeau (ceux de la
+       bannière LinkedIn de Synode). */
+    entreprise: "Synode Agency",
+    lieu: "Bruxelles et périphérie",
+    coordonnees: "Coordonnées",
+    profil: "Voir le profil LinkedIn",
+    infos: "Infos",
+    banniere: ["Développement logiciel", "IA & automatisation", "Intégration & systèmes connectés", "Sites web & applications mobiles"],
     personnes: [
       {
         key: "antonino",

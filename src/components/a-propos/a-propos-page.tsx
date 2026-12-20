@@ -4,6 +4,7 @@ import { AppelFinal } from "@/components/sections/appel-final";
 import { Fleche } from "@/components/sections/fleche";
 import { LogosClients } from "@/components/sections/logos-clients";
 import { riche } from "@/components/sections/riche";
+import { LogoSynode } from "@/components/site/logo-synode";
 import { Shell } from "@/components/site/shell";
 import { A_PROPOS, ROUTES, bookingHref, getContent, homePath, path, servicePageHref, type Locale } from "@/content";
 import { cartes } from "@/lib/cartes";
@@ -14,15 +15,6 @@ function IconeLinkedin() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
       <path d="M3.6 5.9h-2v8.2h2zM2.6 1.9a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zM14.4 9.3c0-2.2-1.2-3.6-3.1-3.6-1 0-1.7.5-2 1.1V5.9H7.4v8.2h2V9.8c0-1.1.5-1.9 1.4-1.9.9 0 1.6.6 1.6 2v4.2h2z" />
-    </svg>
-  );
-}
-
-function IconeEmail() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="3.5" width="12" height="9" rx="1.6" />
-      <path d="M2.6 4.6 8 8.6l5.4-4" />
     </svg>
   );
 }
@@ -126,45 +118,66 @@ export function AProposPage({ locale }: { locale: Locale }) {
               {equipe.personnes.map((personne) => {
                 const carte = cartes[personne.key];
                 return (
-                  /* LA CARTE PROFIL (20/12/2026, demande d'Antonino : « plus
-                     design ») : un bandeau bleu nuit, la photo qui le
-                     chevauche, le nom et le rôle à côté ; les spécialités
-                     en pastilles, le texte, puis les deux liens. */
-                  <article key={personne.key} className="eq-p">
-                    <div className="eq-cv" aria-hidden="true" />
-                    <div className="eq-id">
-                      <div className="eq-ph">
-                        <Image src={personne.photo.src} alt={personne.photo.alt} fill sizes="168px" />
+                  /* LA CARTE PROFIL, FAÇON LINKEDIN (20/12/2026, demande
+                     d'Antonino) : le bandeau (la bannière LinkedIn de
+                     Synode), la photo ronde qui le chevauche, le nom, le
+                     titre, le lieu et les coordonnées, le lien du profil,
+                     l'entreprise à droite ; les spécialités en boutons ;
+                     puis « Infos ». */
+                  <article key={personne.key} className="pf">
+                    <div className="pf-cv" aria-hidden="true">
+                      <div className="pf-cv-g">
+                        <LogoSynode className="pf-logo" deuxN decoratif />
+                        <p className="pf-slogan">{riche(home.heros.titre)}</p>
                       </div>
-                      <div className="eq-nm">
-                        <p className="eq-r">{personne.role}</p>
-                        <h3>{personne.nom}</h3>
+                      <div className="pf-cv-d">
+                        <ul>
+                          {equipe.banniere.map((service) => (
+                            <li key={service}>{service}</li>
+                          ))}
+                        </ul>
+                        <p>{site.email}</p>
                       </div>
                     </div>
-                    <ul className="eq-sp" aria-label={personne.specialites}>
-                      {pastilles(personne.specialites).map((specialite) => (
-                        <li key={specialite}>{specialite}</li>
-                      ))}
-                    </ul>
-                    <p className="body">{personne.texte}</p>
-                    <ul className="eq-l">
-                      <li>
-                        <a href={carte.linkedin} target="_blank" rel="noopener">
+                    <div className="pf-ph">
+                      <Image src={personne.photo.src} alt={personne.photo.alt} fill sizes="128px" />
+                    </div>
+                    <div className="pf-tete">
+                      <div className="pf-id">
+                        <h3>{personne.nom}</h3>
+                        <p className="pf-titre">
+                          {personne.role} @ {equipe.entreprise} | {personne.specialites}
+                        </p>
+                        <p className="pf-lieu">
+                          {equipe.lieu} · <a href={`mailto:${carte.email}`}>{equipe.coordonnees}</a>
+                        </p>
+                        <a className="pf-profil" href={carte.linkedin} target="_blank" rel="noopener">
                           <IconeLinkedin />
-                          {equipe.linkedin}
+                          {equipe.profil}
                           <span className="sr-only">
                             {" "}
                             {personne.nom} {equipe.nouvelOnglet}
                           </span>
                         </a>
-                      </li>
-                      <li>
-                        <a href={`mailto:${carte.email}`}>
-                          <IconeEmail />
-                          {carte.email}
-                        </a>
-                      </li>
+                      </div>
+                      <div className="pf-ent">
+                        <span className="pf-ent-l" aria-hidden="true">
+                          <Image src="/cartes/n-synode-blanc.png" alt="" width={320} height={253} sizes="24px" />
+                        </span>
+                        <b>{equipe.entreprise}</b>
+                      </div>
+                    </div>
+                    <ul className="pf-sp" aria-label={personne.specialites}>
+                      {pastilles(personne.specialites).map((specialite, rang) => (
+                        <li key={specialite} className={rang === 0 ? "pf-sp-p" : undefined}>
+                          {specialite}
+                        </li>
+                      ))}
                     </ul>
+                    <div className="pf-infos">
+                      <h4>{equipe.infos}</h4>
+                      <p className="body">{personne.texte}</p>
+                    </div>
                   </article>
                 );
               })}

@@ -326,13 +326,25 @@ export function ScrollReveal() {
     /* Les blocs qui arrivent ensemble se suivent de `PAS` ; un groupe peut
        imposer le sien (`data-rv-pas`, en millisecondes : les cartes
        « Inclus », une par une mais vite). */
+    /* (20/12/2026) Chaque conteneur a sa propre cascade : les éléments d'un
+       même parent se suivent de `PAS` (ou du pas de leur groupe), et les
+       conteneurs qui arrivent ensemble se suivent de `PAS`. Avant, le rang
+       comptait tous les arrivants : les cartes d'un groupe lent (350ms)
+       attendaient derrière l'en-tête de la section, jusqu'à une seconde. */
     const arrivee = (entries: IntersectionObserverEntry[], observateur: IntersectionObserver) => {
       const arrivants = entries.filter(e => e.isIntersecting).map(e => e.target as HTMLElement);
-      arrivants.forEach((el, i) => {
+      const conteneurs: Array<Element | null> = [];
+      const rangs = new Map<Element | null, number>();
+      arrivants.forEach(el => {
         observateur.unobserve(el);
+        const parent = el.parentElement;
+        if (!conteneurs.includes(parent)) conteneurs.push(parent);
+        const rang = rangs.get(parent) ?? 0;
+        rangs.set(parent, rang + 1);
         const tard = el.hasAttribute("data-rv-late") || el.dataset.rvFrom === "right" ? RETARD : 0;
-        const pas = Number(el.parentElement?.closest<HTMLElement>(GROUPE)?.dataset.rvPas) || PAS;
-        lancer(el, Math.min(i * pas, Math.max(PLAFOND, 3 * pas)) + tard);
+        const pas = Number(parent?.closest<HTMLElement>(GROUPE)?.dataset.rvPas) || PAS;
+        const depart = Math.min(conteneurs.indexOf(parent) * PAS, PLAFOND);
+        lancer(el, depart + Math.min(rang * pas, Math.max(PLAFOND, 3 * pas)) + tard);
       });
     };
     const io = new IntersectionObserver(arrivee, { threshold: 0 });

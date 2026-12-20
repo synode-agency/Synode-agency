@@ -118,7 +118,9 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
               <h3>{logiciels.titre}</h3>
               <span>{logiciels.texte}</span>
             </div>
-            <div className="work">
+            {/* Nexus puis Coory montent l'un après l'autre (« carte », voir
+                `ScrollReveal`). */}
+            <div className="work" data-rv-groupe="carte" data-rv-pas="350">
               {logiciels.items.map((projet) => (
                 <article key={projet.slug} className="wk w">
                   <div className="wk-ph" style={{ background: projet.fond }}>

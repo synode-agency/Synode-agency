@@ -28,10 +28,12 @@
   font-size: clamp(32px, 3.4vw, 50px);
 }
 .ah-t .lead {
-  max-width: 600px;
+  /* Sur deux lignes sur ordinateur (20/12/2026, demande d'Antonino). */
+  max-width: 780px;
   margin-top: 22px;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.6;
+  text-wrap: balance;
 }
 .ah-t .ctas {
   margin-top: 32px;
@@ -74,6 +76,9 @@
   max-width: 1160px;
   margin: 0 auto;
   perspective: 1600px;
+  /* Une illustration, pas un outil (20/12/2026) : la souris la traverse, la
+     molette fait défiler la page. */
+  pointer-events: none;
 }
 /* La lueur au-dessus du plateau (avant : son ombre portée, qu'effacerait
    le masque du bas). */
@@ -167,15 +172,8 @@ html[data-js] .show-f {
   color: #c9d3e2;
 }
 
-/* Les onglets des applications : des boutons radio cachés, que les
-   onglets (leurs `label`) cochent. Sans clic, les écrans tournent seuls. */
-.win-r {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
+/* Les onglets des applications : ils suivent les écrans, qui tournent
+   seuls. */
 .win-tabs {
   display: flex;
   gap: 2px;
@@ -191,15 +189,6 @@ html[data-js] .show-f {
   font-weight: 600;
   white-space: nowrap;
   color: #8c97aa;
-  cursor: pointer;
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .win-tab:hover {
-    color: #fff;
-  }
 }
 .win-v {
   position: relative;
@@ -311,39 +300,9 @@ html[data-js] .show-f {
     color: #fff;
   }
 }
-/* Un onglet choisi arrête la rotation et montre son écran. */
-.win-r:checked ~ .win-v .win-s,
-.win-r:checked ~ .win-bar .win-tab {
-  animation: none;
-}
-.win-r:checked ~ .win-v .win-s {
-  opacity: 0;
-}
-.win-r:checked ~ .win-bar .win-tab {
-  background-color: transparent;
-  color: #8c97aa;
-}
-.r0:checked ~ .win-v .s0,
-.r1:checked ~ .win-v .s1,
-.r2:checked ~ .win-v .s2 {
-  opacity: 1;
-}
-.r0:checked ~ .win-bar .t0,
-.r1:checked ~ .win-bar .t1,
-.r2:checked ~ .win-bar .t2 {
-  background-color: rgb(255 255 255 / 12%);
-  color: #fff;
-}
-.r0:focus-visible ~ .win-bar .t0,
-.r1:focus-visible ~ .win-bar .t1,
-.r2:focus-visible ~ .win-bar .t2 {
-  outline: 2px solid #4a78c8;
-  outline-offset: 1px;
-}
-
-/* Les sites : la page défile dans sa fenêtre. */
+/* Les sites : la page défile seule dans sa fenêtre (`Vitrine`). */
 .win-sc {
-  overflow-y: auto;
+  overflow: hidden;
   aspect-ratio: 1425 / 891;
   background: #fff;
   scrollbar-width: none;
@@ -355,10 +314,6 @@ html[data-js] .show-f {
   display: block;
   width: 100%;
   height: auto;
-}
-.win-sc:focus-visible {
-  outline: 2px solid #4a78c8;
-  outline-offset: -2px;
 }
 
 /* Sur téléphone : Nexus et Coory seulement, l'un sous l'autre. */

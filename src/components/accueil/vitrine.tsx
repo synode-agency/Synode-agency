@@ -1,20 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { SiteContent } from "@/content";
 
 type Vitrine = SiteContent["home"]["heros"]["vitrine"];
 
 /* Le défilement des sites : il part 1,6 s après l'arrivée (puis 1,1 s de
    plus par fenêtre), à une vitesse proportionnelle à la largeur de la
-   fenêtre ; il s'arrête sous la souris ou au clavier, 3,5 s après une
-   molette ou un doigt ; en bas, il attend 1,8 s, remonte, puis repart
-   2,4 s plus tard. Rien quand les animations sont réduites. */
+   fenêtre ; en bas, il attend 1,8 s, remonte, puis repart 2,4 s plus tard.
+   Sans interaction (20/12/2026, demande d'Antonino : un visiteur pressé ne
+   doit pas avoir à faire défiler lui-même) : ni la souris, ni la molette,
+   ni le doigt ne l'arrêtent. Rien quand les animations sont réduites. */
 const DEPART = 1600;
 const ECART = 1100;
-const PAUSE_GESTE = 3500;
-const PAUSE_SORTIE = 1200;
 const PAUSE_BAS = 1800;
 const PAUSE_HAUT = 2400;
 
@@ -41,14 +40,14 @@ function hautDe(element: HTMLElement) {
  * LA VITRINE DU HÉROS DE L'ACCUEIL (refonte V2, maquette v6.12b) : cinq
  * fenêtres de nos projets sur un plateau, posé à plat à l'arrivée et qui se
  * redresse au défilement (20/12/2026, plus bas). Nexus et Coory changent
- * d'écran tout seuls ; leurs onglets (des boutons radio cachés, que les
- * étiquettes cochent) montrent un écran au choix, sans JavaScript. Les
- * trois sites défilent dans leur fenêtre (ci-dessous). Sur téléphone :
- * Nexus et Coory seulement (`accueil.css`).
+ * d'écran tout seuls (leurs onglets suivent, `accueil.css`) ; les trois
+ * sites défilent seuls dans leur fenêtre (ci-dessous). Une illustration,
+ * pas un outil (20/12/2026, demande d'Antonino) : rien ne s'y clique ni ne
+ * s'y fait défiler, la souris la traverse. Sur téléphone : Nexus et Coory
+ * seulement.
  */
 export function Vitrine({ vitrine }: { vitrine: Vitrine }) {
   const racine = useRef<HTMLDivElement>(null);
-  const uid = useId();
 
   /* Le plateau qui se redresse. Avant le premier affichage
      (`useLayoutEffect`), pour qu'il ne saute pas depuis la position
@@ -113,39 +112,8 @@ export function Vitrine({ vitrine }: { vitrine: Vitrine }) {
       el,
       y: 0,
       attente: maintenant() + DEPART + i * ECART,
-      survol: false,
       retour: false,
     }));
-    const nettoyages: Array<() => void> = [];
-    for (const f of fenetres) {
-      const geste = () => {
-        f.attente = maintenant() + PAUSE_GESTE;
-      };
-      const entre = () => {
-        f.survol = true;
-      };
-      const sort = () => {
-        f.survol = false;
-        f.attente = maintenant() + PAUSE_SORTIE;
-      };
-      const quitte = () => {
-        f.survol = false;
-      };
-      f.el.addEventListener("wheel", geste, { passive: true });
-      f.el.addEventListener("touchstart", geste, { passive: true });
-      f.el.addEventListener("pointerenter", entre);
-      f.el.addEventListener("pointerleave", sort);
-      f.el.addEventListener("focus", entre);
-      f.el.addEventListener("blur", quitte);
-      nettoyages.push(() => {
-        f.el.removeEventListener("wheel", geste);
-        f.el.removeEventListener("touchstart", geste);
-        f.el.removeEventListener("pointerenter", entre);
-        f.el.removeEventListener("pointerleave", sort);
-        f.el.removeEventListener("focus", entre);
-        f.el.removeEventListener("blur", quitte);
-      });
-    }
 
     let image = 0;
     let dernier = maintenant();
@@ -155,9 +123,7 @@ export function Vitrine({ vitrine }: { vitrine: Vitrine }) {
       for (const f of fenetres) {
         const el = f.el;
         const max = el.scrollHeight - el.clientHeight;
-        /* Le visiteur a fait défiler lui-même : on repart de là. */
-        if (Math.abs(el.scrollTop - f.y) > 2) f.y = el.scrollTop;
-        if (max <= 0 || f.survol || t < f.attente) continue;
+        if (max <= 0 || t < f.attente) continue;
         if (f.retour) {
           f.retour = false;
           el.scrollTo({ top: 0, behavior: "smooth" });
@@ -188,7 +154,6 @@ export function Vitrine({ vitrine }: { vitrine: Vitrine }) {
     return () => {
       observateur.disconnect();
       cancelAnimationFrame(image);
-      nettoyages.forEach((n) => n());
     };
   }, []);
 
@@ -198,9 +163,6 @@ export function Vitrine({ vitrine }: { vitrine: Vitrine }) {
         <div className="show-g">
           {vitrine.applications.map((app, a) => (
             <figure key={app.nom} className="win w2 app">
-              {app.ecrans.map((ecran, i) => (
-                <input key={ecran.onglet} type="radio" name={`${uid}-${a}`} id={`${uid}-${a}-${i}`} className={`win-r r${i}`} aria-label={ecran.label} />
-              ))}
               <div className="win-bar">
                 <i aria-hidden="true" />
                 <i aria-hidden="true" />
@@ -208,9 +170,9 @@ export function Vitrine({ vitrine }: { vitrine: Vitrine }) {
                 <b className="win-n">{app.nom}</b>
                 <div className="win-tabs" aria-hidden="true">
                   {app.ecrans.map((ecran, i) => (
-                    <label key={ecran.onglet} htmlFor={`${uid}-${a}-${i}`} className={`win-tab t${i}`}>
+                    <span key={ecran.onglet} className={`win-tab t${i}`}>
                       {ecran.onglet}
-                    </label>
+                    </span>
                   ))}
                 </div>
               </div>
@@ -242,7 +204,7 @@ export function Vitrine({ vitrine }: { vitrine: Vitrine }) {
                 <i />
                 <span>{site.domaine}</span>
               </div>
-              <div className="win-sc" tabIndex={0} aria-label={site.label}>
+              <div className="win-sc">
                 <Image
                   src={site.image.src}
                   alt={site.alt}

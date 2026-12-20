@@ -25,6 +25,12 @@ export const aPropos = {
     texte: "From the first call to ongoing support, you deal directly with the two founders. They are the ones who design and develop your project.",
     linkedin: "LinkedIn",
     nouvelOnglet: "(new tab)",
+    entreprise: "Synode Agency",
+    lieu: "Brussels area",
+    coordonnees: "Contact info",
+    profil: "View LinkedIn profile",
+    infos: "About",
+    banniere: ["Software development", "AI & automation", "Integration & connected systems", "Websites & mobile apps"],
     personnes: [
       {
         key: "antonino",

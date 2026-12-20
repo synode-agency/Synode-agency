@@ -5,8 +5,9 @@ type Logo = SiteContent["home"]["proof"]["logos"][number];
 
 /**
  * LE BANDEAU DES LOGOS DES CLIENTS (refonte V2) : il défile sans fin (deux
- * séries identiques, la seconde cachée aux lecteurs d'écran), s'arrête au
- * survol, et se range en lignes quand les animations sont réduites. Les
+ * séries identiques, la seconde cachée aux lecteurs d'écran), même au
+ * survol (20/12/2026), et se range en lignes quand les animations sont
+ * réduites. Les
  * logos sont aux 5/6 de leur hauteur de référence (`display`), comme dans
  * la maquette. `clair` : sur le blanc, les logos en gris foncé ; `label` :
  * le nom du bandeau pour les lecteurs d'écran.
