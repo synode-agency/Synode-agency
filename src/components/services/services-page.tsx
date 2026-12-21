@@ -30,8 +30,9 @@ import { siteUrl } from "@/lib/site-url";
  * final. Tous les textes viennent de `src/content/{fr,en}/services.ts`.
  *
  * EN VERRE LIQUIDE (maquette validée le 21/12/2026, « 2C ») : les quatre
- * services deviennent des cartes en verre qui s'empilent au défilement, la
- * photo et son nom à gauche, le texte à droite ; les cartes d'Inclus et des
+ * services deviennent des cartes en verre, l'une sous l'autre (défilement
+ * normal, sans empilement : demande d'Antonino du 21/12), la photo et son
+ * nom à gauche, le texte à droite ; les cartes d'Inclus et des
  * tarifs, l'appel final et les boutons en verre ; un halo bleu très léger sur
  * le côté des sections blanches, deux le long des services.
  */
@@ -112,19 +113,11 @@ export function ServicesPage({ locale }: { locale: Locale }) {
               <p className="lead">{approche.texte}</p>
             </div>
 
-            {/* Chaque carte s'arrête un peu plus bas que la précédente
-                (`top`) : elles s'empilent en laissant voir le haut de celles
-                d'avant. Verre plus dépoli (`verre-givre`) : la carte du
-                dessous reste floue, le texte lisible. Sous 900px, elles se
-                suivent simplement. */}
+            {/* Les quatre cartes se suivent ; sous 900px, la photo passe
+                au-dessus du texte. */}
             <div className="pile-g">
-              {s.items.map((item, i) => (
-                <article
-                  key={item.key}
-                  id={serviceAnchor(locale, item.key)}
-                  className="pile verre verre-givre"
-                  style={{ top: 104 + i * 26 }}
-                >
+              {s.items.map((item) => (
+                <article key={item.key} id={serviceAnchor(locale, item.key)} className="pile verre">
                   <Reflet />
                   <div className="pile-ph">
                     <Image
