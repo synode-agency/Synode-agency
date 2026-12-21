@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { NavLink } from "@/components/site/nav-link";
 import { ROUTES, path, type Locale } from "@/lib/routes";
 import type { HeaderCopy } from "@/content";
@@ -57,7 +57,27 @@ export function ServicesMegaMenu({
   /* Le service montré à droite : le dernier survolé (ou atteint au
      clavier), le premier à chaque ouverture. */
   const [actif, setActif] = useState(0);
+  /* LA FERMETURE DIFFÉRÉE (21/12/2026, demande d'Antonino : « quand on va
+     trop vite, le sous-menu disparaît directement ») : la souris qui sort
+     de la barre, glisse sur le voile ou croise un autre lien en descendant
+     en biais vers le panneau ne ferme plus tout de suite. Le menu attend
+     un court instant, et reste ouvert si elle revient sur « Services » ou
+     sur le panneau. */
+  const minuteur = useRef<number | undefined>(undefined);
+  const annuleFermeture = useCallback(() => {
+    window.clearTimeout(minuteur.current);
+    minuteur.current = undefined;
+  }, []);
+  const fermePlusTard = useCallback((delai = 220) => {
+    if (minuteur.current !== undefined) return;
+    minuteur.current = window.setTimeout(() => {
+      minuteur.current = undefined;
+      setOuvert(false);
+    }, delai);
+  }, []);
+  useEffect(() => () => window.clearTimeout(minuteur.current), []);
   const ouvrir = () => {
+    annuleFermeture();
     if (!ouvert) setActif(0);
     setOuvert(true);
   };
@@ -78,13 +98,20 @@ export function ServicesMegaMenu({
   }, [ouvert]);
 
   useEffect(() => {
-    if (!ouvert) return;
+    if (!ouvert) {
+      annuleFermeture();
+      return;
+    }
     const barre = racine.current?.closest<HTMLElement>(".site-header-bar");
-    const ferme = () => setOuvert(false);
-    // Un autre lien (ou bouton) de la barre survolé : on referme.
+    const sort = () => fermePlusTard();
+    // Sur « Services » ou sur le panneau : on reste ouvert. Sur un autre
+    // lien (ou bouton) de la barre : on referme, après le court délai.
     const survol = (e: PointerEvent) => {
-      const cible = e.target instanceof Element ? e.target.closest("a, button") : null;
-      if (cible && !racine.current?.contains(cible)) setOuvert(false);
+      const cible = e.target instanceof Element ? e.target : null;
+      if (!cible || cible.closest(`.${s.voile}`)) return;
+      const lien = cible.closest("a, button");
+      if (lien && !racine.current?.contains(lien)) fermePlusTard();
+      else annuleFermeture();
     };
     const touche = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -95,17 +122,17 @@ export function ServicesMegaMenu({
     const defile = () => {
       if (window.scrollY > 24) setOuvert(false);
     };
-    barre?.addEventListener("pointerleave", ferme);
+    barre?.addEventListener("pointerleave", sort);
     barre?.addEventListener("pointerover", survol);
     document.addEventListener("keydown", touche);
     window.addEventListener("scroll", defile, { passive: true });
     return () => {
-      barre?.removeEventListener("pointerleave", ferme);
+      barre?.removeEventListener("pointerleave", sort);
       barre?.removeEventListener("pointerover", survol);
       document.removeEventListener("keydown", touche);
       window.removeEventListener("scroll", defile);
     };
-  }, [ouvert]);
+  }, [ouvert, annuleFermeture, fermePlusTard]);
 
   return (
     <div
@@ -170,7 +197,7 @@ export function ServicesMegaMenu({
         className={cx(s.voile, ouvert && s.voileOuvert)}
         aria-hidden="true"
         onPointerMove={(e) => {
-          if (e.pointerType === "mouse") setOuvert(false);
+          if (e.pointerType === "mouse") fermePlusTard();
         }}
         onClick={() => setOuvert(false)}
       />
@@ -194,17 +221,14 @@ export function ServicesMegaMenu({
                     <span className={s.nom}>{service.title}</span>
                     <span className={s.ligne}>{service.text}</span>
                   </span>
-                  <ArrowRight aria-hidden />
                 </NavLink>
               ))}
               <div className={s.pied}>
                 <NavLink href={path(locale, ROUTES.services)} locale={locale} onNavigate={() => setOuvert(false)}>
                   {tousLesServices}
-                  <ArrowRight aria-hidden />
                 </NavLink>
                 <NavLink href={path(locale, ROUTES.contact)} locale={locale} onNavigate={() => setOuvert(false)} className={s.appel}>
                   {appel}
-                  <ArrowRight aria-hidden />
                 </NavLink>
               </div>
             </div>

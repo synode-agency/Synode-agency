@@ -212,11 +212,10 @@
 }
 
 /* ---- Notre conseil selon le besoin : le besoin → la réponse ---- */
-.conseil-g {
-  margin-top: 48px;
-}
-.conseil-g .lead {
-  margin-top: 22px;
+/* Centré depuis le 21/12/2026 : le titre et le texte, puis la liste. */
+.conseil-l {
+  max-width: 760px;
+  margin: 48px auto 0;
 }
 .advice {
   border-top: 1px solid #e3e7ee;
@@ -452,7 +451,10 @@
   }
 }
 
-/* ---- Le contrôle humain : trois niveaux, un choisi ---- */
+/* ---- Le contrôle humain : trois niveaux qui s'allument seuls (21/12) ----
+   La jauge de la carte allumée sert d'horloge : à la fin de son animation,
+   le composant allume la suivante. Hors de l'écran (`data-pause`) et au
+   survol, elle s'arrête. */
 .lvl {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -460,30 +462,19 @@
   margin-top: 64px;
 }
 .lvlb {
-  display: block;
-  width: 100%;
-  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  padding: 30px 28px 34px;
   border: 1px solid #e3e7ee;
-  border-radius: 20px;
+  border-radius: 22px;
   background: #fff;
-  font: inherit;
-  text-align: left;
+  box-shadow: 0 12px 32px -20px rgb(11 20 36 / 18%);
   color: #0b1424;
-  cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-.lvlb i {
-  display: block;
-  width: 20px;
-  height: 20px;
-  margin-bottom: 20px;
-  border: 1.5px solid #c5cede;
-  border-radius: 9999px;
-  transition:
-    border-width 0.2s ease,
-    border-color 0.2s ease;
+    background-color 0.6s ease,
+    border-color 0.6s ease,
+    color 0.6s ease,
+    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .lvlb b {
   display: block;
@@ -496,22 +487,43 @@
   font-size: 15px;
   line-height: 1.6;
   color: #5a6272;
+  transition: color 0.6s ease;
+}
+.lvlb::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: #4a78c8;
+  transform: scaleX(0);
+  transform-origin: left;
 }
 .lvlb.on {
   border-color: #0b1424;
   background: #0b1424;
   color: #fff;
-}
-.lvlb.on i {
-  border: 6px solid #4a78c8;
-  background: #fff;
+  transform: translateY(-4px);
 }
 .lvlb.on span {
   color: #b9c5d8;
 }
+.lvlb.on::after {
+  animation: lvl-jauge 4.2s linear both;
+}
+.lvl[data-pause] .lvlb.on::after {
+  animation-play-state: paused;
+}
 @media (hover: hover) and (pointer: fine) {
-  .lvlb:hover {
-    border-color: #0b1424;
+  .lvl:hover .lvlb.on::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes lvl-jauge {
+  to {
+    transform: scaleX(1);
   }
 }
 @media (max-width: 860px) {
@@ -522,15 +534,21 @@
 @media (prefers-reduced-motion: reduce) {
   .tabb,
   .lvlb,
-  .lvlb i {
+  .lvlb span {
     transition: none;
+  }
+  .lvlb.on {
+    transform: none;
+  }
+  .lvlb.on::after {
+    animation: none;
   }
 }
 
 /* ---- Le chemin d'une tâche : l'étape où vous décidez, en bleu ---- */
 .flow-t {
   max-width: 760px;
-  margin-top: 152px;
+  margin: 152px auto 0;
 }
 .etapes.flow {
   margin-top: 40px;
@@ -543,6 +561,7 @@
 }
 .flow-n {
   margin-top: 40px;
+  text-align: center;
   font-size: clamp(19px, 1.6vw, 24px);
   font-weight: 500;
   line-height: 1.4;
@@ -743,39 +762,117 @@
   color: #325ca4;
 }
 
-/* ---- Les outils : trois rangées de noms qui défilent ---- */
+/* ---- Les outils : des bulles de logos façon cadran de montre (21/12) ----
+   Positions, taille et opacité de chaque bulle : écrites par
+   `nuage-outils.tsx` à chaque image. Ici : le cadre, la bulle, le nom au
+   survol. `--d` = le diamètre d'une bulle, lu aussi par le composant. */
 .tools-l {
   max-width: 640px;
   margin: 22px auto 0;
 }
-.tools {
+.nuage {
+  --d: 84px;
+  position: relative;
+  max-width: 1440px;
+  height: calc(var(--d) * 4.08 + var(--d) + 48px);
+  margin: 48px auto 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.nuage:active {
+  cursor: grabbing;
+}
+.nuage ul {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: opacity 0.8s ease;
+}
+.nuage ul:not([data-pret]) {
+  opacity: 0;
+}
+.nuage li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--d);
+  height: var(--d);
+  will-change: transform, opacity;
+}
+.nuage .bulle {
   display: grid;
-  gap: 12px;
-  margin-top: 56px;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 14px 30px -14px rgb(0 0 0 / 65%),
+    inset 0 -3px 8px rgb(11 20 36 / 8%);
 }
-.mq-tools .mq-t {
-  animation-duration: 70s;
+.nuage .bulle img {
+  width: 56%;
+  height: 56%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
-.mq-tools.rev .mq-t {
-  animation-direction: reverse;
-  animation-duration: 80s;
+.nuage .bulle.txt {
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: #0b1424;
 }
-.mq-tools .mq-s {
-  gap: 10px;
-  padding-right: 10px;
+.nuage .bulle.vous {
+  background: #325ca4;
+  box-shadow:
+    0 14px 30px -14px rgb(0 0 0 / 65%),
+    inset 0 1px 0 rgb(255 255 255 / 25%);
+  color: #fff;
 }
-.mq-tools span {
-  display: inline-flex;
-  align-items: center;
-  height: 46px;
-  padding: 0 20px;
-  border: 1px solid rgb(255 255 255 / 14%);
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 4%);
-  font-size: 15px;
-  font-weight: 500;
+.nuage .nom {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgb(11 20 36 / 88%);
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
-  color: #dbe2ec;
+  color: #fff;
+  opacity: 0;
+  translate: -50% 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nuage li:hover {
+    z-index: 2;
+  }
+  .nuage li:hover .nom {
+    opacity: 1;
+  }
+}
+@media (max-width: 860px) {
+  .nuage {
+    --d: 62px;
+    height: calc(var(--d) * 4.08 + var(--d) + 56px);
+    margin-top: 36px;
+  }
+  .nuage .bulle.txt {
+    padding: 0 6px;
+    font-size: 9.5px;
+  }
 }
 
 /* =====================================================================

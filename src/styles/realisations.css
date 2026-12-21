@@ -204,12 +204,16 @@
 .cs-g4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(24px, 2.6vw, 40px);
+  gap: 16px;
   margin-top: 48px;
 }
+/* En cartes depuis le 21/12/2026 (comme les étapes de l'accueil). */
 .cs-it {
-  padding-top: 24px;
-  border-top: 1px solid #0b1424;
+  padding: 28px 26px 30px;
+  border: 1px solid #e3e7ee;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px -20px rgb(11 20 36 / 18%);
 }
 .cs-it h3 {
   font-size: 19px;
@@ -317,11 +321,13 @@
 }
 
 /* ---- La démo : le texte, puis l'encadré gris (adresse ou identifiants) ---- */
+/* Centré depuis le 21/12/2026 : le texte, puis le lien de démo dessous. */
 .cs-demo {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(40px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(32px, 3.5vw, 48px);
+  text-align: center;
   padding: clamp(36px, 4.5vw, 64px);
   border: 1px solid #e3e7ee;
   border-radius: 28px;
@@ -329,12 +335,13 @@
 }
 .cs-dt {
   max-width: 620px;
-  margin-top: 20px;
+  margin: 20px auto 0;
 }
 .cs-dp {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  width: min(100%, 520px);
   gap: 22px;
   padding: clamp(24px, 2.6vw, 36px);
   border-radius: 20px;
@@ -413,6 +420,7 @@
 }
 .cs-obj li {
   padding-top: 24px;
+  text-align: center;
   border-top: 1px solid #0b1424;
   font-size: clamp(18px, 1.45vw, 21px);
   font-weight: 500;
@@ -422,7 +430,8 @@
 }
 .cs-on {
   max-width: 720px;
-  margin-top: 32px;
+  margin: 32px auto 0;
+  text-align: center;
 }
 .cs-next,
 .cs-next:hover {

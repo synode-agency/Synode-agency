@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fleche } from "@/components/sections/fleche";
 import { riche } from "@/components/sections/riche";
 import { ANCHORS, ROUTES, bookingHref, getContent, homePath, path, servicePageHref, servicePageRoute, type Locale, type ServiceKey } from "@/content";
 import { organizationName } from "@/lib/organization";
@@ -58,7 +57,6 @@ export function FaqSplit({ locale, items, suite = false }: { locale: Locale; ite
           <Link href={`${path(locale, ROUTES.contact)}#${ANCHORS.form}`} className="pill bgl">
             <span className="pill-t">
               {faq.ecrire}
-              <Fleche />
             </span>
           </Link>
         </div>
@@ -89,9 +87,6 @@ export function AutresServices({ locale, actuel }: { locale: Locale; actuel: Ser
               <Link key={item.key} href={servicePageHref(locale, item.key)}>
                 <b>{item.nom}</b>
                 <span>{item.ligne}</span>
-                <svg className="arw" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
               </Link>
             ))}
         </div>

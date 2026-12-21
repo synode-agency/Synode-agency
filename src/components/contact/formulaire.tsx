@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import type { ContactFormCopy } from "@/content";
 import { ROUTES, path, type Locale } from "@/lib/routes";
 import { isValidEmail } from "@/lib/form-rules";
-import { Fleche } from "@/components/sections/fleche";
 
 type Champ = "name" | "email" | "need";
 
@@ -257,8 +256,7 @@ export function FormulaireContact({ locale, form }: { locale: Locale; form: Cont
       <button type="submit" className="pill bp f2-btn" disabled={envoi || !pret}>
         <span className="pill-t">
           {envoi ? f.sending : f.submit}
-          {!envoi ? <Fleche /> : null}
-        </span>
+                  </span>
       </button>
       <p className="f2-rgpd">
         {f.privacyNote} <Link href={path(locale, ROUTES.privacy)}>{f.privacyLink}</Link>

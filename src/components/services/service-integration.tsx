@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche } from "@/components/sections/fleche";
 import { riche } from "@/components/sections/riche";
 import { Icone } from "@/components/services/icones";
+import { NuageOutils } from "@/components/services/nuage-outils";
 import { AutresServices, DonneesService, FaqSplit, HerosService } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";
 import { SERVICE_PAGES, bookingHref, type Locale } from "@/content";
@@ -55,7 +55,6 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
                 <Link href={bookingHref(locale)} className="pill bp">
                   <span className="pill-t">
                     {offres.appel.bouton}
-                    <Fleche />
                   </span>
                 </Link>
               </div>
@@ -124,7 +123,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* LES OUTILS, en trois rangées qui défilent. */}
+        {/* LES OUTILS, en bulles de logos qui dérivent (21/12). */}
         <section className="nuit sec">
           <div className="voile" aria-hidden="true" />
           <div className="wrap rel center">
@@ -134,24 +133,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
             </div>
             <p className="lead tools-l">{outils.texte}</p>
           </div>
-          <div className="tools">
-            {outils.rangees.map((rangee, i) => (
-              <div key={rangee[0]} className={i === 1 ? "mq mq-tools rev" : "mq mq-tools"}>
-                <div className="mq-t">
-                  <div className="mq-s">
-                    {rangee.map((outil) => (
-                      <span key={outil}>{outil}</span>
-                    ))}
-                  </div>
-                  <div className="mq-s" aria-hidden="true">
-                    {rangee.map((outil) => (
-                      <span key={outil}>{outil}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <NuageOutils libelle={outils.etiquette} noms={outils.rangees.flat()} />
         </section>
 
         {/* COMMENT SE DÉROULE UNE INTÉGRATION. */}

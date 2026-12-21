@@ -15,18 +15,6 @@ export const services = {
     realisations: "See our work",
   },
 
-  demandes: {
-    titre: "What we’re often asked for",
-    items: [
-      "“Software to manage our quotes”",
-      "“A website that brings us clients”",
-      "“An app for our members”",
-      "“An AI agent that answers our customers”",
-      "“Connect our CRM and our invoices”",
-      "“Automate our follow-ups”",
-    ],
-  },
-
   approche: {
     titre: "Company or freelancer, ~everyone has\ntheir own tools, data and *rules*.",
     texte:

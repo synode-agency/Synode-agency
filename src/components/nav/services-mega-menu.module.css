@@ -130,7 +130,12 @@
 }
 
 /* Le panneau : blanc, collé sous la barre (76px), sur toute la largeur de
-   l'écran, déroulé depuis le haut. */
+   l'écran. Il paraît TOUT DE SUITE, en entier (21/12/2026, demande
+   d'Antonino : « je voudrais voir directement le sous-menu ») : un fondu
+   court et une petite descente, sans déroulé. Le déroulé de 0,55s
+   (`clip-path`) laissait le bas du panneau inatteignable à la souris le
+   temps de s'ouvrir : descendue vite, elle tombait sur le voile, qui
+   refermait le menu. */
 .panneau {
   position: fixed;
   top: 76px;
@@ -138,12 +143,16 @@
   left: 0;
   overflow: hidden;
   background: #ffffff;
-  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  translate: 0 -6px;
   pointer-events: none;
-  transition: clip-path 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    opacity 0.16s ease,
+    translate 0.22s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .panneau.ouvert {
-  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  translate: 0 0;
   pointer-events: auto;
 }
 /* Le contenu, sur la colonne du site. */
@@ -167,9 +176,9 @@
   min-width: 0;
 }
 
-/* Un service : son nom, sa ligne courte et une flèche. Le service actif
-   (survolé, atteint au clavier, ou le premier à l'ouverture) prend un fond
-   bleu très pâle et sa flèche glisse en place. */
+/* Un service : son nom et sa ligne courte. Le service actif (survolé,
+   atteint au clavier, ou le premier à l'ouverture) prend un fond bleu très
+   pâle. */
 .rang {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -204,20 +213,6 @@
   line-height: 1.45;
   color: #5a6272;
 }
-.rang svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  opacity: 0;
-  translate: -6px 0;
-  transition:
-    opacity 0.2s ease,
-    translate 0.25s cubic-bezier(0.23, 1, 0.32, 1);
-}
-.rangActif svg {
-  opacity: 1;
-  translate: 0 0;
-}
 
 /* Sous la liste : la page Services, et l'appel de 30 minutes en bleu. */
 .pied {
@@ -246,10 +241,6 @@
   .pied a:hover {
     color: #26467d;
   }
-}
-.pied svg {
-  width: 16px;
-  height: 16px;
 }
 
 /* L'aperçu : les quatre photos l'une sur l'autre, celle du service actif
@@ -292,39 +283,17 @@
   text-wrap: pretty;
 }
 
-/* LA MONTÉE EN CASCADE : la photo, puis les services un à un, puis le
-   pied ; tout repart ensemble à la fermeture. */
-.rang,
-.pied,
-.apercu {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.45s ease,
-    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 0.2s ease;
-}
-.ouvert .rang,
-.ouvert .pied,
-.ouvert .apercu {
-  opacity: 1;
-  transform: none;
-}
-.ouvert .apercu {
-  transition-delay: 0.2s, 0.2s, 0s;
-}
-.ouvert .rang {
-  transition-delay: calc(0.22s + var(--i) * 0.06s), calc(0.22s + var(--i) * 0.06s), 0s;
-}
-.ouvert .pied {
-  transition-delay: 0.46s, 0.46s, 0s;
+/* Le contenu est là dès l'ouverture, avec le panneau : plus de montée en
+   cascade (les rangées qui bougeaient encore sous la souris donnaient
+   l'impression d'un survol qui « bug »). */
+.rang {
+  transition: background-color 0.2s ease;
 }
 
 /* Sans mouvement : pas de déroulé, ni de montée, ni de cascade ; des
    fondus de 0,2s. */
 @media (prefers-reduced-motion: reduce) {
   .fleche svg,
-  .rang svg,
   .vue {
     transition: none;
   }
@@ -333,23 +302,6 @@
   }
   .panneau,
   .panneau.ouvert {
-    clip-path: none;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .panneau.ouvert {
-    opacity: 1;
-  }
-  .rang,
-  .pied,
-  .apercu,
-  .ouvert .rang,
-  .ouvert .pied,
-  .ouvert .apercu {
-    transform: none;
-    transition:
-      opacity 0.2s ease,
-      background-color 0.2s ease;
-    transition-delay: 0s;
+    translate: none;
   }
 }

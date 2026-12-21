@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche } from "@/components/sections/fleche";
 import { LogosClients } from "@/components/sections/logos-clients";
 import { riche } from "@/components/sections/riche";
 import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
@@ -146,7 +145,7 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
                     <Fait libelles={projets} fait={projet.fait} statut={projet.statut} />
                     {projet.note ? <p className="wk-note">{projet.note}</p> : null}
                     <Link href={path(locale, `${ROUTES.work}/${projet.slug}`)} className="lk">
-                      {projet.lien} <Fleche />
+                      {projet.lien}
                     </Link>
                   </div>
                 </article>
@@ -183,7 +182,6 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
                         {" "}
                         {client.nom} {sites.nouvelOnglet}
                       </span>{" "}
-                      <Fleche />
                     </a>
                   </div>
                 </article>

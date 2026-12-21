@@ -261,23 +261,19 @@
 }
 
 /* ---- Nos principes : quatre cases sous des filets ---- */
+/* Les principes, en cartes depuis le 21/12/2026. */
 .prin {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
+  gap: 16px;
   margin-top: 56px;
-  border-top: 1px solid #e3e7ee;
 }
 .prin li {
-  padding: 36px 40px 40px 0;
-  border-bottom: 1px solid #e3e7ee;
-}
-.prin li:nth-child(odd) {
-  border-right: 1px solid #e3e7ee;
-}
-.prin li:nth-child(even) {
-  padding-left: 40px;
-  padding-right: 0;
+  padding: 32px 34px 36px;
+  border: 1px solid #e3e7ee;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px -20px rgb(11 20 36 / 18%);
 }
 .prin h3 {
   font-size: 22px;
@@ -297,13 +293,8 @@
   .prin {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* (`:nth-child(odd)` aussi : sans lui, la règle des écrans larges garde
-     le filet de droite des cases impaires, comme dans la maquette.) */
-  .prin li,
-  .prin li:nth-child(odd),
-  .prin li:nth-child(even) {
-    padding: 28px 0;
-    border-right: none;
+  .prin li {
+    padding: 26px 24px 28px;
   }
 }
 

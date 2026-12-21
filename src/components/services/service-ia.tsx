@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche } from "@/components/sections/fleche";
 import { riche } from "@/components/sections/riche";
 import { Icone } from "@/components/services/icones";
 import { CasUsage, NiveauxControle } from "@/components/services/ia-interactif";
@@ -125,12 +124,10 @@ export function ServiceIaPage({ locale }: { locale: Locale }) {
                   <Link href={path(locale, `${ROUTES.work}/nexus`)} className="pill bgd">
                     <span className="pill-t">
                       {exemple.etude}
-                      <Fleche />
                     </span>
                   </Link>
                   <Link href={path(locale, `${ROUTES.work}/coory`)} className="lk">
                     {exemple.coory}
-                    <Fleche />
                   </Link>
                 </div>
               </div>

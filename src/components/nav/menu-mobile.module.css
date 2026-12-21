@@ -162,7 +162,7 @@
 }
 .service {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 64px;
   align-items: center;
   gap: 14px;
   color: #0b1424;
@@ -214,9 +214,10 @@
   min-width: 0;
 }
 .serviceTitre {
-  font-size: 16.5px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 .serviceDescription {
   font-size: 13px;

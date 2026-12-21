@@ -148,7 +148,8 @@
 }
 .inc-n {
   max-width: 900px;
-  margin-top: 32px;
+  margin: 32px auto 0;
+  text-align: center;
 }
 
 /* ---- Comment nous chiffrons : trois étapes, sur fond bleu nuit ---- */

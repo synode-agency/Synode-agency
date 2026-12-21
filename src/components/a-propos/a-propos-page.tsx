@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche } from "@/components/sections/fleche";
 import { LogosClients } from "@/components/sections/logos-clients";
 import { riche } from "@/components/sections/riche";
 import { LogoSynode } from "@/components/site/logo-synode";
@@ -201,7 +200,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* NOS PRINCIPES : à gauche, après le bleu nuit. */}
+        {/* NOS PRINCIPES : quatre cartes. */}
         <section className="sec">
           <div className="wrap">
             <div className="hrow hrow-s">
@@ -246,7 +245,6 @@ export function AProposPage({ locale }: { locale: Locale }) {
                       <p>{metier.texte}</p>
                       <em>
                         {metiers.decouvrir}
-                        <Fleche />
                       </em>
                     </div>
                   </Link>

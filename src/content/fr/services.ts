@@ -28,20 +28,7 @@ export const services = {
     realisations: "Voir les réalisations",
   },
 
-  /* CE QU'ON NOUS DEMANDE SOUVENT : des demandes typiques, en pastilles. */
-  demandes: {
-    titre: "Ce qu’on nous demande souvent",
-    items: [
-      "«\u00a0Un logiciel pour gérer nos devis\u00a0»",
-      "«\u00a0Un site qui nous amène des clients\u00a0»",
-      "«\u00a0Une application pour nos membres\u00a0»",
-      "«\u00a0Un agent IA qui répond aux clients\u00a0»",
-      "«\u00a0Relier notre CRM et nos factures\u00a0»",
-      "«\u00a0Automatiser nos relances\u00a0»",
-    ],
-  },
-
-  /* NOTRE APPROCHE, centrée, juste sous les demandes. */
+  /* NOTRE APPROCHE, centrée, juste sous le héros. */
   approche: {
     titre: "Entreprise ou indépendant, ~chacun a\nses outils, ses données et *ses règles*.",
     texte:

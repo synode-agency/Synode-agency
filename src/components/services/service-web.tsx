@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche } from "@/components/sections/fleche";
 import { riche } from "@/components/sections/riche";
 import { Icone } from "@/components/services/icones";
 import { AutresServices, DonneesService, FaqSplit, HerosService } from "@/components/services/pieces";
@@ -100,7 +99,6 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
               <Link href={realisations} className="pill bgl">
                 <span className="pill-t">
                   {sites.tout}
-                  <Fleche />
                 </span>
               </Link>
             </div>
@@ -116,7 +114,6 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
                     {site.texte ? <p className="body">{site.texte}</p> : null}
                     <span className="lk">
                       {sites.voir}
-                      <Fleche />
                     </span>
                   </div>
                 </Link>
@@ -182,7 +179,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
               <h2 className="t-sec">{riche(deroule.titre)}</h2>
               <p className="lead">{deroule.texte}</p>
             </div>
-            <ol className="etapes s6 light">
+            <ol className="etapes s6 light cartes">
               {deroule.etapes.map((etape) => (
                 <li key={etape.titre} className="etape">
                   {/* L'étiquette (« Gratuit ») à côté du titre, en petit (`.etape-l`). */}

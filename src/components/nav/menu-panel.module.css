@@ -176,169 +176,129 @@
   margin-inline: -6px;
   padding-inline: 6px;
 }
-/* LES QUATRE SERVICES SUR UNE LIGNE (28/11/2026, choix « A » d'Antonino
-   sur maquette, comme l'accueil et le méga-menu) : quatre cartes
-   verticales, le titre et la ligne courte POSÉS SUR LA PHOTO, une flèche
-   dans un cercle en haut à droite. Ils prennent moins de hauteur que la
-   liste d'avant : Réalisations, À propos et Contact restent visibles sans
-   faire défiler. Le filet qui les sépare de la suite se replie avec eux.
-   Colonne de moins de 650px (écran de moins de 1 320px environ) : la
-   liste d'avant, la vignette et le texte à côté, sur deux colonnes, puis
-   une seule sous 600px. (Le conteneur mesuré est la colonne du panneau,
-   sans ses marges : 720px sur un écran de 1 440px.) */
-.servicesGrille {
+/* LES QUATRE SERVICES COMME LE MENU DE LA BARRE (21/12/2026, demande
+   d'Antonino) : la liste à gauche (nom, ligne courte ; le service actif sur
+   un fond bleu très pâle), la photo du service actif à droite avec sa
+   phrase ; sous la liste, « Voir tous nos services ». Le filet qui les
+   sépare de la suite se replie avec eux. Colonne étroite (tablette) : la
+   liste seule. */
+.index {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
   margin-bottom: 16px;
-  padding: 18px 0 24px;
+  padding: 14px 0 22px;
   border-bottom: 1px solid #eceef2;
 }
-.service {
-  position: relative;
-  display: block;
+.liste {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  color: #ffffff;
+}
+.rang {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: #0b1424;
   text-decoration: none;
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
   transition:
-    opacity 0.5s ease,
-    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease;
 }
-.servicesOuverts .service {
+.rangActif {
+  background: #f2f5fa;
+}
+.nom {
+  display: block;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.ligneCourte {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #5a6272;
+}
+.tous {
+  align-self: flex-start;
+  margin: 10px 16px 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #3a64ae;
+  text-decoration: none;
+}
+.apercu {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0b1424;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.vue {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.vueActive {
   opacity: 1;
-  transform: none;
-  transition-delay: calc(0.12s + var(--j) * 0.06s), calc(0.12s + var(--j) * 0.06s);
 }
-.service:focus-visible {
-  outline: none;
+.photo {
+  object-fit: cover;
 }
-.service:focus-visible .serviceVisuel {
-  outline: 2px solid #4a78c8;
-  outline-offset: 3px;
-}
-.serviceVisuel {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 16px;
-  clip-path: inset(0 round 16px);
-  transition: clip-path 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-/* Le voile bleu nuit qui monte du bas, sous le titre (celui de l'accueil). */
-.serviceVisuel::after {
+.vue::after {
   content: "";
   position: absolute;
   inset: 0;
+  background: linear-gradient(to top, rgb(9 15 31 / 88%) 0%, rgb(9 15 31 / 45%) 40%, rgb(9 15 31 / 0%) 70%);
+}
+.vue p {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  left: 20px;
   z-index: 1;
-  background: linear-gradient(
-    to top,
-    rgb(9 15 31 / 72%) 0%,
-    rgb(9 15 31 / 42%) 40%,
-    rgb(9 15 31 / 12%) 75%
-  );
-  pointer-events: none;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e6ecf5;
+  text-wrap: pretty;
 }
-.serviceTexte {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  left: 14px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  text-shadow: 0 1px 14px rgb(9 15 31 / 60%);
+/* Au dépliage : la photo, puis les services un à un. */
+.servicesOuverts .rang,
+.servicesOuverts .apercu {
+  opacity: 1;
+  transform: none;
 }
-/* Les tailles suivent la largeur de la colonne (15px et 11,5px sur un
-   écran de 1440px). */
-.serviceTitre {
-  font-size: clamp(13px, 2.1cqi, 15px);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+.servicesOuverts .apercu {
+  transition-delay: 0.1s;
 }
-.serviceDescription {
-  font-size: clamp(10.5px, 1.6cqi, 11.5px);
-  line-height: 1.4;
-  color: #c9d3e2;
+.servicesOuverts .rang {
+  transition-delay: calc(0.1s + var(--j, 0) * 0.05s), calc(0.1s + var(--j, 0) * 0.05s), 0s;
 }
-.serviceRond {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid rgb(255 255 255 / 45%);
-  border-radius: 999px;
-  color: #ffffff;
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease;
+.rang:nth-child(2) {
+  --j: 1;
 }
-.serviceRond svg {
-  width: 12px;
-  height: 12px;
+.rang:nth-child(3) {
+  --j: 2;
 }
-@media (hover: hover) and (pointer: fine) {
-  .service:hover .serviceRond {
-    border-color: #ffffff;
-    background: #ffffff;
-    color: #0b1424;
-  }
+.rang:nth-child(4) {
+  --j: 3;
 }
-/* Panneau étroit : la liste d'avant. */
-@container (max-width: 649px) {
-  .servicesGrille {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 28px;
-  }
-  .service {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    align-items: center;
-    gap: 18px;
-    color: #0b1424;
-    transition-property: opacity, transform, color;
-  }
-  .service:hover,
-  .service:focus-visible {
-    color: #4a78c8;
-  }
-  .serviceVisuel {
-    width: 96px;
-    height: 128px;
-    aspect-ratio: auto;
-  }
-  .serviceVisuel::after,
-  .serviceRond {
-    display: none;
-  }
-  .serviceTexte {
-    position: static;
-    gap: 8px;
-    text-shadow: none;
-  }
-  .serviceTitre {
-    font-size: 19px;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-  .serviceDescription {
-    font-size: 14.5px;
-    line-height: 1.45;
-    color: #5a6272;
-  }
-}
-@container (max-width: 600px) {
-  .servicesGrille {
+@container (max-width: 560px) {
+  .index {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .apercu {
+    display: none;
   }
 }
 
@@ -383,7 +343,7 @@
 .reserver:hover {
   background: #26467d;
 }
-:is(.grandLien, .service, .reserver, .langue a):focus-visible {
+:is(.grandLien, .rang, .tous, .reserver, .langue a):focus-visible {
   outline: 2px solid #4a78c8;
   outline-offset: 3px;
 }
@@ -416,29 +376,12 @@
   .chevron {
     transition: none;
   }
-  .service,
-  .servicesOuverts .service {
+  .rang,
+  .servicesOuverts .rang {
     transform: none;
-    transition: opacity 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      background-color 0.2s ease;
     transition-delay: 0s;
-  }
-}
-
-/* LE PASSE-PARTOUT AU SURVOL (28/11/2026, demande d'Antonino : plus de
-   coins qui s'arrondissent, trop proche d'In The Pocket) : la photo se
-   retire de quelques pixels dans un fin cadre, comme une image qu'on
-   encadre, et s'approche à peine. Les coins de la carte ne bougent pas.
-   À la souris ; le même effet au clavier ; sans mouvement, rien ne bouge. */
-@media (hover: hover) and (pointer: fine) {
-  .service:hover .serviceVisuel {
-    clip-path: inset(7px round 10px);
-  }
-}
-.service:focus-visible .serviceVisuel {
-  clip-path: inset(7px round 10px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .serviceVisuel {
-    transition: none;
   }
 }

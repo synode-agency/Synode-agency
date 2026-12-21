@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import { NavLink } from "@/components/site/nav-link";
 import { ROUTES, bookingHref, homePath, path, type Locale } from "@/lib/routes";
 import { ctaLabel } from "@/content/cta";
 import type { HeaderCopy } from "@/content";
 import { cx } from "@/lib/cx";
-import { ServiceVisual, lienService } from "./menu-service";
+import { lienService } from "./menu-service";
 import s from "./menu-panel.module.css";
 
 /* « FR / EN » : la langue courante en bleu nuit, l'autre en gris clair. */
@@ -66,9 +67,9 @@ export function piegeFocus(event: KeyboardEvent<HTMLElement>, boite: HTMLElement
  * derrière, est voilée et floutée (un clic sur le voile referme). Dans
  * l'ordre, centrés en hauteur : Accueil, Services, Réalisations, À propos
  * et Contact, en grands liens qui montent l'un après l'autre ; en bas, la
- * langue et le bouton principal. « Services » est un bouton : il déplie
- * ses quatre cartes, repliées à chaque ouverture du menu (demande
- * d'Antonino du 25/11).
+ * langue et le bouton principal. « Services » déplie ses quatre services,
+ * comme le menu de la barre (liste et photo), repliés à chaque ouverture
+ * du menu (demandes d'Antonino du 25/11 et du 21/12).
  *
  * Accessibilité : `dialog` modal, focus piégé (avec le bouton ☰ dans le
  * cycle) ; Échap, le retour du focus au bouton et le blocage du défilement
@@ -93,6 +94,9 @@ export function MenuPanel({
   const idMenu = "menu-panneau";
   const idServices = "menu-panneau-services";
   const [servicesOuverts, setServicesOuverts] = useState(false);
+  /* Le service montré à droite : le dernier survolé (ou atteint au
+     clavier), le premier à chaque dépliage. */
+  const [actif, setActif] = useState(0);
   /* Le type du dernier appui sur la flèche : à la souris, le survol a déjà
      déplié les cartes et le clic ne doit pas les replier ; au clavier et
      au doigt, la flèche déplie et replie. */
@@ -108,7 +112,10 @@ export function MenuPanel({
      pas pendant qu'il glisse : le menu suivant s'ouvre sans elles. */
   useEffect(() => {
     if (open) return;
-    const id = window.setTimeout(() => setServicesOuverts(false), 700);
+    const id = window.setTimeout(() => {
+      setServicesOuverts(false);
+      setActif(0);
+    }, 700);
     return () => window.clearTimeout(id);
   }, [open]);
 
@@ -191,28 +198,42 @@ export function MenuPanel({
               </button>
             </span>
           ) : null}
+          {/* LES QUATRE SERVICES, COMME LE MENU « SERVICES » DE LA BARRE
+              (21/12/2026, demande d'Antonino : « les 4 services en
+              typographie et l'image à droite ») : à gauche, leur nom et leur
+              ligne courte ; à droite, la photo et la phrase du service
+              survolé (le premier par défaut) ; sous la liste, la page
+              Services. Panneau étroit (tablette) : la liste seule. */}
           <div id={idServices} className={cx(s.services, servicesOuverts && s.servicesOuverts)} inert={!servicesOuverts}>
             <div className={s.servicesInterieur}>
-              <div className={s.servicesGrille}>
-                {site.menuServices.map((service, j) => (
-                  <NavLink
-                    key={service.key}
-                    href={lienService(locale, service.key)}
-                    locale={locale}
-                    onNavigate={onClose}
-                    className={s.service}
-                    style={{ "--j": j } as CSSProperties}
-                  >
-                    <ServiceVisual image={service.image} focus={service.focus} sizes="(min-width: 1024px) 200px, 96px" className={s.serviceVisuel} />
-                    <span className={s.serviceRond} aria-hidden="true">
-                      <ArrowRight />
-                    </span>
-                    <span className={s.serviceTexte}>
-                      <span className={s.serviceTitre}>{service.title}</span>
-                      <span className={s.serviceDescription}>{service.text}</span>
-                    </span>
+              <div className={s.index}>
+                <div className={s.liste}>
+                  {site.menuServices.map((service, j) => (
+                    <NavLink
+                      key={service.key}
+                      href={lienService(locale, service.key)}
+                      locale={locale}
+                      onNavigate={onClose}
+                      onPointerEnter={() => setActif(j)}
+                      onFocus={() => setActif(j)}
+                      className={cx(s.rang, j === actif && s.rangActif)}
+                    >
+                      <span className={s.nom}>{service.title}</span>
+                      <span className={s.ligneCourte}>{service.text}</span>
+                    </NavLink>
+                  ))}
+                  <NavLink href={path(locale, ROUTES.services)} locale={locale} onNavigate={onClose} className={s.tous}>
+                    {site.servicesAll}
                   </NavLink>
-                ))}
+                </div>
+                <div className={s.apercu} aria-hidden="true">
+                  {site.menuServices.map((service, j) => (
+                    <div key={service.key} className={cx(s.vue, j === actif && s.vueActive)}>
+                      <Image src={service.image} alt="" fill sizes="22vw" className={s.photo} style={{ objectPosition: service.focus }} />
+                      <p>{service.phrase}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -222,7 +243,7 @@ export function MenuPanel({
         <div className={s.pied}>
           <LangueMenu locale={locale} langues={langues} className={s.langue} autreClassName={s.langueAutre} />
           <NavLink href={bookingHref(locale)} locale={locale} onNavigate={onClose} className={s.reserver}>
-            {ctaLabel[locale]} <span aria-hidden="true">→</span>
+            {ctaLabel[locale]}
           </NavLink>
         </div>
       </div>

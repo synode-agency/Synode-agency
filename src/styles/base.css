@@ -28,6 +28,29 @@
   }
 }
 
+/* ---- LE VERRE (21/12/2026, demande d'Antonino : « le design en effet
+   glass, les boutons, les cards ») : des jetons, pour changer de variante
+   d'un coup. Valeurs de la variante A (« givré ») de la maquette, en
+   attendant son choix. `--verre-*-nuit` : le verre posé sur du bleu nuit
+   ou sur une photo sombre. ---- */
+:root {
+  --verre-flou: blur(18px) saturate(160%);
+  --verre-fond: rgb(255 255 255 / 55%);
+  --verre-bord: rgb(255 255 255 / 90%);
+  --verre-ombre: 0 12px 36px -14px rgb(11 20 36 / 18%), inset 0 1px 0 #fff;
+  --verre-fond-nuit: rgb(255 255 255 / 8%);
+  --verre-bord-nuit: rgb(255 255 255 / 18%);
+  --verre-ombre-nuit: 0 24px 50px -24px rgb(0 0 0 / 70%), inset 0 1px 0 rgb(255 255 255 / 14%);
+}
+/* Un panneau de verre sombre, posé sur une photo ou sur le bleu nuit. */
+.verre-nuit {
+  border: 1px solid var(--verre-bord-nuit);
+  background: var(--verre-fond-nuit);
+  box-shadow: var(--verre-ombre-nuit);
+  -webkit-backdrop-filter: var(--verre-flou);
+  backdrop-filter: var(--verre-flou);
+}
+
 /* ---- Balises, dans les pages refaites ---- */
 .v2 {
   color: #0b1424;

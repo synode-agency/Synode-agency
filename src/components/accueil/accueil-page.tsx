@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Vitrine } from "@/components/accueil/vitrine";
 import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche } from "@/components/sections/fleche";
 import { LogosClients } from "@/components/sections/logos-clients";
 import { riche } from "@/components/sections/riche";
 import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
@@ -15,7 +13,7 @@ import { siteUrl } from "@/lib/site-url";
 /**
  * L'ACCUEIL DE LA REFONTE V2 (16/12/2026, maquette v6.12b, « Accueil C »).
  *
- * Dans l'ordre : le héros bleu nuit et sa vitrine, les logos des clients ;
+ * Dans l'ordre : le héros bleu nuit et les logos des clients ;
  * notre approche ; les quatre services ; deux réalisations (bleu nuit) ; la
  * méthode en cinq étapes ; les témoignages ; l'appel final (bleu nuit).
  * Titres centrés sur le héros, la section qui le suit et les sections bleu
@@ -77,11 +75,11 @@ export function AccueilPage({ locale }: { locale: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <div className="v2">
         {/* LE HÉROS : le surtitre est le H1 (audit SEO du 04/12/2026), le
-            slogan en dessous ; puis la vitrine et les logos des clients.
-            (20/12/2026, demande d'Antonino) Le texte se centre dans l'écran
-            au-dessus de la vitrine, qui dépasse en bas, posée à plat, et se
-            redresse au défilement (`.ah`, `accueil.css`). */}
-        <section className="nuit ah">
+            slogan en dessous ; en bas, les logos des clients qui défilent.
+            (21/12/2026, demande d'Antonino) Sans illustration : le bleu
+            nuit prend toute la hauteur de l'écran, comme le héros de la
+            page Services, et le texte se centre dedans. */}
+        <section className="nuit hsec hsec-mq ah">
           <div className="voile" aria-hidden="true" />
           <div className="wrap rel heros center ah-t">
             <h1 className="kicker">{heros.surtitre}</h1>
@@ -96,10 +94,6 @@ export function AccueilPage({ locale }: { locale: Locale }) {
               </Link>
             </div>
             <p className="note">{heros.note}</p>
-          </div>
-          <div className="wrap rel">
-            <Vitrine vitrine={heros.vitrine} />
-            <p className="logos-t legende">{heros.vitrine.legende}</p>
           </div>
           <div className="rel logos-heros">
             <p className="logos-t">{home.proof.logosLabel}</p>
@@ -182,7 +176,6 @@ export function AccueilPage({ locale }: { locale: Locale }) {
                     </div>
                     <span className="lk">
                       {realisations.lien}
-                      <Fleche />
                     </span>
                   </div>
                 </Link>
@@ -193,7 +186,6 @@ export function AccueilPage({ locale }: { locale: Locale }) {
               <Link href={path(locale, ROUTES.work)} className="pill bw">
                 <span className="pill-t">
                   {realisations.toutes}
-                  <Fleche />
                 </span>
               </Link>
             </div>
@@ -207,7 +199,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
               <p className="kicker">{methode.etiquette}</p>
               <h2 className="t-sec">{riche(methode.titre, "dim-l")}</h2>
             </div>
-            <ol className="etapes light">
+            <ol className="etapes light cartes">
               {methode.etapes.map((etape) => (
                 <li key={etape.titre} className="etape">
                   <h3>{etape.titre}</h3>
@@ -220,7 +212,6 @@ export function AccueilPage({ locale }: { locale: Locale }) {
               {methode.equipe}
               <Link href={path(locale, ROUTES.about)} className="lk">
                 {methode.equipeLien}
-                <Fleche />
               </Link>
             </p>
           </div>

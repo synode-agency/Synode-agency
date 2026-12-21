@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche } from "@/components/sections/fleche";
 import { riche } from "@/components/sections/riche";
 import { FaqSplit } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";
@@ -31,7 +30,7 @@ import { siteUrl } from "@/lib/site-url";
  */
 export function ServicesPage({ locale }: { locale: Locale }) {
   const { services: s, site } = getContent(locale);
-  const { heros, demandes, approche, inclus, tarifs, faq, appelFinal } = s;
+  const { heros, approche, inclus, tarifs, faq, appelFinal } = s;
 
   /* LES DONNÉES STRUCTURÉES (04/12/2026, audit SEO) : la page, une
      collection (`CollectionPage`) des quatre services dans l'ordre de la
@@ -95,16 +94,11 @@ export function ServicesPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* CE QU'ON NOUS DEMANDE SOUVENT, NOTRE APPROCHE, puis LES QUATRE
-            SERVICES, sur le même blanc. */}
+        {/* NOTRE APPROCHE, puis LES QUATRE SERVICES, sur le même blanc.
+            (21/12/2026, demande d'Antonino) Plus de « Ce qu'on nous demande
+            souvent » ni de ses pastilles au-dessus. */}
         <section className="sec">
           <div className="wrap">
-            <p className="logos-t demandes-t">{demandes.titre}</p>
-            <div className="pills pills-l">
-              {demandes.items.map((demande) => (
-                <span key={demande}>{demande}</span>
-              ))}
-            </div>
             <div className="head center">
               <h2 className="t-sec">{riche(approche.titre, "dim-l")}</h2>
               <p className="lead">{approche.texte}</p>
@@ -138,13 +132,11 @@ export function ServicesPage({ locale }: { locale: Locale }) {
                       <Link href={servicePageHref(locale, item.key)} className="pill bgl">
                         <span className="pill-t">
                           {s.decouvrir}
-                          <Fleche />
                         </span>
                       </Link>
                       {item.exemple && (
                         <Link href={path(locale, item.exemple.route)} className="lk">
                           {item.exemple.label}
-                          <Fleche />
                         </Link>
                       )}
                     </div>

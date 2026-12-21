@@ -1,4 +1,3 @@
-import { Fleche } from "@/components/sections/fleche";
 import { riche } from "@/components/sections/riche";
 import { Shell } from "@/components/site/shell";
 import { ANCHORS, ROUTES, bookingAnchor, getContent, homePath, path, type Locale } from "@/content";
@@ -158,7 +157,6 @@ export function ContactPage({ locale }: { locale: Locale }) {
               <a href={`#${ancre}`} className="pill bgl">
                 <span className="pill-t">
                   {faq.rdv}
-                  <Fleche />
                 </span>
               </a>
             </div>

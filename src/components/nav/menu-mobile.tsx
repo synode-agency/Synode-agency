@@ -122,11 +122,14 @@ export function MenuMobile({
                   className={s.service}
                   style={{ "--j": j } as CSSProperties}
                 >
-                  <ServiceVisual image={service.image} focus={service.focus} sizes="64px" className={s.serviceVisuel} />
+                  {/* Comme le menu de la barre (21/12/2026, demande
+                      d'Antonino) : le nom et la ligne courte en texte, la
+                      photo à droite. */}
                   <span className={s.serviceTexte}>
                     <span className={s.serviceTitre}>{service.title}</span>
                     <span className={s.serviceDescription}>{service.text}</span>
                   </span>
+                  <ServiceVisual image={service.image} focus={service.focus} sizes="64px" className={s.serviceVisuel} />
                 </NavLink>
               ))}
               <NavLink
@@ -136,7 +139,7 @@ export function MenuMobile({
                 className={s.tousServices}
                 style={{ "--j": site.menuServices.length } as CSSProperties}
               >
-                {site.servicesAll} <span aria-hidden="true">→</span>
+                {site.servicesAll}
               </NavLink>
             </div>
           </div>
@@ -146,7 +149,7 @@ export function MenuMobile({
 
       <div className={s.bas}>
         <NavLink href={bookingHref(locale)} locale={locale} onNavigate={onClose} className={s.reserver}>
-          {ctaLabel[locale]} <span aria-hidden="true">→</span>
+          {ctaLabel[locale]}
         </NavLink>
         <LangueMenu locale={locale} langues={langues} className={s.langue} autreClassName={s.langueAutre} />
       </div>

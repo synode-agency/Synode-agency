@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche, FlecheExterne } from "@/components/sections/fleche";
 import { riche } from "@/components/sections/riche";
 import { CooryVisuel } from "@/components/site/realisations/coory-visuel";
 import { NexusShowcase } from "@/components/site/realisations/nexus-showcase";
@@ -67,7 +66,6 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
       <span className="pill-t">
         {demo.bouton}
         <span className="sr-only"> {demo.nouvelOnglet}</span>
-        <FlecheExterne />
       </span>
     </a>
   ) : null;
@@ -245,7 +243,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
                 <h2 className="t-sec">{suivant.nom}</h2>
                 <p className="lead">{riche(suivant.phrase)}</p>
                 <span className="lk">
-                  {suivant.lien} <Fleche />
+                  {suivant.lien}
                 </span>
               </div>
               {autre ? (

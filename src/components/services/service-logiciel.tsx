@@ -58,7 +58,6 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
                 <Link href={bookingHref(locale)} className="pill bp">
                   <span className="pill-t">
                     {offres.reprise.bouton}
-                    <Fleche />
                   </span>
                 </Link>
               </div>
@@ -97,12 +96,10 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
                   <Link href={path(locale, `${ROUTES.work}/coory`)} className="pill bgd">
                     <span className="pill-t">
                       {exemple.etude}
-                      <Fleche />
                     </span>
                   </Link>
                   <Link href={path(locale, `${ROUTES.work}/nexus`)} className="lk">
                     {exemple.nexus}
-                    <Fleche />
                   </Link>
                 </div>
               </div>
@@ -113,23 +110,19 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
         {/* LE SUR MESURE, SEULEMENT S'IL LE FAUT. */}
         <section className="sec">
           <div className="wrap">
-            <h2 className="t-sec">{riche(conseil.titre)}</h2>
-            <div className="split conseil-g">
-              <div>
-                <p className="lead">{conseil.texte}</p>
-              </div>
-              <div>
-                <ul className="advice">
-                  {conseil.items.map((item) => (
-                    <li key={item.besoin}>
-                      <span>{item.besoin}</span>
-                      <Fleche />
-                      <b>{item.reponse}</b>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="head">
+              <h2 className="t-sec">{riche(conseil.titre)}</h2>
+              <p className="lead">{conseil.texte}</p>
             </div>
+            <ul className="advice conseil-l">
+              {conseil.items.map((item) => (
+                <li key={item.besoin}>
+                  <span>{item.besoin}</span>
+                  <Fleche />
+                  <b>{item.reponse}</b>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

@@ -202,15 +202,45 @@ main > .v2 > section:first-child {
   margin: 0 auto;
   text-align: left;
 }
-.al-l > .wrap > .head.center {
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-  text-align: left;
+/* ---- TOUS LES EN-TÊTES CENTRÉS (21/12/2026, demande d'Antonino : « tous
+   les titres de chaque section et paragraphe de toutes les pages, centrés
+   au milieu, sauf les questions fréquentes »). Remplace la règle v6.11
+   (titres à gauche sur les sections blanches qui suivent le bleu nuit) :
+   le libellé, le titre et le paragraphe de chaque en-tête se centrent,
+   partout. Les questions fréquentes (`.faq-hd`) restent à gauche. ---- */
+main > .v2 .head {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
-.al-l > .wrap > .head.center .lead {
-  margin-left: 0;
-  margin-right: 0;
+main > .v2 .head .lead {
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: pretty;
+}
+main > .v2 .hrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+main > .v2 .hrow > .head {
+  margin-left: auto;
+  margin-right: auto;
+}
+main > .v2 .hrow > .lead {
+  width: auto;
+  min-width: 0;
+  max-width: 680px;
+  margin: 22px auto 0;
+  text-wrap: pretty;
+}
+main > .v2 .hrow > :is(.pill, .lk) {
+  margin-top: 28px;
+}
+main > .v2 > section > .wrap > .t-sub {
+  text-align: center;
 }
 
 /* ---- Tuiles des services : la photo, le titre et la phrase ; au survol,
@@ -234,10 +264,6 @@ main > .v2 > section:first-child {
   border-radius: 26px;
   color: #fff;
   clip-path: inset(0 round 26px);
-  transition: clip-path 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.svc3x {
-  aspect-ratio: 5 / 4;
 }
 .svc3 img {
   position: absolute;
@@ -246,11 +272,6 @@ main > .v2 > section:first-child {
   height: 100%;
   object-fit: cover;
   transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.svc3x img {
-  transition:
-    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 0.5s ease;
 }
 .svc3::after {
   content: "";
@@ -300,50 +321,28 @@ main > .v2 > section:first-child {
   height: 16px;
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.svc3x .svc3-d {
-  display: grid;
-  grid-template-rows: 0fr;
-  margin-top: -10px;
+/* Le passe-partout du survol rogne la PHOTO et son dégradé, jamais la
+   tuile elle-même : rognée, elle perdait le curseur posé près de son bord,
+   reprenait sa taille, le retrouvait, et clignotait (21/12/2026, « des bugs
+   de hover »). */
+.svc3 img,
+.svc3::after {
+  clip-path: inset(0 round 26px);
   transition:
-    grid-template-rows 0.55s cubic-bezier(0.23, 1, 0.32, 1),
-    margin-top 0.55s cubic-bezier(0.23, 1, 0.32, 1);
-}
-.svc3x .svc3-di {
-  min-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.svc3x .svc3-di ul {
-  margin-top: 4px;
-  border-bottom: 1px solid rgb(255 255 255 / 16%);
-}
-.svc3x .svc3-di li {
-  padding: 8px 0;
-  border-top: 1px solid rgb(255 255 255 / 16%);
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: #e6ebf3;
-}
-.svc3x:is(:hover, :focus-visible) .svc3-d {
-  grid-template-rows: 1fr;
-  margin-top: 0;
-}
-.svc3x:is(:hover, :focus-visible) .svc3-di {
-  opacity: 1;
-  transition: opacity 0.35s ease 0.15s;
-}
-.svc3x:is(:hover, :focus-visible) img {
-  filter: brightness(0.62);
-}
-.svc3x:focus-visible {
-  outline: 2px solid #4a78c8;
-  outline-offset: 3px;
+    clip-path 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.5s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .svc3:hover {
     color: #fff;
+  }
+  /* La photo grossit de 4 % : son rognage compense les 2 % qu'elle
+     déborde de chaque côté, pour un cadre de 10px comme le dégradé. */
+  .svc3:hover img {
+    clip-path: inset(calc(2% + 10px) round 18px);
+  }
+  .svc3:hover::after {
     clip-path: inset(10px round 18px);
   }
   .svc3:hover img {
@@ -353,19 +352,6 @@ main > .v2 > section:first-child {
     transform: translateX(3px);
   }
 }
-/* Sans survol (téléphone, tablette) : les livrables restent visibles. */
-@media (hover: none), (max-width: 860px) {
-  .svc3x .svc3-d {
-    grid-template-rows: 1fr;
-    margin-top: 0;
-  }
-  .svc3x .svc3-di {
-    opacity: 1;
-  }
-  .svc3x img {
-    filter: brightness(0.62);
-  }
-}
 @media (max-width: 860px) {
   .svc3-g {
     grid-template-columns: minmax(0, 1fr);
@@ -373,19 +359,106 @@ main > .v2 > section:first-child {
   .svc3 {
     aspect-ratio: 4 / 5;
   }
-  .svc3x {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 460px;
-    aspect-ratio: auto;
+}
+
+/* ---- Les tuiles des services de l'accueil (21/12/2026, demande
+   d'Antonino) : plus petites, toujours deux par ligne ; sur la photo, un
+   panneau de verre sombre (`.verre-nuit`) avec la ligne courte et le
+   titre ; au survol ou au clavier, il s'agrandit et montre la phrase et
+   « Découvrir ce service ». Rien n'est rogné au survol : la tuile garde sa
+   taille et le curseur ne la perd jamais. ---- */
+.svc3x-g {
+  max-width: 1120px;
+  margin-right: auto;
+  margin-left: auto;
+  gap: 20px;
+}
+.svc3x {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fff;
+  text-decoration: none;
+}
+.svc3x img {
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.svc3x-p {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 18px 22px;
+  border-radius: 18px;
+}
+.svc3x-p > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c9d3e2;
+}
+.svc3x-p h3 {
+  margin-top: 4px;
+  font-size: clamp(21px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.svc3x-d {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.svc3x-di {
+  min-height: 0;
+  overflow: hidden;
+}
+.svc3x-di p {
+  margin-top: 10px;
+  max-width: 520px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #dfe6f0;
+}
+.svc3x-di em {
+  display: block;
+  margin-top: 12px;
+  font-size: 14.5px;
+  font-style: normal;
+  font-weight: 600;
+  color: #fff;
+}
+.svc3x:is(:hover, :focus-visible) .svc3x-d {
+  grid-template-rows: 1fr;
+}
+.svc3x:focus-visible {
+  outline: 2px solid #4a78c8;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .svc3x:hover img {
+    transform: scale(1.04);
   }
-  .svc3x .svc3-b {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    padding: 28px 24px;
+}
+/* Sans survol (téléphone, tablette) : la phrase reste visible. */
+@media (hover: none), (max-width: 860px) {
+  .svc3x-d {
+    grid-template-rows: 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .svc3x {
+    aspect-ratio: 4 / 5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc3x img,
+  .svc3x-d {
+    transition: none;
   }
 }
 
@@ -598,6 +671,32 @@ main > .v2 > section:first-child {
   line-height: 1.45;
   color: #3a64ae;
 }
+/* LES ÉTAPES EN CARTES (21/12/2026, demande d'Antonino : la méthode de
+   l'accueil et le déroulé de la page des sites web) : chaque étape dans sa
+   carte, le numéro en haut, la garantie en bas. Les cartes recevront le
+   verre (`--verre-*`) une fois la variante choisie. */
+.etapes.cartes {
+  gap: 16px;
+}
+.etapes.cartes .etape {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  border: 1px solid #e3e7ee;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px -20px rgb(11 20 36 / 18%);
+}
+.etapes.cartes .etape h3 {
+  margin-top: 16px;
+  font-size: 19px;
+}
+.etapes.cartes .etape .etape-t {
+  margin-top: 16px;
+}
+.etapes.cartes.s6 {
+  row-gap: 16px;
+}
 @media (max-width: 1000px) {
   .etapes,
   .etapes.s4 {
@@ -628,10 +727,6 @@ main > .v2 > section:first-child {
   font-size: 17px;
   text-align: center;
   color: #0b1424;
-}
-.al-l .method-n {
-  justify-content: flex-start;
-  text-align: left;
 }
 
 /* ---- Une liste en lignes fines (règle du 15/12/2026 : ni puces ni
@@ -836,10 +931,7 @@ main > .v2 > section:first-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq summary::after,
-  .svc3x .svc3-d,
-  .svc3x .svc3-di,
-  .svc3x img {
+  .faq summary::after {
     transition: none;
   }
   .mq-t {
