@@ -362,11 +362,11 @@ main > .v2 > section > .wrap > .t-sub {
 }
 
 /* ---- Les tuiles des services de l'accueil (21/12/2026, demande
-   d'Antonino) : plus petites, toujours deux par ligne ; sur la photo, un
-   panneau de verre sombre (`.verre-nuit`) avec la ligne courte et le
-   titre ; au survol ou au clavier, il s'agrandit et montre la phrase et
-   « Découvrir ce service ». Rien n'est rogné au survol : la tuile garde sa
-   taille et le curseur ne la perd jamais. ---- */
+   d'Antonino) : plus petites, toujours deux par ligne ; la tuile entière en
+   verre liquide (`.verre-photo`, voir `verre.css`), la ligne courte et le
+   titre posés sur la photo, sans panneau ; au survol ou au clavier, la
+   phrase et « Découvrir ce service » apparaissent. Rien n'est rogné au
+   survol : la tuile garde sa taille et le curseur ne la perd jamais. ---- */
 .svc3x-g {
   max-width: 1120px;
   margin-right: auto;
@@ -388,12 +388,10 @@ main > .v2 > section > .wrap > .t-sub {
 }
 .svc3x-p {
   position: absolute;
-  right: 14px;
-  bottom: 14px;
-  left: 14px;
+  right: 30px;
+  bottom: 26px;
+  left: 30px;
   z-index: 1;
-  padding: 18px 22px;
-  border-radius: 18px;
 }
 .svc3x-p > span {
   display: block;
@@ -403,7 +401,7 @@ main > .v2 > section > .wrap > .t-sub {
 }
 .svc3x-p h3 {
   margin-top: 4px;
-  font-size: clamp(21px, 1.8vw, 25px);
+  font-size: clamp(24px, 2vw, 30px);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -422,7 +420,7 @@ main > .v2 > section > .wrap > .t-sub {
   max-width: 520px;
   font-size: 14.5px;
   line-height: 1.55;
-  color: #dfe6f0;
+  color: #e4eaf4;
 }
 .svc3x-di em {
   display: block;

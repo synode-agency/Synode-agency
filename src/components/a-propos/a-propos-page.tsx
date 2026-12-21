@@ -3,8 +3,8 @@ import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
 import { LogosClients } from "@/components/sections/logos-clients";
 import { riche } from "@/components/sections/riche";
-import { LogoSynode } from "@/components/site/logo-synode";
 import { Shell } from "@/components/site/shell";
+import { Halos, Reflet, halo } from "@/components/site/verre";
 import { A_PROPOS, ROUTES, bookingHref, getContent, homePath, path, servicePageHref, type Locale } from "@/content";
 import { cartes } from "@/lib/cartes";
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
@@ -28,6 +28,12 @@ function IconeLinkedin() {
  * tuiles photo (bleu nuit) ; « plutôt oui si / plutôt non si » ;
  * l'engagement et les logos des clients ; l'appel final.
  * Textes : `src/content/{fr,en}/a-propos.ts`.
+ *
+ * EN VERRE LIQUIDE (maquette validée le 21/12/2026, « 3C ») : les deux
+ * fondateurs en grand, la photo ronde glissée dans le nom et leur carte en
+ * verre à côté, Killian d'abord ; les principes, « plutôt oui si / plutôt
+ * non si », les tuiles des services, l'appel final et les boutons en verre ;
+ * un halo bleu très léger sur le côté des sections blanches.
  */
 /* Les spécialités d'un fondateur en pastilles : « Logiciels, agents IA,
    automatisation & data » en donne quatre, chacune avec sa majuscule. */
@@ -43,6 +49,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
   const { home, site } = getContent(locale);
   const { heros, equipe, histoire, principes, metiers, ensemble } = page;
   const photoDe = (key: string) => home.services.items.find((item) => item.key === key);
+  /* Killian d'abord, puis Antonino (choix d'Antonino, 21/12/2026). */
+  const fondateurs = [...equipe.personnes].sort((a, b) => Number(b.key === "killian") - Number(a.key === "killian"));
 
   /* LES DONNÉES STRUCTURÉES : la page (`AboutPage`) et l'agence
      (`Organization`, la même que celle de l'accueil), avec sa date de
@@ -93,10 +101,10 @@ export function AProposPage({ locale }: { locale: Locale }) {
             <h1 className="t-hero l-1100">{riche(heros.titre)}</h1>
             <p className="lead">{heros.texte}</p>
             <div className="ctas">
-              <Link href={bookingHref(locale)} className="pill bp">
+              <Link href={bookingHref(locale)} className="pill bp verre-bouton">
                 <span className="pill-t">{site.rendezVous}</span>
               </Link>
-              <a href={`#${equipe.ancre}`} className="pill bgd">
+              <a href={`#${equipe.ancre}`} className="pill bgd verre-bouton">
                 <span className="pill-t">{heros.equipe}</span>
               </a>
             </div>
@@ -104,7 +112,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* L'ÉQUIPE : les deux fondateurs. */}
-        <section className="sec al-c" id={equipe.ancre}>
+        <section className="sec al-c a-halos" id={equipe.ancre}>
+          <Halos taches={[halo.gauche(8, 46), halo.droite(46, 46)]} />
           <div className="wrap">
             <div className="hrow hrow-s">
               <div className="head">
@@ -113,44 +122,40 @@ export function AProposPage({ locale }: { locale: Locale }) {
               </div>
               <p className="lead">{equipe.texte}</p>
             </div>
-            <div className="eq">
-              {equipe.personnes.map((personne) => {
+            {/* LES NOMS EN GRAND (3C) : le prénom, la photo ronde glissée
+                dans le nom, le nom de famille en gris (bleu au survol) ; à
+                côté, la carte en verre : le rôle, le texte, les spécialités
+                en pastilles, le lieu, les coordonnées et le profil LinkedIn.
+                La photo est décorative ici : le nom est juste à côté. */}
+            <div className="fondateurs">
+              {fondateurs.map((personne) => {
                 const carte = cartes[personne.key];
+                const [prenom, ...famille] = personne.nom.split(" ");
                 return (
-                  /* LA CARTE PROFIL, FAÇON LINKEDIN (20/12/2026, demande
-                     d'Antonino) : le bandeau (la bannière LinkedIn de
-                     Synode), la photo ronde qui le chevauche, le nom, le
-                     titre, le lieu et les coordonnées, le lien du profil,
-                     l'entreprise à droite ; les spécialités en boutons ;
-                     puis « Infos ». */
-                  <article key={personne.key} className="pf">
-                    <div className="pf-cv" aria-hidden="true">
-                      <div className="pf-cv-g">
-                        <LogoSynode className="pf-logo" deuxN decoratif />
-                        <p className="pf-slogan">{riche(home.heros.titre)}</p>
-                      </div>
-                      <div className="pf-cv-d">
-                        <ul>
-                          {equipe.banniere.map((service) => (
-                            <li key={service}>{service}</li>
-                          ))}
-                        </ul>
-                        <p>{site.email}</p>
-                      </div>
-                    </div>
-                    <div className="pf-ph">
-                      <Image src={personne.photo.src} alt={personne.photo.alt} fill sizes="128px" />
-                    </div>
-                    <div className="pf-tete">
-                      <div className="pf-id">
-                        <h3>{personne.nom}</h3>
-                        <p className="pf-titre">
-                          {personne.role} @ {equipe.entreprise} | {personne.specialites}
-                        </p>
-                        <p className="pf-lieu">
+                  <article key={personne.key} className="fd">
+                    <h3 className="fd-nom">
+                      <span>{prenom}</span>
+                      <span className="fd-ph" aria-hidden="true">
+                        <Image src={personne.photo.src} alt="" fill sizes="92px" />
+                      </span>
+                      <span className="fd-fam">{famille.join(" ")}</span>
+                    </h3>
+                    <div className="fd-carte verre">
+                      <Reflet />
+                      <p className="fd-role">
+                        {personne.role} @ {equipe.entreprise}
+                      </p>
+                      <p className="fd-bio">{personne.texte}</p>
+                      <ul className="fd-sp" aria-label={personne.specialites}>
+                        {pastilles(personne.specialites).map((specialite) => (
+                          <li key={specialite}>{specialite}</li>
+                        ))}
+                      </ul>
+                      <div className="fd-liens">
+                        <p>
                           {equipe.lieu} · <a href={`mailto:${carte.email}`}>{equipe.coordonnees}</a>
                         </p>
-                        <a className="pf-profil" href={carte.linkedin} target="_blank" rel="noopener">
+                        <a className="fd-in" href={carte.linkedin} target="_blank" rel="noopener">
                           <IconeLinkedin />
                           {equipe.profil}
                           <span className="sr-only">
@@ -159,23 +164,6 @@ export function AProposPage({ locale }: { locale: Locale }) {
                           </span>
                         </a>
                       </div>
-                      <div className="pf-ent">
-                        <span className="pf-ent-l" aria-hidden="true">
-                          <Image src="/cartes/n-synode-blanc.png" alt="" width={320} height={253} sizes="24px" />
-                        </span>
-                        <b>{equipe.entreprise}</b>
-                      </div>
-                    </div>
-                    <ul className="pf-sp" aria-label={personne.specialites}>
-                      {pastilles(personne.specialites).map((specialite, rang) => (
-                        <li key={specialite} className={rang === 0 ? "pf-sp-p" : undefined}>
-                          {specialite}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="pf-infos">
-                      <h4>{equipe.infos}</h4>
-                      <p className="body">{personne.texte}</p>
                     </div>
                   </article>
                 );
@@ -201,7 +189,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* NOS PRINCIPES : quatre cartes. */}
-        <section className="sec">
+        <section className="sec a-halos">
+          <Halos taches={[halo.droite(24)]} />
           <div className="wrap">
             <div className="hrow hrow-s">
               <div className="head">
@@ -212,7 +201,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
             </div>
             <ul className="prin">
               {principes.items.map((principe) => (
-                <li key={principe.titre}>
+                <li key={principe.titre} className="verre">
+                  <Reflet />
                   <h3>{principe.titre}</h3>
                   <p className="st">{principe.sousTitre}</p>
                   <p className="body">{principe.texte}</p>
@@ -239,6 +229,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
                     {photo ? (
                       <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 860px) 100vw, 46vw" style={{ objectPosition: photo.focus }} />
                     ) : null}
+                    <span className="verre-photo" aria-hidden="true" />
                     <div className="svc3-b">
                       <span>{metier.ligne}</span>
                       <h3>{metier.titre}</h3>
@@ -255,7 +246,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* AVANT DE SE LANCER : quand nous sommes le bon choix, et quand non. */}
-        <section className="sec">
+        <section className="sec a-halos">
+          <Halos taches={[halo.gauche(20)]} />
           <div className="wrap">
             <div className="hrow hrow-s">
               <div className="head">
@@ -265,7 +257,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
               <p className="lead">{ensemble.texte}</p>
             </div>
             <div className="vs">
-              <div>
+              <div className="verre">
+                <Reflet />
                 <h3>{ensemble.oui.titre}</h3>
                 <ul className="check">
                   {ensemble.oui.items.map((item) => (
@@ -273,7 +266,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
                   ))}
                 </ul>
               </div>
-              <div>
+              <div className="verre">
+                <Reflet />
                 <h3>{ensemble.non.titre}</h3>
                 <ul className="check">
                   {ensemble.non.items.map((item) => (
@@ -286,7 +280,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* L'ENGAGEMENT, puis les logos des clients qui défilent. */}
-        <section className="sec ap-eng">
+        <section className="sec ap-eng a-halos">
+          <Halos taches={[halo.droite(14, 74)]} />
           <div className="wrap center">
             <p className="t-sub ap-eng-t">{riche(page.engagement)}</p>
           </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { riche } from "@/components/sections/riche";
+import { Halos, type Tache } from "@/components/site/verre";
 import { ANCHORS, ROUTES, bookingHref, getContent, homePath, path, servicePageHref, servicePageRoute, type Locale, type ServiceKey } from "@/content";
 import { organizationName } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
@@ -46,10 +47,22 @@ export function HerosService({ locale, heros, second }: { locale: Locale; heros:
  * `services.faq`), les questions à droite, la première ouverte. `suite` :
  * collée à la section précédente, sur le même blanc.
  */
-export function FaqSplit({ locale, items, suite = false }: { locale: Locale; items: readonly { q: string; a: string }[]; suite?: boolean }) {
+export function FaqSplit({
+  locale,
+  items,
+  suite = false,
+  halos,
+}: {
+  locale: Locale;
+  items: readonly { q: string; a: string }[];
+  suite?: boolean;
+  /** Les halos bleus de la section (verre liquide, page Services). */
+  halos?: readonly Tache[];
+}) {
   const { faq } = getContent(locale).services;
   return (
-    <section className={suite ? "sec suite" : "sec"}>
+    <section className={["sec", suite && "suite", halos && "a-halos"].filter(Boolean).join(" ")}>
+      {halos && <Halos taches={halos} />}
       <div className="wrap split">
         <div className="faq-hd">
           <h2 className="t-sec">{riche(faq.titre)}</h2>

@@ -38,42 +38,8 @@
   color: #0b1424;
 }
 
-/* ---- Les quatre services : la photo et son nom d'un côté, le texte de
-   l'autre ; le côté change d'un service à l'autre (`rev`). ---- */
-.alts {
-  margin-top: clamp(88px, 9vw, 136px);
-}
-.alt {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: stretch;
-  gap: clamp(48px, 6vw, 96px);
-}
-.alt.rev {
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-}
-.alt + .alt {
-  margin-top: clamp(104px, 10vw, 152px);
-}
-.alt.rev > .alt-ph {
-  order: 2;
-}
-.alt > div:last-child {
-  align-self: center;
-}
-.alt-ph {
-  position: relative;
-  min-height: 520px;
-  overflow: hidden;
-  border-radius: 24px;
-}
-.alt-ph::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to top, rgb(9 15 31 / 76%) 0%, rgb(9 15 31 / 34%) 38%, rgb(9 15 31 / 4%) 70%);
-}
+/* ---- Les quatre services : le nom du service posé sur sa photo (les
+   cartes empilées sont dans `verre.css`). ---- */
 .alt-name {
   position: absolute;
   right: 34px;
@@ -85,16 +51,6 @@
   line-height: 1.08;
   letter-spacing: -0.035em;
   color: #fff;
-}
-.alt .lead {
-  margin-top: 20px;
-}
-.alt .check {
-  margin-top: 30px;
-}
-.alt .ctas {
-  align-items: center;
-  margin-top: 34px;
 }
 /* « Idéal si… », dans un encadré gris bleuté. */
 .ideal {
@@ -110,19 +66,6 @@
 .ideal b {
   font-weight: 600;
   color: #3a64ae;
-}
-@media (max-width: 860px) {
-  .alt,
-  .alt.rev {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-  .alt.rev > .alt-ph {
-    order: 0;
-  }
-  .alt-ph {
-    min-height: 320px;
-  }
 }
 
 /* ---- Inclus dans chaque projet : quatre cartes, puis l'abonnement ---- */

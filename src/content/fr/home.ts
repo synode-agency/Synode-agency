@@ -145,7 +145,7 @@ export const home = {
   services: {
     etiquette: "Nos services",
     titre: "Quatre expertises,\nune seule équipe pour *tout relier*.",
-    texte: "On construit ce qui manque, on relie ce qui existe et on ajoute de l’IA quand elle apporte vraiment quelque chose.",
+    texte: "On construit ce qui manque, on relie ce qui existe et on ajoute de l’IA\nquand elle apporte vraiment quelque chose.",
     decouvrir: "Découvrir ce service",
     items: [
       {

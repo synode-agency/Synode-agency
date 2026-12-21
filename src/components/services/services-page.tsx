@@ -4,6 +4,7 @@ import { AppelFinal } from "@/components/sections/appel-final";
 import { riche } from "@/components/sections/riche";
 import { FaqSplit } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";
+import { Halos, Reflet, halo } from "@/components/site/verre";
 import {
   ROUTES,
   bookingHref,
@@ -27,6 +28,12 @@ import { siteUrl } from "@/lib/site-url";
  * texte en alternance ; inclus dans chaque projet ; comment nous chiffrons
  * (bleu nuit, centré) ; la FAQ (à gauche, après le bleu nuit) ; l'appel
  * final. Tous les textes viennent de `src/content/{fr,en}/services.ts`.
+ *
+ * EN VERRE LIQUIDE (maquette validée le 21/12/2026, « 2C ») : les quatre
+ * services deviennent des cartes en verre qui s'empilent au défilement, la
+ * photo et son nom à gauche, le texte à droite ; les cartes d'Inclus et des
+ * tarifs, l'appel final et les boutons en verre ; un halo bleu très léger sur
+ * le côté des sections blanches, deux le long des services.
  */
 export function ServicesPage({ locale }: { locale: Locale }) {
   const { services: s, site } = getContent(locale);
@@ -84,10 +91,10 @@ export function ServicesPage({ locale }: { locale: Locale }) {
             <h1 className="t-hero l-1100">{riche(heros.titre)}</h1>
             <p className="lead">{heros.texte}</p>
             <div className="ctas">
-              <Link href={bookingHref(locale)} className="pill bp">
+              <Link href={bookingHref(locale)} className="pill bp verre-bouton">
                 <span className="pill-t">{site.rendezVous}</span>
               </Link>
-              <Link href={path(locale, ROUTES.work)} className="pill bgd">
+              <Link href={path(locale, ROUTES.work)} className="pill bgd verre-bouton">
                 <span className="pill-t">{heros.realisations}</span>
               </Link>
             </div>
@@ -97,27 +104,40 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         {/* NOTRE APPROCHE, puis LES QUATRE SERVICES, sur le même blanc.
             (21/12/2026, demande d'Antonino) Plus de « Ce qu'on nous demande
             souvent » ni de ses pastilles au-dessus. */}
-        <section className="sec">
+        <section className="sec a-halos">
+          <Halos taches={[halo.gauche(8, 24), halo.droite(56, 24)]} />
           <div className="wrap">
             <div className="head center">
               <h2 className="t-sec">{riche(approche.titre, "dim-l")}</h2>
               <p className="lead">{approche.texte}</p>
             </div>
 
-            <div className="alts">
+            {/* Chaque carte s'arrête un peu plus bas que la précédente
+                (`top`) : elles s'empilent en laissant voir le haut de celles
+                d'avant. Verre plus dépoli (`verre-givre`) : la carte du
+                dessous reste floue, le texte lisible. Sous 900px, elles se
+                suivent simplement. */}
+            <div className="pile-g">
               {s.items.map((item, i) => (
-                <article key={item.key} id={serviceAnchor(locale, item.key)} className={i % 2 ? "alt rev" : "alt"}>
-                  <div className="alt-ph">
+                <article
+                  key={item.key}
+                  id={serviceAnchor(locale, item.key)}
+                  className="pile verre verre-givre"
+                  style={{ top: 104 + i * 26 }}
+                >
+                  <Reflet />
+                  <div className="pile-ph">
                     <Image
                       src={item.image}
                       alt={item.alt}
                       fill
-                      sizes="(max-width: 860px) 100vw, 46vw"
-                      style={{ objectFit: "cover", objectPosition: item.focus }}
+                      sizes="(max-width: 900px) 100vw, 40vw"
+                      style={{ objectPosition: item.focus }}
                     />
+                    <span className="verre-photo" aria-hidden="true" />
                     <p className="alt-name">{riche(item.nom)}</p>
                   </div>
-                  <div>
+                  <div className="pile-t">
                     <h2 className="t-sub">{riche(item.titre)}</h2>
                     <p className="lead">{item.texte}</p>
                     <ul className="check">
@@ -148,7 +168,8 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* INCLUS DANS CHAQUE PROJET : sur le même blanc. */}
-        <section className="sec suite" id={includedAnchor(locale)}>
+        <section className="sec suite a-halos" id={includedAnchor(locale)}>
+          <Halos taches={[halo.gauche(20)]} />
           <div className="wrap">
             <div className="hrow hrow-s">
               <div className="head">
@@ -159,7 +180,8 @@ export function ServicesPage({ locale }: { locale: Locale }) {
             </div>
             <div className="g4 inc-g">
               {inclus.items.map((carte) => (
-                <div key={carte.titre} className="card inc">
+                <div key={carte.titre} className="card inc verre">
+                  <Reflet />
                   <div className="ph">
                     <Image src={carte.image} alt={carte.alt} width={1200} height={900} sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 25vw" />
                   </div>
@@ -185,7 +207,8 @@ export function ServicesPage({ locale }: { locale: Locale }) {
             </div>
             <ol className="price">
               {tarifs.etapes.map((etape) => (
-                <li key={etape.titre}>
+                <li key={etape.titre} className="verre">
+                  <Reflet />
                   <h3>{riche(etape.titre)}</h3>
                   <p>{etape.texte}</p>
                 </li>
@@ -195,7 +218,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* LA FAQ : blanc après le bleu nuit, titre à gauche. */}
-        <FaqSplit locale={locale} items={faq.items} />
+        <FaqSplit locale={locale} items={faq.items} halos={[halo.gauche(20)]} />
 
         <AppelFinal locale={locale} titre={appelFinal.titre} texte={appelFinal.texte} />
       </div>

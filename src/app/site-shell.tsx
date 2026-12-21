@@ -18,7 +18,11 @@ import "@/styles/realisations.css";
 import "@/styles/a-propos.css";
 import "@/styles/contact.css";
 import "@/styles/legal.css";
+/* LE VERRE LIQUIDE (21/12/2026) : en dernier, il passe devant le fond,
+   la bordure et l'ombre des cartes qu'il habille. */
+import "@/styles/verre.css";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
+import { FiltresVerre } from "@/components/site/verre";
 import { accentFont } from "@/lib/polices";
 
 // A neutral system sans keeps the interface crisp without a font download.
@@ -103,6 +107,8 @@ export function SiteShell({ lang, children }: { lang: string; children: ReactNod
         </noscript>
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* Les filtres qui déforment les bords des vitres (`.verre`). */}
+        <FiltresVerre />
         {children}
         <ScrollReveal />
       </body>

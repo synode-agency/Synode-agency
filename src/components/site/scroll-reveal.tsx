@@ -115,9 +115,9 @@ const V2_HEROS_TEMPS: Array<[string, number]> = [
 const V2_SECTIONS = "main > .v2 > section:not(:first-child)";
 const V2_ENTETE = ".head, .hrow, .cat, .cs-telt, .faq-hd, .nope-hd, .cs-ctx, .cs-bref, .ct2-hd";
 const V2_TITRE = "h1, h2, .t-sec, .t-sub, .t-hero";
-const V2_GRILLE = ".g2, .g3, .g4, .svc3-g, .work, .cs-two, .cs-tels, .etapes, .eq, .ofg, .next, .rf, .lvl, .vs, .feat, .casp, .cs-obj, .nope, .prin, .price, .split";
+const V2_GRILLE = ".g2, .g3, .g4, .svc3-g, .work, .cs-two, .cs-tels, .etapes, .fondateurs, .ofg, .next, .rf, .lvl, .vs, .feat, .casp, .cs-obj, .nope, .prin, .price, .split";
 /* Ce qui ne bouge pas : le texte des pages légales et leur sommaire collant. */
-const V2_FIXE = ".lg-a, .lg-nav, .voile, .voile-d, script, [data-rv-non]";
+const V2_FIXE = ".lg-a, .lg-nav, .voile, .voile-d, .halos, script, [data-rv-non]";
 const V2_MARGE = "0px 0px -12% 0px";
 
 /* Les blocs d'une section V2, chacun avec sa variante. */

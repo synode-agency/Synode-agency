@@ -1,5 +1,6 @@
 import { riche } from "@/components/sections/riche";
 import { Shell } from "@/components/site/shell";
+import { Halos, Reflet, halo } from "@/components/site/verre";
 import { ANCHORS, ROUTES, bookingAnchor, getContent, homePath, path, type Locale } from "@/content";
 import { cartes } from "@/lib/cartes";
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
@@ -17,6 +18,12 @@ import { IconeEmail, IconeLieu, IconeTelephone } from "./icones";
  * coordonnées et le formulaire (`#formulaire`) ; « Et ensuite ? » en quatre
  * étapes (bleu nuit, centré) ; la FAQ, venue de l'accueil (à gauche, après
  * le bleu nuit). Textes : `src/content/{fr,en}/contact.ts`.
+ *
+ * Le verre liquide (21/12/2026, demande d'Antonino : « effet glass sur le
+ * Cal.com et le formulaire ») : l'agenda en verre dépoli, parce qu'il
+ * chevauche le héros bleu nuit ; le formulaire en verre clair ; des halos
+ * très légers sur les côtés des sections blanches qui suivent (voir
+ * `src/styles/verre.css`).
  */
 export function ContactPage({ locale }: { locale: Locale }) {
   const { contact, site } = getContent(locale);
@@ -91,13 +98,15 @@ export function ContactPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* VOUS PRÉFÉREZ ÉCRIRE ? */}
-        <section className="sec ct2-s" id={ANCHORS.form}>
+        <section className="sec ct2-s a-halos" id={ANCHORS.form}>
+          <Halos taches={[halo.gauche(14, 46), halo.droite(52, 46)]} />
           <div className="wrap ct ct1">
             <div className="head center ct2-hd">
               <h2 className="t-sec">{riche(ecrire.titre)}</h2>
               <p className="lead">{ecrire.texte}</p>
             </div>
-            <div className="cal ct2-card">
+            <div className="cal ct2-card verre">
+              <Reflet />
               <div className="cal-h">
                 <p className="cal-o">{ecrire.origine}</p>
                 <p className="cal-m ct2-m">
@@ -149,7 +158,8 @@ export function ContactPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* LA FAQ. */}
-        <section className="sec">
+        <section className="sec a-halos">
+          <Halos taches={[halo.droite(20)]} />
           <div className="wrap split">
             <div className="faq-hd">
               <h2 className="t-sec">{riche(faq.titre)}</h2>

@@ -6,6 +6,7 @@ import { riche } from "@/components/sections/riche";
 import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
 import { TuilesServices } from "@/components/sections/tuiles-services";
 import { Shell } from "@/components/site/shell";
+import { Halos, Reflet, halo } from "@/components/site/verre";
 import { ROUTES, bookingHref, getContent, path, type Locale } from "@/content";
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
@@ -20,6 +21,11 @@ import { siteUrl } from "@/lib/site-url";
  * nuit ; à gauche sur les sections blanches qui suivent une section bleu
  * nuit (règle d'Antonino, v6.11). Tous les textes viennent de
  * `src/content/{fr,en}/home.ts` et `common.ts`.
+ *
+ * EN VERRE LIQUIDE (maquette validée le 21/12/2026) : les cartes et les
+ * boutons en verre (`.verre`, `.verre-bouton`), un halo bleu très léger sur
+ * le côté de chaque section blanche, deux dans « Nos services » (voir
+ * `src/components/site/verre.tsx`).
  */
 export function AccueilPage({ locale }: { locale: Locale }) {
   const { site, home, about } = getContent(locale);
@@ -86,10 +92,10 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             <p className="t-hero">{riche(heros.titre, "dim")}</p>
             <p className="lead">{heros.texte}</p>
             <div className="ctas">
-              <Link href={bookingHref(locale)} className="pill bp">
+              <Link href={bookingHref(locale)} className="pill bp verre-bouton">
                 <span className="pill-t">{site.rendezVous}</span>
               </Link>
-              <Link href={path(locale, ROUTES.work)} className="pill bgd">
+              <Link href={path(locale, ROUTES.work)} className="pill bgd verre-bouton">
                 <span className="pill-t">{heros.realisations}</span>
               </Link>
             </div>
@@ -102,7 +108,8 @@ export function AccueilPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* NOTRE APPROCHE (piste 1) : centrée, comme le héros. */}
-        <section className="sec ap1">
+        <section className="sec ap1 a-halos">
+          <Halos taches={[halo.gauche(18)]} />
           <div className="wrap">
             <div className="head center">
               <h2 className="t-sec">{riche(approche.titre, "ap1-g")}</h2>
@@ -126,14 +133,15 @@ export function AccueilPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* LES QUATRE SERVICES : collés à l'approche, sur le même blanc. */}
-        <section className="sec suite" id="services">
+        <section className="sec suite a-halos" id="services">
+          <Halos taches={[halo.droite(8, 46), halo.gauche(50, 44)]} />
           <div className="wrap">
             <div className="hrow hrow-s">
               <div className="head">
                 <p className="kicker">{services.etiquette}</p>
                 <h2 className="t-sec">{riche(services.titre, "dim-l")}</h2>
               </div>
-              <p className="lead">{services.texte}</p>
+              <p className="lead">{riche(services.texte)}</p>
             </div>
             <TuilesServices locale={locale} services={services} />
           </div>
@@ -153,7 +161,8 @@ export function AccueilPage({ locale }: { locale: Locale }) {
                 voir `ScrollReveal`). */}
             <div className="g2 cas-g" data-rv-groupe="carte" data-rv-pas="350">
               {realisations.cas.map((cas) => (
-                <Link key={cas.slug} href={path(locale, `${ROUTES.work}/${cas.slug}`)} className="card cas">
+                <Link key={cas.slug} href={path(locale, `${ROUTES.work}/${cas.slug}`)} className="card cas verre">
+                  <Reflet />
                   <div className={cas.ajuste ? "ph ph-fit" : "ph"} style={{ background: cas.fond }}>
                     <Image
                       src={cas.image.src}
@@ -181,7 +190,8 @@ export function AccueilPage({ locale }: { locale: Locale }) {
                 </Link>
               ))}
             </div>
-            <div className="more">
+            <div className="more verre">
+              <Reflet />
               <p>{realisations.aussi}</p>
               <Link href={path(locale, ROUTES.work)} className="pill bw">
                 <span className="pill-t">
@@ -193,7 +203,8 @@ export function AccueilPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* NOTRE MÉTHODE : blanc après le bleu nuit, titre à gauche. */}
-        <section className="sec al-l" id="methode">
+        <section className="sec al-l a-halos" id="methode">
+          <Halos taches={[halo.droite(26)]} />
           <div className="wrap">
             <div className="head center">
               <p className="kicker">{methode.etiquette}</p>
@@ -201,7 +212,8 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             </div>
             <ol className="etapes light cartes">
               {methode.etapes.map((etape) => (
-                <li key={etape.titre} className="etape">
+                <li key={etape.titre} className="etape verre">
+                  <Reflet />
                   <h3>{etape.titre}</h3>
                   <p>{etape.texte}</p>
                   <p className="etape-g">{etape.garantie}</p>
@@ -218,7 +230,8 @@ export function AccueilPage({ locale }: { locale: Locale }) {
         </section>
 
         {/* LES TÉMOIGNAGES : sur le même blanc, sous un filet. */}
-        <section className="sec suite al-l" id="temoignages">
+        <section className="sec suite al-l a-halos" id="temoignages">
+          <Halos taches={[halo.gauche(22)]} />
           <div className="wrap">
             <div className="head center filet">
               <p className="kicker">{temoignages.etiquette}</p>

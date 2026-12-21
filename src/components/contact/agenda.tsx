@@ -7,6 +7,7 @@ import { path, ROUTES, type Locale } from "@/lib/routes";
 import { bookingUrl, lienCal } from "@/lib/cal-lien";
 import { agendaCal } from "@/lib/cal-embed";
 import { creneauxDuMois, lireLienCal, type JoursLibres } from "@/lib/cal-creneaux";
+import { Reflet } from "@/components/site/verre";
 import { ChevronDroite, ChevronGauche, IconeDuree, IconeLangues, IconeVisio } from "./icones";
 
 /* Lu dans le navigateur seulement (rien côté serveur) : la page est
@@ -240,7 +241,8 @@ export function AgendaContact({ locale, copy, id }: { locale: Locale; copy: Agen
   const heures = jourActif && jours ? jours[jourActif] : [];
 
   return (
-    <div className="cal" id={id}>
+    <div className="cal verre verre-givre" id={id}>
+      <Reflet />
       <div className="cal-h">
         <p className="cal-o">{copy.origine}</p>
         <h2 className="cal-t">{copy.titre}</h2>
