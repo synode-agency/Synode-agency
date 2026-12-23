@@ -15,18 +15,17 @@ import alts from "./og-alt.json";
  * ⚠ POURQUOI AUTANT DE FICHIERS. Une page qui déclare `openGraph` REMPLACE
  * celui de son parent au lieu de le compléter, image comprise : c'est la
  * règle de fusion des métadonnées de Next. L'image posée à la racine de la
- * langue ne servait donc qu'aux pages sans `openGraph` propre (l'accueil,
- * les pages légales). Partagées sur LinkedIn ou WhatsApp, Solutions, Équipe
- * ou Contact sortaient sans aperçu. Un fichier image dans le dossier de la
- * page passe, lui, AVANT ses métadonnées : il rétablit l'image.
+ * langue ne servirait donc qu'à l'accueil : partagées sur LinkedIn ou
+ * WhatsApp, les autres pages sortiraient sans aperçu. Un fichier image dans
+ * le dossier de la page passe, lui, AVANT ses métadonnées : il rétablit
+ * l'image.
  *
- * LES IMAGES (20/12/2026, refonte V2, variante « A » choisie par
- * Antonino) : UNE PAR PAGE ET PAR LANGUE, le héros de la page centré sur
- * le bleu nuit, avec un titre volontairement petit. Elles sont dessinées
- * par le navigateur à partir des vraies pages
- * (`scripts/generer-images-partage.mjs`, à relancer dès qu'un titre de
- * héros change) : `public/og/<langue>-<page>.jpg`, et leur texte
- * alternatif dans `og-alt.json`.
+ * LES IMAGES (variante « A », choisie par Antonino le 20/12/2026) : UNE PAR
+ * PAGE ET PAR LANGUE, le titre du héros de la page centré sur le bleu nuit
+ * du site, volontairement petit. Elles sont dessinées par le navigateur à
+ * partir des vraies pages (`scripts/generer-images-partage.mjs`, à relancer
+ * dès qu'un titre de héros change) : `public/og/<langue>-<page>.jpg`, et
+ * leur texte alternatif dans `og-alt.json`.
  */
 
 const images: Record<string, Buffer> = {};

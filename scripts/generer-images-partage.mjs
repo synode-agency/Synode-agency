@@ -1,15 +1,14 @@
 /**
- * LES IMAGES DE PARTAGE DU SITE (20/12/2026, refonte V2, variante « A »
- * choisie par Antonino : le héros de la page, centré, texte seul, avec un
- * titre volontairement petit).
+ * LES IMAGES DE PARTAGE DU SITE : l'aperçu qui s'affiche quand on colle un
+ * lien dans LinkedIn, WhatsApp, Slack ou un e-mail.
  *
- * Pour chaque page, en français et en anglais : le surtitre et le titre de
- * son héros, sur le bleu nuit et le halo des sections sombres, le logo en
- * haut à gauche et l'adresse du site en bas. C'est l'aperçu qui s'affiche
- * quand on colle un lien dans LinkedIn, WhatsApp, Slack ou un e-mail.
+ * Pour chaque page, en français et en anglais : la petite ligne et le titre
+ * de son héros, centrés sur le bleu nuit du site, le logo en haut à gauche
+ * et l'adresse du site en bas. Texte seul, titre volontairement petit
+ * (variante « A », choisie par Antonino le 20/12/2026).
  *
  * Le script lit les vraies pages sur un serveur du site (`npm run dev` ou
- * `next start`) : mêmes textes, mêmes polices, mêmes styles. Il écrit
+ * `npm start`) : mêmes textes, mêmes polices, même feuille de style. Il écrit
  *   - `public/og/<langue>-<page>.jpg` (1200 × 630, JPEG léger : WhatsApp
  *     n'affiche pas l'aperçu d'une image trop lourde) ;
  *   - `src/lib/og-alt.json`, le texte alternatif de chaque image.
@@ -65,77 +64,80 @@ const PAGES = {
   },
 };
 
-/* Le surtitre des études de cas nomme le projet (« Étude de cas » seul ne
-   dirait pas lequel). */
-const SURTITRE_ETUDE = { fr: (nom) => `Étude de cas\u00a0: ${nom}`, en: (nom) => `Case study: ${nom}` };
-
+/* Le décor et les textes viennent de `synode.css` (`sy-nuit`, `sy-heros`,
+   `sy-h1`…) : ici, seulement la taille de la carte et la place de chacun. */
 const CSS = `
-html, body { margin: 0 !important; padding: 0 !important; background: #090f1f !important; overflow: hidden !important; }
-.og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #090f1f; color: #fff;
-  font-family: var(--font-manrope), "Helvetica Neue", Arial, sans-serif; }
-.og .halo { position: absolute; inset: 0;
-  background: radial-gradient(ellipse 62% 58% at 50% 6%, rgb(74 89 119 / 52%) 0%, rgb(38 50 78 / 30%) 45%, transparent 76%); }
-.og .logo { position: absolute; left: 64px; top: 52px; transform-origin: left top; transform: scale(1.2); }
-.og .dom { position: absolute; left: 64px; bottom: 50px; font-size: 21px; font-weight: 500; color: #a9b3c6; letter-spacing: 0.01em; }
-.og .txt { position: absolute; inset: 0 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.og .k { margin: 0 0 16px; font-size: 19px; font-weight: 600; line-height: 1.3; color: #8fa9d6; }
-.og .t { margin: 0; max-width: 820px; font-size: 46px; font-weight: 500; line-height: 1.07; letter-spacing: -0.05em; color: #fff; text-wrap: balance; }
-.og .t .ac { letter-spacing: -0.005em; }
-.og .t .dim { color: #8c97aa; }
-/* Le point qui suit un mot en italique : collé au mot (l'italique laisse
-   sinon un blanc, « intelligent . »). */
-.og .t .pt { margin-left: -0.06em; }
+html, body { overflow: hidden; }
+.sy-heros.og { width: 1200px; height: 630px; margin: 0; }
+.og .sy-heros-contenu { max-width: none; height: 100%; padding: 0 90px; }
+.og .sy-surtitre { margin-bottom: 18px; font-size: 19px; }
+.og a { text-decoration: none; }
+.og .sy-h1 { max-width: 820px; font-size: 46px; line-height: 1.07; }
+.og-logo { position: absolute; left: 64px; top: 46px; transform: scale(1.25); transform-origin: left top; }
+.og-adresse { position: absolute; left: 64px; bottom: 50px; margin: 0; font: 500 19px/1.4 var(--font-geist-mono), monospace; color: var(--sy-gris-nuit); }
 `;
 
 const browser = await chromium.launch();
-const alts = {};
+/* « Animations réduites » : les mots des titres sont en place d'emblée. */
+const page = (options) => browser.newPage({ reducedMotion: "reduce", ...options });
+
+/** Dessine les images d'une langue, et rend leurs textes alternatifs. */
+async function dessiner(langue, pages) {
+  const alts = {};
+  const lecteur = await page({ viewport: { width: 1440, height: 900 } });
+  const dessin = await page({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
+  await dessin.goto(origine + pages.accueil, { waitUntil: "load", timeout: 120000 });
+  const logo = await dessin.evaluate(() => document.querySelector(".sy-logo")?.outerHTML);
+  if (!logo) throw new Error("Logo introuvable dans l'en-tête du site.");
+  await dessin.addStyleTag({ content: CSS });
+
+  for (const [cle, chemin] of Object.entries(pages)) {
+    const reponse = await lecteur.goto(origine + chemin, { waitUntil: "domcontentloaded", timeout: 120000 });
+    if (!reponse?.ok()) throw new Error(`${chemin} : ${reponse?.status()}`);
+    const heros = await lecteur.evaluate(() => {
+      const texte = (e) => e?.textContent.replace(/\s+/g, " ").trim() ?? "";
+      const zone = document.querySelector(".sy-heros");
+      const titre = zone?.querySelector(".sy-h1");
+      const ligne = zone?.querySelector(".sy-surtitre");
+      return {
+        titre: titre?.innerHTML,
+        ligne: ligne?.innerHTML,
+        texte: texte(titre),
+        /* « Services / Développement logiciel » : le nom de la page suffit. */
+        page: texte(ligne?.querySelector(".sy-surtitre-page") ?? ligne),
+      };
+    });
+    if (!heros.titre) throw new Error(`${chemin} : titre du héros introuvable.`);
+
+    const carte = `<div class="sy-page"><div class="sy-heros sy-nuit og">
+      <div class="sy-heros-points"></div>
+      <div class="og-logo">${logo}</div>
+      <div class="sy-heros-contenu">
+        ${heros.ligne ? `<p class="sy-surtitre">${heros.ligne}</p>` : ""}
+        <p class="sy-h1">${heros.titre}</p>
+      </div>
+      <p class="og-adresse">synode-agency.com</p>
+    </div></div>`;
+    await dessin.evaluate((html) => {
+      document.body.innerHTML = html;
+      window.scrollTo(0, 0);
+    }, carte);
+    await dessin.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth));
+    await dessin.evaluate(() => document.fonts.ready);
+    await dessin.waitForTimeout(200);
+    const png = await dessin.screenshot({ clip: { x: 0, y: 0, width: 1200, height: 630 } });
+    const nom = `${langue}-${cle}`;
+    await sharp(png).resize(1200, 630).jpeg({ quality: 86, mozjpeg: true }).toFile(new URL(`public/og/${nom}.jpg`, RACINE).pathname);
+    alts[nom] = `${heros.texte} ${heros.page ? `${heros.page}, ` : ""}Synode Agency.`;
+    console.log(nom);
+  }
+  return alts;
+}
+
 try {
   await mkdir(new URL("public/og/", RACINE), { recursive: true });
-  for (const [langue, pages] of Object.entries(PAGES)) {
-    const lecteur = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    const dessin = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
-    await dessin.goto(origine + pages.accueil, { waitUntil: "networkidle", timeout: 120000 });
-    const logo = await dessin.evaluate(() => document.querySelector("header .logo-mot")?.outerHTML);
-    if (!logo) throw new Error("Logo introuvable dans la barre du site.");
-    await dessin.addStyleTag({ content: CSS });
-
-    for (const [cle, chemin] of Object.entries(pages)) {
-      const reponse = await lecteur.goto(origine + chemin, { waitUntil: "domcontentloaded", timeout: 120000 });
-      if (!reponse?.ok()) throw new Error(`${chemin} : ${reponse?.status()}`);
-      const heros = await lecteur.evaluate(() => {
-        const zone = document.querySelector(".heros");
-        const titre = zone?.querySelector(".t-hero");
-        const copie = titre?.cloneNode(true);
-        copie?.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
-        return {
-          surtitre: zone?.querySelector(".kicker")?.textContent.trim() ?? "",
-          html: titre?.innerHTML ?? "",
-          texte: copie?.textContent.replace(/\s+/g, " ").trim() ?? "",
-        };
-      });
-      if (!heros.html) throw new Error(`${chemin} : titre du héros introuvable.`);
-      if (cle.startsWith("etude-")) heros.surtitre = SURTITRE_ETUDE[langue](cle === "etude-nexus" ? "Nexus" : "Coory");
-
-      const titre = heros.html.replace(/<\/span>([.?!])/g, '</span><span class="pt">$1</span>');
-      const carte = `<div class="og"><div class="halo"></div><div class="logo">${logo}</div>
-        <div class="txt">${heros.surtitre ? `<p class="k">${heros.surtitre}</p>` : ""}<h1 class="t">${titre}</h1></div>
-        <div class="dom">synode-agency.com</div></div>`;
-      await dessin.evaluate((html) => {
-        document.body.innerHTML = `<div class="v2">${html}</div>`;
-        window.scrollTo(0, 0);
-      }, carte);
-      await dessin.evaluate(() => document.fonts.ready);
-      await dessin.waitForTimeout(200);
-      const png = await dessin.screenshot({ clip: { x: 0, y: 0, width: 1200, height: 630 } });
-      const nom = `${langue}-${cle}`;
-      await sharp(png).resize(1200, 630).jpeg({ quality: 86, mozjpeg: true }).toFile(new URL(`public/og/${nom}.jpg`, RACINE).pathname);
-      alts[nom] = [heros.texte, heros.surtitre ? `${heros.surtitre}, Synode Agency.` : "Synode Agency."].join(" ");
-      console.log(nom);
-    }
-    await lecteur.close();
-    await dessin.close();
-  }
+  const alts = Object.assign({}, ...(await Promise.all(Object.entries(PAGES).map(([langue, pages]) => dessiner(langue, pages)))));
+  await writeFile(new URL("src/lib/og-alt.json", RACINE), JSON.stringify(alts, null, 2) + "\n");
 } finally {
   await browser.close();
 }
-await writeFile(new URL("src/lib/og-alt.json", RACINE), JSON.stringify(alts, null, 2) + "\n");
