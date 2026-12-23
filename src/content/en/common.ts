@@ -1,15 +1,12 @@
 import { ROUTES } from "@/lib/routes";
-import { ctaLabel } from "../cta";
 import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
 import type { SiteContent } from "../types";
 
 /** The shared base in English: contact details, header and footer (see `../fr/common.ts`). */
 export const site = {
-  name: "Synode",
   email: EMAIL,
   telephone: TELEPHONE,
   telephoneLien: `tel:${TELEPHONE_LIEN}`,
-  agency: "Software development & AI agency in Brussels",
 
   evitement: "Skip to content",
   logo: "Synode, home",
@@ -40,10 +37,4 @@ export const site = {
     mentions: "Legal notice",
     confidentialite: "Privacy",
   },
-
-  /* ANCIEN DESSIN, le temps de refaire les pages. */
-  cta: ctaLabel.en,
-  rendezVous: "Book a call",
-  ecrire: "Send a message",
-  appelNote: "Free and no-obligation, with both founders. In French or English.",
 } as const satisfies SiteContent["site"];

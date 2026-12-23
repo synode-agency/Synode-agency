@@ -2,7 +2,6 @@ import type { PageWeb } from "../../service-page-types";
 
 /** The “Websites & mobile apps” page in English (see `../../fr/service-pages/web.ts`). */
 export const web = {
-  key: "web",
   metaTitle: "Website and mobile app development in Brussels · Synode Agency",
   metaDescription: "Website and iPhone and Android app development in Brussels: polished, fast and connected to your tools. Free 30-min call.",
 

@@ -1,4 +1,3 @@
-import type { Locale } from "@/lib/routes";
 import { site } from "./common";
 import { pieces } from "./pieces";
 import { home } from "./home";
@@ -10,7 +9,6 @@ import { legal } from "./legal";
 
 /** Le contenu français, assemblé. Sa forme fait foi pour l'anglais (`../types.ts`). */
 export const fr = {
-  locale: "fr" as Locale,
   site,
   pieces,
   home,

@@ -1,5 +1,4 @@
-/* LA FEUILLE DE STYLE DU SITE, prête à copier telle quelle dans src/styles/synode.css.
-   C'est maquette/pages/style.css, avec les polices de next/font et le chemin de la texture du site. Rien à réécrire.
+/* LA FEUILLE DE STYLE DU SITE : celle de la maquette de décembre 2026, telle quelle, puis les ajouts du site, à la fin.
    Préfixe « sy- » partout : aucune collision avec Tailwind. L'ordre des règles compte : ne pas les déplacer, ne pas les
    mettre dans un @layer (sinon les styles de base de Tailwind passeraient devant). */
 

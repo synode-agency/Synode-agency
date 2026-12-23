@@ -7,8 +7,8 @@ import { ServiceIntegrationPage } from "@/components/services/service-integratio
 import { ServiceWebPage } from "@/components/services/service-web";
 import { SERVICE_KEYS, SERVICE_PAGES, findServiceKey, servicePageRoute, serviceSlug } from "@/content";
 
-/* THE FOUR SERVICE PAGES (28/11/2026): `/en/services/software`,
-   `/en/services/ai`, `/en/services/integration`, `/en/services/web`. */
+/* THE FOUR SERVICE PAGES, `/en/services/software-development`…: their
+   addresses come from `serviceSlug()`. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -27,7 +27,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const key = findServiceKey("en", slug);
   if (!key) notFound();
-  /* Chaque service a sa page (refonte V2, maquette v6.12b). */
   if (key === "software") return <ServiceLogicielPage locale="en" />;
   if (key === "ai") return <ServiceIaPage locale="en" />;
   if (key === "connect") return <ServiceIntegrationPage locale="en" />;

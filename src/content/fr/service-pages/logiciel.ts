@@ -5,7 +5,6 @@
  * l'appel final et les questions.
  */
 export const logiciel = {
-  key: "software",
   metaTitle: "Développement de logiciels à Bruxelles · Synode Agency",
   metaDescription:
     "Outil interne, portail client ou plateforme SaaS : Synode développe le logiciel que vous imaginez, solide, sécurisé et fait pour durer. Appel gratuit de 30 min.",

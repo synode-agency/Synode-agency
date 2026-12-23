@@ -15,7 +15,6 @@ import { legal } from "./legal";
  * offer, the targets and the claims are identical: only the register moves.
  */
 export const en = {
-  locale: "en",
   site,
   pieces,
   home,

@@ -5,7 +5,6 @@
  * final et les questions.
  */
 export const ia = {
-  key: "ai",
   metaTitle: "Agents IA et automatisation à Bruxelles · Synode Agency",
   metaDescription: "Des agents IA branchés sur vos outils et vos documents, testés sur vos vrais dossiers. Vous décidez de ce qu’ils font seuls. Appel gratuit de 30 min.",
 

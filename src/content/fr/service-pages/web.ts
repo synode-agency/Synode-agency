@@ -5,7 +5,6 @@
  * les questions.
  */
 export const web = {
-  key: "web",
   metaTitle: "Création de sites web et d’applications mobiles · Synode Agency",
   metaDescription: "Création de sites web et d’applications iPhone et Android à Bruxelles\u00a0: soignés, rapides et reliés à vos outils. Appel gratuit de 30 min.",
 

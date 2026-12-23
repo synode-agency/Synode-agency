@@ -2,7 +2,6 @@ import type { PageIntegration } from "../../service-page-types";
 
 /** The “Integration & connected systems” page in English (see `../../fr/service-pages/integration.ts`). */
 export const integration = {
-  key: "connect",
   metaTitle: "Software integration, APIs and Peppol in Brussels · Synode Agency",
   metaDescription: "Synode connects HubSpot, Teamleader, Odoo, Exact, Yuki or Shopify so information entered once is accurate everywhere, and links your invoicing to Peppol.",
 

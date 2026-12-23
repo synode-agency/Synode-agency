@@ -2,7 +2,6 @@ import type { PageIa } from "../../service-page-types";
 
 /** The “AI & automation” page in English (see `../../fr/service-pages/ia.ts`). */
 export const ai = {
-  key: "ai",
   metaTitle: "AI agents and automation in Brussels · Synode Agency",
   metaDescription: "AI agents connected to your tools and documents, tested on your real files: you decide what they can do on their own. Free 30-min call.",
 

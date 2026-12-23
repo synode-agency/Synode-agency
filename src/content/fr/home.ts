@@ -9,7 +9,7 @@
  */
 export const home = {
   metaTitle: "Synode Agency · Agence de développement logiciel & IA à Bruxelles",
-  metaDescription: "Logiciels sur mesure, agents IA, intégrations et sites web à Bruxelles, des indépendants aux grandes entreprises. Appel gratuit de 30 min.",
+  metaDescription: "Logiciels sur mesure, agents IA, intégrations et sites web à Bruxelles, des indépendants aux grandes entreprises. Appel gratuit de 30\u00a0min.",
 
   /* LE HÉROS. Le titre de la page (`h1`) est la petite ligne du haut, qui dit
      le métier et la ville ; la grande phrase est un slogan. */

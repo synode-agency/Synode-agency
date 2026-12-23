@@ -1,5 +1,4 @@
 import { ROUTES } from "@/lib/routes";
-import { ctaLabel } from "../cta";
 import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
 
 /**
@@ -10,12 +9,9 @@ import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
  * sont dans `pieces.ts`.
  */
 export const site = {
-  name: "Synode",
   email: EMAIL,
   telephone: TELEPHONE,
   telephoneLien: `tel:${TELEPHONE_LIEN}`,
-  /* Comment Synode se présente (données structurées). */
-  agency: "Agence de développement logiciel & IA à Bruxelles",
 
   evitement: "Aller au contenu",
   logo: "Synode, accueil",
@@ -54,10 +50,4 @@ export const site = {
     mentions: "Mentions légales",
     confidentialite: "Confidentialité",
   },
-
-  /* ANCIEN DESSIN, le temps de refaire les pages. */
-  cta: ctaLabel.fr,
-  rendezVous: "Réserver un appel",
-  ecrire: "Écrire un message",
-  appelNote: "Gratuit et sans engagement, avec les deux fondateurs. En français ou en anglais.",
 } as const;

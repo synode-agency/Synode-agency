@@ -5,7 +5,6 @@
  * final et les questions.
  */
 export const integration = {
-  key: "connect",
   metaTitle: "Intégration de logiciels, API et Peppol à Bruxelles · Synode Agency",
   metaDescription: "Synode relie HubSpot, Teamleader, Odoo, Exact, Yuki ou Shopify pour qu’une information saisie une fois soit juste partout, et votre facturation à Peppol.",
 

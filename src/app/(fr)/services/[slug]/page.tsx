@@ -7,10 +7,9 @@ import { ServiceIntegrationPage } from "@/components/services/service-integratio
 import { ServiceWebPage } from "@/components/services/service-web";
 import { SERVICE_KEYS, SERVICE_PAGES, findServiceKey, servicePageRoute, serviceSlug } from "@/content";
 
-/* LES PAGES DES QUATRE SERVICES (28/11/2026) : `/services/logiciel`,
-   `/services/ia`, `/services/integration`, `/services/web`. Seules ces
-   adresses existent ; une autre reçoit la 404 globale, comme les
-   réalisations. */
+/* LES PAGES DES QUATRE SERVICES, `/services/developpement-logiciel`… : les
+   adresses viennent de `serviceSlug()`. Seules celles-là existent ; une
+   autre reçoit la 404 globale, comme les réalisations. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -29,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const key = findServiceKey("fr", slug);
   if (!key) notFound();
-  /* Chaque service a sa page (refonte V2, maquette v6.12b). */
+  /* Chaque service a sa page. */
   if (key === "software") return <ServiceLogicielPage locale="fr" />;
   if (key === "ai") return <ServiceIaPage locale="fr" />;
   if (key === "connect") return <ServiceIntegrationPage locale="fr" />;

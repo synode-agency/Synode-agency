@@ -2,7 +2,6 @@ import type { PageLogiciel } from "../../service-page-types";
 
 /** The “Software development” page in English (see `../../fr/service-pages/logiciel.ts`). */
 export const software = {
-  key: "software",
   metaTitle: "Software development in Brussels · Synode Agency",
   metaDescription:
     "Whether it’s an internal tool, a client portal or a SaaS platform, Synode builds the software you have in mind: robust, secure and made to last. Free 30-min call.",

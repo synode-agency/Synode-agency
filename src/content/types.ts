@@ -1,4 +1,3 @@
-import type { Locale } from "@/lib/routes";
 import type { fr } from "./fr";
 
 /**
@@ -14,7 +13,7 @@ import type { fr } from "./fr";
  * Retire les valeurs littérales de `as const` pour ne garder que la forme.
  *
  * Sauf pour les champs nommés `key` : ce sont des identifiants que le code
- * lit (`"connect"`, `"ai"`, `"software"` pour les trois services), pas du
+ * lit (`"connect"`, `"ai"`, `"software"`, `"web"` pour les services), pas du
  * texte. Ils gardent leur valeur exacte, et l'anglais doit reprendre les
  * mêmes.
  */
@@ -30,7 +29,7 @@ export type Widen<T> = T extends string
           ? { [K in keyof T]: K extends "key" ? T[K] : Widen<T[K]> }
           : T;
 
-export type SiteContent = Omit<Widen<typeof fr>, "locale"> & { locale: Locale };
+export type SiteContent = Widen<typeof fr>;
 
 /** Une réalisation, telle que l'accueil la montre (nom, phrase, lien vers
  *  sa fiche) et le plan du site la liste. Les fiches détaillées vivent dans
