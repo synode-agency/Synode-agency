@@ -51,3 +51,7 @@ next-env.d.ts
 
 # netlify
 .netlify
+
+# La maquette du site et ses outils de contrôle : hors du dépôt public.
+/maquette/
+/maquette-synode.zip
