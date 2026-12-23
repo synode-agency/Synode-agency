@@ -56,7 +56,7 @@ export const integration = {
     obligatoire: "Mandatory in Belgium since 1 January 2026",
     titre: "E-invoicing with *Peppol*.",
     texte:
-      "For invoices between Belgian companies, a PDF is no longer enough: they must be sent and received in a structured format through the Peppol network. We connect your invoicing and your accounting to Peppol, without changing the way you work.",
+      "For invoices between Belgian companies, a PDF is no longer enough: they must be sent and received in a structured format through the Peppol network. We connect your invoicing and your accounting to Peppol, without changing the way you\u00a0work.",
     sousTitre: "What we set up",
     points: [
       "Sending and receiving your invoices through Peppol, from your current tools",

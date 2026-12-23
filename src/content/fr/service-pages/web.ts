@@ -58,7 +58,7 @@ export const web = {
     inclus: {
       debut: "Toujours inclus\u00a0:",
       suite:
-        "le français et l’anglais, vitesse de chargement, accessibilité, RGPD, statistiques de visite, et pour les applications iPhone et Android, la publication sur les stores.",
+        "le français et l’anglais, vitesse de chargement, accessibilité, RGPD, statistiques de visite, et pour les applications iPhone et Android, la publication sur les\u00a0stores.",
     },
   },
 

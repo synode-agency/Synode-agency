@@ -102,7 +102,7 @@ export const logiciel = {
     note: "Selon votre besoin",
     texte:
       "Un logiciel sur mesure est un investissement. Pour la facturation, l’agenda ou l’e-mailing, un outil du marché fait souvent l’affaire. Si vos outils ne se parlent pas, une intégration suffit parfois. Le sur mesure se justifie quand votre méthode de travail vous est propre, et une plateforme SaaS quand vous voulez vendre votre logiciel à d’autres.",
-    promesse: "On vous le dit dès le premier appel.",
+    promesse: "On vous le dit dès le premier\u00a0appel.",
     besoins: [
       { besoin: "Facturation, agenda, e-mailing", reponse: "→ Un outil du marché" },
       { besoin: "Des outils qui ne se parlent pas", reponse: "→ Une intégration" },

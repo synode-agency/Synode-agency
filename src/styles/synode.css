@@ -848,6 +848,14 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 /* Un <b> dans un texte déjà en 600 demande la plus forte graisse : 700 dans la maquette, 800 dans la police du site. */
 .sy-ag-mois b { font-weight: 700 }
 
+/* Un champ signalé en erreur reçoit le focus : la page s'arrête 44 px plus haut, pour que son nom ne passe pas sous la barre. */
+.sy-champ { scroll-margin-top: 140px }
+@media (max-width:820px) { .sy-champ { scroll-margin-top: 170px } }
+
+/* Au téléphone, ces textes courts et centrés s'équilibrent aussi : pas de mot seul à la fin. (Pour les longs, que Chrome
+   n'équilibre plus au-delà de six lignes, une espace insécable lie les deux derniers mots dans `src/content`.) */
+@media (max-width:760px) { .sy-objectif, .sy-bref-valeur { text-wrap: balance } }
+
 /* Un dossier de la page Services monte de 48 px en entrant : son ancre (`/services#ia`) vise 48 px plus haut. */
 @media (prefers-reduced-motion:no-preference) {
   @supports (animation-timeline: view()) {

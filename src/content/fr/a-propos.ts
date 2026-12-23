@@ -12,7 +12,7 @@ export const aPropos = {
   heros: {
     titre: "Des neurones connectés *au service de vos projets.*",
     texte:
-      "Synode est une agence de développement logiciel et d’IA fondée en 2026 à Bruxelles par deux développeurs passionnés. Nous concevons, construisons et maintenons nous-mêmes chaque solution. Nous travaillons en français et en anglais, et nous nous déplaçons chez vous pour comprendre votre activité.",
+      "Synode est une agence de développement logiciel et d’IA fondée en 2026 à Bruxelles par deux développeurs passionnés. Nous concevons, construisons et maintenons nous-mêmes chaque solution. Nous travaillons en français et en anglais, et nous nous déplaçons chez vous pour comprendre votre\u00a0activité.",
   },
 
   histoire: {

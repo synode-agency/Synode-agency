@@ -98,7 +98,7 @@ export const nexus = {
     nom: "The context",
     note: "At a glance",
     texte:
-      "A sales team spends hours looking for companies, understanding what they do and deciding who to contact. We built Nexus to do this research and qualification _for us_, and to prepare a first approach tailored to each company.",
+      "A sales team spends hours looking for companies, understanding what they do and deciding who to contact. We built Nexus to do this research and qualification _for us_, and to prepare a first approach tailored to each\u00a0company.",
     bref: "At a glance",
     lignes: [
       { nom: "Use", valeur: "Synode’s B2B prospecting" },
@@ -158,7 +158,7 @@ export const nexus = {
     note: "A demo preview",
     titre: "A tool we keep *for ourselves*.",
     texte:
-      "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo is in French only: it shows Nexus with sample data, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales team.",
+      "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo is in French only: it shows Nexus with sample data, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales\u00a0team.",
     bouton: "Open the demo ↗",
   },
 
@@ -203,7 +203,7 @@ export const coory = {
   heros: {
     titre: "A coach’s whole job, *in one tool.*",
     texte:
-      "The idea came from GLB Coaching, a sports coach in Brussels, and we are building it for him. The coach workspace brings together his athletes, programmes, calendar and payments, with an AI assistant to help him every day. It is currently in beta.",
+      "The idea came from GLB Coaching, a sports coach in Brussels, and we are building it for him. The coach workspace brings together his athletes, programmes, calendar and payments, with an AI assistant to help him every day. It is currently in\u00a0beta.",
     image: "Coory on desktop and phone",
   },
 

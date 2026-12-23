@@ -61,7 +61,7 @@ export const integration = {
     obligatoire: "Obligatoire en Belgique depuis le 1er janvier 2026",
     titre: "Facturation électronique *Peppol*.",
     texte:
-      "Entre entreprises belges, une facture PDF ne suffit plus\u00a0: elle doit être envoyée et reçue en format structuré via le réseau Peppol. On relie votre facturation et votre comptabilité à Peppol, sans changer votre façon de travailler.",
+      "Entre entreprises belges, une facture PDF ne suffit plus\u00a0: elle doit être envoyée et reçue en format structuré via le réseau Peppol. On relie votre facturation et votre comptabilité à Peppol, sans changer votre façon de\u00a0travailler.",
     sousTitre: "Ce qu’on met en place",
     points: [
       "L’envoi et la réception de vos factures via Peppol, depuis vos outils actuels",

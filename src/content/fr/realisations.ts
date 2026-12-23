@@ -103,7 +103,7 @@ export const nexus = {
     nom: "Le contexte",
     note: "En bref",
     texte:
-      "Une équipe commerciale passe des heures à chercher des entreprises, à comprendre leur activité et à décider qui contacter. Nous avons construit Nexus pour faire ce travail de veille et de qualification _à notre place_, et pour préparer un premier contact adapté à chaque entreprise.",
+      "Une équipe commerciale passe des heures à chercher des entreprises, à comprendre leur activité et à décider qui contacter. Nous avons construit Nexus pour faire ce travail de veille et de qualification _à notre place_, et pour préparer un premier contact adapté à chaque\u00a0entreprise.",
     bref: "En bref",
     lignes: [
       { nom: "Usage", valeur: "Prospection B2B de Synode" },
@@ -165,7 +165,7 @@ export const nexus = {
     note: "Un aperçu en démo",
     titre: "Un outil que nous gardons *pour nous*.",
     texte:
-      "Nexus est notre propre logiciel de prospection\u00a0: nous l’utilisons pour notre activité et il n’est pas à vendre. La démo le présente avec des données d’exemple, et aucune action n’y est réellement envoyée. Une solution similaire peut en revanche être conçue sur mesure pour votre équipe commerciale.",
+      "Nexus est notre propre logiciel de prospection\u00a0: nous l’utilisons pour notre activité et il n’est pas à vendre. La démo le présente avec des données d’exemple, et aucune action n’y est réellement envoyée. Une solution similaire peut en revanche être conçue sur mesure pour votre équipe\u00a0commerciale.",
     bouton: "Ouvrir la démo ↗",
   },
 
@@ -210,7 +210,7 @@ export const coory = {
   heros: {
     titre: "Tout le métier de coach, *dans un seul outil.*",
     texte:
-      "Une idée de GLB Coaching, coach sportif à Bruxelles, que nous développons pour lui. L’espace coach réunit ses sportifs, ses programmes, son agenda et ses paiements, avec un assistant IA pour l’aider au quotidien. Il est aujourd’hui en bêta.",
+      "Une idée de GLB Coaching, coach sportif à Bruxelles, que nous développons pour lui. L’espace coach réunit ses sportifs, ses programmes, son agenda et ses paiements, avec un assistant IA pour l’aider au quotidien. Il est aujourd’hui en\u00a0bêta.",
     image: "Coory sur ordinateur et téléphone",
   },
 

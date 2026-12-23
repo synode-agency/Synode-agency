@@ -72,7 +72,7 @@ export const contact = {
     envoiEnCours: "Envoi en cours…",
     rgpd:
       "Vos informations servent uniquement à traiter votre demande et sont conservées 12 mois après le dernier échange. Responsables\u00a0: Antonino Lo Bianco et Killian Schoebben (Synode). Pas de newsletter, pas de revente.",
-    rgpdLien: "Comment nous traitons vos données",
+    rgpdLien: "Comment nous traitons vos\u00a0données",
     erreurs: {
       name: "Indiquez votre nom.",
       email: "Indiquez une adresse e-mail.",

@@ -19,7 +19,7 @@ export const home = {
     note: "Brussels",
     titre: "Every company has its own ambitions, needs and _way of working_.",
     texte:
-      "From custom *software* development to websites and mobile apps, we design tools suited to your business, integrate *artificial intelligence* and connect your systems to simplify your processes and support your growth.",
+      "From custom *software* development to websites and mobile apps, we design tools suited to your business, integrate *artificial intelligence* and connect your systems to simplify your processes and support your\u00a0growth.",
     photos: {
       tableau: "The two founders at a whiteboard",
       bureau: "Antonino and Killian, the two founders, working at their screens",

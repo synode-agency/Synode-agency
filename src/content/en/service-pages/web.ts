@@ -53,7 +53,7 @@ export const web = {
     },
     inclus: {
       debut: "Always included:",
-      suite: "French and English, fast loading, accessibility, GDPR, visitor analytics and, for iPhone and Android apps, publishing on the app stores.",
+      suite: "French and English, fast loading, accessibility, GDPR, visitor analytics and, for iPhone and Android apps, publishing on the app\u00a0stores.",
     },
   },
 

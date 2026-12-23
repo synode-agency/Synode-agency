@@ -17,7 +17,7 @@ export const home = {
     titre: "Agence de développement logiciel & IA · Bruxelles",
     slogan: "L’IA qui travaille *pour votre entreprise.*",
     texte:
-      "Synode, agence de développement logiciel & IA à Bruxelles, conçoit et développe des logiciels, des sites web et des applications mobiles. Nous intégrons l’intelligence artificielle, connectons vos systèmes et automatisons vos processus pour accompagner la croissance de votre entreprise.",
+      "Synode, agence de développement logiciel & IA à Bruxelles, conçoit et développe des logiciels, des sites web et des applications mobiles. Nous intégrons l’intelligence artificielle, connectons vos systèmes et automatisons vos processus pour accompagner la croissance de votre\u00a0entreprise.",
     rendezVous: "Prendre rendez-vous",
     realisations: "Voir les réalisations",
   },
@@ -27,7 +27,7 @@ export const home = {
     note: "Bruxelles",
     titre: "Chaque entreprise a ses ambitions, ses besoins et _sa manière_ de fonctionner.",
     texte:
-      "Du développement de *logiciels* sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’*intelligence artificielle* et connectons vos systèmes pour simplifier vos processus et accompagner votre croissance.",
+      "Du développement de *logiciels* sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’*intelligence artificielle* et connectons vos systèmes pour simplifier vos processus et accompagner votre\u00a0croissance.",
     /* Ce qu'on voit sur les trois photos. */
     photos: {
       tableau: "Les deux fondateurs devant un tableau blanc",

@@ -82,7 +82,7 @@ export const services = {
     documentation: { titre: "Documentation", texte: "Un guide clair de ce qui a été livré\u00a0: accès, réglages, procédures." },
     accompagnement: { titre: "Accompagnement", texte: "Après le lancement, on reste disponibles pendant la prise en main prévue au devis." },
     suite:
-      "Après la livraison, la maintenance (mises à jour de sécurité, corrections, suivi) passe par un abonnement mensuel, chiffré dès le devis. Les services des fournisseurs (hébergement, IA) sont des abonnements à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
+      "Après la livraison, la maintenance (mises à jour de sécurité, corrections, suivi) passe par un abonnement mensuel, chiffré dès le devis. Les services des fournisseurs (hébergement, IA) sont des abonnements à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau\u00a0devis.",
   },
 
   chiffrage: {
