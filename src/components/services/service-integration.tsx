@@ -3,7 +3,7 @@ import { AppelFinal } from "@/components/ancien/appel-final";
 import { riche } from "@/components/ancien/riche";
 import { Icone } from "@/components/services/icones";
 import { NuageOutils } from "@/components/services/nuage-outils";
-import { AutresServices, DonneesService, FaqSplit, HerosService } from "@/components/services/pieces";
+import { DonneesService, HerosService } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";
 import { SERVICE_PAGES, bookingHref, type Locale } from "@/content";
 
@@ -159,8 +159,6 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <FaqSplit locale={locale} items={page.faq} suite />
-        <AutresServices locale={locale} actuel="connect" />
         <AppelFinal locale={locale} titre={page.appelFinal.titre} texte={page.appelFinal.texte} />
       </div>
     </Shell>

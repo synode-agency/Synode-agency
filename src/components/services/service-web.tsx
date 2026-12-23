@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AppelFinal } from "@/components/ancien/appel-final";
 import { riche } from "@/components/ancien/riche";
 import { Icone } from "@/components/services/icones";
-import { AutresServices, DonneesService, FaqSplit, HerosService } from "@/components/services/pieces";
+import { DonneesService, HerosService } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";
 import { ROUTES, SERVICE_PAGES, path, type Locale } from "@/content";
 
@@ -194,8 +194,6 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <FaqSplit locale={locale} items={page.faq} suite />
-        <AutresServices locale={locale} actuel="web" />
         <AppelFinal locale={locale} titre={page.appelFinal.titre} texte={page.appelFinal.texte} />
       </div>
     </Shell>

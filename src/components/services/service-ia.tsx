@@ -4,7 +4,7 @@ import { AppelFinal } from "@/components/ancien/appel-final";
 import { riche } from "@/components/ancien/riche";
 import { Icone } from "@/components/services/icones";
 import { CasUsage, NiveauxControle } from "@/components/services/ia-interactif";
-import { AutresServices, DonneesService, FaqSplit, HerosService } from "@/components/services/pieces";
+import { DonneesService, HerosService } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";
 import { ROUTES, SERVICE_PAGES, path, type Locale } from "@/content";
 
@@ -174,8 +174,6 @@ export function ServiceIaPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <FaqSplit locale={locale} items={page.faq} />
-        <AutresServices locale={locale} actuel="ai" />
         <AppelFinal locale={locale} titre={page.appelFinal.titre} texte={page.appelFinal.texte} />
       </div>
     </Shell>

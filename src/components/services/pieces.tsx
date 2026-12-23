@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { riche } from "@/components/ancien/riche";
-import { Halos, type Tache } from "@/components/site/verre";
-import { ANCHORS, ROUTES, bookingHref, getContent, homePath, path, servicePageHref, servicePageRoute, type Locale, type ServiceKey } from "@/content";
+import { ROUTES, bookingHref, getContent, homePath, path, servicePageRoute, type Locale, type ServiceKey } from "@/content";
 import { organizationName } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
 
@@ -43,80 +42,14 @@ export function HerosService({ locale, heros, second }: { locale: Locale; heros:
 }
 
 /**
- * LA FAQ : le titre, le texte et « Nous écrire » à gauche (communs,
- * `services.faq`), les questions à droite, la première ouverte. `suite` :
- * collée à la section précédente, sur le même blanc.
- */
-export function FaqSplit({
-  locale,
-  items,
-  suite = false,
-  halos,
-}: {
-  locale: Locale;
-  items: readonly { q: string; a: string }[];
-  suite?: boolean;
-  /** Les halos bleus de la section (verre liquide, page Services). */
-  halos?: readonly Tache[];
-}) {
-  const { faq } = getContent(locale).services;
-  return (
-    <section className={["sec", suite && "suite", halos && "a-halos"].filter(Boolean).join(" ")}>
-      {halos && <Halos taches={halos} />}
-      <div className="wrap split">
-        <div className="faq-hd">
-          <h2 className="t-sec">{riche(faq.titre)}</h2>
-          <p className="lead">{faq.texte}</p>
-          <Link href={`${path(locale, ROUTES.contact)}#${ANCHORS.form}`} className="pill bgl">
-            <span className="pill-t">
-              {faq.ecrire}
-            </span>
-          </Link>
-        </div>
-        <div className="faq">
-          {items.map((item, i) => (
-            <details key={item.q} open={i === 0}>
-              <summary>{item.q}</summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** « NOS AUTRES SERVICES » : les trois autres pages de service. */
-export function AutresServices({ locale, actuel }: { locale: Locale; actuel: ServiceKey }) {
-  const { autres } = getContent(locale).services;
-  return (
-    <section className="sec-s suite">
-      <div className="wrap">
-        <h2 className="t-sub">{riche(autres.titre)}</h2>
-        <div className="next">
-          {autres.items
-            .filter((item) => item.key !== actuel)
-            .map((item) => (
-              <Link key={item.key} href={servicePageHref(locale, item.key)}>
-                <b>{item.nom}</b>
-                <span>{item.ligne}</span>
-              </Link>
-            ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
  * LES DONNÉES STRUCTURÉES D'UNE PAGE DE SERVICE (30/11/2026, audit SEO) :
  * le service, rattaché à l'agence décrite sur l'accueil (même `@id`), et
  * le fil d'Ariane Synode, Services, le service.
  */
 export function DonneesService({ locale, cle, description }: { locale: Locale; cle: ServiceKey; description: string }) {
-  const { services, site } = getContent(locale);
+  const { site } = getContent(locale);
   const fr = locale === "fr";
-  const nom = services.autres.items.find((item) => item.key === cle)?.nom ?? "";
+  const nom = site.services.find(({ key }) => key === cle)?.nom ?? "";
   const adresse = `${siteUrl}${path(locale, servicePageRoute(cle))}`;
   const libelle = site.nav.find((n) => n.href === ROUTES.services)?.label ?? "Services";
   const donnees = {
