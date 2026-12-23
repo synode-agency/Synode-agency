@@ -192,4 +192,40 @@ export const services = {
     texte:
       "Whether it’s software, AI, tools to connect, a website or an app, describe your project in one sentence and we’ll help you choose on a 30-minute call.",
   },
+
+  fiches: {
+    software: {
+      titre: "Software built for the people who use it.",
+      texte: "For your team, your clients or an entire market, we build the desktop software, web app or SaaS platform you have in mind: robust and secure.",
+      points: [
+        "Desktop software, web apps, SaaS platforms",
+        "Internal tools, client portals, MVPs",
+        "Accounts, role-based access, backups, change history",
+      ],
+    },
+    ai: {
+      titre: "AI at work on your real files.",
+      texte: "We automate repetitive tasks and put AI to work on your tools and documents: time saved, with human oversight at the level you choose.",
+      points: [
+        "Repetitive tasks automated: follow-ups, quotes, data entry",
+        "AI agents that sort, draft, reply and act in your tools",
+        "Limited access, human approval at the level you choose, tested on your real cases",
+      ],
+    },
+    connect: {
+      titre: "Tools that finally talk to each other.",
+      texte: "CRM, accounting, online shop, calendar: we connect your tools so your data is accurate everywhere, with no double entry.",
+      points: ["API, CRM, ERP and invoicing connections", "Duplicates and errors handled, alerts when a flow gets stuck", "Every flow documented"],
+    },
+    web: {
+      titre: "An online presence that reflects you.",
+      texte: "Fast, polished websites and iPhone and Android apps, connected to your tools.",
+      points: [
+        "Brochure websites, online shops, online booking and payments",
+        "Client areas and admin dashboards",
+        "iPhone and Android apps, published on the app stores",
+        "Performance, accessibility, GDPR",
+      ],
+    },
+  },
 } as const satisfies SiteContent["services"];

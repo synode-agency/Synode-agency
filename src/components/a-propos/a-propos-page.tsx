@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AppelFinal } from "@/components/ancien/appel-final";
 import { LogosClients } from "@/components/ancien/logos-clients";
 import { riche } from "@/components/ancien/riche";
+import { ancienHome } from "@/components/ancien/home";
 import { Shell } from "@/components/site/shell";
 import { Halos, Reflet, halo } from "@/components/site/verre";
 import { A_PROPOS, ROUTES, bookingHref, getContent, homePath, path, servicePageHref, type Locale } from "@/content";
@@ -46,7 +47,8 @@ function pastilles(texte: string) {
 
 export function AProposPage({ locale }: { locale: Locale }) {
   const page = A_PROPOS[locale];
-  const { home, site } = getContent(locale);
+  const { site } = getContent(locale);
+  const home = ancienHome[locale];
   const { heros, equipe, histoire, principes, metiers, ensemble } = page;
   const photoDe = (key: string) => home.services.items.find((item) => item.key === key);
   /* Killian d'abord, puis Antonino (choix d'Antonino, 21/12/2026). */

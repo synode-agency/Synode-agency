@@ -230,4 +230,45 @@ export const services = {
     texte:
       "Un logiciel, de l’IA, des outils à relier, un site ou une application\u00a0: décrivez votre projet en une phrase, on vous aide à choisir pendant un appel de 30\u00a0minutes.",
   },
+
+  /* LES QUATRE SERVICES : le titre et le texte de leur dossier, et leurs
+     points, qui se dévoilent aussi au survol des cartes de l'accueil. Leur
+     nom et leur précision sont dans `common.ts`. */
+  fiches: {
+    software: {
+      titre: "Des logiciels pensés pour ceux qui les utilisent.",
+      texte:
+        "Pour votre équipe, vos clients ou tout un marché\u00a0: logiciel de bureau, application web ou plateforme SaaS, on développe le logiciel que vous imaginez, solide et sécurisé.",
+      points: [
+        "Logiciels de bureau, applications web, plateformes SaaS",
+        "Outils internes, portails clients, MVP",
+        "Comptes, droits par rôle, sauvegardes, historique",
+      ],
+    },
+    ai: {
+      titre: "L’IA au travail sur vos vrais dossiers.",
+      texte:
+        "On automatise les tâches répétitives et on met l’IA au travail sur vos outils et vos documents\u00a0: du temps gagné, avec un contrôle humain au niveau que vous choisissez.",
+      points: [
+        "Tâches répétitives automatisées\u00a0: relances, devis, saisies",
+        "Agents IA qui trient, rédigent, répondent et agissent dans vos outils",
+        "Accès limités, validation humaine au niveau que vous choisissez, tests sur vos cas réels",
+      ],
+    },
+    connect: {
+      titre: "Des outils qui se parlent enfin.",
+      texte: "CRM, comptabilité, boutique, agenda\u00a0: on relie vos outils pour que vos données soient justes partout, sans ressaisie.",
+      points: ["Connexions API, CRM, ERP, facturation", "Doublons et erreurs gérés, alerte si un flux bloque", "Chaque flux documenté"],
+    },
+    web: {
+      titre: "Une présence en ligne à votre image.",
+      texte: "Des sites et des applications iPhone et Android rapides, soignés et reliés à vos outils.",
+      points: [
+        "Sites vitrines, boutiques en ligne, réservation et paiement en ligne",
+        "Espaces clients et espace d’administration",
+        "Applications iPhone et Android, publiées sur les stores",
+        "Performance, accessibilité, RGPD",
+      ],
+    },
+  },
 } as const;

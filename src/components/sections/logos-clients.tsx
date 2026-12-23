@@ -15,7 +15,10 @@ const LOGOS: Record<Client, { width: number; height: number; bandeau: number }> 
   "meta-unic": { width: 511, height: 395, bandeau: 46 },
 };
 
-/** Le logo d'un client, blanc sur fond transparent, à la hauteur voulue. */
+/**
+ * Le logo d'un client, blanc sur fond transparent, à la hauteur voulue. Ses
+ * proportions sont imposées : les copies réduites par Next les arrondissent.
+ */
 export function LogoClient({ client, nom, hauteur, className, tout = false }: { client: Client; nom: string; hauteur: number; className?: string; tout?: boolean }) {
   const { width, height } = LOGOS[client];
   return (
@@ -27,7 +30,7 @@ export function LogoClient({ client, nom, hauteur, className, tout = false }: { 
       height={height}
       sizes={`${Math.ceil((hauteur * width) / height)}px`}
       loading={tout ? "eager" : undefined}
-      style={{ height: hauteur }}
+      style={{ height: hauteur, aspectRatio: `${width} / ${height}` }}
     />
   );
 }

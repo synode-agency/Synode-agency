@@ -40,4 +40,6 @@ export type CaseCard = {
   name: string;
   /** Une phrase. */
   summary: string;
+  /** Ce que montre son image. */
+  image: string;
 };

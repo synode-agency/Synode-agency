@@ -1,7 +1,7 @@
 import Image from "next/image";
-import type { SiteContent } from "@/content";
+import type { AncienHome } from "./home";
 
-type Logo = SiteContent["home"]["proof"]["logos"][number];
+type Logo = AncienHome["proof"]["logos"][number];
 
 /**
  * LE BANDEAU DES LOGOS DES CLIENTS (refonte V2) : il défile sans fin (deux

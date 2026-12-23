@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { Reflet } from "@/components/site/verre";
-import type { SiteContent } from "@/content";
+import type { AncienHome } from "./home";
 
-type Avis = SiteContent["home"]["temoignages"]["items"][number];
+type Avis = AncienHome["temoignages"]["items"][number];
 
 /**
  * LES TÉMOIGNAGES DE LA REFONTE V2 : trois cartes côte à côte, la citation

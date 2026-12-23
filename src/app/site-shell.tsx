@@ -14,7 +14,10 @@ export { siteUrl } from "@/lib/site-url";
    mots mis en valeur (`accentFont`). `next/font` les sert depuis le site
    lui-même : aucun appel à Google côté visiteur. Licences libres (OFL). */
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+/* Pas de police de secours fabriquée par Next (Arial agrandi) : la flèche
+   « → », absente de Geist Mono, y serait deux fois trop large. Le
+   `monospace` du système a la même chasse. */
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", fallback: ["monospace"], adjustFontFallback: false });
 
 /**
  * Le document, partagé par les deux layouts racine.

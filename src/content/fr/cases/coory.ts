@@ -6,4 +6,5 @@ export const coory = {
   slug: "coory",
   name: "Coory",
   summary: "Une plateforme de coaching avec un assistant IA dont le coach valide chaque action.",
+  image: "Coory sur ordinateur et téléphone",
 } satisfies CaseCard;

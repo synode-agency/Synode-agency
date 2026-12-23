@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AppelFinal } from "@/components/ancien/appel-final";
 import { LogosClients } from "@/components/ancien/logos-clients";
 import { riche } from "@/components/ancien/riche";
+import { ancienHome } from "@/components/ancien/home";
 import { TemoignagesCartes } from "@/components/ancien/temoignages-cartes";
 import { Shell } from "@/components/site/shell";
 import { REALISATIONS, ROUTES, getContent, homePath, path, type Locale } from "@/content";
@@ -44,7 +45,8 @@ function Fait({ libelles, fait, statut }: { libelles: { fait: string; statut: st
  */
 export function RealisationsPage({ locale }: { locale: Locale }) {
   const page = REALISATIONS[locale];
-  const { home, site } = getContent(locale);
+  const { site } = getContent(locale);
+  const home = ancienHome[locale];
   const { heros, projets, logiciels, sites } = page;
 
   /* LES DONNÉES STRUCTURÉES (04/12/2026, audit SEO) : la page, une

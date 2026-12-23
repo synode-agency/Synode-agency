@@ -9,4 +9,5 @@ export const nexus = {
   slug: "nexus",
   name: "Nexus",
   summary: "Un outil de prospection B2B qui rassemble les données et priorise les prospects.",
+  image: "Nexus sur ordinateur et téléphone",
 } satisfies CaseCard;
