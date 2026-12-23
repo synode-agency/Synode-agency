@@ -1,166 +1,174 @@
-import Link from "next/link";
-import { AppelFinal } from "@/components/ancien/appel-final";
-import { riche } from "@/components/ancien/riche";
-import { Icone } from "@/components/services/icones";
-import { NuageOutils } from "@/components/services/nuage-outils";
-import { DonneesService, HerosService } from "@/components/services/pieces";
+import { Fragment } from "react";
+import Image from "next/image";
+import { AppelFinal } from "@/components/sections/appel-final";
+import { Barre } from "@/components/sections/barre";
+import { Etapes } from "@/components/sections/etapes";
+import { Coche } from "@/components/sections/icone";
+import { Questions } from "@/components/sections/questions";
+import { riche } from "@/components/sections/riche";
+import { MiniLigne } from "@/components/sections/scene";
+import { SousTitre, Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
-import { SERVICE_PAGES, bookingHref, type Locale } from "@/content";
+import { SERVICE_PAGES, getContent, servicePageRoute, type Locale, type PageIntegration } from "@/content";
+import { cx } from "@/lib/cx";
+import { DonneesService } from "./donnees-service";
+import { HerosService } from "./heros-service";
 
 /**
- * LA PAGE « INTÉGRATION & SYSTÈMES CONNECTÉS » DE LA REFONTE V2
- * (18/12/2026, maquette v6.12b).
- *
- * Dans l'ordre : le héros ; ce qu'on relie (centré, comme le héros) ; la
- * phrase du rôle de Synode ; Peppol (bleu nuit, centré) ; les exemples de
- * flux (à gauche, après le bleu nuit) ; les outils qui défilent (bleu
- * nuit, centré) ; le déroulé ; la FAQ ; nos autres services ; l'appel
- * final. Textes : `src/content/{fr,en}/service-pages/`.
+ * LA PAGE « INTÉGRATION & SYSTÈMES CONNECTÉS » : le héros ; cinq familles
+ * d'outils reliées à un même nœud ; une grande phrase ; Peppol ; trois
+ * exemples de flux ; les outils qu'on peut relier ; la démarche ; l'appel
+ * final ; les questions.
  */
 export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
+  const { pieces } = getContent(locale);
   const page = SERVICE_PAGES[locale].connect;
-  const { heros, offres, peppol, flux, outils, deroule } = page;
+  const { heros, outils, phrase, peppol, flux, noms, demarche, appel, questions } = page;
 
   return (
-    <Shell locale={locale}>
-      <DonneesService locale={locale} cle="connect" description={page.metaDescription} />
-      <div className="v2">
-        <HerosService locale={locale} heros={heros} second={{ label: heros.peppol, href: `#${peppol.id}` }} />
+    <Shell locale={locale} route={servicePageRoute("connect")}>
+      <DonneesService locale={locale} service="connect" description={page.metaDescription} />
+      <HerosService locale={locale} service="connect" heros={heros} />
 
-        {/* CE QU'ON RELIE : cinq offres et la carte d'appel. */}
-        <section className="sec al-c">
-          <div className="wrap">
-            <div className="hrow hrow-s">
-              <div className="head">
-                <p className="kicker">{offres.etiquette}</p>
-                <h2 className="t-sec">{riche(offres.titre)}</h2>
-              </div>
-              <p className="lead">{offres.texte}</p>
-            </div>
-            <div className="ofg">
-              {offres.items.map((offre) => (
-                <div key={offre.titre} className="offer">
-                  <Icone nom={offre.icone} />
-                  <h3>{offre.titre}</h3>
-                  <p>{offre.texte}</p>
-                  <ul className="of-t">
-                    {offre.outils.map((outil) => (
-                      <li key={outil}>{outil}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <div className="offer of-d of-cta">
-                <h3>{riche(offres.appel.titre)}</h3>
-                <Link href={bookingHref(locale)} className="pill bp">
-                  <span className="pill-t">
-                    {offres.appel.bouton}
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
+      <Barre num={1} nom={outils.nom} note={outils.note} premiere />
+      <section className="sy-section">
+        <Tete titre={outils.titre} />
+        <OutilsRelies outils={outils} />
+      </section>
+
+      <div className="sy-filet-haut">
+        <section className="sy-phrase-bloc">
+          <p className="sy-phrase sy-apparait">{riche(phrase)}</p>
         </section>
-
-        {/* LE RÔLE DE SYNODE, en une phrase. */}
-        <section className="sec suite">
-          <div className="wrap center">
-            <p className="t-sub role">{riche(page.role)}</p>
-          </div>
-        </section>
-
-        {/* PEPPOL. */}
-        <section className="nuit sec al-c" id={peppol.id}>
-          <div className="voile-d" aria-hidden="true" />
-          <div className="wrap rel">
-            <div className="head">
-              <p className="kicker">{peppol.etiquette}</p>
-              <h2 className="t-sec">{riche(peppol.titre)}</h2>
-              <p className="lead">{peppol.texte}</p>
-              <div className="ctas pp-b">
-                <Link href={bookingHref(locale)} className="pill bp">
-                  <span className="pill-t">{peppol.bouton}</span>
-                </Link>
-              </div>
-            </div>
-            <div className="mini pp-c">
-              <h3>{peppol.liste.titre}</h3>
-              <ul className="check">
-                {peppol.liste.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* EXEMPLES DE FLUX. */}
-        <section className="sec">
-          <div className="wrap">
-            <div className="hrow hrow-s">
-              <div className="head">
-                <p className="kicker">{flux.etiquette}</p>
-                <h2 className="t-sec">{riche(flux.titre)}</h2>
-              </div>
-              <p className="lead">{flux.texte}</p>
-            </div>
-            <div className="g3 flows">
-              {flux.items.map((item) => (
-                <div key={item.titre} className="flowc">
-                  <h3>{item.titre}</h3>
-                  <p>{item.texte}</p>
-                  <ol className="fl">
-                    {item.chemin.map((etape, i) => (
-                      <li key={etape} className={i === item.chemin.length - 1 ? "end" : undefined}>
-                        <i>{i + 1}</i>
-                        <span>{etape}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* LES OUTILS, en bulles de logos qui dérivent (21/12). */}
-        <section className="nuit sec">
-          <div className="voile" aria-hidden="true" />
-          <div className="wrap rel center">
-            <div className="head center">
-              <p className="kicker">{outils.etiquette}</p>
-              <h2 className="t-sec">{riche(outils.titre)}</h2>
-            </div>
-            <p className="lead tools-l">{outils.texte}</p>
-          </div>
-          <NuageOutils libelle={outils.etiquette} noms={outils.rangees.flat()} />
-        </section>
-
-        {/* COMMENT SE DÉROULE UNE INTÉGRATION. */}
-        <section className="sec">
-          <div className="wrap">
-            <div className="head">
-              <p className="kicker">{deroule.etiquette}</p>
-              <h2 className="t-sec">{riche(deroule.titre)}</h2>
-              <p className="lead">{deroule.texte}</p>
-            </div>
-            <ol className="etapes light">
-              {deroule.etapes.map((etape) => (
-                <li key={etape.titre} className="etape">
-                  {/* L'étiquette (« Gratuit ») à côté du titre, en petit (`.etape-l`). */}
-                  <div className="etape-t">
-                    <h3>{etape.titre}</h3>
-                    {etape.etiquette && <span className="etape-l">{etape.etiquette}</span>}
-                  </div>
-                  <p>{etape.texte}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <AppelFinal locale={locale} titre={page.appelFinal.titre} texte={page.appelFinal.texte} />
       </div>
+
+      <Barre num={2} nom={peppol.nom} note={peppol.note} />
+      <section className="sy-section" style={{ padding: "72px 32px" }}>
+        <div className="sy-peppol sy-nuit sy-apparait">
+          <p className="sy-peppol-label">{peppol.obligatoire}</p>
+          <h2 className="sy-titre sy-apparait">{riche(peppol.titre)}</h2>
+          <SousTitre texte={peppol.texte} largeur={760} />
+          <p className="sy-peppol-sous-titre">{peppol.sousTitre}</p>
+          <ul className="sy-peppol-liste sy-g2">
+            {peppol.points.map((point) => (
+              <li key={point} className="sy-peppol-point">
+                <Coche />
+                <span>{riche(point)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Barre num={3} nom={flux.nom} note={flux.note} />
+      <section className="sy-gris">
+        <div className="sy-section">
+          <h2 className="sy-titre sy-apparait">{riche(flux.titre)}</h2>
+          <SousTitre texte={flux.texte} />
+          <div className="sy-grille sy-grille-52">
+            {flux.exemples.map((exemple) => (
+              <Flux key={exemple.titre} {...exemple} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="sy-nuit">
+        <Barre num={4} nom={noms.nom} note={noms.note} nuit />
+        <section className="sy-section">
+          <Tete titre={noms.titre} />
+          <ul className="sy-noms-outils">
+            {noms.liste.map((nom) => (
+              <li key={nom} className="sy-nom-outil sy-apparait">
+                {nom}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <Barre num={5} nom={demarche.nom} note={demarche.note} />
+      <section className="sy-section">
+        <Tete titre={demarche.titre} texte={demarche.texte} />
+        <Etapes etapes={demarche.etapes} mot={pieces.etape} min={250} />
+      </section>
+
+      <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
+      <Questions locale={locale} num={6} questions={questions} />
     </Shell>
+  );
+}
+
+/* Le milieu de chaque fiche, sur une largeur de 1000 : là d'où part son fil. */
+const DEPARTS = [100, 300, 500, 700, 900];
+
+/**
+ * LE SCHÉMA : cinq fiches d'outils côte à côte ; de chacune part un fil
+ * pointillé qui avance et rejoint le nœud bleu nuit. Sous 1260 px, un seul
+ * trait vertical (`sy-si-etroit`) remplace les fils.
+ */
+function OutilsRelies({ outils: { exemple, relie, pont, familles, sansConnexion, noeud } }: { outils: PageIntegration["outils"] }) {
+  return (
+    <div className="sy-cadre-large sy-points">
+      <div className="sy-g5">
+        {familles.map((famille) => (
+          <Outil key={famille.titre} {...famille} exemple={exemple} etat={relie} pleine />
+        ))}
+        <Outil {...sansConnexion} exemple={exemple} etat={pont} />
+      </div>
+      <svg className="sy-si-large" aria-hidden="true" viewBox="0 0 1000 120" preserveAspectRatio="none">
+        {DEPARTS.map((x) => (
+          <path
+            key={x}
+            className="sy-courant"
+            d={`M${x} 0 C${x} 74 500 44 500 120`}
+            fill="none"
+            stroke="#3a64ae"
+            strokeWidth="2"
+            strokeDasharray="6 5"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
+      <span className="sy-si-etroit" />
+      <div className="sy-noeud sy-nuit">
+        <Image className="sy-symbole" src="/logo/symbole-blanc.png" alt="" width={290} height={217} sizes="52px" style={{ width: 52, height: 39 }} />
+        <strong className="sy-noeud-texte">{noeud}</strong>
+      </div>
+    </div>
+  );
+}
+
+/** Une famille d'outils : ce qu'on relie, et quelques noms avec leur état. */
+function Outil({ titre, texte, noms, exemple, etat, pleine }: { titre: string; texte: string; noms: readonly string[]; exemple: string; etat: string; pleine?: boolean }) {
+  return (
+    <div className="sy-outil sy-mini sy-apparait">
+      <h3 className="sy-outil-titre">{riche(titre)}</h3>
+      <p className="sy-outil-texte">{riche(texte)}</p>
+      <div className="sy-outil-exemples">
+        <span className="sy-outil-mention sy-mono">{exemple}</span>
+        {noms.map((nom) => (
+          <MiniLigne key={nom} className="sy-outil-ligne" nom={nom} etat={etat} pleine={pleine} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Un flux : ses étapes reliées l'une à l'autre, la dernière en bleu. */
+function Flux({ titre, etapes, texte }: PageIntegration["flux"]["exemples"][number]) {
+  return (
+    <div className="sy-flux sy-souleve sy-apparait">
+      <h3 className="sy-flux-titre">{titre}</h3>
+      <div className="sy-flux-schema">
+        {etapes.map((etape, i) => (
+          <Fragment key={etape}>
+            {i > 0 && <span className="sy-flux-lien" aria-hidden="true" />}
+            <span className={cx("sy-flux-etape", i === etapes.length - 1 && "est-plein")}>{etape}</span>
+          </Fragment>
+        ))}
+      </div>
+      <p className="sy-gris-texte">{riche(texte)}</p>
+    </div>
   );
 }

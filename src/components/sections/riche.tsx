@@ -6,15 +6,15 @@ import { Fragment, type ReactNode } from "react";
  * - `_mot_` : surligné, d'un trait qui se dessine en défilant ;
  * - `\n` : à la ligne.
  *
- * Et ce qui ne se coupe pas en fin de ligne : « e-mail » et « e-reporting »
- * après leur trait d'union (un caractère invisible, U+2060),
- * « aimeriez-vous » et « voulez-vous » dans les titres des appels finaux.
+ * Et ce qui ne se coupe pas en fin de ligne : « e-mail » après son trait
+ * d'union (un caractère invisible, U+2060), « aimeriez-vous » et
+ * « voulez-vous » dans les titres des appels finaux.
  *
  * Sans composant client : servi tel quel, utilisable partout.
  */
 const MORCEAUX = /(\*[^*]+\*|_[^_]+_|\n|aimeriez-vous|voulez-vous)/;
 
-const souder = (texte: string) => texte.replace(/\b(e-)(mail|reporting)/gi, "$1\u2060$2");
+const souder = (texte: string) => texte.replace(/\b(e-)(mail)/gi, "$1\u2060$2");
 
 export function riche(texte: string, serif: "sy-serif" | "sy-serif-texte" = "sy-serif"): ReactNode {
   return souder(texte)
