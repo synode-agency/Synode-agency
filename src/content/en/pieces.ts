@@ -7,6 +7,7 @@ export const pieces = {
   reserver: ctaLabel.en,
   accueil: "Back to home",
   etape: "Step",
+  service: "Explore this service →",
   etudeDeCas: "Read the case study →",
   realisations: "All our work →",
   exemples: "Examples",

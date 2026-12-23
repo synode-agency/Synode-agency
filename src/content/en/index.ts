@@ -3,7 +3,6 @@ import { site } from "./common";
 import { pieces } from "./pieces";
 import { home } from "./home";
 import { services } from "./services";
-import { about } from "./about";
 import { contact } from "./contact";
 import { thanks } from "./thanks";
 import { notFound } from "./not-found";
@@ -21,7 +20,6 @@ export const en = {
   pieces,
   home,
   services,
-  about,
   contact,
   thanks,
   notFound,

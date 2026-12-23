@@ -83,8 +83,7 @@ export const CASES: Record<Locale, readonly CaseCard[]> = {
 export const REALISATIONS: Record<Locale, PageRealisations> = { fr: realisationsFr, en: realisationsEn };
 export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = { fr: etudesFr, en: etudesEn };
 
-/** LA PAGE À PROPOS (refonte V2, maquette v6.12b). (`about`, dans
-    `SiteContent`, reste la source des fondateurs du JSON-LD de l'accueil.) */
+/** LA PAGE À PROPOS. */
 export const A_PROPOS: Record<Locale, PageAPropos> = { fr: aProposFr, en: aProposEn };
 
 /** Une étude de cas par son adresse, ou rien. */

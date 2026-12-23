@@ -843,3 +843,6 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 
 /* La grande flèche de « Coory → » : next/font la prendrait dans sa police de secours, agrandie de 3 %. */
 .sy-suivant-nom { font-family: Manrope, sans-serif }
+
+/* « synapse » et « node », dans l'histoire de Synode : un peu plus grands que le texte. */
+.sy-histoire .sy-serif { font-size: 1.12em }

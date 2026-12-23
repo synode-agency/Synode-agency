@@ -29,7 +29,6 @@ export const services = {
     nom: "Nos services",
     note: "Quatre métiers",
     titre: "Quatre services pour développer, automatiser, connecter et *se lancer*.",
-    decouvrir: "Découvrir ce service →",
   },
 
   /* LES QUATRE SERVICES : le titre et le texte de leur dossier, et leurs

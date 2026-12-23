@@ -15,6 +15,7 @@ export const pieces = {
   reserver: ctaLabel.fr,
   accueil: "Revenir à l’accueil",
   etape: "Étape",
+  service: "Découvrir ce service →",
   etudeDeCas: "Voir l’étude de cas →",
   realisations: "Toutes nos réalisations →",
   exemples: "Exemples",

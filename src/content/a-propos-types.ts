@@ -1,10 +1,6 @@
 /**
- * LA PAGE À PROPOS (refonte V2, maquette v6.12b) : la forme de ses textes,
- * celle du français, que l'anglais doit suivre
- * (`src/content/{fr,en}/a-propos.ts`).
- *
- * Convention des textes : un passage entre astérisques est en couleur
- * (`riche`).
+ * LA PAGE À PROPOS : la forme de ses textes, celle du français, que
+ * l'anglais doit suivre (`src/content/{fr,en}/a-propos.ts`).
  */
 import type { Widen } from "./types";
 import type { aPropos } from "./fr/a-propos";

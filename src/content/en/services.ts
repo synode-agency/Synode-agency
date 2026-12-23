@@ -21,7 +21,6 @@ export const services = {
     nom: "Our services",
     note: "Four specialisms",
     titre: "Four services to build, automate, connect and *launch*.",
-    decouvrir: "Explore this service →",
   },
 
   fiches: {

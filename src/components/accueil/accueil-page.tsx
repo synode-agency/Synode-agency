@@ -11,7 +11,7 @@ import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
 import { SousTitre, Tete } from "@/components/sections/tete";
 import { VignetteEtude } from "@/components/sections/vignette-etude";
 import { Shell } from "@/components/site/shell";
-import { CASES, ROUTES, bookingHref, getContent, path, type Locale } from "@/content";
+import { A_PROPOS, CASES, ROUTES, bookingHref, getContent, path, type Locale } from "@/content";
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
 import { CartesServices } from "./cartes-services";
@@ -24,7 +24,8 @@ import { MotEcrit } from "./mot-ecrit";
  * étapes ; les témoignages ; l'appel final ; les questions.
  */
 export function AccueilPage({ locale }: { locale: Locale }) {
-  const { site, pieces, home, about } = getContent(locale);
+  const { site, pieces, home } = getContent(locale);
+  const { antonino, killian } = A_PROPOS[locale].fondateurs;
   const { heros, methode, services, realisations, etapes, appel, questions } = home;
   const fr = locale === "fr";
 
@@ -66,7 +67,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
         ],
         availableLanguage: ["fr", "en"],
         knowsAbout: site.services.map(({ nom }) => nom),
-        founder: about.founders.people.map((p) => ({ "@type": "Person", name: `${p.first} ${p.last}` })),
+        founder: [antonino, killian].map(({ nom }) => ({ "@type": "Person", name: nom })),
       },
     ],
   };

@@ -12,8 +12,8 @@ const POSITIONS: Record<ServiceKey, string> = { software: "50% 60%", ai: "55% 30
  * adresses y mènent.
  */
 export function DossierService({ locale, service, nom }: { locale: Locale; service: ServiceKey; nom: string }) {
-  const { fiches, liste } = getContent(locale).services;
-  const { titre, texte, points } = fiches[service];
+  const { services, pieces } = getContent(locale);
+  const { titre, texte, points } = services.fiches[service];
   const adresse = servicePageHref(locale, service);
 
   return (
@@ -36,7 +36,7 @@ export function DossierService({ locale, service, nom }: { locale: Locale; servi
         </ul>
         <p className="sy-dossier-action">
           <Link className="sy-bouton-contour sy-bouton-petit sy-souleve" href={adresse}>
-            {liste.decouvrir}
+            {pieces.service}
           </Link>
         </p>
       </div>
