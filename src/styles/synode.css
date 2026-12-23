@@ -856,3 +856,22 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
     @media (max-width:820px) { .sy-dossier { scroll-margin-top: 174px } }
   }
 }
+
+/* AU TÉLÉPHONE, LES CARTES SONT CENTRÉES COMME LE RESTE (demande d'Antonino, 23/12/2026 : la maquette les laisse à gauche),
+   et leurs textes équilibrés, comme tous les textes centrés. Restent à gauche ce qui se lit en liste ou se remplit : la FAQ,
+   les listes à coches, les mini-écrans, les champs du formulaire, les pages légales et le pied de page. */
+@media (max-width:760px) {
+  .sy-service-texte, .sy-dossier-titre, .sy-dossier-texte, .sy-dossier-action, .sy-avis-texte, .sy-avis-auteur, .sy-cas-texte,
+  .sy-scene-texte, .sy-carte-nuit, .sy-conseil, .sy-choix-bouton, .sy-choix-contenu, .sy-niveau, .sy-limite,
+  .sy-outil-titre, .sy-outil-texte, .sy-flux-titre, .sy-flux>.sy-gris-texte, .sy-effet, .sy-refonte-colonne,
+  .sy-projet-texte, .sy-site-categorie, .sy-site-nom, .sy-site-texte, .sy-site-fait, .sy-telephone-texte,
+  .sy-principe, .sy-metier, .sy-formulaire-pied, .sy-ag-cote, .sy-ag-pied { text-align: center; text-wrap: balance }
+  :is(.sy-scene-texte, .sy-carte-nuit, .sy-choix-contenu, .sy-effet, .sy-refonte-colonne, .sy-projet-texte, .sy-telephone-texte, .sy-principe, .sy-metier, .sy-ag-cote, .sy-ag-pied) p { text-wrap: balance }
+  /* Au-delà de six lignes, le navigateur n'équilibre plus : il évite au moins le mot seul à la fin. */
+  .sy-avis-texte, p.sy-dossier-texte, p.sy-scene-description, p.sy-choix-texte, p.sy-projet-description, .sy-principe .sy-gris-texte { text-wrap: pretty }
+  .sy-service-texte { left: 22px; right: 22px }
+  .sy-dossier-titre, .sy-dossier-texte, .sy-dossier-action { align-self: stretch }
+  .sy-service-texte strong, .sy-cas-resume, .sy-scene-description, .sy-limite-icone, .sy-effet-icone { margin-inline: auto }
+  .sy-conseil>* { flex-basis: 100% }
+  .sy-formulaire-pied, .sy-ag-pied { justify-content: center }
+}
