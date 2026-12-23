@@ -1,201 +1,289 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { AppelFinal } from "@/components/ancien/appel-final";
-import { riche } from "@/components/ancien/riche";
-import { Icone } from "@/components/services/icones";
-import { DonneesService, HerosService } from "@/components/services/pieces";
+import { AppelFinal } from "@/components/sections/appel-final";
+import { Barre } from "@/components/sections/barre";
+import { Etapes } from "@/components/sections/etapes";
+import { Icone } from "@/components/sections/icone";
+import { ImageSite, SITES_CLIENTS } from "@/components/sections/image-site";
+import { Questions } from "@/components/sections/questions";
+import { riche } from "@/components/sections/riche";
+import { Etiquette, MiniLigne, MiniTitre, Scene } from "@/components/sections/scene";
+import { SousTitre, Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
-import { ROUTES, SERVICE_PAGES, path, type Locale } from "@/content";
+import { ROUTES, SERVICE_PAGES, getContent, path, servicePageRoute, type Locale, type PageWeb } from "@/content";
+import { cx } from "@/lib/cx";
+import { DonneesService } from "./donnees-service";
+import { HerosService } from "./heros-service";
 
-/** Les deux pictogrammes des listes de la refonte : une coche (ce qu'on garde), une flèche (ce qu'on change). */
-const COCHE = <path d="M20 6.5L9.5 17 4 11.5" />;
-const FLECHE_HAUT = <path d="M7 17L17 7M8 7h9v9" />;
+/* Le pictogramme de chaque effet : une bulle, un document coché, un repère, une étoile. */
+const BULLE = "M3 5h18v12H10l-5 4v-4H3zM12 8v6M9 11h6";
+const DOCUMENT = "M6 3h9l4 4v14H6zM15 3v4h4M9.5 14l2 2 4-4";
+const REPERE = "M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z";
+const ETOILE = "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z";
 
-function ListeRefonte({ titre, items, trace, neuf = false }: { titre: string; items: readonly string[]; trace: ReactNode; neuf?: boolean }) {
+/**
+ * LA PAGE « SITES WEB & APPLICATIONS MOBILES » : le héros ; six formats dans
+ * une fenêtre de navigateur ; quatre sites en exemple ; une grande phrase ;
+ * ce que ça change ; la refonte ; la méthode ; l'appel final ; les questions.
+ */
+export function ServiceWebPage({ locale }: { locale: Locale }) {
+  const { pieces } = getContent(locale);
+  const page = SERVICE_PAGES[locale].web;
+  const { heros, formats, exemples, phrase, effets, refonte, methode, appel, questions } = page;
+
   return (
-    <div className={neuf ? "rf-c rf-n" : "rf-c"}>
-      <p className="rf-l">{titre}</p>
-      <ul>
-        {items.map((item) => (
-          <li key={item}>
-            <span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                {trace}
-              </svg>
-            </span>
-            {item}
-          </li>
-        ))}
-      </ul>
+    <Shell locale={locale} route={servicePageRoute("web")}>
+      <DonneesService locale={locale} service="web" description={page.metaDescription} />
+      <HerosService locale={locale} service="web" heros={heros} />
+
+      <Barre num={1} nom={formats.nom} note={formats.note} premiere />
+      <section className="sy-section" style={{ padding: "92px 32px 0px" }}>
+        <div className="sy-tete">
+          <h2 className="sy-titre sy-titre-ecrit sy-apparait" style={{ maxWidth: 1060 }}>
+            {riche(formats.titre)}
+          </h2>
+        </div>
+        <Formats formats={formats} />
+      </section>
+
+      <div className="sy-section">
+        <h3 className="sy-sous-section sy-apparait">{pieces.exemples}</h3>
+        <div className="sy-grille" style={{ "--min": "260px", alignItems: "start" }}>
+          {SITES_CLIENTS.map((site) => (
+            <Link key={site} className="sy-site-vignette sy-vignette sy-apparait" href={path(locale, ROUTES.work)} aria-label={pieces.sites[site].nom}>
+              <ImageSite locale={locale} site={site} sizes="(max-width: 616px) 120vw, (max-width: 1184px) 60vw, 380px" />
+            </Link>
+          ))}
+        </div>
+        <p className="sy-note-exemples sy-apparait">{riche(exemples)}</p>
+        <p className="sy-suite">
+          <Link className="sy-lien-fort" href={path(locale, ROUTES.work)}>
+            {pieces.realisations}
+          </Link>
+        </p>
+      </div>
+
+      <div className="sy-filet-haut">
+        <section className="sy-phrase-bloc">
+          <p className="sy-phrase sy-apparait">{riche(phrase)}</p>
+        </section>
+      </div>
+
+      <Barre num={2} nom={effets.nom} note={effets.note} />
+      <section className="sy-gris">
+        <div className="sy-section">
+          <Tete titre={effets.titre} />
+          <div className="sy-g4">
+            <Effet {...effets.demandes} icone={BULLE} />
+            <Effet {...effets.administratif} icone={DOCUMENT} />
+            <Effet {...effets.informations} icone={REPERE} />
+            <Effet {...effets.image} icone={ETOILE} />
+          </div>
+        </div>
+      </section>
+
+      <div className="sy-nuit">
+        <Barre num={3} nom={refonte.nom} note={refonte.note} nuit />
+        <section className="sy-section">
+          <h2 className="sy-titre sy-apparait">{riche(refonte.titre)}</h2>
+          <SousTitre texte={refonte.texte} />
+          <div className="sy-refonte">
+            <Colonne {...refonte.garde} />
+            <Colonne {...refonte.change} accentuee />
+          </div>
+        </section>
+      </div>
+
+      <Barre num={4} nom={methode.nom} note={methode.note} />
+      <section className="sy-section">
+        <Tete titre={methode.titre} texte={methode.texte} />
+        <Etapes etapes={methode.etapes} mot={pieces.etape} min={210} />
+      </section>
+
+      <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
+      <Questions locale={locale} num={5} questions={questions} />
+    </Shell>
+  );
+}
+
+/** Un effet concret : un pictogramme devant un disque, un titre, une phrase. */
+function Effet({ titre, texte, icone }: { titre: string; texte: string; icone: string }) {
+  return (
+    <div className="sy-effet sy-carte sy-souleve sy-apparait">
+      <span className="sy-effet-icone">
+        <span className="sy-effet-pastille" aria-hidden="true" />
+        <Icone trace={icone} taille={60} epaisseur={1.15} />
+      </span>
+      <h3 className="sy-effet-titre">{titre}</h3>
+      <p className="sy-gris-texte">{riche(texte)}</p>
     </div>
   );
 }
 
-/**
- * LA PAGE « SITES WEB & APPLICATIONS MOBILES » DE LA REFONTE V2
- * (18/12/2026, maquette v6.12b).
- *
- * Dans l'ordre : le héros ; ce qu'on crée (centré, comme le héros) ; nos
- * sites clients ; la première impression (bleu nuit, une phrase
- * centrée) ; ce que ça change (à gauche, après le bleu nuit) ; la refonte
- * (bleu nuit, centrée) ; le déroulé ; la FAQ ; nos autres services ;
- * l'appel final. Textes : `src/content/{fr,en}/service-pages/`.
- */
-export function ServiceWebPage({ locale }: { locale: Locale }) {
-  const page = SERVICE_PAGES[locale].web;
-  const { heros, offres, sites, gains, refonte, deroule } = page;
-  const realisations = path(locale, ROUTES.work);
-
+/** Une colonne de la refonte : ce qu'on garde (bordée) ou ce qu'on change (sur bleu). */
+function Colonne({ titre, points, accentuee }: { titre: string; points: readonly string[]; accentuee?: boolean }) {
   return (
-    <Shell locale={locale}>
-      <DonneesService locale={locale} cle="web" description={page.metaDescription} />
-      <div className="v2">
-        <HerosService locale={locale} heros={heros} second={{ label: heros.sites, href: `#${sites.id}` }} />
+    <div className={cx("sy-refonte-colonne", accentuee && "est-accentuee")}>
+      <p className="sy-label sy-label-bas">{titre}</p>
+      {points.map((point) => (
+        <p key={point} className="sy-refonte-ligne sy-apparait">
+          {point}
+        </p>
+      ))}
+    </div>
+  );
+}
 
-        {/* CE QU'ON CRÉE : six offres et ce qui est toujours inclus. */}
-        <section className="sec al-c">
-          <div className="wrap">
-            <div className="hrow hrow-s">
-              <div className="head">
-                <p className="kicker">{offres.etiquette}</p>
-                <h2 className="t-sec">{riche(offres.titre)}</h2>
-              </div>
-              <p className="lead">{offres.texte}</p>
-            </div>
-            <div className="ofg">
-              {offres.items.map((offre) => (
-                <div key={offre.titre} className={offre.forme === "grande" ? "offer of-w of-big" : "offer"}>
-                  <Icone nom={offre.icone} />
-                  <h3>{offre.titre}</h3>
-                  <p>{offre.texte}</p>
-                  <p className="for">
-                    <b>{offres.pour}</b> {offre.pour}
-                  </p>
-                </div>
-              ))}
-              <div className="offer of-w of-inc">
-                <Icone nom={offres.inclus.icone} />
-                <h3>{offres.inclus.titre}</h3>
-                <ul className="of-t">
-                  {offres.inclus.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p>{offres.inclus.note}</p>
-              </div>
-            </div>
-          </div>
-        </section>
+/** SIX FORMATS, dans une fenêtre de navigateur : quatre petits sites et deux téléphones, coupés par le bas. */
+function Formats({ formats: { adresse, vitrine, boutique, reservation, espace, clients, equipes, inclus } }: { formats: PageWeb["formats"] }) {
+  return (
+    <div className="sy-cadre-large sy-points" style={{ padding: "clamp(14px, 2.8vw, 38px)" }}>
+      <div className="sy-navigateur sy-apparait">
+        <div className="sy-navigateur-barre" aria-hidden="true">
+          <span className="sy-navigateur-point" />
+          <span className="sy-navigateur-point" />
+          <span className="sy-navigateur-point" />
+          <span className="sy-navigateur-adresse sy-mono">{adresse}</span>
+        </div>
 
-        {/* NOS SITES CLIENTS. */}
-        <section className="sec" id={sites.id}>
-          <div className="wrap">
-            <div className="hrow">
-              <div className="head">
-                <p className="kicker">{sites.etiquette}</p>
-                <h2 className="t-sec">{riche(sites.titre)}</h2>
+        <div className="sy-scenes sy-g3" style={{ padding: "clamp(14px, 1.8vw, 24px)" }}>
+          <Scene carte={vitrine} plate>
+            <div className="sy-mini-site sy-mini">
+              <HautDeSite />
+              <Trait largeur="82%" couleur="#0b1424" hauteur={13} />
+              <Espace hauteur={8} />
+              <Trait largeur="56%" couleur="#0b1424" hauteur={13} />
+              <Espace hauteur={14} />
+              <Trait largeur="70%" />
+              <span className="sy-mini-bouton est-plein" style={{ marginTop: 16 }}>
+                {vitrine.ecran.contact}
+              </span>
+            </div>
+          </Scene>
+
+          <Scene carte={boutique} plate>
+            <div className="sy-mini-site sy-mini">
+              <HautDeSite panier={boutique.ecran.panier} />
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
+                <Produit couleur="#c5d5f0" />
+                <Produit couleur="#e4edfb" />
+                <Produit couleur="#c5d5f0" />
               </div>
-              <Link href={realisations} className="pill bgl">
-                <span className="pill-t">
-                  {sites.tout}
+            </div>
+          </Scene>
+
+          <Scene carte={reservation} plate>
+            <div className="sy-mini-site sy-mini">
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2 }}>
+                {JOURS.map((jour) => (
+                  <span key={jour} className={cx("sy-mini-jour", jour === 17 && "est-plein")}>
+                    {jour}
+                  </span>
+                ))}
+              </div>
+              <div className="sy-mini-ligne" style={{ marginTop: 10, borderTop: "1px solid #e8ecf3" }}>
+                <span className="sy-fort">{reservation.ecran.creneau}</span>
+                <span className="sy-mini-bouton est-plein" style={{ padding: "5px 12px" }}>
+                  {reservation.ecran.payer}
                 </span>
-              </Link>
-            </div>
-            <div className="work wk-g">
-              {sites.items.map((site) => (
-                <Link key={site.nom} href={realisations} className="wk wk-a">
-                  <div className="wk-ph">
-                    <Image src={site.image} alt={site.alt} width={1425} height={891} sizes="(max-width: 860px) 100vw, 620px" />
-                  </div>
-                  <div className="wk-b">
-                    <p className="wk-c">{site.categorie}</p>
-                    <h3>{site.nom}</h3>
-                    {site.texte ? <p className="body">{site.texte}</p> : null}
-                    <span className="lk">
-                      {sites.voir}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* LA PREMIÈRE IMPRESSION, en une phrase. */}
-        <section className="nuit sec">
-          <div className="voile" aria-hidden="true" />
-          <div className="wrap rel center">
-            <p className="t-sub role">{riche(page.impression)}</p>
-          </div>
-        </section>
-
-        {/* CE QUE ÇA CHANGE. */}
-        <section className="sec">
-          <div className="wrap">
-            <div className="head">
-              <p className="kicker">{gains.etiquette}</p>
-              <h2 className="t-sec">{riche(gains.titre)}</h2>
-            </div>
-            <div className="g4 gains">
-              {gains.items.map((gain) => (
-                <div key={gain.texte} className="offer">
-                  <h3>{riche(gain.titre)}</h3>
-                  <p>{gain.texte}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* LA REFONTE : ce qu'on garde → ce qu'on change. */}
-        <section className="nuit sec al-c">
-          <div className="voile-d" aria-hidden="true" />
-          <div className="wrap rel">
-            <p className="kicker">{refonte.etiquette}</p>
-            <div className="hrow hrow-s rf-hd">
-              <div className="head">
-                <h2 className="t-sec">{riche(refonte.titre)}</h2>
               </div>
-              <p className="lead">{refonte.texte}</p>
             </div>
-            <div className="rf">
-              <ListeRefonte titre={refonte.garde.titre} items={refonte.garde.items} trace={COCHE} />
-              <div className="rf-ar" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
+          </Scene>
+
+          <Scene carte={espace} plate>
+            <div className="sy-mini-site sy-mini" style={{ padding: "8px 18px" }}>
+              <MiniTitre texte={espace.ecran.titre} />
+              <MiniLigne {...espace.ecran.commande} pleine />
+              <MiniLigne {...espace.ecran.documents} />
+            </div>
+          </Scene>
+
+          <Scene carte={clients} plate>
+            <Telephone titre={clients.ecran.titre}>
+              <div style={{ margin: "10px 0", padding: "11px 12px", borderRadius: 10, background: "#e4edfb" }}>
+                <span className="sy-mono" style={{ color: "#26467d" }}>
+                  {clients.ecran.fidelite}
+                </span>
+                <span style={{ display: "flex", gap: 5, marginTop: 7 }}>
+                  {[1, 2, 3, 4, 5, 6].map((tampon) => (
+                    <span key={tampon} className={cx("sy-mini-fidelite", tampon > 4 && "est-vide")} />
+                  ))}
+                </span>
+              </div>
+              <span className="sy-mini-bouton est-plein" style={{ display: "block", textAlign: "center" }}>
+                {clients.ecran.commander}
+              </span>
+            </Telephone>
+          </Scene>
+
+          <Scene carte={equipes} plate>
+            <Telephone titre={equipes.ecran.titre}>
+              <div className="sy-mini-signature">
+                <svg viewBox="0 0 130 60" style={{ display: "block", width: "100%", height: "100%" }}>
+                  <path d="M18 40c10-26 20-26 16-4s10 8 16-6 8 14 16 4 10-16 14-4 14 6 30-6" fill="none" stroke="#3a64ae" strokeWidth="2.4" strokeLinecap="round" />
                 </svg>
               </div>
-              <ListeRefonte titre={refonte.change.titre} items={refonte.change.items} trace={FLECHE_HAUT} neuf />
-            </div>
-          </div>
-        </section>
+              <Etiquette texte={equipes.ecran.signee} pleine />
+            </Telephone>
+          </Scene>
+        </div>
 
-        {/* DE L'IDÉE À LA MISE EN LIGNE. */}
-        <section className="sec">
-          <div className="wrap">
-            <div className="head">
-              <p className="kicker">{deroule.etiquette}</p>
-              <h2 className="t-sec">{riche(deroule.titre)}</h2>
-              <p className="lead">{deroule.texte}</p>
-            </div>
-            <ol className="etapes s6 light cartes">
-              {deroule.etapes.map((etape) => (
-                <li key={etape.titre} className="etape">
-                  {/* L'étiquette (« Gratuit ») à côté du titre, en petit (`.etape-l`). */}
-                  <div className="etape-t">
-                    <h3>{etape.titre}</h3>
-                    {etape.etiquette && <span className="etape-l">{etape.etiquette}</span>}
-                  </div>
-                  <p>{etape.texte}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <AppelFinal locale={locale} titre={page.appelFinal.titre} texte={page.appelFinal.texte} />
+        <p className="sy-toujours-inclus">
+          <strong className="sy-fort">{inclus.debut}</strong> {riche(inclus.suite)}
+        </p>
       </div>
-    </Shell>
+    </div>
+  );
+}
+
+/* Deux semaines d'un agenda, du 8 au 21 ; le 17 est choisi. */
+const JOURS = Array.from({ length: 14 }, (_, i) => i + 8);
+
+/** Le haut d'un petit site : son logo, puis son menu ou, dans la boutique, son panier. */
+function HautDeSite({ panier }: { panier?: string }) {
+  return (
+    <div className="sy-mini-haut">
+      <Trait largeur={34} couleur="#3a64ae" />
+      {panier && <span className="sy-mono">{panier}</span>}
+      <span style={{ display: panier ? "none" : "flex", gap: 8 }}>
+        <Trait largeur={22} />
+        <Trait largeur={22} />
+        <Trait largeur={22} />
+      </span>
+    </div>
+  );
+}
+
+/** Un trait à la place d'un texte, dans un mini-écran. */
+function Trait({ largeur, couleur, hauteur }: { largeur: number | string; couleur?: string; hauteur?: number }) {
+  return <span className="sy-mini-trait" style={{ width: largeur, background: couleur, height: hauteur }} />;
+}
+
+/** L'espace entre deux traits. */
+function Espace({ hauteur }: { hauteur: number }) {
+  return <span style={{ display: "block", height: hauteur }} />;
+}
+
+/** Un produit de la petite boutique : sa photo, son nom, son prix. */
+function Produit({ couleur }: { couleur: string }) {
+  return (
+    <span>
+      <span style={{ display: "block", height: 62, borderRadius: 8, background: couleur }} />
+      <Espace hauteur={9} />
+      <Trait largeur="80%" />
+      <Espace hauteur={6} />
+      <Trait largeur="46%" couleur="#3a64ae" />
+    </span>
+  );
+}
+
+/** Un petit téléphone, coupé par le bas. */
+function Telephone({ titre, children }: { titre: string; children: ReactNode }) {
+  return (
+    <div className="sy-mini-telephone sy-mini">
+      <span className="sy-mini-encoche" />
+      <strong style={{ fontSize: 16 }}>{titre}</strong>
+      {children}
+    </div>
   );
 }
