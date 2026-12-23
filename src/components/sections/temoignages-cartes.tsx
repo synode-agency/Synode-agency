@@ -1,36 +1,41 @@
-import Image from "next/image";
-import { Reflet } from "@/components/site/verre";
-import type { SiteContent } from "@/content";
+import { getContent, type Locale, type SiteContent } from "@/content";
+import { Barre } from "./barre";
+import { LogoClient } from "./logos-clients";
+import { Tete } from "./tete";
 
-type Avis = SiteContent["home"]["temoignages"]["items"][number];
+type Temoin = SiteContent["pieces"]["temoignages"]["avis"][number]["key"];
+
+/* La hauteur de chaque logo au-dessus de son témoignage. */
+const HAUTEURS: Record<Temoin, number> = { betapro: 58, behybrid: 18, "batisseurs-espoir": 40 };
 
 /**
- * LES TÉMOIGNAGES DE LA REFONTE V2 : trois cartes côte à côte, la citation
- * puis le nom, le poste, l'entreprise et son logo en gris. Un avis dont
- * `valide` est faux ne s'affiche qu'en local (`npm run dev`), jamais en
- * ligne : on ne publie pas un avis sans l'accord du client. Les cartes sont
- * en verre liquide (21/12/2026) ; deux avis se centrent côte à côte.
+ * LES TÉMOIGNAGES, avec leur barre numérotée : trois cartes, le logo du
+ * client en noir, sa phrase, son nom et son rôle.
  */
-export function TemoignagesCartes({ items, className }: { items: readonly Avis[]; className?: string }) {
-  const avis = items.filter((item) => item.valide || process.env.NODE_ENV === "development");
-  if (avis.length === 0) return null;
+export function TemoignagesCartes({ locale, num }: { locale: Locale; num: number }) {
+  const { nom, note, titre, avis } = getContent(locale).pieces.temoignages;
+
   return (
-    <div className={["g3", className].filter(Boolean).join(" ")}>
-      {avis.map((item) => (
-        <figure key={item.nom} className="quote verre">
-          <Reflet />
-          <blockquote>{item.texte}</blockquote>
-          <figcaption>
-            <div>
-              <b>{item.nom}</b>
-              <span>
-                {item.poste}, {item.entreprise}
-              </span>
-            </div>
-            <Image src={item.logo.src} alt={item.entreprise} width={item.logo.width} height={item.logo.height} sizes="120px" />
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+    <>
+      <Barre num={num} nom={nom} note={note} />
+      <section className="sy-section" id="temoignages">
+        <Tete titre={titre} />
+        <div className="sy-avis-grille">
+          {avis.map((item) => (
+            <figure key={item.key} className="sy-avis sy-carte sy-souleve sy-apparait">
+              <div className="sy-avis-logo sy-points">
+                {/* Le nom du client est dans la légende : le logo est décoratif. */}
+                <LogoClient className="sy-avis-image" client={item.key} nom="" hauteur={HAUTEURS[item.key]} />
+              </div>
+              <blockquote className="sy-avis-texte">{item.texte}</blockquote>
+              <figcaption className="sy-avis-auteur">
+                <strong className="sy-avis-nom">{item.nom}</strong>
+                <span className="sy-avis-role">{item.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

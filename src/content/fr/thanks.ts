@@ -1,9 +1,7 @@
 /**
- * LA PAGE MERCI DE LA REFONTE V2 (19/12/2026, maquette v6.12b), affichée
- * après l'envoi du formulaire (`/merci`, hors index) : le message au
- * centre, puis les trois étapes qui suivent. `*mot*` en couleur ;
- * `{telephone}` devient le numéro de Synode, en lien `tel:` (audit du
- * 15/12 : en cas d'urgence, on donne le téléphone plutôt qu'un e-mail).
+ * LA PAGE MERCI, affichée après l'envoi du formulaire (`/merci`, hors
+ * index) : le message, puis les trois étapes qui suivent. `{telephone}`
+ * devient le numéro de Synode, en lien `tel:`.
  *
  * Aucun délai de réponse n'est promis tant qu'il n'est pas tenable.
  * L'accusé de réception part par Brevo après l'enregistrement
@@ -11,9 +9,8 @@
  */
 export const thanks = {
   metaTitle: "Message bien reçu",
-  titre: "Votre *message* a bien été reçu.",
+  titre: "Votre message a *bien été reçu.*",
   texte: "Nous l’avons enregistré. Voici ce qui se passe maintenant.",
-  accueil: "Revenir à l’accueil",
   etapes: [
     {
       titre: "Un accusé de réception",

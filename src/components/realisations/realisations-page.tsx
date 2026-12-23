@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AppelFinal } from "@/components/sections/appel-final";
-import { LogosClients } from "@/components/sections/logos-clients";
-import { riche } from "@/components/sections/riche";
-import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
+import { AppelFinal } from "@/components/ancien/appel-final";
+import { LogosClients } from "@/components/ancien/logos-clients";
+import { riche } from "@/components/ancien/riche";
+import { TemoignagesCartes } from "@/components/ancien/temoignages-cartes";
 import { Shell } from "@/components/site/shell";
 import { REALISATIONS, ROUTES, getContent, homePath, path, type Locale } from "@/content";
 import { organizationName } from "@/lib/organization";

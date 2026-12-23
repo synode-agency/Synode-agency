@@ -6,21 +6,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Next blocks cross-origin requests to dev-only assets by default, so the
   // dev server reached from a phone over the LAN serves the HTML but refuses
-  // the JS chunks. The page then renders with `.reveal` still at opacity 0,
-  // i.e. almost blank. Allowing the local network origins fixes it.
+  // the JS chunks: the calendar, the form and the filters stay dead. Allowing
+  // the local network origins fixes it.
   // Development only — this has no effect on a production build.
   allowedDevOrigins: ["192.168.129.14", "192.168.*.*", "10.*.*.*"],
 
   // Hides the floating Next badge while we review the design on real devices.
   // Compile and runtime errors are still surfaced.
   devIndicators: false,
-
-  /* LES PAGES RÉSERVÉES AU DÉVELOPPEMENT (24/11/2026). Un fichier de route
-     nommé `page.dev.tsx` n'est une page qu'avec `npm run dev` : en
-     production, Next ne reconnaît que les extensions par défaut, il ne
-     construit donc pas la page et son adresse donne une 404. C'est le cas
-     du design system, outil de l'équipe qui n'a rien à faire sur le site. */
-  pageExtensions: process.env.NODE_ENV === "production" ? ["tsx", "ts", "jsx", "js"] : ["dev.tsx", "tsx", "ts", "jsx", "js"],
 
   /* La 404 des adresses qui ne correspondent à aucune route. Avec deux
      layouts racine, `(fr)` et `(en)`, Next n'a pas de layout où la

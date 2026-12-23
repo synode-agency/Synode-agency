@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AppelFinal } from "@/components/sections/appel-final";
-import { LogosClients } from "@/components/sections/logos-clients";
-import { riche } from "@/components/sections/riche";
+import { AppelFinal } from "@/components/ancien/appel-final";
+import { LogosClients } from "@/components/ancien/logos-clients";
+import { riche } from "@/components/ancien/riche";
 import { Shell } from "@/components/site/shell";
 import { Halos, Reflet, halo } from "@/components/site/verre";
 import { A_PROPOS, ROUTES, bookingHref, getContent, homePath, path, servicePageHref, type Locale } from "@/content";

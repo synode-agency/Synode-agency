@@ -1,56 +1,69 @@
 import { Fragment, type ReactNode } from "react";
 
 /**
- * LES TITRES ET TEXTES DE LA REFONTE V2 (16/12/2026). Dans `src/content` :
- * - `*mot*` : un mot en couleur (`.ac`, Instrument Serif italique bleu) ;
- * - `\n` : la suite passe à la ligne, dans la classe `voix` si elle est
- *   donnée (la « seconde voix » grise des titres de la maquette : `dim`
- *   sur fond bleu nuit, `dim-l` ou `ap1-g` sur fond blanc) ;
- * - `~` : la seconde voix commence là, au milieu de la ligne, et va
- *   jusqu'au bout du texte, retours à la ligne compris (page Services :
- *   « Entreprise ou indépendant, ~chacun a\nses outils… »).
+ * LES TEXTES DU SITE, tels qu'ils sont écrits dans `src/content` :
+ * - `*mot*` : en serif italique bleu ;
+ * - `_mot_` : surligné, d'un trait qui se dessine en défilant ;
+ * - `\n` : à la ligne.
+ *
+ * Et ce qui ne se coupe pas en fin de ligne : « e-mail » après son trait
+ * d'union (un caractère invisible, U+2060), « aimeriez-vous » et
+ * « voulez-vous » dans les titres des appels finaux.
+ *
  * Sans composant client : servi tel quel, utilisable partout.
  */
-export function riche(texte: string, voix?: string): ReactNode {
-  const coupe = texte.indexOf("~");
-  if (coupe >= 0) {
-    const fin = texte.slice(coupe + 1).split("\n");
-    return (
-      <>
-        {accents(texte.slice(0, coupe))}
-        <span className={voix}>
-          {fin.map((ligne, i) => (
-            <Fragment key={i}>
-              {i > 0 && <br />}
-              {accents(ligne)}
-            </Fragment>
-          ))}
+const MORCEAUX = /(\*[^*]+\*|_[^_]+_|\n|aimeriez-vous|voulez-vous)/;
+
+const souder = (texte: string) => texte.replace(/\b(e-)(mail)/gi, "$1\u2060$2");
+
+export function riche(texte: string, serif: "sy-serif" | "sy-serif-texte" = "sy-serif"): ReactNode {
+  return souder(texte)
+    .split(MORCEAUX)
+    .map((morceau, i) => {
+      if (i % 2 === 0) return morceau;
+      if (morceau === "\n") return <br key={i} />;
+      if (morceau.startsWith("*")) {
+        return (
+          <em key={i} className={serif}>
+            {morceau.slice(1, -1)}
+          </em>
+        );
+      }
+      if (morceau.startsWith("_")) {
+        return (
+          <span key={i} className="sy-surligne">
+            {morceau.slice(1, -1)}
+          </span>
+        );
+      }
+      return (
+        <span key={i} className="sy-insecable">
+          {morceau}
         </span>
-      </>
-    );
-  }
-  const [premiere, ...suite] = texte.split("\n");
-  return (
-    <>
-      {accents(premiere)}
-      {suite.map((ligne, i) => (
-        <Fragment key={i}>
-          <br />
-          {voix ? <span className={voix}>{accents(ligne)}</span> : accents(ligne)}
-        </Fragment>
-      ))}
-    </>
-  );
+      );
+    });
 }
 
-function accents(texte: string): ReactNode {
-  return texte.split("*").map((morceau, i) =>
-    i % 2 === 1 ? (
-      <span key={i} className="ac">
-        {morceau}
-      </span>
-    ) : (
-      <Fragment key={i}>{morceau}</Fragment>
-    ),
-  );
+/** Le même, pour un paragraphe : ses mots en serif sont un peu plus grands que le texte. */
+export const richeTexte = (texte: string) => riche(texte, "sy-serif-texte");
+
+/**
+ * LE GRAND TITRE D'UN HÉROS : chaque mot est à part, pour entrer l'un après
+ * l'autre (`--i`, son rang). Les mots entre `*` sont en serif.
+ */
+export function titreHeros(texte: string): ReactNode {
+  let serif = false;
+  return texte.split(" ").map((mot, i) => {
+    if (mot.startsWith("*")) serif = true;
+    const classe = serif ? "sy-mot sy-serif" : "sy-mot";
+    if (mot.endsWith("*")) serif = false;
+    return (
+      <Fragment key={i}>
+        {i > 0 && " "}
+        <span className={classe} style={{ "--i": i }}>
+          {mot.replaceAll("*", "")}
+        </span>
+      </Fragment>
+    );
+  });
 }

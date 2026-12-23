@@ -1,6 +1,6 @@
 /**
- * LA PAGE D'ERREUR DE LA REFONTE V2 (19/12/2026, maquette v6.12b),
- * affichée quand une page plante (`error.tsx`). `*mot*` en couleur.
+ * LA PAGE D'ERREUR, affichée quand une page plante (`error.tsx`). Même
+ * dessin que la 404.
  *
  * Hors de l'index des contenus, exprès : la page d'erreur est un composant
  * client, et l'index tirerait tout le contenu du site (les deux langues,

@@ -110,14 +110,6 @@ export function findServiceKey(locale: Locale, slug: string) {
   return SERVICE_KEYS.find((k) => serviceSlug(locale, k) === slug);
 }
 
-/**
- * Les seuls textes dont la barre et les deux menus ont besoin. `Shell`, un
- * composant serveur, les calcule et les passe en props : les composants
- * interactifs n'importent jamais ce dossier (K9).
- */
-export function headerCopy(locale: Locale) {
-  return { site: getContent(locale).site };
-}
-export type HeaderCopy = ReturnType<typeof headerCopy>;
+/* Les textes que les composants client de la page Contact reçoivent en props. */
 export type AgendaCopy = SiteContent["contact"]["agenda"];
 export type ContactFormCopy = SiteContent["contact"]["form"];

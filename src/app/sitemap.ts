@@ -38,9 +38,8 @@ const DERNIERE_MODIFICATION: Record<string, string> = {
  * anglaises viennent de `path()`, qui connaît leurs traductions
  * (`/en/work`, `/en/about`…).
  *
- * Deux pages n'y figurent pas, et c'est délibéré : `/merci` (`/en/thanks`),
- * qui n'a de sens qu'après un envoi, et `/design-system`, qui n'existe
- * qu'en développement. La première porte en plus un `robots: noindex`.
+ * Une page n'y figure pas, et c'est délibéré : `/merci` (`/en/thanks`), qui
+ * n'a de sens qu'après un envoi. Elle porte en plus un `robots: noindex`.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { route: string; priority: number }[] = [

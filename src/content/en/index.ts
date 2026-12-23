@@ -1,5 +1,6 @@
 import type { SiteContent } from "../types";
 import { site } from "./common";
+import { pieces } from "./pieces";
 import { home } from "./home";
 import { services } from "./services";
 import { about } from "./about";
@@ -17,6 +18,7 @@ import { legal } from "./legal";
 export const en = {
   locale: "en",
   site,
+  pieces,
   home,
   services,
   about,

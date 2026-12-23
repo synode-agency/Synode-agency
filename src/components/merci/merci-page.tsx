@@ -1,68 +1,56 @@
 import Link from "next/link";
-import { riche } from "@/components/sections/riche";
+import { Heros } from "@/components/sections/heros";
+import { riche, titreHeros } from "@/components/sections/riche";
 import { Shell } from "@/components/site/shell";
-import { bookingHref, getContent, homePath, type Locale } from "@/content";
+import { ROUTES, bookingHref, getContent, homePath, type Locale } from "@/content";
 
 /**
- * LA PAGE MERCI DE LA REFONTE V2 (19/12/2026, maquette v6.12b) : le
- * message au centre du bleu nuit, « Revenir à l'accueil », puis les trois
- * étapes qui suivent, la dernière avec le téléphone et le bouton de l'appel.
- *
- * Elle n'est atteinte qu'APRÈS un enregistrement réussi : le formulaire
- * n'y mène que sur une réponse `ok` du serveur. Textes :
- * `src/content/{fr,en}/thanks.ts`.
+ * LA PAGE MERCI : le message, les trois étapes qui suivent, et deux
+ * boutons. Elle n'est atteinte qu'APRÈS un enregistrement réussi : le
+ * formulaire n'y mène que sur une réponse `ok` du serveur.
  */
 export function MerciPage({ locale }: { locale: Locale }) {
-  const { thanks, site } = getContent(locale);
-  const derniere = thanks.etapes.length - 1;
+  const { thanks, site, pieces } = getContent(locale);
+
+  /* `{telephone}` devient le numéro de Synode, en lien. */
+  const avecTelephone = (texte: string) => {
+    const [avant, apres] = texte.split("{telephone}");
+    if (apres === undefined) return riche(avant);
+    return (
+      <>
+        {avant}
+        <a href={site.telephoneLien}>{site.telephone}</a>
+        {apres}
+      </>
+    );
+  };
 
   return (
-    <Shell locale={locale}>
-      <div className="v2">
-        <section className="nuit hsec ty">
-          <div className="voile" aria-hidden="true" />
-          <div className="wrap rel heros ty-g">
-            <div className="ty-m">
-              <h1 className="t-hero">{riche(thanks.titre)}</h1>
-              <p className="lead">{thanks.texte}</p>
-              <div className="ctas">
-                <Link href={homePath(locale)} className="pill bgd">
-                  <span className="pill-t">{thanks.accueil}</span>
-                </Link>
-              </div>
-            </div>
-            <ol className="ty-s">
-              {thanks.etapes.map((etape, i) => {
-                const [avant, apres] = etape.texte.split("{telephone}");
-                return (
-                  <li key={etape.titre}>
-                    <span className="ty-n" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <h2>{etape.titre}</h2>
-                      <p className="body">
-                        {avant}
-                        {apres !== undefined ? (
-                          <>
-                            <a href={site.telephoneLien}>{site.telephone}</a>
-                            {apres}
-                          </>
-                        ) : null}
-                      </p>
-                      {i === derniere ? (
-                        <Link href={bookingHref(locale)} className="pill bp">
-                          <span className="pill-t">{site.cta}</span>
-                        </Link>
-                      ) : null}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
-      </div>
+    <Shell locale={locale} route={ROUTES.thanks}>
+      <Heros nom={pieces.presentation}>
+        <h1 className="sy-h1">{titreHeros(thanks.titre)}</h1>
+        <p className="sy-heros-texte">{riche(thanks.texte)}</p>
+      </Heros>
+      <section className="sy-section">
+        <div className="sy-etapes-ligne sy-trait" />
+        <ol className="sy-etapes" style={{ gap: "36px 48px" }}>
+          {thanks.etapes.map(({ titre, texte }, i) => (
+            <li key={titre} className="sy-etape sy-apparait" style={{ paddingTop: 28 }}>
+              <span className="sy-label">{String(i + 1).padStart(2, "0")}</span>
+              <h2 className="sy-merci-titre">{titre}</h2>
+              <p className="sy-gris-texte">{avecTelephone(texte)}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="sy-merci-boutons">
+          <Link className="sy-bouton sy-souleve" href={bookingHref(locale)}>
+            {pieces.reserver}
+          </Link>
+          <Link className="sy-bouton-contour sy-souleve" href={homePath(locale)}>
+            {pieces.accueil}
+          </Link>
+        </div>
+      </section>
     </Shell>
   );
 }

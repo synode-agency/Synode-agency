@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AppelFinal } from "@/components/sections/appel-final";
-import { riche } from "@/components/sections/riche";
+import { AppelFinal } from "@/components/ancien/appel-final";
+import { riche } from "@/components/ancien/riche";
 import { FaqSplit } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";
 import { Halos, Reflet, halo } from "@/components/site/verre";

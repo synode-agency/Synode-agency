@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AppelFinal } from "@/components/sections/appel-final";
-import { LogosClients } from "@/components/sections/logos-clients";
-import { riche } from "@/components/sections/riche";
-import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
-import { TuilesServices } from "@/components/sections/tuiles-services";
+import { AppelFinal } from "@/components/ancien/appel-final";
+import { LogosClients } from "@/components/ancien/logos-clients";
+import { riche } from "@/components/ancien/riche";
+import { TemoignagesCartes } from "@/components/ancien/temoignages-cartes";
+import { TuilesServices } from "@/components/ancien/tuiles-services";
 import { Shell } from "@/components/site/shell";
 import { Halos, Reflet, halo } from "@/components/site/verre";
 import { ROUTES, bookingHref, getContent, path, type Locale } from "@/content";

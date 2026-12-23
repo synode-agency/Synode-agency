@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AppelFinal } from "@/components/sections/appel-final";
-import { Fleche } from "@/components/sections/fleche";
-import { riche } from "@/components/sections/riche";
+import { AppelFinal } from "@/components/ancien/appel-final";
+import { Fleche } from "@/components/ancien/fleche";
+import { riche } from "@/components/ancien/riche";
 import { Icone } from "@/components/services/icones";
 import { AutresServices, DonneesService, FaqSplit, HerosService } from "@/components/services/pieces";
 import { Shell } from "@/components/site/shell";

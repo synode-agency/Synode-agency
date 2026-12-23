@@ -1,42 +1,56 @@
 import Image from "next/image";
 import type { SiteContent } from "@/content";
 
-type Logo = SiteContent["home"]["proof"]["logos"][number];
+export type Client = keyof SiteContent["pieces"]["clients"]["noms"];
+
+/* Les logos, avec leur taille réelle et leur hauteur dans le bandeau. */
+const LOGOS: Record<Client, { width: number; height: number; bandeau: number }> = {
+  behybrid: { width: 900, height: 90, bandeau: 14 },
+  betapro: { width: 198, height: 160, bandeau: 50 },
+  baert: { width: 434, height: 88, bandeau: 22 },
+  picarle: { width: 155, height: 160, bandeau: 48 },
+  "group-cleaning": { width: 133, height: 160, bandeau: 50 },
+  "glb-coaching": { width: 437, height: 160, bandeau: 30 },
+  "batisseurs-espoir": { width: 460, height: 160, bandeau: 34 },
+  "meta-unic": { width: 511, height: 395, bandeau: 46 },
+};
+
+/** Le logo d'un client, blanc sur fond transparent, à la hauteur voulue. */
+export function LogoClient({ client, nom, hauteur, className, tout = false }: { client: Client; nom: string; hauteur: number; className?: string; tout?: boolean }) {
+  const { width, height } = LOGOS[client];
+  return (
+    <Image
+      className={className}
+      src={`/clients/${client}.png`}
+      alt={nom}
+      width={width}
+      height={height}
+      sizes={`${Math.ceil((hauteur * width) / height)}px`}
+      loading={tout ? "eager" : undefined}
+      style={{ height: hauteur }}
+    />
+  );
+}
 
 /**
- * LE BANDEAU DES LOGOS DES CLIENTS (refonte V2) : il défile sans fin (deux
- * séries identiques, la seconde cachée aux lecteurs d'écran), même au
- * survol (20/12/2026), et se range en lignes quand les animations sont
- * réduites. Les
- * logos sont aux 5/6 de leur hauteur de référence (`display`), comme dans
- * la maquette. `clair` : sur le blanc, les logos en gris foncé ; `label` :
- * le nom du bandeau pour les lecteurs d'écran.
+ * LE BANDEAU DES CLIENTS, au bas du héros de l'accueil : les huit logos
+ * défilent sans fin, estompés aux deux bords, et s'arrêtent au survol. La
+ * piste porte trois copies de la liste ; les deux dernières sont cachées
+ * aux lecteurs d'écran.
  */
-export function LogosClients({ logos, clair = false, label }: { logos: readonly Logo[]; clair?: boolean; label?: string }) {
-  const serie = (copie: boolean) => (
-    <div className="mq-s" aria-hidden={copie || undefined}>
-      {logos.map((logo) => {
-        const hauteur = Math.ceil((logo.display * 5) / 6);
-        const largeur = Math.ceil((hauteur * logo.width) / logo.height);
-        return (
-          <Image
-            key={logo.src}
-            src={logo.src}
-            alt={copie ? "" : logo.alt}
-            width={logo.width}
-            height={logo.height}
-            sizes={`${largeur}px`}
-            style={{ height: hauteur, width: "auto" }}
-          />
-        );
-      })}
-    </div>
-  );
+export function LogosClients({ textes }: { textes: SiteContent["pieces"]["clients"] }) {
+  const clients = Object.keys(LOGOS) as Client[];
+
   return (
-    <div className={clair ? "mq mq-l" : "mq mq-d"} role={label ? "group" : undefined} aria-label={label}>
-      <div className="mq-t">
-        {serie(false)}
-        {serie(true)}
+    <div className="sy-bandeau" role="group" aria-label={textes.titre}>
+      <div className="sy-bandeau-piste">
+        {[false, true, true].map((copie, i) => (
+          <div key={i} aria-hidden={copie || undefined}>
+            {clients.map((client) => (
+              <LogoClient key={client} client={client} nom={copie ? "" : textes.noms[client]} hauteur={LOGOS[client].bandeau} tout />
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );

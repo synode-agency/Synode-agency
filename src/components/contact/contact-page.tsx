@@ -1,4 +1,4 @@
-import { riche } from "@/components/sections/riche";
+import { riche } from "@/components/ancien/riche";
 import { Shell } from "@/components/site/shell";
 import { Halos, Reflet, halo } from "@/components/site/verre";
 import { ANCHORS, ROUTES, bookingAnchor, getContent, homePath, path, type Locale } from "@/content";

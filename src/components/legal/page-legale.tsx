@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { riche } from "@/components/sections/riche";
+import { riche } from "@/components/ancien/riche";
 import { Shell } from "@/components/site/shell";
 import { LEGAL, ROUTES, getContent, path, type Locale } from "@/content";
 

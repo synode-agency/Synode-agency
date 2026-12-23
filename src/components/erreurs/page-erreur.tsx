@@ -1,22 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { riche } from "@/components/sections/riche";
-import { BoutonsAimantes } from "@/components/site/boutons-aimantes";
-import { SiteFooter } from "@/components/site/site-footer";
-import { SiteHeader } from "@/components/site/site-header";
-import { site as siteFr } from "@/content/fr/common";
+import { Heros } from "@/components/sections/heros";
+import { titreHeros } from "@/components/sections/riche";
+import { Enveloppe } from "@/components/site/enveloppe";
 import { site as siteEn } from "@/content/en/common";
-import { erreur as erreurFr } from "@/content/fr/erreur";
 import { erreur as erreurEn } from "@/content/en/erreur";
+import { site as siteFr } from "@/content/fr/common";
+import { erreur as erreurFr } from "@/content/fr/erreur";
 import { homePath, type Locale } from "@/lib/routes";
-import { SITE_THEME } from "@/lib/site-theme";
 
 /**
- * LA PAGE D'ERREUR DE LA REFONTE V2 (19/12/2026, maquette v6.12b),
- * affichée par `error.tsx` quand une page plante : plein écran, bleu nuit,
- * centrée. La page entière est remplacée, d'où la barre du haut et le pied
- * de page refaits ici, comme dans `Shell`.
+ * LA PAGE D'ERREUR, affichée par `error.tsx` quand une page plante : le
+ * même dessin que la 404. La page entière est remplacée, d'où l'enveloppe
+ * refaite ici.
  *
  * Un composant client (les pages d'erreur de Next le sont) : il ne lit que
  * `common.ts` et `erreur.ts` de chaque langue, jamais l'index des contenus,
@@ -27,38 +24,29 @@ import { SITE_THEME } from "@/lib/site-theme";
  */
 export function PageErreur({ locale, retry }: { locale: Locale; retry: () => void }) {
   const site = locale === "fr" ? siteFr : siteEn;
-  const t = locale === "fr" ? erreurFr : erreurEn;
+  const erreur = locale === "fr" ? erreurFr : erreurEn;
 
   return (
-    <div className={`site-page site-theme-${SITE_THEME}`}>
-      <title>{`${t.documentTitle} · Synode Agency`}</title>
-      <a href="#contenu" className="skip">
-        {site.skip}
-      </a>
-      <SiteHeader locale={locale} copy={{ site }} />
-      <BoutonsAimantes />
-      <main id="contenu">
-        <div className="v2">
-          <section className="nuit hsec er">
-            <div className="voile" aria-hidden="true" />
-            <div className="wrap rel heros center">
-              <h1 className="t-hero">{riche(t.titre)}</h1>
-              <p className="lead">
-                {t.texte} <a href={`mailto:${site.email}`}>{site.email}</a>.
-              </p>
-              <div className="ctas">
-                <button type="button" className="pill bp" onClick={() => retry()}>
-                  <span className="pill-t">{t.reessayer}</span>
-                </button>
-                <Link href={homePath(locale)} className="pill bgd">
-                  <span className="pill-t">{t.accueil}</span>
-                </Link>
-              </div>
-            </div>
-          </section>
+    <Enveloppe locale={locale} site={site}>
+      <title>{`${erreur.documentTitle} · Synode Agency`}</title>
+      <Heros nom={erreur.documentTitle} fond={<div className="sy-404-points" aria-hidden="true" />} marges="170px 32px 100px">
+        <h1 className="sy-h1 sy-h1-404">{titreHeros(erreur.titre)}</h1>
+        <p className="sy-404-texte">
+          {erreur.texte}{" "}
+          <a className="sy-lien-herite" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          .
+        </p>
+        <div className="sy-ha-boutons" style={{ marginTop: 0 }}>
+          <button className="sy-bouton sy-souleve" type="button" onClick={() => retry()}>
+            {erreur.reessayer}
+          </button>
+          <Link className="sy-bouton-clair sy-souleve" href={homePath(locale)}>
+            {erreur.accueil}
+          </Link>
         </div>
-      </main>
-      <SiteFooter locale={locale} site={site} />
-    </div>
+      </Heros>
+    </Enveloppe>
   );
 }

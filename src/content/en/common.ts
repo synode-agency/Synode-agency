@@ -1,74 +1,49 @@
 import { ROUTES } from "@/lib/routes";
 import { ctaLabel } from "../cta";
 import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
-import { services } from "./services";
 import type { SiteContent } from "../types";
 
-const nav = [
-  { href: ROUTES.home, label: "Home" },
-  { href: ROUTES.services, label: "Services" },
-  { href: ROUTES.work, label: "Work" },
-  { href: ROUTES.about, label: "About" },
-] as const;
-
-/** Le socle commun : nom, contact, menu, bouton, pied de page et appel final. */
-/* La phrase d'un service (celle de la page Services), pour le menu
-   « Services » de la barre, où elle apparaît au survol (28/11/2026). */
-const phraseDe = (key: string) => services.items.find((item) => item.key === key)?.texte ?? "";
-
+/** The shared base in English: contact details, header and footer (see `../fr/common.ts`). */
 export const site = {
   name: "Synode",
   email: EMAIL,
   telephone: TELEPHONE,
   telephoneLien: `tel:${TELEPHONE_LIEN}`,
   agency: "Software development & AI agency in Brussels",
-  nav,
+
+  evitement: "Skip to content",
+  logo: "Synode, home",
+  navigation: "Main navigation",
+  nav: [
+    { href: ROUTES.home, label: "Home" },
+    { href: ROUTES.services, label: "Services" },
+    { href: ROUTES.work, label: "Work" },
+    { href: ROUTES.about, label: "About" },
+  ],
+  contact: "Contact",
+  autreLangue: "Version française",
+  nouvelOnglet: "(new tab)",
+
+  services: [
+    { key: "software", nom: "Software development", note: "Desktop, web and SaaS software" },
+    { key: "ai", nom: "Artificial intelligence & automation", note: "Automations, AI agents" },
+    { key: "connect", nom: "Integration & connected systems", note: "CRM, ERP, invoicing, APIs" },
+    { key: "web", nom: "Websites & mobile apps", note: "Websites, iPhone and Android" },
+  ],
+
   pied: {
-    phrase: "Software development & AI agency in Brussels. From freelancers to large companies.",
-    services: {
-      titre: "Services",
-      liens: [
-        { key: "software", label: "Software development" },
-        { key: "ai", label: "AI & automation" },
-        { key: "connect", label: "Integration" },
-        { key: "web", label: "Web & mobile" },
-      ],
-    },
-    agence: {
-      titre: "Agency",
-      liens: [
-        { href: ROUTES.work, label: "Work" },
-        { href: ROUTES.about, label: "About" },
-        { href: ROUTES.contact, label: "Contact" },
-      ],
-    },
-    contact: { titre: "Contact", lieu: "Brussels, by appointment" },
+    phrase: "Software · AI · Systems · Web\nBrussels, Belgium\nBy appointment",
+    navigation: "Navigation",
+    services: "Services",
+    contact: "Contact",
+    copyright: "Synode Agency",
+    mentions: "Legal notice",
+    confidentialite: "Privacy",
   },
+
+  /* ANCIEN DESSIN, le temps de refaire les pages. */
   cta: ctaLabel.en,
   rendezVous: "Book a call",
   ecrire: "Send a message",
   appelNote: "Free and no-obligation, with both founders. In French or English.",
-  contactLabel: "Contact",
-  menuServices: [
-    { key: "software", title: "Software development", text: "Desktop, web and SaaS software", image: "/images/services/service-logiciel.webp", focus: "50% 55%", phrase: phraseDe("software") },
-    { key: "ai", title: "Artificial intelligence & automation", text: "Automations, AI agents", image: "/images/services/service-ia.webp", focus: "55% 38%", phrase: phraseDe("ai") },
-    { key: "connect", title: "Integration & connected systems", text: "CRM, ERP, invoicing, APIs", image: "/images/services/service-integration.webp", focus: "62% 52%", phrase: phraseDe("connect") },
-    { key: "web", title: "Websites & mobile apps", text: "Websites, iPhone and Android", image: "/images/services/service-web.webp", focus: "45% 42%", phrase: phraseDe("web") },
-  ] as const,
-  menuOpen: "Open menu",
-  servicesToggle: "Show services",
-  servicesAll: "See all our services",
-  menuClose: "Close menu",
-  menuDialog: "Menu",
-  homeLabel: "Synode, back to home",
-  skip: "Skip to content",
-  langLabel: "Language",
-  navLabel: "Main navigation",
-  legalLabel: "Legal",
-  legalLinks: { notice: "Legal notice", privacy: "Privacy" },
-  copyright: "Synode Agency",
-  finalCta: {
-    title: "Is a task eating up your time?",
-    text: "Let’s talk for 30 minutes. Just one process to improve is enough to get started.",
-  },
 } as const satisfies SiteContent["site"];

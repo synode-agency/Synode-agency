@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { riche } from "@/components/sections/riche";
+import { riche } from "@/components/ancien/riche";
 import { Halos, type Tache } from "@/components/site/verre";
 import { ANCHORS, ROUTES, bookingHref, getContent, homePath, path, servicePageHref, servicePageRoute, type Locale, type ServiceKey } from "@/content";
 import { organizationName } from "@/lib/organization";

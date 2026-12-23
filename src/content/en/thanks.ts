@@ -1,11 +1,10 @@
 import type { SiteContent } from "../types";
 
-/** THE THANK-YOU PAGE IN ENGLISH (V2 redesign, 19/12/2026), shown after the form is sent (`/en/thanks`, not indexed). */
+/** The thank-you page in English, shown after the form is sent (`/en/thanks`, not indexed). */
 export const thanks = {
   metaTitle: "Message received",
-  titre: "Your *message* has been received.",
+  titre: "Your message has *been received.*",
   texte: "We’ve saved it. Here’s what happens next.",
-  accueil: "Back to home",
   etapes: [
     {
       titre: "An acknowledgement",
