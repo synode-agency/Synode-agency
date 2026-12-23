@@ -14,7 +14,7 @@ import { Fragment, type ReactNode } from "react";
  */
 const MORCEAUX = /(\*[^*]+\*|_[^_]+_|\n|aimeriez-vous|voulez-vous)/;
 
-const souder = (texte: string) => texte.replace(/\b(e-)(mail)/gi, "$1\u2060$2");
+export const souder = (texte: string) => texte.replace(/\b(e-)(mail)/gi, "$1\u2060$2");
 
 export function riche(texte: string, serif: "sy-serif" | "sy-serif-texte" = "sy-serif"): ReactNode {
   return souder(texte)

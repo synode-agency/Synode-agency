@@ -7,11 +7,10 @@ export const legal = {
   noticeDescription: "Mentions légales du site de Synode : responsables du site, cadre juridique, hébergement et propriété intellectuelle.",
   privacyTitle: "Politique de confidentialité",
   privacyDescription: "Quelles données personnelles Synode traite, pour quelles finalités, avec quels prestataires, pendant combien de temps, et comment exercer vos droits.",
-  updated: "Dernière mise à jour",
-  /* LES TITRES DES HÉROS (refonte V2, 19/12/2026, maquette v6.12b) :
-     `*mot*` en couleur, `\n` passe à la ligne. */
-  noticeTitre: "Mentions *légales*.",
-  privacyTitre: "Politique de\n*confidentialité*.",
+  updated: "Dernière mise à jour\u00a0:",
+  /* Les grands titres des deux pages : `*mot*` en serif. */
+  noticeTitre: "Mentions *légales.*",
+  privacyTitre: "Politique de *confidentialité.*",
   sommaire: "Sommaire",
 } as const;
 
@@ -20,7 +19,7 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: "19 décembre 2026",
+  updated: { notice: "19 décembre 2026", privacy: "23 décembre 2026" },
 
   /* --------------------------------------------------- Mentions légales */
   notice: [
@@ -36,7 +35,7 @@ export const legalTexts: LegalTexts = {
     {
       title: "2. Activité",
       blocks: [
-        "Synode propose des services aux entreprises (B2B) : développement logiciel, intelligence artificielle et automatisation, intégration et systèmes connectés, sites web et applications mobiles.",
+        "Synode propose des services aux entreprises (B2B) : développement logiciel, intelligence artificielle et automatisation, intégration et systèmes connectés, sites web et applications mobiles.",
         "Ces activités ne relèvent d’aucune profession réglementée : elles ne sont soumises à aucun agrément, ordre professionnel, code de déontologie ni organisme de régulation particulier.",
         "Les échanges avec Synode se font sur rendez-vous. Le premier appel et le cadrage sont gratuits. Toute mission ne commence qu’après la signature d’un devis par le client.",
       ],
@@ -91,10 +90,11 @@ export const legalTexts: LegalTexts = {
       blocks: [
         {
           list: [
-            "**Formulaire de contact** : nom, e-mail et message (obligatoires), entreprise et sujet du projet (facultatifs). S’y ajoutent la date de la demande et la langue de la page.",
-            "**Réservation d’un échange (Cal.com)** : au minimum nom, e-mail, date et heure du rendez-vous.",
+            "**Formulaire de contact** : nom, e-mail et message (obligatoires). S’y ajoutent la date de la demande et la langue de la page.",
+            "**Réservation d’un échange (Cal.com)** : au minimum nom, e-mail, date et heure du rendez-vous, et la phrase qui décrit votre projet, si vous l’avez écrite sur le site.",
             "**E-mails** que vous échangez avec nous.",
             "**Données techniques** : notre hébergeur Netlify traite les données de connexion, dont l’adresse IP. Notre serveur utilise l’adresse IP temporairement, en mémoire, pour limiter les envois répétés du formulaire, sans l’enregistrer. Il garde de la même façon l’adresse e-mail, pour n’envoyer qu’un accusé de réception par jour.",
+            "**Phrase de votre projet** : le champ « Votre projet en une phrase », en bas de plusieurs pages du site, fonctionne dans votre navigateur. Le site ne nous envoie rien : la phrase n’est transmise qu’à Cal.com, lorsque vous ouvrez son formulaire de réservation.",
             "**Prospection** : si votre entreprise figure dans nos recherches, nous enregistrons les informations publiques de sa fiche Google Maps (nom, adresse, téléphone, site, catégorie), le nom et la fonction de la personne à contacter lorsqu’ils y figurent, nos notes de qualification et l’historique de nos échanges.",
           ],
         },
@@ -111,7 +111,7 @@ export const legalTexts: LegalTexts = {
             "**Prospecter des entreprises susceptibles d’avoir besoin de nos services** : intérêt légitime (art. 6.1.f), celui de faire connaître notre activité aux entreprises. Notre premier message dit qui nous sommes, d’où viennent vos coordonnées et comment refuser la suite. Vous pouvez vous y opposer à tout moment, sans justification (art. 21.2) : répondez simplement à notre message ou écrivez à {email}.",
           ],
         },
-        "Nous n’envoyons pas de newsletter et ne revendons pas vos données. Notre prospection reste individuelle : par e-mail ou par téléphone, chaque message est relu et envoyé par une personne, jamais en envoi de masse. Aucun traitement ne repose sur le consentement.",
+        "Nous n’envoyons pas de newsletter et ne revendons pas vos données. Notre prospection reste individuelle : par e-mail ou par téléphone, chaque message est relu et envoyé par une personne, jamais en envoi de masse. Aucun traitement ne repose sur le consentement.",
       ],
     },
     {
@@ -157,7 +157,8 @@ export const legalTexts: LegalTexts = {
         "Le site ne dépose aucun cookie et n’utilise ni mesure d’audience, ni publicité, ni module de réseau social. Il n’affiche donc pas de bandeau cookies.",
         {
           list: [
-            "**Cal.com** : rien n’est demandé à Cal.com avant que vous cliquiez sur « Afficher l’agenda ». Votre navigateur lui demande alors les heures de rendez-vous possibles, sans cookie ; comme pour toute connexion, Cal.com reçoit votre adresse IP et des informations techniques sur votre navigateur. Son formulaire de réservation ne se charge qu’une fois une heure choisie et confirmée : Cal.com dépose alors un cookie technique de sécurité (« __cf_bm », 30 minutes) et un identifiant de session (« uid »), effacé à la fermeture du navigateur. Si ces heures ne peuvent pas être lues, l’agenda complet de Cal.com se charge dès votre clic, avec les mêmes cookies.",
+            "**Stockage de session** : la phrase qui décrit votre projet, écrite dans le champ « Votre projet en une phrase », reste dans votre navigateur jusqu’à la fermeture de l’onglet ; elle n’est transmise à Cal.com que lorsque vous ouvrez son formulaire de réservation (voir ci-dessous).",
+            "**Cal.com** : rien n’est demandé à Cal.com avant que vous cliquiez sur « Prendre rendez-vous ». Votre navigateur lui demande alors les heures de rendez-vous possibles, sans cookie ; comme pour toute connexion, Cal.com reçoit votre adresse IP et des informations techniques sur votre navigateur. Son formulaire de réservation ne se charge qu’une fois une heure choisie et confirmée : Cal.com dépose alors un cookie technique de sécurité (« __cf_bm », 30 minutes) et un identifiant de session (« uid »), effacé à la fermeture du navigateur. Si ces heures ne peuvent pas être lues, l’agenda complet de Cal.com se charge dès votre clic, avec les mêmes cookies.",
             "**E-mails** : Brevo mesure l’ouverture et les clics de manière anonymisée, sans lien avec votre adresse.",
           ],
         },
