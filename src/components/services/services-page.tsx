@@ -9,8 +9,8 @@ import { riche, titreHeros } from "@/components/sections/riche";
 import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
 import { SousTitre, Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
-import { ROUTES, getContent, homePath, includedAnchor, path, servicePageHref, type Locale } from "@/content";
-import { organizationName } from "@/lib/organization";
+import { ROUTES, getContent, includedAnchor, path, servicePageHref, type Locale } from "@/content";
+import { filAriane } from "@/lib/fil-ariane";
 import { siteUrl } from "@/lib/site-url";
 import { DossierService } from "./dossier-service";
 
@@ -60,14 +60,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
           })),
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${adresse}#fil`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: organizationName, item: `${siteUrl}${homePath(locale)}` },
-          { "@type": "ListItem", position: 2, name: libelle, item: adresse },
-        ],
-      },
+      filAriane(locale, [{ nom: libelle, route: ROUTES.services }], `${adresse}#fil`),
     ],
   };
 

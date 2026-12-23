@@ -838,3 +838,8 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
   .sy-ag-heures, .sy-ag-heures.est-double { grid-template-columns: repeat(auto-fill, minmax(96px,1fr)); max-height: none }
   .sy-ag-pied .sy-bouton { width: 100%; text-align: center }
 }
+
+/* ===== Ajouts du site : la feuille de la maquette s'arrête ici. ===== */
+
+/* La grande flèche de « Coory → » : next/font la prendrait dans sa police de secours, agrandie de 3 %. */
+.sy-suivant-nom { font-family: Manrope, sans-serif }

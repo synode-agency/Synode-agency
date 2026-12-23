@@ -3,11 +3,12 @@ import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
 import { Barre } from "@/components/sections/barre";
 import { Etapes } from "@/components/sections/etapes";
+import { GrandePhrase } from "@/components/sections/grande-phrase";
 import { Icone } from "@/components/sections/icone";
-import { ImageSite, SITES_CLIENTS } from "@/components/sections/image-site";
 import { Questions } from "@/components/sections/questions";
 import { riche } from "@/components/sections/riche";
 import { Etiquette, MiniLigne, MiniTitre, Scene } from "@/components/sections/scene";
+import { ImageSite, SITES_CLIENTS } from "@/components/sections/sites-clients";
 import { SousTitre, Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
 import { ROUTES, SERVICE_PAGES, getContent, path, servicePageRoute, type Locale, type PageWeb } from "@/content";
@@ -50,7 +51,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
         <h3 className="sy-sous-section sy-apparait">{pieces.exemples}</h3>
         <div className="sy-grille" style={{ "--min": "260px", alignItems: "start" }}>
           {SITES_CLIENTS.map((site) => (
-            <Link key={site} className="sy-site-vignette sy-vignette sy-apparait" href={path(locale, ROUTES.work)} aria-label={pieces.sites[site].nom}>
+            <Link key={site.key} className="sy-site-vignette sy-vignette sy-apparait" href={path(locale, ROUTES.work)} aria-label={pieces.sites[site.key].nom}>
               <ImageSite locale={locale} site={site} sizes="(max-width: 616px) 120vw, (max-width: 1184px) 60vw, 380px" />
             </Link>
           ))}
@@ -63,11 +64,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
         </p>
       </div>
 
-      <div className="sy-filet-haut">
-        <section className="sy-phrase-bloc">
-          <p className="sy-phrase sy-apparait">{riche(phrase)}</p>
-        </section>
-      </div>
+      <GrandePhrase texte={phrase} />
 
       <Barre num={2} nom={effets.nom} note={effets.note} />
       <section className="sy-gris">

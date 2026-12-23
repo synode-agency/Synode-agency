@@ -1,4 +1,5 @@
-import { ROUTES, getContent, homePath, path, servicePageRoute, type Locale, type ServiceKey } from "@/content";
+import { ROUTES, getContent, path, servicePageRoute, type Locale, type ServiceKey } from "@/content";
+import { filAriane } from "@/lib/fil-ariane";
 import { organizationName } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
 
@@ -30,14 +31,10 @@ export function DonneesService({ locale, service, description }: { locale: Local
           { "@type": "Country", name: fr ? "Belgique" : "Belgium" },
         ],
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: organizationName, item: `${siteUrl}${homePath(locale)}` },
-          { "@type": "ListItem", position: 2, name: libelle, item: `${siteUrl}${path(locale, ROUTES.services)}` },
-          { "@type": "ListItem", position: 3, name: nom, item: adresse },
-        ],
-      },
+      filAriane(locale, [
+        { nom: libelle, route: ROUTES.services },
+        { nom, route: servicePageRoute(service) },
+      ]),
     ],
   };
 

@@ -4,7 +4,7 @@ import { Barre } from "@/components/sections/barre";
 import { Etapes } from "@/components/sections/etapes";
 import { Questions } from "@/components/sections/questions";
 import { riche } from "@/components/sections/riche";
-import { MiniLigne, MiniTitre, Scene } from "@/components/sections/scene";
+import { MiniFrise, MiniLigne, MiniTitre, Scene } from "@/components/sections/scene";
 import { Tete } from "@/components/sections/tete";
 import { VignetteEtude } from "@/components/sections/vignette-etude";
 import { Shell } from "@/components/site/shell";
@@ -160,24 +160,7 @@ function Offres({ offres: { saas, metier, bureau, interne, portail, mvp, reprise
       </Scene>
 
       <Scene carte={mvp}>
-        <div className="sy-mini" style={{ padding: "24px 20px 20px" }}>
-          <div className="sy-mini-frise">
-            <div className="sy-mini-frise-etape">
-              <span className="sy-mini-frise-fait" />
-              <span className="sy-mini-frise-point" />
-              <span className="sy-mini-frise-nom">{mvp.ecran.idee}</span>
-            </div>
-            <div className="sy-mini-frise-etape">
-              <span className="sy-mini-frise-reste" />
-              <span className="sy-mini-frise-point" />
-              <span className="sy-mini-frise-nom est-actif">{mvp.ecran.version}</span>
-            </div>
-            <div className="sy-mini-frise-etape">
-              <span className="sy-mini-frise-point est-vide" />
-              <span className="sy-mini-frise-nom">{mvp.ecran.suite}</span>
-            </div>
-          </div>
-        </div>
+        <MiniFrise fait={mvp.ecran.idee} enCours={mvp.ecran.version} aVenir={mvp.ecran.suite} />
       </Scene>
 
       <Scene carte={reprise} className="sy-large sy-large-souple">

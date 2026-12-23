@@ -12,7 +12,7 @@ import { ETUDES, ROUTES, findEtude } from "@/content";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return ETUDES["fr"].map((e) => ({ slug: e.slug }));
+  return ETUDES["fr"].map(({ key }) => ({ slug: key }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!etude) return {};
   const base = pageMetadata({ locale: "fr", route: `${ROUTES.work}/${slug}`, title: etude.meta.title, description: etude.meta.description });
   /* La carte de partage de l'étude de cas (voir `@/lib/og-image`). */
-  const nom = imagePartage("fr", `etude-${etude.slug}`);
+  const nom = imagePartage("fr", `etude-${etude.key}`);
   const image = { url: `/og/${nom}.jpg`, width: 1200, height: 630, alt: ogAltDe(nom) };
   return { ...base, openGraph: { ...base.openGraph, images: [image] }, twitter: { ...base.twitter, images: [image.url] } };
 }

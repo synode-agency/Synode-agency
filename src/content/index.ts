@@ -54,7 +54,7 @@ export type { Locale, ServiceKey } from "@/lib/routes";
 export type { CaseCard, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
 export type { PageIa, PageIntegration, PageLogiciel, PageWeb } from "./service-page-types";
-export type { EtudeDeCas, PageRealisations } from "./realisations-types";
+export type { EtudeCoory, EtudeDeCas, EtudeNexus, PageRealisations } from "./realisations-types";
 export type { PageAPropos } from "./a-propos-types";
 
 export const content: Record<Locale, SiteContent> = { fr, en };
@@ -76,9 +76,9 @@ export const CASES: Record<Locale, readonly CaseCard[]> = {
 };
 
 /**
- * LES PAGES RÉALISATIONS (28/11/2026, fiche d'Antonino) : la page
- * `/realisations` et les deux études de cas, Nexus puis Coory. (`CASES`
- * reste la source des cartes de l'accueil et du plan du site.)
+ * LES PAGES RÉALISATIONS : la page `/realisations` et les deux études de
+ * cas, Nexus puis Coory. (`CASES` reste la source des vignettes de l'accueil
+ * et du plan du site.)
  */
 export const REALISATIONS: Record<Locale, PageRealisations> = { fr: realisationsFr, en: realisationsEn };
 export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = { fr: etudesFr, en: etudesEn };
@@ -89,7 +89,7 @@ export const A_PROPOS: Record<Locale, PageAPropos> = { fr: aProposFr, en: aPropo
 
 /** Une étude de cas par son adresse, ou rien. */
 export function findEtude(locale: Locale, slug: string) {
-  return ETUDES[locale].find((e) => e.slug === slug);
+  return ETUDES[locale].find(({ key }) => key === slug);
 }
 
 /**

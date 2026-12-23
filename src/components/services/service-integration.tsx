@@ -3,6 +3,7 @@ import Image from "next/image";
 import { AppelFinal } from "@/components/sections/appel-final";
 import { Barre } from "@/components/sections/barre";
 import { Etapes } from "@/components/sections/etapes";
+import { GrandePhrase } from "@/components/sections/grande-phrase";
 import { Coche } from "@/components/sections/icone";
 import { Questions } from "@/components/sections/questions";
 import { riche } from "@/components/sections/riche";
@@ -36,11 +37,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
         <OutilsRelies outils={outils} />
       </section>
 
-      <div className="sy-filet-haut">
-        <section className="sy-phrase-bloc">
-          <p className="sy-phrase sy-apparait">{riche(phrase)}</p>
-        </section>
-      </div>
+      <GrandePhrase texte={phrase} />
 
       <Barre num={2} nom={peppol.nom} note={peppol.note} />
       <section className="sy-section" style={{ padding: "72px 32px" }}>
