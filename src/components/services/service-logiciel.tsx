@@ -1,175 +1,211 @@
-import Image from "next/image";
 import Link from "next/link";
-import { AppelFinal } from "@/components/ancien/appel-final";
-import { Fleche } from "@/components/ancien/fleche";
-import { riche } from "@/components/ancien/riche";
-import { Icone } from "@/components/services/icones";
-import { DonneesService, HerosService } from "@/components/services/pieces";
+import { AppelFinal } from "@/components/sections/appel-final";
+import { Barre } from "@/components/sections/barre";
+import { Etapes } from "@/components/sections/etapes";
+import { Questions } from "@/components/sections/questions";
+import { riche } from "@/components/sections/riche";
+import { MiniLigne, MiniTitre, Scene } from "@/components/sections/scene";
+import { Tete } from "@/components/sections/tete";
+import { VignetteEtude } from "@/components/sections/vignette-etude";
 import { Shell } from "@/components/site/shell";
-import { ROUTES, SERVICE_PAGES, bookingHref, path, type Locale } from "@/content";
+import { ROUTES, SERVICE_PAGES, getContent, path, servicePageRoute, type Locale, type PageLogiciel } from "@/content";
+import { cx } from "@/lib/cx";
+import { DonneesService } from "./donnees-service";
+import { HerosService } from "./heros-service";
 
 /**
- * LA PAGE « DÉVELOPPEMENT LOGICIEL » DE LA REFONTE V2 (18/12/2026,
- * maquette v6.12b).
- *
- * Dans l'ordre : le héros ; les sept offres (centrées, comme le héros) ;
- * l'exemple Coory (bleu nuit, centré) ; le sur mesure seulement s'il le
- * faut (à gauche, après le bleu nuit) ; ce qui est compris (bleu nuit,
- * centré) ; le déroulement (à gauche) ; la FAQ ; nos autres services ;
- * l'appel final. Textes : `src/content/{fr,en}/service-pages/`.
+ * LA PAGE « DÉVELOPPEMENT LOGICIEL » : le héros ; sept types de logiciels ;
+ * deux exemples ; notre conseil ; ce qui est compris ; le déroulement ;
+ * l'appel final ; les questions.
  */
 export function ServiceLogicielPage({ locale }: { locale: Locale }) {
+  const { pieces } = getContent(locale);
   const page = SERVICE_PAGES[locale].software;
-  const { heros, offres, exemple, conseil, compris, deroule } = page;
+  const { heros, offres, exemples, conseil, compris, deroulement, appel, questions } = page;
 
   return (
-    <Shell locale={locale}>
-      <DonneesService locale={locale} cle="software" description={page.metaDescription} />
-      <div className="v2">
-        <HerosService locale={locale} heros={heros} second={{ label: heros.exemple, href: `#${exemple.id}` }} />
+    <Shell locale={locale} route={servicePageRoute("software")}>
+      <DonneesService locale={locale} service="software" description={page.metaDescription} />
+      <HerosService locale={locale} service="software" heros={heros} />
 
-        {/* CE QU'ON CONSTRUIT : sept offres. */}
-        <section className="sec al-c">
-          <div className="wrap">
-            <div className="hrow hrow-s">
-              <div className="head">
-                <p className="kicker">{offres.etiquette}</p>
-                <h2 className="t-sec">{riche(offres.titre)}</h2>
-              </div>
-              <p className="lead">{offres.texte}</p>
-            </div>
-            <div className="ofg">
-              {offres.items.map((offre) => (
-                <div key={offre.titre} className={offre.forme === "grande" ? "offer of-w of-big" : "offer"}>
-                  <Icone nom={offre.icone} />
-                  <h3>{offre.titre}</h3>
-                  <p>{offre.texte}</p>
-                  <p className="for">
-                    <b>{offres.pour}</b> {offre.pour}
-                  </p>
-                </div>
-              ))}
-              <div className="offer of-w of-x">
-                <Icone nom={offres.reprise.icone} />
-                <div>
-                  <h3>{offres.reprise.titre}</h3>
-                  <p>{offres.reprise.texte}</p>
-                </div>
-                <Link href={bookingHref(locale)} className="pill bp">
-                  <span className="pill-t">
-                    {offres.reprise.bouton}
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+      <Barre num={1} nom={offres.nom} note={offres.note} premiere />
+      <section className="sy-section" style={{ padding: "92px 32px 0px" }}>
+        <Tete titre={offres.titre} large />
+        <Offres offres={offres} />
+      </section>
 
-        {/* UN EXEMPLE EN SERVICE : Coory. */}
-        <section className="nuit sec al-c" id={exemple.id}>
-          <div className="voile-d" aria-hidden="true" />
-          <div className="wrap rel">
-            <div className="head">
-              <h2 className="t-sec">{riche(exemple.titre)}</h2>
-            </div>
-            <div className="feat">
-              <div className="feat-ph" style={{ background: exemple.image.fond }}>
-                <Image
-                  className="fit"
-                  src={exemple.image.src}
-                  alt={exemple.image.alt}
-                  width={exemple.image.largeur}
-                  height={exemple.image.hauteur}
-                  sizes="(max-width: 860px) 100vw, 56vw"
-                />
-              </div>
-              <div className="feat-b">
-                <p className="case-c">{exemple.categorie}</p>
-                <h3 className="t-sub">{riche(exemple.nom)}</h3>
-                <p className="body">{exemple.texte}</p>
-                <ul className="check">
-                  {exemple.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <div className="ctas">
-                  <Link href={path(locale, `${ROUTES.work}/coory`)} className="pill bgd">
-                    <span className="pill-t">
-                      {exemple.etude}
-                    </span>
-                  </Link>
-                  <Link href={path(locale, `${ROUTES.work}/nexus`)} className="lk">
-                    {exemple.nexus}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* LE SUR MESURE, SEULEMENT S'IL LE FAUT. */}
-        <section className="sec">
-          <div className="wrap">
-            <div className="head">
-              <h2 className="t-sec">{riche(conseil.titre)}</h2>
-              <p className="lead">{conseil.texte}</p>
-            </div>
-            <ul className="advice conseil-l">
-              {conseil.items.map((item) => (
-                <li key={item.besoin}>
-                  <span>{item.besoin}</span>
-                  <Fleche />
-                  <b>{item.reponse}</b>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* CE QUI EST COMPRIS DANS CHAQUE LOGICIEL. */}
-        <section className="nuit sec">
-          <div className="voile" aria-hidden="true" />
-          <div className="wrap rel">
-            <div className="head center">
-              <h2 className="t-sec">{riche(compris.titre)}</h2>
-            </div>
-            <div className="g3 cpg">
-              {compris.items.map((item) => (
-                <div key={item.titre} className="mini">
-                  <Icone nom={item.icone} />
-                  <h3>{item.titre}</h3>
-                  <p>{item.texte}</p>
-                </div>
-              ))}
-            </div>
-            <p className="own">{riche(compris.propriete)}</p>
-          </div>
-        </section>
-
-        {/* COMMENT SE DÉROULE UN PROJET LOGICIEL. */}
-        <section className="sec">
-          <div className="wrap">
-            <div className="head">
-              <h2 className="t-sec">{riche(deroule.titre)}</h2>
-              <p className="lead">{deroule.texte}</p>
-            </div>
-            <ol className="etapes s6 light">
-              {deroule.etapes.map((etape) => (
-                <li key={etape.titre} className="etape">
-                  {/* L'étiquette (« Gratuit ») à côté du titre, en petit (`.etape-l`). */}
-                  <div className="etape-t">
-                    <h3>{etape.titre}</h3>
-                    {etape.etiquette && <span className="etape-l">{etape.etiquette}</span>}
-                  </div>
-                  <p>{etape.texte}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <AppelFinal locale={locale} titre={page.appelFinal.titre} texte={page.appelFinal.texte} />
+      <div className="sy-section sy-section-84">
+        <h3 className="sy-sous-section sy-apparait">{pieces.exemples}</h3>
+        <div className="sy-grille" style={{ "--min": "420px", gap: "44px 28px" }}>
+          <VignetteEtude locale={locale} slug="coory" nom="Coory" image="Coory" {...exemples.coory} />
+          <VignetteEtude locale={locale} slug="nexus" nom="Nexus" image="Nexus" {...exemples.nexus} />
+        </div>
+        <p className="sy-suite">
+          <Link className="sy-lien-fort" href={path(locale, ROUTES.work)}>
+            {pieces.realisations}
+          </Link>
+        </p>
       </div>
+
+      <Barre num={2} nom={conseil.nom} note={conseil.note} />
+      <section className="sy-section sy-section-84">
+        <p className="sy-conseil-texte sy-apparait">
+          {riche(conseil.texte)} <span className="sy-bleu">{conseil.promesse}</span>
+        </p>
+        <ul className="sy-conseils sy-carte">
+          {conseil.besoins.map(({ besoin, reponse }) => (
+            <li key={besoin} className="sy-conseil sy-apparait">
+              <span className="sy-conseil-besoin">{riche(besoin)}</span>
+              <strong className="sy-conseil-reponse">{reponse}</strong>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="sy-nuit">
+        <Barre num={3} nom={compris.nom} note={compris.note} nuit />
+        <section className="sy-section sy-section-84">
+          <Tete titre={compris.titre} />
+          <div className="sy-grille">
+            {compris.cartes.map(({ titre, texte }) => (
+              <div key={titre} className="sy-carte-nuit sy-apparait">
+                <h3 className="sy-carte-nuit-titre">{titre}</h3>
+                <p className="sy-carte-nuit-texte">{texte}</p>
+              </div>
+            ))}
+          </div>
+          <p className="sy-note-forte sy-apparait">{compris.suite}</p>
+        </section>
+      </div>
+
+      <Barre num={4} nom={deroulement.nom} note={deroulement.note} />
+      <section className="sy-section sy-section-84">
+        <Tete titre={deroulement.titre} texte={deroulement.texte} />
+        <Etapes etapes={deroulement.etapes} mot={pieces.etape} min={210} />
+      </section>
+
+      <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
+      <Questions locale={locale} num={5} questions={questions} serree />
     </Shell>
+  );
+}
+
+/** SEPT TYPES DE LOGICIELS, chacun avec son mini-écran. La première carte et la dernière prennent deux colonnes. */
+function Offres({ offres: { saas, metier, bureau, interne, portail, mvp, reprise } }: { offres: PageLogiciel["offres"] }) {
+  return (
+    <div className="sy-scenes sy-g3 sy-apparait">
+      <Scene carte={saas} className="sy-large">
+        <div className="sy-mini" style={{ alignSelf: "flex-end", maxWidth: 720, borderRadius: "14px 14px 0 0", borderBottom: 0, display: "flex", height: 196 }}>
+          <div className="sy-cache-tel" style={{ flex: "0 0 190px", padding: "18px 14px", borderRight: "1px solid #dfe4ec", boxSizing: "border-box" }}>
+            {saas.ecran.menu.map((entree, i) => (
+              <span key={entree} className={cx("sy-mini-menu", i === 0 && "est-actif")}>
+                {entree}
+              </span>
+            ))}
+          </div>
+          <div style={{ flex: 1, minWidth: 0, padding: "14px 24px" }}>
+            <strong style={{ fontSize: 18, letterSpacing: "-0.02em" }}>{saas.ecran.titre}</strong>
+            <div style={{ marginTop: 6 }}>
+              {saas.ecran.lignes.map((ligne, i) => (
+                <MiniLigne key={ligne.nom} {...ligne} pleine={i < 2} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </Scene>
+
+      <Scene carte={metier}>
+        <div className="sy-mini-liste sy-mini">
+          {metier.ecran.remplaces.map(({ nom, etat }) => (
+            <MiniLigne key={nom} nom={<s style={{ color: "#5a6272" }}>{riche(nom)}</s>} etat={etat} />
+          ))}
+          <MiniLigne nom={<strong>{metier.ecran.application.nom}</strong>} etat={metier.ecran.application.etat} pleine />
+        </div>
+      </Scene>
+
+      <Scene carte={bureau}>
+        <div className="sy-mini">
+          <div className="sy-mini-barre">
+            <span className="sy-mini-point" />
+            <span className="sy-mini-point" />
+            <span className="sy-mini-point" />
+          </div>
+          <div style={{ padding: "5px 18px 8px" }}>
+            <MiniLigne {...bureau.ecran.connexion} />
+            <MiniLigne nom={<strong>{bureau.ecran.logiciel.nom}</strong>} etat={bureau.ecran.logiciel.etat} pleine />
+          </div>
+        </div>
+      </Scene>
+
+      <Scene carte={interne}>
+        <div className="sy-mini" style={{ padding: 14, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+          {interne.ecran.outils.map((outil, i) => (
+            <span key={outil} className={cx("sy-mini-tuile", i === 0 && "est-plein")}>
+              {outil}
+            </span>
+          ))}
+          <span className="sy-mono" style={{ gridColumn: "1 / -1", padding: "5px 2px 0" }}>
+            {interne.ecran.acces}
+          </span>
+        </div>
+      </Scene>
+
+      <Scene carte={portail}>
+        <div className="sy-mini-liste sy-mini">
+          <MiniTitre texte={portail.ecran.titre} />
+          {portail.ecran.lignes.map((ligne, i) => (
+            <MiniLigne key={ligne.nom} {...ligne} pleine={i === 0} />
+          ))}
+        </div>
+      </Scene>
+
+      <Scene carte={mvp}>
+        <div className="sy-mini" style={{ padding: "24px 20px 20px" }}>
+          <div className="sy-mini-frise">
+            <div className="sy-mini-frise-etape">
+              <span className="sy-mini-frise-fait" />
+              <span className="sy-mini-frise-point" />
+              <span className="sy-mini-frise-nom">{mvp.ecran.idee}</span>
+            </div>
+            <div className="sy-mini-frise-etape">
+              <span className="sy-mini-frise-reste" />
+              <span className="sy-mini-frise-point" />
+              <span className="sy-mini-frise-nom est-actif">{mvp.ecran.version}</span>
+            </div>
+            <div className="sy-mini-frise-etape">
+              <span className="sy-mini-frise-point est-vide" />
+              <span className="sy-mini-frise-nom">{mvp.ecran.suite}</span>
+            </div>
+          </div>
+        </div>
+      </Scene>
+
+      <Scene carte={reprise} className="sy-large sy-large-souple">
+        <div className="sy-reprise">
+          {reprise.ecran.map(({ quoi, action }, i) => (
+            <TempsDeReprise key={quoi} quoi={quoi} action={action} premier={i === 0} dernier={i === reprise.ecran.length - 1} />
+          ))}
+        </div>
+      </Scene>
+    </div>
+  );
+}
+
+/** Un temps de la reprise d'un logiciel, relié au précédent par un pointillé qui avance ; le dernier est bleu. */
+function TempsDeReprise({ quoi, action, premier, dernier }: { quoi: string; action: string; premier: boolean; dernier: boolean }) {
+  return (
+    <>
+      {!premier && (
+        <svg width="44" height="4" style={{ flex: "none" }}>
+          <path className="sy-courant" d="M0 2H44" stroke="#3a64ae" strokeWidth="2" strokeDasharray="6 5" />
+        </svg>
+      )}
+      <div className="sy-reprise-etape sy-mini" style={dernier ? { background: "#3a64ae", color: "#fff", borderColor: "#3a64ae" } : undefined}>
+        <span className="sy-mono" style={dernier ? { color: "#dbe6fa" } : undefined}>
+          {quoi}
+        </span>
+        <strong className="sy-reprise-nom">{action}</strong>
+      </div>
+    </>
   );
 }

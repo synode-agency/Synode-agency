@@ -9,6 +9,7 @@ export const pieces = {
   etape: "Step",
   etudeDeCas: "Read the case study →",
   realisations: "All our work →",
+  exemples: "Examples",
 
   appel: {
     champ: "Your project in one sentence",
@@ -60,5 +61,12 @@ export const pieces = {
       "batisseurs-espoir": "Bâtisseurs d’Espoir (non-profit)",
       "meta-unic": "Meta Unic Steel Works",
     },
+  },
+
+  sites: {
+    "batisseurs-espoir": { nom: "Bâtisseurs d’Espoir", image: "Bâtisseurs d’Espoir website" },
+    behybrid: { nom: "BEHYBRID Run Club", image: "BEHYBRID Run Club website" },
+    baert: { nom: "Baert Antiquités", image: "Baert Antiquités website" },
+    "group-cleaning": { nom: "Group Cleaning & Services", image: "Group Cleaning & Services website" },
   },
 } as const satisfies SiteContent["pieces"];

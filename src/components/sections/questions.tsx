@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { bookingHref, getContent, type Locale } from "@/content";
+import { cx } from "@/lib/cx";
 import { Barre } from "./barre";
 import { riche } from "./riche";
 import { Tete } from "./tete";
@@ -8,16 +9,17 @@ type Question = { question: string; reponse: string };
 
 /**
  * LES QUESTIONS FRÉQUENTES, avec leur barre numérotée : des `<details>`, qui
- * s'ouvrent sans script. La première est ouverte au départ.
+ * s'ouvrent sans script. La première est ouverte au départ. `serree` : des
+ * marges un peu plus petites, comme le reste de la page.
  */
-export function Questions({ locale, num, questions }: { locale: Locale; num: number; questions: readonly Question[] }) {
+export function Questions({ locale, num, questions, serree = false }: { locale: Locale; num: number; questions: readonly Question[]; serree?: boolean }) {
   const { pieces } = getContent(locale);
   const { nom, reponses, titre, relance } = pieces.questions;
 
   return (
     <>
       <Barre num={num} nom={nom} note={`${questions.length} ${reponses}`} />
-      <section className="sy-section" id="faq">
+      <section className={cx("sy-section", serree && "sy-section-84")} id="faq">
         <Tete titre={titre} marge={44} />
         <div className="sy-faq sy-carte">
           {questions.map(({ question, reponse }, i) => (

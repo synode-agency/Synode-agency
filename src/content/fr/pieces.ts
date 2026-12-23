@@ -17,6 +17,7 @@ export const pieces = {
   etape: "Étape",
   etudeDeCas: "Voir l’étude de cas →",
   realisations: "Toutes nos réalisations →",
+  exemples: "Exemples",
 
   /* L'APPEL FINAL : la phrase du visiteur suit son rendez-vous jusqu'à
      Cal.com (`@/lib/projet`). */
@@ -72,5 +73,14 @@ export const pieces = {
       "batisseurs-espoir": "Bâtisseurs d’Espoir ASBL",
       "meta-unic": "Meta Unic Steel Works",
     },
+  },
+
+  /* LES SITES DE NOS CLIENTS, montrés sur Réalisations et sur la page des
+     sites web : leur nom, et ce que montre leur image. */
+  sites: {
+    "batisseurs-espoir": { nom: "Bâtisseurs d’Espoir", image: "Site de Bâtisseurs d’Espoir" },
+    behybrid: { nom: "BEHYBRID Run Club", image: "Site de BEHYBRID Run Club" },
+    baert: { nom: "Baert Antiquités", image: "Site de Baert Antiquités" },
+    "group-cleaning": { nom: "Group Cleaning & Services", image: "Site de Group Cleaning & Services" },
   },
 } as const;
