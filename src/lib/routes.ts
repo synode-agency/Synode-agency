@@ -93,6 +93,7 @@ export function switchLocalePath(pathname: string, target: Locale) {
 /** Les ancres de la page Contact, citées depuis toute la navigation. */
 export const ANCHORS = {
   form: "formulaire",
+  next: "ensuite",
 } as const;
 
 /**

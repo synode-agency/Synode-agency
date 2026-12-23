@@ -846,3 +846,13 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 
 /* « synapse » et « node », dans l'histoire de Synode : un peu plus grands que le texte. */
 .sy-histoire .sy-serif { font-size: 1.12em }
+/* Un <b> dans un texte déjà en 600 demande la plus forte graisse : 700 dans la maquette, 800 dans la police du site. */
+.sy-ag-mois b { font-weight: 700 }
+
+/* Un dossier de la page Services monte de 48 px en entrant : son ancre (`/services#ia`) vise 48 px plus haut. */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: view()) {
+    .sy-dossier { scroll-margin-top: 144px }
+    @media (max-width:820px) { .sy-dossier { scroll-margin-top: 174px } }
+  }
+}

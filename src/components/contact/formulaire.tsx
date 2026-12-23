@@ -1,13 +1,17 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { riche } from "@/components/sections/riche";
 import type { ContactFormCopy } from "@/content";
-import { ROUTES, path, type Locale } from "@/lib/routes";
 import { isValidEmail } from "@/lib/form-rules";
+import { ROUTES, path, type Locale } from "@/lib/routes";
 
-type Champ = "name" | "email" | "need";
+/* Les trois champs, au nom que l'API attend, et leur identifiant dans la page. */
+const CHAMPS = { name: "nom", email: "email", need: "message" } as const;
+type Champ = keyof typeof CHAMPS;
+type Erreurs = Partial<Record<Champ, string>>;
+const NOMS = Object.keys(CHAMPS) as Champ[];
 
 /* Vrai une fois la page prise en main par React, faux dans le HTML servi :
    le bouton d'envoi reste désactivé tant que l'envoi par script n'est pas
@@ -15,32 +19,27 @@ type Champ = "name" | "email" | "need";
 const suivreRien = () => () => {};
 
 /**
- * LE FORMULAIRE DE LA PAGE CONTACT (refonte V2, 19/12/2026, maquette
- * v6.12b) : nom et e-mail côte à côte, l'entreprise (facultative), le
- * sujet en pastilles (facultatif, un seul, aucun d'avance), le message.
- * La logique d'envoi est celle du formulaire précédent :
+ * LE FORMULAIRE DE LA PAGE CONTACT : le nom et l'e-mail côte à côte, le
+ * message sur toute la largeur. Trois règles d'envoi :
  *
  *  1. jamais de succès sans preuve : le serveur ne répond `ok` qu'après
  *     avoir ENREGISTRÉ la demande, puis la page Merci s'ouvre ;
  *  2. jamais le texte du visiteur effacé : en cas d'erreur, tout reste ;
  *  3. jamais deux envois : le bouton se verrouille pendant l'envoi.
  */
-export function FormulaireContact({ locale, form }: { locale: Locale; form: ContactFormCopy }) {
-  const f = form;
+export function FormulaireContact({ locale, copy }: { locale: Locale; copy: ContactFormCopy }) {
+  const { champs, erreurs: textes } = copy;
   const pret = useSyncExternalStore(suivreRien, () => true, () => false);
   const router = useRouter();
-  const uid = useId();
-  const formRef = useRef<HTMLFormElement>(null);
+  const formulaire = useRef<HTMLFormElement>(null);
+  const annonce = useRef<HTMLParagraphElement>(null);
 
   const [envoi, setEnvoi] = useState(false);
-  const [erreurs, setErreurs] = useState<Champ[]>([]);
-  /* Vide ou mal écrite : deux messages différents pour le même champ. */
-  const [emailVide, setEmailVide] = useState(false);
-  const [erreurForm, setErreurForm] = useState<string | null>(null);
+  const [erreurs, setErreurs] = useState<Erreurs>({});
+  const [message, setMessage] = useState<string | null>(null);
   /* `null` tant qu'on ne sait pas : l'avertissement n'apparaît qu'une fois
      la réponse reçue, sinon il clignote au chargement. */
   const [configure, setConfigure] = useState<boolean | null>(null);
-  const [sujet, setSujet] = useState<string | null>(null);
 
   useEffect(() => {
     let vivant = true;
@@ -53,33 +52,37 @@ export function FormulaireContact({ locale, form }: { locale: Locale; form: Cont
     };
   }, []);
 
-  const err = (champ: Champ) => erreurs.includes(champ);
+  /* Le message du site est en haut du formulaire, le bouton en bas. */
+  useEffect(() => {
+    if (message) annonce.current?.scrollIntoView({ block: "center" });
+  }, [message]);
 
-  async function envoyer(event: React.FormEvent<HTMLFormElement>) {
+  /* Le focus va au premier champ fautif, qui annonce son message. */
+  function signaler(trouvees: Erreurs) {
+    setErreurs(trouvees);
+    const premier = NOMS.find((nom) => trouvees[nom]);
+    requestAnimationFrame(() => formulaire.current?.querySelector<HTMLElement>(`[name="${premier}"]`)?.focus());
+  }
+
+  async function envoyer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (envoi) return;
 
     const data = new FormData(event.currentTarget);
-    const lire = (k: string) => String(data.get(k) ?? "").trim();
+    const lire = (nom: string) => String(data.get(nom) ?? "").trim();
+    const email = lire("email");
+    setMessage(null);
 
     /* Validation dans le navigateur, pour le confort ; le serveur refait
        la même, c'est lui qui décide. */
-    const locales: Champ[] = [];
-    if (!lire("name")) locales.push("name");
-    const email = lire("email");
-    setEmailVide(!email);
-    if (!email || !isValidEmail(email)) locales.push("email");
-    if (lire("need").length < 10) locales.push("need");
-    if (locales.length) {
-      setErreurs(locales);
-      setErreurForm(null);
-      /* Le focus va au premier champ fautif, qui annonce son message. */
-      formRef.current?.querySelector<HTMLElement>(`[name="${locales[0]}"]`)?.focus();
-      return;
-    }
+    const trouvees: Erreurs = {
+      name: lire("name") ? undefined : textes.name,
+      email: !email ? textes.email : isValidEmail(email) ? undefined : textes.emailInvalide,
+      need: lire("need").length < 10 ? textes.need : undefined,
+    };
+    if (NOMS.some((nom) => trouvees[nom])) return signaler(trouvees);
 
-    setErreurs([]);
-    setErreurForm(null);
+    setErreurs({});
     setEnvoi(true);
     let reussi = false;
 
@@ -87,15 +90,7 @@ export function FormulaireContact({ locale, form }: { locale: Locale; form: Cont
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: lire("name"),
-          email,
-          company: lire("company"),
-          topic: sujet ?? "",
-          need: lire("need"),
-          hp_ref: lire("hp_ref"),
-          locale,
-        }),
+        body: JSON.stringify({ name: lire("name"), email, need: lire("need"), hp_ref: lire("hp_ref"), locale }),
       });
 
       if (res.ok) {
@@ -107,160 +102,98 @@ export function FormulaireContact({ locale, form }: { locale: Locale; form: Cont
       }
 
       const reponse = (await res.json().catch(() => ({}))) as { error?: string; fields?: string[] };
-      const champs = (reponse.fields ?? []).filter((c): c is Champ => c === "name" || c === "email" || c === "need");
-      if (reponse.error === "invalid" && champs.length) {
-        setErreurs(champs);
-        requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(`[name="${champs[0]}"]`)?.focus());
+      const refuses = NOMS.filter((nom) => reponse.fields?.includes(nom));
+      if (reponse.error === "invalid" && refuses.length) {
+        const motifs = { name: textes.name, email: textes.emailInvalide, need: textes.need };
+        signaler(Object.fromEntries(refuses.map((nom) => [nom, motifs[nom]])));
       } else if (reponse.error === "rate_limited") {
-        setErreurForm(f.errors.rateLimited);
+        setMessage(textes.tropDEnvois);
       } else if (reponse.error === "not_configured") {
-        setErreurForm(f.errors.notConfigured);
+        setMessage(textes.nonConfigure);
       } else {
-        setErreurForm(f.errors.server);
+        setMessage(textes.serveur);
       }
     } catch {
-      setErreurForm(f.errors.server);
+      setMessage(textes.serveur);
     } finally {
       if (!reussi) setEnvoi(false);
     }
   }
 
-  const id = (nom: string) => `${uid}-${nom}`;
-  const decrit = (...ids: (string | false)[]) => ids.filter(Boolean).join(" ") || undefined;
+  /* Ce que chaque champ a en commun : son identifiant, son nom, son état. */
+  const attributs = (nom: Champ) => ({
+    id: CHAMPS[nom],
+    name: nom,
+    required: true,
+    placeholder: champs[nom].exemple,
+    "aria-invalid": erreurs[nom] ? true : undefined,
+    "aria-describedby": erreurs[nom] ? `${CHAMPS[nom]}-erreur` : undefined,
+  });
 
   return (
     /* `method="post"` et le bouton désactivé tant que React n'a pas pris la
        main : sans ça, un clic trop tôt envoyait le formulaire en GET, avec
        les données dans l'adresse. */
-    <form ref={formRef} onSubmit={envoyer} noValidate className="form2 form3" method="post">
+    <form ref={formulaire} className="sy-formulaire sy-apparait sy-g2" method="post" noValidate onSubmit={envoyer}>
       <noscript>
-        <p className="f2-note">
-          {locale === "fr"
-            ? "Ce formulaire a besoin de JavaScript. Écrivez-nous à contact@synode-agency.com."
-            : "This form needs JavaScript. Write to us at contact@synode-agency.com."}
-        </p>
+        <p className="sy-message">{textes.sansJavascript}</p>
       </noscript>
-      {configure === false ? (
-        <p role="status" className="f2-note">
-          {f.errors.notConfigured}
+      {message ? (
+        <p ref={annonce} className="sy-message est-erreur" role="alert">
+          {message}
         </p>
-      ) : null}
-
-      <div className="f2-r">
-        <div className="f2">
-          <label htmlFor={id("name")}>{f.fields.name.label}</label>
-          <input
-            id={id("name")}
-            name="name"
-            type="text"
-            autoComplete="name"
-            maxLength={120}
-            required
-            placeholder={f.fields.name.placeholder}
-            aria-invalid={err("name") || undefined}
-            aria-describedby={decrit(err("name") && id("name-err"))}
-          />
-          {err("name") ? (
-            <p id={id("name-err")} className="f2-err">
-              {f.errors.name}
-            </p>
-          ) : null}
-        </div>
-        <div className="f2">
-          <label htmlFor={id("email")}>{f.fields.email.label}</label>
-          <input
-            id={id("email")}
-            name="email"
-            type="email"
-            autoComplete="email"
-            maxLength={200}
-            required
-            placeholder={f.fields.email.placeholder}
-            aria-invalid={err("email") || undefined}
-            aria-describedby={decrit(err("email") && id("email-err"))}
-          />
-          {err("email") ? (
-            <p id={id("email-err")} className="f2-err">
-              {emailVide ? f.errors.email : f.errors.emailInvalid}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="f2">
-        <label htmlFor={id("company")}>
-          {f.fields.company.label} <span>{f.fields.company.optional}</span>
-        </label>
-        <input
-          id={id("company")}
-          name="company"
-          type="text"
-          autoComplete="organization"
-          maxLength={160}
-          placeholder={f.fields.company.placeholder}
-        />
-      </div>
-
-      <div className="f2">
-        <p className="f2-l" id={id("topic")}>
-          {f.fields.topic.label}
-        </p>
-        <div className="chips" role="group" aria-labelledby={id("topic")}>
-          {f.fields.topic.options.map((option) => (
-            <button
-              key={option}
-              type="button"
-              className={sujet === option ? "chip on" : "chip"}
-              aria-pressed={sujet === option}
-              onClick={() => setSujet((s) => (s === option ? null : option))}
-            >
-              {option}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="f2">
-        <label htmlFor={id("need")}>{f.fields.need.label}</label>
-        <textarea
-          id={id("need")}
-          name="need"
-          maxLength={4000}
-          required
-          placeholder={f.fields.need.placeholder}
-          aria-invalid={err("need") || undefined}
-          aria-describedby={decrit(id("need-hint"), err("need") && id("need-err"))}
-        />
-        <p id={id("need-hint")} className="f2-h">
-          {f.fields.need.hint}
-        </p>
-        {err("need") ? (
-          <p id={id("need-err")} className="f2-err">
-            {f.errors.need}
+      ) : (
+        configure === false && (
+          <p className="sy-message" role="status">
+            {textes.nonConfigure}
           </p>
-        ) : null}
-      </div>
+        )
+      )}
+
+      <Bloc id={CHAMPS.name} label={champs.name.label} erreur={erreurs.name}>
+        <input className="sy-champ" type="text" autoComplete="name" maxLength={120} {...attributs("name")} />
+      </Bloc>
+      <Bloc id={CHAMPS.email} label={champs.email.label} erreur={erreurs.email}>
+        <input className="sy-champ" type="email" autoComplete="email" maxLength={200} {...attributs("email")} />
+      </Bloc>
+      <Bloc id={CHAMPS.need} label={champs.need.label} erreur={erreurs.need} large>
+        <textarea className="sy-champ sy-champ-long" rows={6} maxLength={4000} {...attributs("need")} />
+      </Bloc>
 
       {/* Le pot de miel : masqué à l'œil et au lecteur d'écran, hors du
           flux de tabulation ; seul un robot le remplit. */}
-      <div aria-hidden="true" className="f2-trap">
-        <label htmlFor={id("hp-ref")}>{locale === "fr" ? "Laisser vide" : "Leave empty"}</label>
-        <input id={id("hp-ref")} name="hp_ref" type="text" tabIndex={-1} autoComplete="off" />
+      <div className="sy-invisible" aria-hidden="true">
+        <label htmlFor="piege">{copy.piege}</label>
+        <input id="piege" name="hp_ref" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {/* `aria-live` : l'erreur est annoncée sans que le focus bouge. */}
-      <div aria-live="polite" className="f2-live">
-        {erreurForm ? <p className="f2-note f2-note-err">{erreurForm}</p> : null}
+      <div className="sy-formulaire-pied">
+        <span className="sy-formulaire-note">{riche(copy.note)}</span>
+        <button className="sy-bouton sy-souleve" type="submit" disabled={envoi || !pret}>
+          {envoi ? copy.envoiEnCours : copy.envoyer}
+        </button>
       </div>
-
-      <button type="submit" className="pill bp f2-btn" disabled={envoi || !pret}>
-        <span className="pill-t">
-          {envoi ? f.sending : f.submit}
-                  </span>
-      </button>
-      <p className="f2-rgpd">
-        {f.privacyNote} <Link href={path(locale, ROUTES.privacy)}>{f.privacyLink}</Link>
-      </p>
     </form>
+  );
+}
+
+/** Un champ, son nom au-dessus et son erreur dessous. */
+function Bloc({ id, label, erreur, large = false, children }: { id: string; label: string; erreur?: string; large?: boolean; children: ReactNode }) {
+  return (
+    <div className={large ? "sy-champ-bloc sy-champ-large" : "sy-champ-bloc"}>
+      <label htmlFor={id}>
+        {riche(label)}
+        <span className="sy-bleu" aria-hidden="true">
+          {" "}
+          *
+        </span>
+      </label>
+      {children}
+      {erreur && (
+        <p className="sy-erreur" id={`${id}-erreur`}>
+          {riche(erreur)}
+        </p>
+      )}
+    </div>
   );
 }

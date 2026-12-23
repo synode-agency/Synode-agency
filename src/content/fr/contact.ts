@@ -1,150 +1,102 @@
 /**
- * LA PAGE CONTACT DE LA REFONTE V2 (19/12/2026, maquette v6.12b) : le
- * héros, l'agenda dans sa carte blanche, « Vous préférez écrire ? » et le
- * formulaire, « Et ensuite ? » en quatre étapes, puis la FAQ (venue de
- * l'accueil). Dans les textes : `*mot*` en couleur, `\n` à la ligne (voir
- * `riche`).
+ * LA PAGE CONTACT : le héros et la carte du rendez-vous, puis « Écrire »
+ * (les coordonnées et le formulaire) et « La suite » en trois étapes. Pas
+ * de questions ni d'appel final : la page est elle-même l'appel.
  *
  * LE VOCABULAIRE DU RENDEZ-VOUS (05/12/2026, accord d'Antonino) : ni
  * « créneaux libres » ni « disponibilités » à l'écran : l'agenda fixe un
  * appel, sur rendez-vous.
  */
-const N = "\u00a0";
-
 export const contact = {
   metaTitle: "Contact · Réserver un appel gratuit de 30 min · Synode Agency",
-  metaDescription:
-    "30 minutes en visio pour comprendre votre besoin et voir si nous pouvons vous aider. Gratuit et sans engagement.",
+  metaDescription: "30 minutes en visio pour comprendre votre besoin et voir si nous pouvons vous aider. Gratuit et sans engagement.",
 
   heros: {
-    etiquette: "Contact",
-    titre: "Parlons de *votre projet*.",
+    titre: "Parlons de *votre projet.*",
     texte: "30 minutes en visio pour comprendre votre besoin et voir si nous pouvons vous aider. Gratuit et sans engagement.",
-    faits: ["30 minutes en visio", "Gratuit, sans engagement", "En français ou en anglais"],
+    promesses: [
+      { titre: "30 minutes en visio", texte: "Sur rendez-vous." },
+      { titre: "Gratuit, sans engagement", texte: "Vous ne nous devez rien." },
+      { titre: "En français ou en anglais", texte: "Avec les deux fondateurs." },
+    ],
   },
 
-  /* L'AGENDA : rien n'est demandé à Cal.com avant le clic sur « Afficher
-     l'agenda » (règle du 29/11/2026). Avant, le mois s'affiche sans jour de
-     rendez-vous ; après, les jours et les heures viennent de Cal.com, et
-     « Confirmer » charge son formulaire pour l'heure choisie. */
+  /* LA CARTE DU RENDEZ-VOUS. Fermée : les deux photos, un texte et le
+     bouton. Ouverte : le mois, les heures, puis le formulaire de Cal.com. */
   agenda: {
-    origine: "Synode Agency",
-    titre: "Appel découverte",
-    duree: "30 min",
-    visio: "Google Meet",
-    langues: "Français ou anglais",
+    fondateurs: ["Antonino Lo Bianco", "Killian Schoebben"],
+    titre: "Choisissez votre rendez-vous",
+    texte: "Un premier échange gratuit, sur rendez-vous. Un projet ne démarre qu’après un cadrage écrit et accepté.",
+    votreProjet: "Votre projet\u00a0:",
+    guillemets: ["«\u00a0", "\u00a0»"],
+    bouton: "Prendre rendez-vous",
+    enSavoirPlus: "En savoir plus",
+    direct: "Ouvrir sur Cal.com",
+    infos: ["30 min", "Google Meet", "Français ou anglais"],
     moisPrecedent: "Mois précédent",
     moisSuivant: "Mois suivant",
-    /** Écrits ici, pas calculés : le même texte au serveur et dans le navigateur. */
     semaine: ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."],
     heures: "Heures de rendez-vous",
-    fermeTitre: "Choisissez votre rendez-vous",
-    fermeTexte: "Affichez l’agenda pour voir les jours et les heures de rendez-vous.",
-    afficher: "Afficher l’agenda",
-    chargementCreneaux: "Recherche des heures de rendez-vous…",
+    chargementHeures: "Recherche des heures de rendez-vous…",
     aucunJour: "Aucun rendez-vous possible ce mois-ci",
     voirMoisSuivant: "Voir le mois suivant",
-    fuseau: "Fuseau horaire",
+    fuseau: "Fuseau horaire\u00a0:",
     /** « jeudi 17 décembre à 14 h 00 ». */
     a: "à",
-    votreRdv: "Votre rendez-vous",
+    votreRdv: "Votre rendez-vous\u00a0:",
     aucunChoix: "choisissez un jour, puis une heure",
     confirmer: "Confirmer",
     changer: "Choisir une autre heure",
     chargement: "Chargement de l’agenda…",
     chargementFormulaire: "Chargement du formulaire…",
     note: "L’agenda et la réservation sont gérés par Cal.com, chargé seulement à votre demande. Son formulaire peut alors utiliser ses propres cookies.",
-    noteLien: "En savoir plus",
-    direct: "Ouvrir sur Cal.com",
   },
 
   ecrire: {
-    titre: `Vous préférez *écrire*${N}?`,
-    texte: "Racontez-nous votre projet avec vos mots. On vous répond par e-mail, en français ou en anglais.",
-    origine: "Synode Agency",
-    lieu: "Bruxelles, sur rendez-vous",
+    nom: "Écrire",
+    note: "Réponse par e-mail",
+    titre: "Vous préférez *écrire*\u00a0?",
+    texte: "Décrivez votre projet en quelques lignes\u00a0: on vous répond par e-mail. Un exemple concret vaut mieux qu’une description générale.",
   },
 
+  /* Trois champs, au nom que l'API attend (`name`, `email`, `need`). */
   form: {
-    fields: {
-      name: { label: "Votre nom", placeholder: "Prénom et nom" },
-      email: { label: "Votre e-mail", placeholder: "vous@entreprise.be" },
-      company: { label: "Entreprise", optional: "(facultatif)", placeholder: "Le nom de votre entreprise" },
-      /* Facultatif, un seul choix, aucun choisi d'avance : le sujet part
-         dans la notification et la note Brevo. */
-      topic: {
-        label: "Votre projet concerne",
-        options: ["Un logiciel", "De l’IA", "Relier nos outils", "Un site ou une app", "Je ne sais pas encore"],
-      },
-      need: {
-        label: "Votre message",
-        placeholder: "Par exemple : nos devis sont faits sur Excel, puis recopiés dans notre outil de facturation…",
-        hint: "Un exemple concret vaut mieux qu’une description générale.",
-      },
+    champs: {
+      name: { label: "Nom", exemple: "Votre nom" },
+      email: { label: "E-mail", exemple: "vous@entreprise.be" },
+      need: { label: "Votre message", exemple: "Par exemple : nos devis sont faits sur Excel, puis recopiés dans notre outil de facturation…" },
     },
-    submit: "Envoyer mon message",
-    sending: "Envoi en cours…",
-    privacyNote: "Vos informations servent uniquement à traiter votre demande et sont conservées 12 mois après le dernier échange. Responsables : Antonino Lo Bianco et Killian Schoebben (Synode). Pas de newsletter, pas de revente.",
-    privacyLink: "Comment nous traitons vos données",
-    errors: {
+    piege: "Laisser vide",
+    note: "Réponse par e-mail, en français ou en anglais.",
+    envoyer: "Envoyer mon message →",
+    envoiEnCours: "Envoi en cours…",
+    rgpd:
+      "Vos informations servent uniquement à traiter votre demande et sont conservées 12 mois après le dernier échange. Responsables\u00a0: Antonino Lo Bianco et Killian Schoebben (Synode). Pas de newsletter, pas de revente.",
+    rgpdLien: "Comment nous traitons vos données",
+    erreurs: {
       name: "Indiquez votre nom.",
       email: "Indiquez une adresse e-mail.",
-      emailInvalid: "Cette adresse e-mail semble incorrecte.",
+      emailInvalide: "Cette adresse e-mail semble incorrecte.",
       need: "Décrivez votre besoin en quelques mots (10 caractères minimum).",
-      tooLong: "Ce champ est trop long.",
-      rateLimited: "Vous venez d’envoyer une demande. Patientez un instant avant de recommencer.",
-      server: "Nous n’avons pas pu enregistrer votre demande. Votre texte est conservé : réessayez dans un instant.",
-      notConfigured:
-        "L’envoi de messages n’est pas encore activé sur cette version du site. Votre texte est conservé ci-dessous ; écrivez-nous directement à contact@synode-agency.com en attendant.",
+      tropDEnvois: "Vous venez d’envoyer une demande. Patientez un instant avant de recommencer.",
+      serveur: "Nous n’avons pas pu enregistrer votre demande. Votre texte est conservé\u00a0: réessayez dans un instant.",
+      nonConfigure:
+        "L’envoi de messages n’est pas encore activé sur cette version du site. Votre texte est conservé ci-dessous\u00a0; écrivez-nous directement à contact@synode-agency.com en attendant.",
+      sansJavascript: "Ce formulaire a besoin de JavaScript. Écrivez-nous à contact@synode-agency.com.",
     },
   },
 
   ensuite: {
-    etiquette: `Et ensuite${N}?`,
-    titre: `Pas de discours commercial${N}:\nune vraie conversation sur *votre projet*.`,
+    nom: "La suite",
+    note: "3 étapes",
+    titre: "Ce qui se passe _ensuite_.",
+    texte: "Pas de discours commercial\u00a0: une vraie conversation sur votre projet.",
     etapes: [
-      {
-        titre: "On écoute votre projet.",
-        texte: "Votre activité, vos outils, ce qui vous fait perdre du temps et ce que vous aimeriez construire.",
-      },
-      {
-        titre: "On vous répond franchement.",
-        texte: "Si nous pouvons vous aider, on vous explique comment. Sinon, on vous le dit tout aussi clairement.",
-      },
+      { titre: "On écoute votre projet.", texte: "Votre activité, vos outils, ce qui vous fait perdre du temps et ce que vous aimeriez construire." },
+      { titre: "On vous répond franchement.", texte: "Si nous pouvons vous aider, on vous explique comment. Sinon, on vous le dit tout aussi clairement." },
       {
         titre: "On vous propose un cadrage.",
-        texte: "Gratuit, il vous dit par écrit ce qu’on propose, comment, pourquoi, le délai et le prix, calcul à l’appui.",
-        tag: "Gratuit",
-      },
-      {
-        titre: "Vous décidez.",
-        texte: "Si vous avancez, on vous envoie le devis. Rien ne démarre avant votre signature.",
-      },
-    ],
-  },
-
-  /* La FAQ de l'accueil, venue ici avec la refonte V2 (mots de la
-     maquette, sans la question sur la Smart). */
-  faq: {
-    titre: "Questions *fréquentes*.",
-    texte: `Une autre question${N}? Posez-la pendant l’appel, ou écrivez-nous.`,
-    rdv: "Réserver un appel",
-    items: [
-      {
-        q: `Faut-il changer nos logiciels${N}?`,
-        a: "Non. On part de vos outils actuels et on les connecte. On ne remplace que ce qui bloque vraiment.",
-      },
-      {
-        q: `Combien coûte un projet${N}?`,
-        a: "Le premier appel et le cadrage sont gratuits. Le cadrage vous dit ce qu’on propose, comment, pourquoi et pour quel prix, avec le détail du calcul. Le devis fixe ensuite le prix du projet et celui de sa maintenance, par abonnement. Les abonnements des fournisseurs (hébergement, IA) sont annoncés à part.",
-      },
-      {
-        q: `Combien de temps faut-il${N}?`,
-        a: "La durée dépend du périmètre, du nombre d’outils à relier, de la disponibilité des données et des tests nécessaires. Le calendrier est fixé par écrit avant le démarrage.",
-      },
-      {
-        q: `Proposez-vous des solutions sans IA${N}?`,
-        a: "Oui. On ajoute de l’IA uniquement quand elle apporte quelque chose.",
+        texte: "Gratuit, il vous dit par écrit ce qu’on propose, comment, pourquoi, le délai et le prix, calcul à l’appui. Vous décidez ensuite, à votre rythme.",
       },
     ],
   },
