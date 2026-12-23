@@ -1,181 +1,162 @@
-import Image from "next/image";
-import Link from "next/link";
-import { AppelFinal } from "@/components/ancien/appel-final";
-import { riche } from "@/components/ancien/riche";
-import { Icone } from "@/components/services/icones";
-import { CasUsage, NiveauxControle } from "@/components/services/ia-interactif";
-import { DonneesService, HerosService } from "@/components/services/pieces";
+import { AppelFinal } from "@/components/sections/appel-final";
+import { Barre } from "@/components/sections/barre";
+import { Etapes } from "@/components/sections/etapes";
+import { Questions } from "@/components/sections/questions";
+import { riche } from "@/components/sections/riche";
+import { Etiquette, MiniLigne, MiniTitre, Scene } from "@/components/sections/scene";
+import { SousTitre, Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
-import { ROUTES, SERVICE_PAGES, path, type Locale } from "@/content";
-
-/** La classe d'une offre selon sa forme : deux colonnes et titre plus grand, deux colonnes, ou une. */
-const FORMES: Record<string, string> = { grande: "offer of-w of-big", large: "offer of-w", normale: "offer" };
+import { SERVICE_PAGES, getContent, servicePageRoute, type Locale, type PageIa } from "@/content";
+import { ChoixDeCas } from "./choix-de-cas";
+import { DonneesService } from "./donnees-service";
+import { HerosService } from "./heros-service";
+import { NiveauxDeControle } from "./niveaux-de-controle";
 
 /**
- * LA PAGE « IA & AUTOMATISATION » DE LA REFONTE V2 (18/12/2026, maquette
- * v6.12b).
- *
- * Dans l'ordre : le héros ; les quatre offres (centrées, comme le héros) ;
- * les cas d'usage en onglets ; le contrôle humain et le chemin d'une
- * tâche ; l'exemple Nexus (bleu nuit, centré) ; le démarrage d'un projet
- * (à gauche, après le bleu nuit) ; ce qu'on ne fera pas (bleu nuit,
- * centré) ; la FAQ ; nos autres services ; l'appel final. Textes :
- * `src/content/{fr,en}/service-pages/`.
+ * LA PAGE « INTELLIGENCE ARTIFICIELLE & AUTOMATISATION » : le héros ; quatre
+ * solutions ; quatre cas concrets à choisir ; le contrôle ; le démarrage
+ * d'un projet ; nos limites ; l'appel final ; les questions.
  */
 export function ServiceIaPage({ locale }: { locale: Locale }) {
+  const { pieces } = getContent(locale);
   const page = SERVICE_PAGES[locale].ai;
-  const { heros, offres, cas, controle, exemple, demarrage, refus } = page;
+  const { heros, solutions, cas, controle, demarrage, limites, appel, questions } = page;
 
   return (
-    <Shell locale={locale}>
-      <DonneesService locale={locale} cle="ai" description={page.metaDescription} />
-      <div className="v2">
-        <HerosService locale={locale} heros={heros} second={{ label: heros.cas, href: `#${cas.id}` }} />
+    <Shell locale={locale} route={servicePageRoute("ai")}>
+      <DonneesService locale={locale} service="ai" description={page.metaDescription} />
+      <HerosService locale={locale} service="ai" heros={heros} />
 
-        {/* CE QU'ON MET EN PLACE : quatre offres. */}
-        <section className="sec al-c">
-          <div className="wrap">
-            <div className="hrow hrow-s">
-              <div className="head">
-                <p className="kicker">{offres.etiquette}</p>
-                <h2 className="t-sec">{riche(offres.titre)}</h2>
-              </div>
-              <p className="lead">{offres.texte}</p>
-            </div>
-            <div className="ofg">
-              {offres.items.map((offre) => (
-                <div key={offre.titre} className={FORMES[offre.forme] ?? "offer"}>
-                  <Icone nom={offre.icone} />
-                  <h3>{offre.titre}</h3>
-                  <p>{offre.texte}</p>
-                  <p className="for">
-                    <b>{offres.pour}</b> {offre.pour}
-                  </p>
-                </div>
-              ))}
-            </div>
+      <Barre num={1} nom={solutions.nom} note={solutions.note} premiere />
+      <section className="sy-section">
+        <Tete titre={solutions.titre} large />
+        <Solutions solutions={solutions} />
+      </section>
+
+      <Barre num={2} nom={cas.nom} note={cas.note} />
+      <section className="sy-section">
+        <h2 className="sy-titre sy-titre-large sy-apparait">{riche(cas.titre)}</h2>
+        <SousTitre texte={cas.texte} />
+        <div className="sy-choix-bloc">
+          <div className="sy-cadre">
+            <ChoixDeCas nom={cas.choisir} cas={cas.liste.map((un) => ({ titre: un.titre, contenu: <CasConcret cas={un} savoir={cas.savoir} exemple={cas.exemple} /> }))} />
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* LES CAS D'USAGE, en onglets. */}
-        <section className="sec suite" id={cas.id}>
-          <div className="wrap">
-            <div className="head">
-              <p className="kicker">{cas.etiquette}</p>
-              <h2 className="t-sec">{riche(cas.titre)}</h2>
-              <p className="lead">{cas.texte}</p>
-            </div>
-            <CasUsage libelle={cas.libelle} savoir={cas.savoir} exemple={cas.exemple} items={cas.items} />
-          </div>
-        </section>
+      <Barre num={3} nom={controle.nom} note={controle.note} />
+      <section className="sy-gris">
+        <div className="sy-section">
+          <Tete titre={controle.titre} texte={controle.texte} />
+          <NiveauxDeControle autonomie={controle.autonomie} niveaux={controle.niveaux} />
+        </div>
+      </section>
 
-        {/* LE CONTRÔLE HUMAIN : le réglage, puis le chemin d'une tâche. */}
-        <section className="sec suite">
-          <div className="wrap">
-            <div className="hrow hrow-s">
-              <div className="head">
-                <p className="kicker">{controle.etiquette}</p>
-                <h2 className="t-sec">{riche(controle.titre)}</h2>
-              </div>
-              <p className="lead">{controle.texte}</p>
-            </div>
-            <NiveauxControle libelle={controle.libelle} depart={controle.depart} niveaux={controle.niveaux} />
-            <h3 className="t-sub flow-t">{riche(controle.chemin.titre)}</h3>
-            <ol className="etapes light flow">
-              {controle.chemin.etapes.map((etape) => (
-                <li key={etape.titre} className={etape.vous ? "etape me" : "etape"}>
-                  <h3>{etape.titre}</h3>
-                  <p>{etape.texte}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="flow-n">{riche(controle.chemin.phrase)}</p>
-          </div>
-        </section>
+      <Barre num={4} nom={demarrage.nom} note={demarrage.note} />
+      <section className="sy-section">
+        <Tete titre={demarrage.titre} texte={demarrage.texte} />
+        <Etapes etapes={demarrage.etapes} mot={pieces.etape} min={250} />
+        <p className="sy-note-suite sy-apparait">{riche(demarrage.suite)}</p>
+      </section>
 
-        {/* UN EXEMPLE : Nexus. */}
-        <section className="nuit sec al-c">
-          <div className="voile-d" aria-hidden="true" />
-          <div className="wrap rel">
-            <div className="head">
-              <h2 className="t-sec">{riche(exemple.titre)}</h2>
-            </div>
-            <div className="feat">
-              <div className="feat-ph">
-                <Image
-                  className="fit"
-                  src={exemple.image.src}
-                  alt={exemple.image.alt}
-                  width={exemple.image.largeur}
-                  height={exemple.image.hauteur}
-                  sizes="(max-width: 860px) 100vw, 56vw"
-                />
-              </div>
-              <div className="feat-b">
-                <p className="case-c">{exemple.categorie}</p>
-                <h3 className="t-sub">{riche(exemple.nom)}</h3>
-                <p className="body">{exemple.texte}</p>
-                <ul className="check">
-                  {exemple.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <div className="ctas">
-                  <Link href={path(locale, `${ROUTES.work}/nexus`)} className="pill bgd">
-                    <span className="pill-t">
-                      {exemple.etude}
-                    </span>
-                  </Link>
-                  <Link href={path(locale, `${ROUTES.work}/coory`)} className="lk">
-                    {exemple.coory}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className="sy-nuit">
+        <Barre num={5} nom={limites.nom} note={limites.note} nuit />
+        <section className="sy-section">
+          <Tete titre={limites.titre} texte={limites.texte} />
+          <ul className="sy-liste-grille sy-g3">
+            {limites.points.map((limite) => (
+              <li key={limite} className="sy-limite sy-apparait">
+                <svg className="sy-limite-icone" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="11" fill="none" stroke="#7ea2e6" strokeWidth="1.5" />
+                  <path d="M8 8l8 8M16 8l-8 8" stroke="#7ea2e6" strokeWidth="1.8" />
+                </svg>
+                {limite}
+              </li>
+            ))}
+          </ul>
         </section>
-
-        {/* COMMENT DÉMARRE UN PROJET IA. */}
-        <section className="sec">
-          <div className="wrap">
-            <div className="head">
-              <h2 className="t-sec">{riche(demarrage.titre)}</h2>
-              <p className="lead">{demarrage.texte}</p>
-            </div>
-            <ol className="etapes light">
-              {demarrage.etapes.map((etape) => (
-                <li key={etape.titre} className="etape">
-                  {/* L'étiquette (« Gratuit ») à côté du titre, en petit (`.etape-l`). */}
-                  <div className="etape-t">
-                    <h3>{etape.titre}</h3>
-                    {etape.etiquette && <span className="etape-l">{etape.etiquette}</span>}
-                  </div>
-                  <p>{etape.texte}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="body etapes-n">{demarrage.note}</p>
-          </div>
-        </section>
-
-        {/* CE QU'ON NE FERA PAS. */}
-        <section className="nuit sec al-c">
-          <div className="voile" aria-hidden="true" />
-          <div className="wrap rel split">
-            <div className="nope-hd">
-              <h2 className="t-sec">{riche(refus.titre)}</h2>
-              <p className="lead">{refus.texte}</p>
-            </div>
-            <ul className="nope">
-              {refus.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <AppelFinal locale={locale} titre={page.appelFinal.titre} texte={page.appelFinal.texte} />
       </div>
+
+      <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
+      <Questions locale={locale} num={6} questions={questions} />
     </Shell>
+  );
+}
+
+/* Les six barres du rapport ; la dernière est la plus haute, en bleu. */
+const BARRES = ["42%", "58%", "50%", "72%", "64%", "96%"];
+
+/** QUATRE SOLUTIONS, chacune avec son mini-écran : un devis à valider, un tri de demandes, un rapport, une conversation. */
+function Solutions({ solutions: { agents, automatisations, rapports, formation } }: { solutions: PageIa["solutions"] }) {
+  return (
+    <div className="sy-scenes sy-g4 sy-apparait">
+      <Scene carte={agents}>
+        <div className="sy-mini-liste sy-mini">
+          <MiniTitre texte={agents.ecran.titre} />
+          <div style={{ padding: "11px 0 12px", borderTop: "1px solid #e8ecf3" }}>
+            <span style={{ display: "block", fontWeight: 600 }}>{agents.ecran.demande}</span>
+            <Etiquette texte={agents.ecran.etat} style={{ display: "inline-block", marginTop: 7 }} />
+          </div>
+          <div className="sy-mini-actions">
+            <span className="sy-mini-bouton">{agents.ecran.modifier}</span>
+            <span className="sy-mini-bouton est-plein">{agents.ecran.valider}</span>
+          </div>
+        </div>
+      </Scene>
+
+      <Scene carte={automatisations}>
+        <div className="sy-mini-liste sy-mini">
+          <MiniTitre texte={automatisations.ecran.titre} />
+          <MiniLigne {...automatisations.ecran.simple} pleine />
+          <MiniLigne {...automatisations.ecran.delicat} />
+        </div>
+      </Scene>
+
+      <Scene carte={rapports}>
+        <div className="sy-mini-liste sy-mini">
+          <MiniTitre texte={rapports.ecran.titre} />
+          <div className="sy-mini-barres">
+            {BARRES.map((hauteur, i) => (
+              <span key={hauteur} style={{ flex: 1, height: hauteur, borderRadius: "4px 4px 0 0", background: i === BARRES.length - 1 ? "#3a64ae" : "#c5d5f0" }} />
+            ))}
+          </div>
+          <MiniLigne nom={rapports.ecran.nom} etat={rapports.ecran.etat} />
+        </div>
+      </Scene>
+
+      <Scene carte={formation}>
+        <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 10 }}>
+          <div className="sy-mini" style={{ padding: "13px 16px", width: "88%", borderRadius: "12px 12px 12px 3px" }}>
+            {formation.ecran.question}
+          </div>
+          <div
+            className="sy-mini"
+            style={{ padding: "13px 16px", width: "88%", alignSelf: "flex-end", borderRadius: "12px 12px 3px 12px", background: "#3a64ae", borderColor: "#3a64ae", color: "#fff" }}
+          >
+            {formation.ecran.reponse}
+          </div>
+        </div>
+      </Scene>
+    </div>
+  );
+}
+
+/** Un cas concret : ce que fait l'agent, ce qui demande un vrai savoir-faire, et un exemple. */
+function CasConcret({ cas: { titre, texte, savoir: savoirFaire, exemple: resultat }, savoir, exemple }: { cas: PageIa["cas"]["liste"][number]; savoir: string; exemple: string }) {
+  return (
+    <>
+      <h3 className="sy-choix-titre">{titre}</h3>
+      <p className="sy-choix-texte">{riche(texte)}</p>
+      <div className="sy-choix-details">
+        <div>
+          <p className="sy-label sy-label-8">{savoir}</p>
+          <p className="sy-choix-savoir">{savoirFaire}</p>
+        </div>
+        <div>
+          <p className="sy-label sy-label-8">{exemple}</p>
+          <p className="sy-choix-exemple">{resultat}</p>
+        </div>
+      </div>
+    </>
   );
 }
