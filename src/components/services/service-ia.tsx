@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AppelFinal } from "@/components/sections/appel-final";
 import { Barre } from "@/components/sections/barre";
 import { Etapes } from "@/components/sections/etapes";
@@ -5,8 +6,9 @@ import { Questions } from "@/components/sections/questions";
 import { riche } from "@/components/sections/riche";
 import { Etiquette, MiniLigne, MiniTitre, Scene } from "@/components/sections/scene";
 import { SousTitre, Tete } from "@/components/sections/tete";
+import { VignetteEtude } from "@/components/sections/vignette-etude";
 import { Shell } from "@/components/site/shell";
-import { SERVICE_PAGES, getContent, servicePageRoute, type Locale, type PageIa } from "@/content";
+import { ROUTES, SERVICE_PAGES, getContent, path, servicePageRoute, type Locale, type PageIa } from "@/content";
 import { ChoixDeCas } from "./choix-de-cas";
 import { DonneesService } from "./donnees-service";
 import { HerosService } from "./heros-service";
@@ -14,13 +16,13 @@ import { NiveauxDeControle } from "./niveaux-de-controle";
 
 /**
  * LA PAGE « INTELLIGENCE ARTIFICIELLE & AUTOMATISATION » : le héros ; quatre
- * solutions ; quatre cas concrets à choisir ; le contrôle ; le démarrage
- * d'un projet ; nos limites ; l'appel final ; les questions.
+ * solutions ; deux exemples ; quatre cas concrets à choisir ; le contrôle ;
+ * le démarrage d'un projet ; nos limites ; l'appel final ; les questions.
  */
 export function ServiceIaPage({ locale }: { locale: Locale }) {
   const { pieces } = getContent(locale);
   const page = SERVICE_PAGES[locale].ai;
-  const { heros, solutions, cas, controle, demarrage, limites, appel, questions } = page;
+  const { heros, solutions, exemples, cas, controle, demarrage, limites, appel, questions } = page;
 
   return (
     <Shell locale={locale} route={servicePageRoute("ai")}>
@@ -28,10 +30,23 @@ export function ServiceIaPage({ locale }: { locale: Locale }) {
       <HerosService locale={locale} service="ai" heros={heros} />
 
       <Barre num={1} nom={solutions.nom} premiere />
-      <section className="sy-section">
+      <section className="sy-section" style={{ padding: "92px 32px 0px" }}>
         <Tete titre={solutions.titre} large />
         <Solutions solutions={solutions} />
       </section>
+
+      <div className="sy-section sy-section-84">
+        <h3 className="sy-sous-section sy-apparait">{pieces.exemples}</h3>
+        <div className="sy-grille" style={{ "--min": "420px", gap: "44px 28px" }}>
+          <VignetteEtude locale={locale} slug="nexus" nom="Nexus" image="Nexus" {...exemples.nexus} />
+          <VignetteEtude locale={locale} slug="coory" nom="Coory" image="Coory" {...exemples.coory} />
+        </div>
+        <p className="sy-suite sy-apparait">
+          <Link className="sy-lien-fort" href={path(locale, ROUTES.work)}>
+            {pieces.realisations}
+          </Link>
+        </p>
+      </div>
 
       <Barre num={2} nom={cas.nom} />
       <section className="sy-section">

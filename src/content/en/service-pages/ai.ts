@@ -40,6 +40,11 @@ export const ai = {
     },
   },
 
+  exemples: {
+    nexus: { etiquette: "Our in-house tool · B2B prospecting", texte: "AI finds and qualifies companies, then drafts a first message. Every message is approved by a person." },
+    coory: { etiquette: "Platform · Coach workspace", texte: "The AI assistant prepares sessions, programmes and tasks from a simple request, and the coach approves." },
+  },
+
   cas: {
     nom: "Real cases",
     titre: "AI agents that prepare your quotes, answer your customers, know your documents and *process your invoices*.",

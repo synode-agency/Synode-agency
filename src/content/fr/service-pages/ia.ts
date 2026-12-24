@@ -1,6 +1,6 @@
 /**
  * LA PAGE « INTELLIGENCE ARTIFICIELLE & AUTOMATISATION ». Dans l'ordre : le
- * héros, quatre solutions avec leur mini-écran, des cas concrets à choisir,
+ * héros, quatre solutions avec leur mini-écran, deux exemples, des cas concrets à choisir,
  * le contrôle (jusqu'où l'IA peut aller), le démarrage, nos limites, l'appel
  * final et les questions.
  */
@@ -42,6 +42,12 @@ export const ia = {
       pour: "Pour toutes les équipes qui veulent s’y mettre",
       ecran: { question: "Comment résumer ce dossier\u00a0?", reponse: "On le fait ensemble, sur votre cas." },
     },
+  },
+
+  /* DEUX EXEMPLES, les textes de la page IA du site précédent. */
+  exemples: {
+    nexus: { etiquette: "Notre outil interne · Prospection B2B", texte: "L’IA repère et qualifie les entreprises, puis prépare un premier message. Chaque envoi est validé par une personne." },
+    coory: { etiquette: "Plateforme · Espace coach", texte: "L’assistant IA prépare séances, programmes et tâches à partir d’une simple demande, et le coach valide." },
   },
 
   cas: {
