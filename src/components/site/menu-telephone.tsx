@@ -12,9 +12,15 @@ import { ROUTES, bookingHref, path, servicePageHref, type Locale } from "@/lib/r
 const DERRIERE = ".sy-page > main, .sy-page > footer, .sy-evitement, .sy-logo";
 
 /**
- * LE MENU DU TÉLÉPHONE, sous 821 px : le bouton ☰, trois traits inégaux qui
- * deviennent une croix, et un écran blanc qui glisse depuis la droite. De
- * grands liens, puis le bouton de rendez-vous et la langue.
+ * LE MENU DU BOUTON ☰ : trois traits inégaux qui deviennent une croix, et un
+ * écran blanc qui glisse depuis la droite. De grands liens, puis la langue
+ * et le bouton de rendez-vous.
+ *
+ * Sur téléphone (sous 821 px), le bouton est toujours dans la barre et
+ * l'écran prend toute la place. Sur ordinateur, le bouton n'existe qu'une
+ * fois la barre repliée (`EnteteDefilee`), et l'écran est un panneau à
+ * droite : la page s'assombrit derrière (`sy-menu-fond`), un clic dessus
+ * referme le menu.
  *
  * « Services » est un bouton : il déplie les quatre services, et les liens
  * réduisent pour leur faire de la place. La page Services est au bout de la
@@ -40,6 +46,16 @@ export function MenuTelephone({ locale, site, route, langues }: { locale: Locale
     ecran.current?.focus();
     return () => derriere.forEach((element) => (element.inert = false));
   }, [ouvert]);
+
+  /* Le menu n'est pas le même de part et d'autre de 821 px (plein écran, puis
+     panneau d'une barre repliée) : si la fenêtre passe de l'un à l'autre
+     pendant qu'il est ouvert, il se referme. */
+  useEffect(() => {
+    const ordinateur = window.matchMedia("(min-width: 821px)");
+    const refermer = () => setOuvert(false);
+    ordinateur.addEventListener("change", refermer);
+    return () => ordinateur.removeEventListener("change", refermer);
+  }, []);
 
   function fermer() {
     setOuvert(false);
@@ -71,6 +87,7 @@ export function MenuTelephone({ locale, site, route, langues }: { locale: Locale
         </span>
       </button>
 
+      <div className="sy-menu-fond" aria-hidden="true" onClick={fermer} />
       <div ref={ecran} id="menu-telephone" className="sy-menu-ecran" role="dialog" aria-modal="true" aria-label={site.menu.nom} tabIndex={-1} inert={!ouvert}>
         <nav className={cx("sy-menu-liens", services && "est-deplie")} aria-label={site.navigation}>
           {liens.map(({ href, label }, i) =>
@@ -96,7 +113,7 @@ export function MenuTelephone({ locale, site, route, langues }: { locale: Locale
                     <div className="sy-menu-pli-liste">
                       {site.services.map(({ key, nom, note }, j) => (
                         <Link key={key} className="sy-menu-service" href={servicePageHref(locale, key)} style={{ "--j": j } as CSSProperties} onClick={fermer}>
-                          <PhotoService className="sy-menu-photo" service={key} position={CADRAGES_MENU[key]} sizes="64px" />
+                          <PhotoService className="sy-menu-photo" service={key} position={CADRAGES_MENU[key]} sizes="(min-width: 821px) 15vw, 64px" />
                           <span>
                             <span className="sy-menu-service-nom">{nom}</span>
                             <span className="sy-menu-service-note">{note}</span>

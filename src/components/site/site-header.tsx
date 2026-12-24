@@ -9,15 +9,25 @@ import { LienLangue } from "./lien-langue";
 import { MenuTelephone } from "./menu-telephone";
 
 /**
- * L'EN-TÊTE, posé sur le héros : transparent en haut de la page, bleu nuit
- * tant que le héros passe dessous, blanc une fois le héros dépassé. Le logo
- * est tout blanc, puis son N devient bleu avec la barre blanche.
+ * L'EN-TÊTE, posé sur le héros : un contour fin, transparent, logo tout blanc.
+ *
+ * SUR ORDINATEUR, dès que la page défile, la barre se replie dans le bouton ☰
+ * (comme sur le site d'avant) : les liens, la langue et « Contact » partent
+ * l'un après l'autre vers la droite et s'y fondent, le logo se réduit à son
+ * N, qui fait un tour sur lui-même. Tout en haut, tout en ressort. Le haut de
+ * l'écran se floute derrière le N et le bouton (`sy-entete-voile`). C'est
+ * `EnteteDefilee` qui suit la page ; le mouvement est dans la feuille de
+ * style. Sans JavaScript, la barre reste entière : bleu nuit sur le héros,
+ * blanche ensuite.
  *
  * Le menu « Services » s'ouvre au survol et au clavier, en CSS : la barre
  * devient blanche et se déplie en un grand panneau de quatre cartes-photos.
  * « Services » reste un lien vers sa page, le menu n'est donc jamais
- * indispensable. Sous 821 px, la barre ne garde que le N et le bouton ☰ :
- * tous ses liens sont dans `MenuTelephone`.
+ * indispensable.
+ *
+ * SOUS 821 px, la barre ne garde que le N et le bouton ☰ : bleu nuit tant
+ * que le héros passe dessous, blanche ensuite, avec le N bleu. Tous ses
+ * liens sont dans `MenuTelephone`, le menu du bouton ☰ aux deux tailles.
  *
  * `route` est l'adresse française de la page (`ROUTES`) : elle donne la page
  * en cours et la même page dans l'autre langue. Sans elle (404, page
@@ -39,6 +49,16 @@ export function SiteHeader({ locale, site, route }: { locale: Locale; site: Site
   return (
     <header className="sy-entete">
       <EnteteDefilee />
+      {/* Le voile du haut de l'écran, barre repliée : trois couches de flou,
+          puis une teinte bleu nuit et une teinte blanche (une seule à la
+          fois, selon la partie de la page qui passe dessous). */}
+      <div className="sy-entete-voile" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <div className="sy-entete-ligne">
         <Link className="sy-logo" href={homePath(locale)} aria-label={site.logo}>
           <span className="sy-logo-lettres" aria-hidden="true">SY</span>
