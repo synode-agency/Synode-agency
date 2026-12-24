@@ -11,6 +11,21 @@ import { useEffect } from "react";
  * rien.
  */
 export function EnteteDefilee() {
+  /* Échap referme le menu « Services » : le focus en sort, et sous la souris
+     il reste fermé jusqu'à ce qu'elle le quitte. */
+  useEffect(() => {
+    const fermer = (event: KeyboardEvent) => {
+      const menu = document.querySelector<HTMLElement>(".sy-deroulant");
+      if (event.key !== "Escape" || !menu) return;
+      if (menu.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+      if (!menu.matches(":hover")) return;
+      menu.dataset.ferme = "";
+      menu.addEventListener("pointerleave", () => delete menu.dataset.ferme, { once: true });
+    };
+    document.addEventListener("keydown", fermer);
+    return () => document.removeEventListener("keydown", fermer);
+  }, []);
+
   useEffect(() => {
     if (CSS.supports("animation-timeline: view()")) return;
     const suivre = () => {

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { CADRAGES_MENU, PhotoService } from "@/components/sections/photo-service";
 import type { SiteContent } from "@/content/types";
 import { ROUTES, homePath, path, servicePageRoute, switchLocalePath, type Locale } from "@/lib/routes";
 import { EnteteDefilee } from "./entete-defilee";
@@ -11,7 +13,8 @@ import { MenuTelephone } from "./menu-telephone";
  * tant que le héros passe dessous, blanc une fois le héros dépassé. Le logo
  * est tout blanc, puis son N devient bleu avec la barre blanche.
  *
- * Le menu « Services » s'ouvre au survol et au clavier, en CSS ;
+ * Le menu « Services » s'ouvre au survol et au clavier, en CSS : la barre
+ * devient blanche et se déplie en un grand panneau de quatre cartes-photos.
  * « Services » reste un lien vers sa page, le menu n'est donc jamais
  * indispensable. Sous 821 px, la barre ne garde que le N et le bouton ☰ :
  * tous ses liens sont dans `MenuTelephone`.
@@ -56,12 +59,24 @@ export function SiteHeader({ locale, site, route }: { locale: Locale; site: Site
                   </svg>
                 </Link>
                 <div className="sy-panneau">
-                  {site.services.map(({ key, nom, note }) => (
-                    <Link key={key} className="sy-panneau-lien" {...lien(servicePageRoute(key))}>
-                      {nom}
-                      <span className="sy-panneau-note">{note}</span>
-                    </Link>
-                  ))}
+                  <div className="sy-panneau-grille">
+                    {site.services.map(({ key, nom, note, phrase }, i) => (
+                      <Link key={key} className="sy-panneau-carte" style={{ "--i": i } as CSSProperties} {...lien(servicePageRoute(key))}>
+                        <PhotoService className="sy-panneau-photo" service={key} position={CADRAGES_MENU[key]} sizes="(max-width: 1440px) 25vw, 340px" />
+                        <span className="sy-panneau-voile" />
+                        <span className="sy-panneau-corps">
+                          <strong className="sy-panneau-nom">{nom}</strong>
+                          <span className="sy-panneau-note">{note}</span>
+                          <span className="sy-panneau-phrase">
+                            <span>{phrase}</span>
+                          </span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                  <Link className="sy-panneau-tous" href={path(locale, ROUTES.services)}>
+                    {site.menu.tousServices} <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
               </div>
             ) : (

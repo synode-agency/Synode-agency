@@ -2,14 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { PhotoService } from "@/components/sections/photo-service";
+import { CADRAGES_MENU, PhotoService } from "@/components/sections/photo-service";
 import { ctaLabel } from "@/content/cta";
 import type { SiteContent } from "@/content/types";
 import { cx } from "@/lib/cx";
-import { ROUTES, bookingHref, path, servicePageHref, type Locale, type ServiceKey } from "@/lib/routes";
-
-/* Le point de chaque photo gardé au cadrage, dans sa petite vignette. */
-const CADRAGES: Record<ServiceKey, string> = { software: "50% 55%", ai: "55% 38%", connect: "62% 52%", web: "45% 42%" };
+import { ROUTES, bookingHref, path, servicePageHref, type Locale } from "@/lib/routes";
 
 /* Ce que l'écran du menu recouvre : hors d'atteinte tant qu'il est ouvert. */
 const DERRIERE = ".sy-page > main, .sy-page > footer, .sy-evitement, .sy-logo";
@@ -99,7 +96,7 @@ export function MenuTelephone({ locale, site, route, langues }: { locale: Locale
                     <div className="sy-menu-pli-liste">
                       {site.services.map(({ key, nom, note }, j) => (
                         <Link key={key} className="sy-menu-service" href={servicePageHref(locale, key)} style={{ "--j": j } as CSSProperties} onClick={fermer}>
-                          <PhotoService className="sy-menu-photo" service={key} position={CADRAGES[key]} sizes="64px" />
+                          <PhotoService className="sy-menu-photo" service={key} position={CADRAGES_MENU[key]} sizes="64px" />
                           <span>
                             <span className="sy-menu-service-nom">{nom}</span>
                             <span className="sy-menu-service-note">{note}</span>

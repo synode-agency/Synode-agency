@@ -16,7 +16,7 @@ export const site = {
   evitement: "Aller au contenu",
   logo: "Synode, accueil",
   navigation: "Navigation principale",
-  /* Le menu du téléphone. */
+  /* Le menu du bouton ☰. */
   menu: { nom: "Menu", ouvrir: "Ouvrir le menu", fermer: "Fermer le menu", tousServices: "Voir tous nos services" },
   /* Les pages de l'en-tête et du pied. « Services » y ouvre aussi le menu
      des quatre services ; « Contact » est le bouton de droite. */
@@ -33,12 +33,13 @@ export const site = {
   nouvelOnglet: "(nouvel onglet)",
 
   /* LES QUATRE SERVICES, leur nom et leur précision : menu, pied de page,
-     accueil et page Services. */
+     accueil et page Services. `phrase` : ce que la carte du menu « Services »
+     dévoile au survol. */
   services: [
-    { key: "software", nom: "Développement logiciel", note: "Logiciels de bureau, web et SaaS" },
-    { key: "ai", nom: "Intelligence artificielle & automatisation", note: "Automatisations, agents IA" },
-    { key: "connect", nom: "Intégration & systèmes connectés", note: "CRM, ERP, facturation, API" },
-    { key: "web", nom: "Sites web & applications mobiles", note: "Sites, iPhone et Android" },
+    { key: "software", nom: "Développement logiciel", note: "Logiciels de bureau, web et SaaS", phrase: "Pour votre équipe, vos clients ou tout un marché, on développe le logiciel que vous imaginez, solide et sécurisé." },
+    { key: "ai", nom: "Intelligence artificielle & automatisation", note: "Automatisations, agents IA", phrase: "On automatise les tâches répétitives et on met l’IA au travail sur vos outils et vos documents." },
+    { key: "connect", nom: "Intégration & systèmes connectés", note: "CRM, ERP, facturation, API", phrase: "CRM, comptabilité, boutique, agenda\u00a0: on relie vos outils pour que vos données soient justes partout, sans ressaisie." },
+    { key: "web", nom: "Sites web & applications mobiles", note: "Sites, iPhone et Android", phrase: "Des sites et des applications iPhone et Android rapides, soignés et reliés à vos outils." },
   ],
 
   pied: {

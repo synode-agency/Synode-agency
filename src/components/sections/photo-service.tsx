@@ -8,6 +8,9 @@ const PHOTOS: Record<ServiceKey, string> = {
   web: "/images/services/service-web.webp",
 };
 
+/* Le point de chaque photo gardé au cadrage, dans les menus. */
+export const CADRAGES_MENU: Record<ServiceKey, string> = { software: "50% 55%", ai: "55% 38%", connect: "62% 52%", web: "45% 42%" };
+
 /**
  * LA PHOTO D'UN SERVICE, sur l'accueil, sur la page Services et dans les
  * menus. `position` : le point de la photo gardé au cadrage. `sizes` : la

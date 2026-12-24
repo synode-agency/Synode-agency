@@ -23,10 +23,10 @@ export const site = {
   nouvelOnglet: "(new tab)",
 
   services: [
-    { key: "software", nom: "Software development", note: "Desktop, web and SaaS software" },
-    { key: "ai", nom: "Artificial intelligence & automation", note: "Automations, AI agents" },
-    { key: "connect", nom: "Integration & connected systems", note: "CRM, ERP, invoicing, APIs" },
-    { key: "web", nom: "Websites & mobile apps", note: "Websites, iPhone and Android" },
+    { key: "software", nom: "Software development", note: "Desktop, web and SaaS software", phrase: "For your team, your clients or an entire market, we build the software you have in mind: robust and secure." },
+    { key: "ai", nom: "Artificial intelligence & automation", note: "Automations, AI agents", phrase: "We automate repetitive tasks and put AI to work on your tools and documents." },
+    { key: "connect", nom: "Integration & connected systems", note: "CRM, ERP, invoicing, APIs", phrase: "CRM, accounting, online shop, calendar: we connect your tools so your data is accurate everywhere, with no double entry." },
+    { key: "web", nom: "Websites & mobile apps", note: "Websites, iPhone and Android", phrase: "Fast, polished websites and iPhone and Android apps, connected to your tools." },
   ],
 
   pied: {

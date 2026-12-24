@@ -1101,3 +1101,58 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
     .sy-entete.est-defile .sy-logo-bleu { opacity: 1 }
   }
 }
+
+/* ===== LE MENU « SERVICES » : LE GRAND PANNEAU (choix A d'Antonino, 24/12/2026) =====
+   Sur ordinateur, au survol de « Services » ou au clavier, la barre devient blanche et se déplie : quatre cartes-photos, une
+   par service, dont la phrase se dévoile au survol, puis le lien vers la page Services. La page s'assombrit derrière (une
+   ombre immense autour de la barre). Tout est en CSS : « Services » reste un lien, le menu n'est jamais indispensable.
+   Échap le referme (`data-ferme`, posé par `EnteteDefilee`). */
+@media (min-width:821px) {
+  .sy-deroulant { position: static }
+  .sy-nav-menu { position: relative }
+  .sy-nav-menu svg { transition: transform .25s cubic-bezier(.22,1,.36,1) }
+  .sy-entete { transition: background-color .3s .15s, color .3s .15s, border-color .3s .15s, border-radius 0s .5s, box-shadow .35s .15s }
+  .sy-logo-image { transition: opacity .3s .15s }
+  /* Fermé : replié sous la barre. Il attend un instant avant de se refermer, le temps que la souris le rejoigne. */
+  .sy-deroulant .sy-panneau { left: -1px; right: -1px; top: 100%; width: auto; max-width: none; border: 0; border-radius: 0 0 16px 16px; padding: 24px 32px 26px; box-shadow: 0 30px 60px rgba(9,15,31,.28); text-align: center; opacity: 1; clip-path: inset(0 -80px 100% -80px); transition: clip-path .35s cubic-bezier(.22,1,.36,1) .15s, visibility 0s .5s }
+  .sy-panneau-grille { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; max-width: 1360px; margin: 0 auto 20px }
+  .sy-panneau-carte { position: relative; display: block; height: clamp(300px, 42vh / var(--sy-z), 390px); border-radius: 16px; overflow: clip; background: var(--sy-nuit); color: #fff; text-decoration: none; opacity: 0; transform: translateY(16px); transition: opacity .35s, transform .5s cubic-bezier(.22,1,.36,1) }
+  .sy-panneau-carte:hover { color: #fff }
+  .sy-panneau-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22,1,.36,1) }
+  .sy-panneau-voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,15,31,.1) 30%, rgba(9,15,31,.88)) }
+  .sy-panneau-corps { position: absolute; left: 22px; right: 22px; bottom: 22px; font-size: 14.5px; line-height: 1.5; font-weight: 400; color: var(--sy-gris-nuit) }
+  .sy-panneau-nom { display: block; margin-bottom: 6px; font-size: 19px; line-height: 1.3; font-weight: 500; letter-spacing: -.02em; color: #fff; text-wrap: balance }
+  .sy-panneau-carte .sy-panneau-note { font-size: inherit; color: inherit }
+  .sy-panneau-phrase { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.22,1,.36,1) }
+  .sy-panneau-phrase>span { overflow: hidden; color: #fff; opacity: 0; transition: opacity .3s }
+  .sy-panneau-phrase>span::before { content: ""; display: block; height: 10px }
+  .sy-panneau-tous { font-size: 15px; font-weight: 600; text-decoration: none }
+  .sy-panneau-tous:hover { text-decoration: underline; text-underline-offset: 4px }
+
+  /* Ouvert : la barre blanche, son logo au N bleu, la page assombrie. */
+  .sy-entete:has(.sy-deroulant:not([data-ferme]):is(:hover, :focus-within)) { animation: none; background: #fff; color: var(--sy-encre); border-color: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 0 0 300vmax rgba(5,8,15,.55); transition-delay: 0s }
+  .sy-entete:has(.sy-deroulant:not([data-ferme]):is(:hover, :focus-within)) .sy-logo-image { animation: none; transition-delay: 0s }
+  .sy-entete:has(.sy-deroulant:not([data-ferme]):is(:hover, :focus-within)) .sy-logo-blanc { opacity: 0 }
+  .sy-entete:has(.sy-deroulant:not([data-ferme]):is(:hover, :focus-within)) .sy-logo-bleu { opacity: 1 }
+  .sy-deroulant:not([data-ferme]):is(:hover, :focus-within) .sy-nav-menu svg { transform: rotate(180deg) }
+  /* De « Services » au panneau, la souris ne quitte jamais le menu. */
+  .sy-deroulant:not([data-ferme]):is(:hover, :focus-within) .sy-nav-menu::after { content: ""; position: absolute; inset: 100% -28px auto; height: 26px }
+  .sy-deroulant:not([data-ferme]):is(:hover, :focus-within) .sy-panneau { visibility: visible; clip-path: inset(0 -80px -120px -80px); transition: clip-path .45s cubic-bezier(.22,1,.36,1), visibility 0s }
+  .sy-deroulant:not([data-ferme]):is(:hover, :focus-within) .sy-panneau-carte { opacity: 1; transform: none; transition-delay: calc(.08s + var(--i) * .05s) }
+  .sy-deroulant[data-ferme] .sy-panneau { visibility: hidden; transition: none }
+  /* La carte visée ressort : les autres s'effacent un peu, sa photo s'approche, sa phrase se déplie. */
+  .sy-deroulant .sy-panneau-grille:has(.sy-panneau-carte:is(:hover, :focus-visible)) .sy-panneau-carte:not(:hover, :focus-visible) { opacity: .55; transition-delay: 0s }
+  .sy-panneau-carte:is(:hover, :focus-visible) .sy-panneau-photo { transform: scale(1.05) }
+  .sy-panneau-carte:is(:hover, :focus-visible) .sy-panneau-phrase { grid-template-rows: 1fr }
+  .sy-panneau-carte:is(:hover, :focus-visible) .sy-panneau-phrase>span { opacity: 1 }
+  .sy-panneau-carte:focus-visible { outline-offset: -3px }
+}
+@media (min-width:821px) and (max-height:760px) {
+  .sy-deroulant .sy-panneau { padding: 12px 32px 18px }
+  .sy-panneau-carte { height: 270px }
+}
+@media (min-width:821px) and (prefers-reduced-motion:reduce) {
+  .sy-entete, .sy-logo-image, .sy-nav-menu svg, .sy-deroulant .sy-panneau, .sy-panneau-carte, .sy-panneau-photo, .sy-panneau-phrase, .sy-panneau-phrase>span { transition-duration: .01s!important; transition-delay: 0s!important }
+  .sy-panneau-carte { transform: none }
+  .sy-panneau-carte:is(:hover, :focus-visible) .sy-panneau-photo { transform: none }
+}
