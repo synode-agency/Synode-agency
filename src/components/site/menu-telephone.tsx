@@ -13,14 +13,15 @@ const DERRIERE = ".sy-page > main, .sy-page > footer, .sy-evitement, .sy-logo";
 
 /**
  * LE MENU DU BOUTON ☰ : trois traits inégaux qui deviennent une croix, et un
- * écran blanc qui glisse depuis la droite. De grands liens, puis la langue
- * et le bouton de rendez-vous.
+ * écran blanc. De grands liens, tous dans la même police, puis la langue et
+ * le bouton de rendez-vous.
  *
  * Sur téléphone (sous 821 px), le bouton est toujours dans la barre et
- * l'écran prend toute la place. Sur ordinateur, le bouton n'existe qu'une
- * fois la barre repliée (`EnteteDefilee`), et l'écran est un panneau à
- * droite : la page s'assombrit derrière (`sy-menu-fond`), un clic dessus
- * referme le menu.
+ * l'écran glisse depuis la droite et prend toute la place. Sur ordinateur,
+ * le bouton n'existe qu'une fois la barre repliée (`EnteteDefilee`), et
+ * l'écran est un panneau à droite, qui sort du bouton en cercle et y
+ * retourne (dans la feuille de style) : la page s'assombrit derrière
+ * (`sy-menu-fond`), un clic dessus referme le menu.
  *
  * « Services » est un bouton : il déplie les quatre services, et les liens
  * réduisent pour leur faire de la place. La page Services est au bout de la

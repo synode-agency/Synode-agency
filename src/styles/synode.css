@@ -886,9 +886,10 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 .sy-logo-bleu { opacity: 0 }
 
 /* LE BOUTON ☰ ET SON MENU (demandes d'Antonino, 24/12/2026) : ceux du site d'avant. Le bouton : trois traits inégaux, qui
-   deviennent une croix. Le menu : un écran blanc qui glisse depuis la droite, de grands liens, « Services » qui déplie ses
-   quatre services. Sur téléphone, la barre ne garde que le N et ce bouton. Sur ordinateur, le bouton n'existe qu'une fois la
-   barre repliée et le menu est un panneau à droite : voir « LA BARRE SE REPLIE », à la fin de la feuille. */
+   deviennent une croix. Le menu : un écran blanc qui glisse depuis la droite, de grands liens tous dans la même police,
+   « Services » qui déplie ses quatre services. Sur téléphone, la barre ne garde que le N et ce bouton. Sur ordinateur, le
+   bouton n'existe qu'une fois la barre repliée, le menu est un panneau à droite et il sort du bouton : voir « LA BARRE SE
+   REPLIE » et « L'OUVERTURE DU MENU », à la fin de la feuille. */
 .sy-entete-voile, .sy-menu-fond { display: none }
 .sy-menu-bouton { position: relative; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
 .sy-menu-traits { display: grid; justify-items: end; gap: 5px; width: 22px }
@@ -910,7 +911,7 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 .sy-menu-lien { display: block; font-size: var(--taille); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em; color: var(--sy-encre); text-decoration: none; transform: translateY(110%); transition: transform .7s cubic-bezier(.2,.8,.2,1), color .3s, font-size .5s cubic-bezier(.2,.8,.2,1) }
 .est-ouvert .sy-menu-lien { transform: none; transition-delay: calc(.12s + var(--i) * .07s), 0s, 0s }
 .est-deplie .sy-menu-lien { font-size: min(var(--taille), clamp(30px, 4.6vh, 38px)) }
-.sy-menu-services { display: inline-flex; align-items: center; gap: .18em; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--font-accent), Georgia, serif; font-style: italic; font-weight: 400; font-size: calc(var(--taille) * 1.08); letter-spacing: -0.02em }
+.sy-menu-services { display: inline-flex; align-items: center; gap: .18em; padding: 0; border: 0; background: none; cursor: pointer; font-family: inherit }
 .sy-menu-services svg { width: .4em; height: .4em; transition: transform .4s cubic-bezier(.2,.8,.2,1) }
 .sy-menu-services[aria-expanded="true"] svg { transform: rotate(180deg) }
 .sy-menu-lien:active, .sy-menu-lien:focus-visible, .sy-menu-services[aria-expanded="true"] { color: #4a78c8 }
@@ -1191,7 +1192,7 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
   .sy-entete.est-animee.est-replie .sy-menu-bouton { transition: opacity .2s ease .4s, scale .6s cubic-bezier(.16,1,.3,1) .4s, visibility 0s linear .4s, color .3s ease }
   .sy-entete.est-replie[data-fond="clair"] .sy-menu-bouton { color: var(--sy-encre) }
   .sy-entete .sy-menu-traits>span { scale: 0 1; transform-origin: 100% 50% }
-  .sy-entete.est-animee .sy-menu-traits>span { transition: width .35s cubic-bezier(.2,.8,.2,1), translate .35s cubic-bezier(.2,.8,.2,1), rotate .35s cubic-bezier(.2,.8,.2,1), opacity .2s, scale .4s cubic-bezier(.2,.8,.2,1) var(--trait, 0s) }
+  .sy-entete.est-animee .sy-menu-traits>span { transition: width .35s cubic-bezier(.2,.8,.2,1), translate .35s cubic-bezier(.2,.8,.2,1), rotate .35s cubic-bezier(.2,.8,.2,1), opacity .2s, scale .4s cubic-bezier(.2,.8,.2,1) var(--trait, 0s), border-top-color var(--croix-duree, 0s) linear var(--croix-delai, 0s) }
   .sy-entete.est-replie .sy-menu-traits>span { scale: 1 1 }
   .sy-entete.est-replie .sy-menu-traits>span:nth-child(1) { --trait: .66s }
   .sy-entete.est-replie .sy-menu-traits>span:nth-child(2) { --trait: .74s }
@@ -1241,6 +1242,17 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
   .sy-menu-service-note { margin-top: 5px; font-size: 12.5px; line-height: 1.4; color: var(--sy-gris-nuit) }
   .sy-menu-tous { grid-column: 1 / -1; justify-self: start; margin-top: 4px }
   .sy-menu-bas { flex-direction: row-reverse; justify-content: space-between; margin: 0 47px 0 64px; padding: 20px 0 30px; border-top: 1px solid #eceef2 }
+}
+/* L'OUVERTURE DU MENU, SUR ORDINATEUR (demande d'Antonino, 24/12/2026) : celle de l'essai « plein écran ». Le blanc sort du
+   bouton ☰, en haut à droite, et gagne le bas à gauche ; à la fermeture, il y retourne. Les liens montent quand le blanc
+   les atteint. La croix reste foncée tant que du blanc passe sous elle : `--croix-delai` retient sa couleur le temps du
+   retour. Sans mouvement, rien de tout cela : le panneau garde son fondu. */
+@media (min-width:821px) and (prefers-reduced-motion:no-preference) {
+  .sy-menu-ecran { transform: none; clip-path: circle(0 at calc(100% - 58px) 44px); transition: clip-path .5s cubic-bezier(.7,0,.2,1), visibility 0s .5s }
+  .est-ouvert .sy-menu-ecran { clip-path: circle(150vmax at calc(100% - 58px) 44px); transition: clip-path 1s cubic-bezier(.7,0,.2,1), visibility 0s }
+  .est-ouvert .sy-menu-lien { transition-delay: calc(.22s + var(--i) * .07s), 0s, 0s }
+  .sy-entete .sy-menu-traits>span { --croix-delai: .46s }
+  .sy-entete .est-ouvert .sy-menu-traits>span { border-top-color: var(--sy-encre); --croix-duree: .3s; --croix-delai: 0s }
 }
 @media (min-width:821px) and (hover:hover) {
   .sy-menu-bouton:hover .sy-menu-traits>span { width: 22px }
