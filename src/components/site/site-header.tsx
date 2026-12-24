@@ -29,8 +29,7 @@ export function SiteHeader({ locale, site, route }: { locale: Locale; site: Site
         <Link className="sy-logo" href={homePath(locale)} aria-label={site.logo}>
           <span aria-hidden="true">SY</span>
           <span className="sy-logo-symbole" aria-hidden="true">
-            <Image className="sy-logo-image sy-logo-blanc" src="/logo/symbole-blanc.png" alt="" width={290} height={217} sizes="40px" loading="eager" />
-            <Image className="sy-logo-image sy-logo-nuit" src="/logo/symbole-nuit.png" alt="" width={290} height={217} sizes="40px" loading="eager" />
+            <Image className="sy-logo-image" src="/logo/symbole-bleu.png" alt="" width={290} height={217} sizes="40px" loading="eager" />
           </span>
           <span aria-hidden="true">ODE</span>
         </Link>

@@ -51,7 +51,6 @@ summary::-webkit-details-marker { display: none }
 .sy-voile { opacity: 0; transition: opacity .35s }
 .sy-deroulant .sy-panneau { visibility: hidden; opacity: 0; transition: opacity .2s }
 .sy-plus { transition: transform .25s }
-.sy-logo-nuit { opacity: 0 }
 .sy-etapes { text-align: center }
 .sy-etapes li>span:first-child { margin-left: auto; margin-right: auto }
 .sy-bandeau { overflow: clip; -webkit-mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent) }
@@ -575,8 +574,6 @@ details[open] .sy-plus { transform: rotate(45deg) }
 
 /* ===== 8. Animations (coupées si le visiteur demande moins de mouvement) ===== */
 @keyframes sy-entete { 40% { color: #fff } 44% { color: var(--sy-encre) } to { background: #fff; color: var(--sy-encre); border-color: var(--sy-filet); box-shadow: 0 10px 30px rgba(9,15,31,.10) } }
-@keyframes sy-symbole-blanc { 40% { opacity: 1 } 44%, to { opacity: 0 } }
-@keyframes sy-symbole-nuit { 40% { opacity: 0 } 44%, to { opacity: 1 } }
 @keyframes sy-monte { from { transform: translateY(48px); opacity: 0 } }
 @keyframes sy-derive { from { transform: translateY(calc(var(--d)*1px)) } to { transform: translateY(calc(var(--d)*-1px)) } }
 @keyframes sy-surligne { from { background-size: 0% .56em } }
@@ -595,8 +592,6 @@ details[open] .sy-plus { transform: rotate(45deg) }
 @media (prefers-reduced-motion:no-preference) {
   @supports (animation-timeline:view()) {
     .sy-entete { position: sticky!important; top: 12px; animation: sy-entete linear both; animation-timeline: scroll(); animation-range: 16px 112px }
-    .sy-logo-blanc { animation: sy-symbole-blanc linear both; animation-timeline: scroll(); animation-range: 16px 112px }
-    .sy-logo-nuit { animation: sy-symbole-nuit linear both; animation-timeline: scroll(); animation-range: 16px 112px }
     .sy-apparait { animation: sy-monte linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; animation-range: entry 0% entry min(90%,320px) }
     .sy-derive { animation: sy-derive linear both; animation-timeline: view() }
     .sy-surligne { animation: sy-surligne linear both; animation-timeline: view(); animation-range: entry 40% cover 20% }
@@ -782,10 +777,7 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 @supports not (animation-timeline:view()) {
   @media (prefers-reduced-motion:no-preference) {
     .sy-entete { position: sticky; top: 12px; transition: background .35s, color .35s, border-color .35s, box-shadow .35s }
-    .sy-logo-blanc, .sy-logo-nuit { transition: opacity .35s }
     .sy-entete.est-defile { background: #fff; color: var(--sy-encre); border-color: var(--sy-filet); box-shadow: 0 10px 30px rgba(9,15,31,.10) }
-    .sy-entete.est-defile .sy-logo-blanc { opacity: 0 }
-    .sy-entete.est-defile .sy-logo-nuit { opacity: 1 }
   }
 }
 
