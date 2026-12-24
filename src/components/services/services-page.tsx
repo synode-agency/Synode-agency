@@ -82,7 +82,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
           </div>
         }
       >
-        <h1 className="sy-h1" style={{ fontSize: "clamp(40px, 5vw, 72px)" }}>
+        <h1 className="sy-h1" style={{ fontSize: "clamp(40px, 5vw / var(--sy-z), 72px)" }}>
           {titreHeros(heros.titre)}
         </h1>
         <p className="sy-heros-texte">{heros.texte}</p>
@@ -90,7 +90,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
 
       <Barre num={1} nom={approche.nom} note={approche.note} premiere />
       <section className="sy-section" style={{ padding: "92px 32px 96px" }}>
-        <h2 className="sy-titre sy-apparait" style={{ fontSize: "clamp(36px, 4.1vw, 60px)" }}>
+        <h2 className="sy-titre sy-apparait" style={{ fontSize: "clamp(36px, 4.1vw / var(--sy-z), 60px)" }}>
           {riche(approche.titre)}
         </h2>
         <SousTitre texte={approche.texte} largeur={760} />

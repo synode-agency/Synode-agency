@@ -101,7 +101,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
       <Barre num={2} nom={fondateurs.nom} note={fondateurs.note} />
       <section className="sy-section">
         <Tete titre={fondateurs.titre} texte={fondateurs.texte} />
-        <div className="sy-points" style={{ border: "1px solid #dfe4ec", borderRadius: 28, padding: "clamp(16px, 2.8vw, 40px)" }}>
+        <div className="sy-points" style={{ border: "1px solid #dfe4ec", borderRadius: 28, padding: "clamp(16px, 2.8vw / var(--sy-z), 40px)" }}>
           <div className="sy-duo">
             <Fondateur {...fondateurs.antonino} photo={PHOTOS.antonino} role={fondateurs.role} />
             <div className="sy-duo-noeud" aria-hidden="true">

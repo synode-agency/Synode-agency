@@ -79,12 +79,12 @@ summary::-webkit-details-marker { display: none }
 .sy-si-etroit { display: none }
 .sy-dossier { position: relative; padding-top: 210px; display: flex; flex-direction: column; min-width: 0 }
 .sy-dossier-photo { position: absolute; left: 28px; right: 28px; top: 0; height: 290px; border-radius: 18px; overflow: clip; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.22,1,.36,1) }
-.sy-dossier-corps { position: relative; flex: 1; background: #fff; border: 1px solid var(--sy-filet); border-radius: 0 24px 24px 24px; padding: 34px clamp(22px,2.8vw,40px) 36px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start }
+.sy-dossier-corps { position: relative; flex: 1; background: #fff; border: 1px solid var(--sy-filet); border-radius: 0 24px 24px 24px; padding: 34px clamp(22px,2.8vw / var(--sy-z),40px) 36px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start }
 .sy-dossier-onglet { position: absolute; left: -1px; top: -47px; height: 47px; box-sizing: border-box; background: #fff; border: 1px solid var(--sy-filet); border-bottom: 0; border-radius: 16px 16px 0 0; padding: 0 22px; display: flex; align-items: center; font: 500 14px/1.3 var(--font-geist-mono),monospace; color: var(--sy-bleu) }
 .sy-dossier-onglet:after { content: ""; position: absolute; left: 100%; bottom: 0; width: 20px; height: 20px; background: radial-gradient(circle at 100% 0,transparent 19px,var(--sy-filet) 19px 20px,#fff 20.5px) }
 .sy-champ { border: 0; border-bottom: 1px solid #aeb8c8; background: transparent; font: 18px var(--font-manrope),sans-serif; color: var(--sy-encre); padding: 12px 2px 16px; width: 100%; box-sizing: border-box; border-radius: 0 }
 .sy-champ::placeholder { color: #69727f }
-.sy-plein { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh }
+.sy-plein { display: flex; flex-direction: column; min-height: calc(100vh / var(--sy-z)); min-height: calc(100svh / var(--sy-z)) }
 .sy-plein>.sy-heros-contenu { flex: 1 0 auto; width: 100% }
 .sy-g2, .sy-g3, .sy-g4 { display: grid; gap: 20px }
 
@@ -102,7 +102,7 @@ summary::-webkit-details-marker { display: none }
 .sy-nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 15px; font-weight: 500 }
 .sy-nav-lien { color: inherit; text-decoration: none; padding: 10px 0 }
 .sy-nav-menu { color: inherit; text-decoration: none; padding: 10px 0; display: flex; align-items: center; gap: 6px }
-.sy-panneau { position: absolute; left: -24px; top: 44px; width: 360px; max-width: 86vw; background: #fff; border: 1px solid var(--sy-filet); border-radius: 16px; box-shadow: 0 24px 60px rgba(9,15,31,0.18); padding: 8px 20px; box-sizing: border-box }
+.sy-panneau { position: absolute; left: -24px; top: 44px; width: 360px; max-width: calc(86vw / var(--sy-z)); background: #fff; border: 1px solid var(--sy-filet); border-radius: 16px; box-shadow: 0 24px 60px rgba(9,15,31,0.18); padding: 8px 20px; box-sizing: border-box }
 .sy-panneau-lien { display: block; padding: 13px 0; color: var(--sy-encre); text-decoration: none; font-weight: 600; line-height: 1.35 }
 .sy-panneau-note { display: block; font-size: 14px; font-weight: 400; color: var(--sy-gris) }
 .sy-entete-droite { display: flex; align-items: center; gap: 18px }
@@ -118,14 +118,14 @@ summary::-webkit-details-marker { display: none }
 .sy-heros-contenu { max-width: 1360px; margin: 0 auto; box-sizing: border-box; position: relative; padding: 180px 32px 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center }
 .sy-surtitre { margin: 0 0 22px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-gris-nuit) }
 .sy-404-surtitre { margin: 0 0 24px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu-clair) }
-.sy-h1 { margin: 0; max-width: 980px; font-size: clamp(38px, 4.55vw, 65px); line-height: 1.03; font-weight: 500; letter-spacing: -0.05em }
+.sy-h1 { margin: 0; max-width: 980px; font-size: clamp(38px, 4.55vw / var(--sy-z), 65px); line-height: 1.03; font-weight: 500; letter-spacing: -0.05em }
 .sy-heros-texte { margin: 24px 0 0; max-width: 680px; font-size: 18px; color: var(--sy-texte-heros) }
 .sy-404-texte { margin: 28px 0 36px; font-size: 19px; color: var(--sy-texte-heros) }
 .sy-ha-boutons { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center }
 .sy-heros-bas { position: relative; border-top: 1px solid rgba(255,255,255,0.14) }
 .sy-heros-liens { position: relative; display: grid; border-top: 1px solid rgba(255,255,255,0.14) }
 .sy-heros-lien { display: block; padding: 26px 12px 28px; border-right: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; text-align: center; line-height: 1.45 }
-.sy-heros-lien-titre { display: block; white-space: nowrap; font-size: clamp(13px, 1.04vw, 17px); font-weight: 600; letter-spacing: -0.025em }
+.sy-heros-lien-titre { display: block; white-space: nowrap; font-size: clamp(13px, 1.04vw / var(--sy-z), 17px); font-weight: 600; letter-spacing: -0.025em }
 .sy-heros-lien-note { font-size: 14.5px; color: var(--sy-gris-nuit) }
 
 /* --- Boutons et liens --- */
@@ -150,7 +150,7 @@ summary::-webkit-details-marker { display: none }
 .sy-gris { background: var(--sy-fond) }
 .sy-filet-haut { border-top: 1px solid var(--sy-filet) }
 .sy-tete { margin-bottom: 52px }
-.sy-titre { margin: 0 auto; max-width: 980px; text-align: center; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em }
+.sy-titre { margin: 0 auto; max-width: 980px; text-align: center; font-size: clamp(34px, 3.9vw / var(--sy-z), 56px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em }
 .sy-sous-titre { margin: 20px auto 0; max-width: 700px; text-align: center; font-size: 18px; color: var(--sy-gris) }
 .sy-nuit .sy-sous-titre { color: var(--sy-gris-nuit) }
 .sy-serif { font-family: var(--font-accent), Georgia, serif; font-weight: 400; letter-spacing: -0.02em; color: var(--sy-bleu) }
@@ -159,9 +159,9 @@ summary::-webkit-details-marker { display: none }
 .sy-insecable { white-space: nowrap }
 .sy-gris-texte { margin: 0; color: var(--sy-gris) }
 .sy-phrase-bloc { max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 120px 32px; text-align: center }
-.sy-phrase { margin: 0; font-size: clamp(26px, 2.95vw, 43px); line-height: 1.3; font-weight: 500; letter-spacing: -0.035em }
+.sy-phrase { margin: 0; font-size: clamp(26px, 2.95vw / var(--sy-z), 43px); line-height: 1.3; font-weight: 500; letter-spacing: -0.035em }
 .sy-citation { margin: 24px auto 0; max-width: 740px; text-align: center; font-size: 21px; line-height: 1.45; font-weight: 600; letter-spacing: -0.02em }
-.sy-sous-section { margin: 0 0 34px; text-align: center; font-size: clamp(28px, 2.6vw, 38px); font-weight: 500; letter-spacing: -0.04em }
+.sy-sous-section { margin: 0 0 34px; text-align: center; font-size: clamp(28px, 2.6vw / var(--sy-z), 38px); font-weight: 500; letter-spacing: -0.04em }
 .sy-suite { margin: 44px 0 0; text-align: center }
 .sy-suite-bloc { margin-top: 44px }
 .sy-label { font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu) }
@@ -219,8 +219,8 @@ summary::-webkit-details-marker { display: none }
 
 /* --- Appel final --- */
 .sy-appel { border-top: 1px solid var(--sy-filet); padding: 60px 24px; overflow: clip }
-.sy-appel-carte { max-width: 1240px; margin: 0 auto; border-radius: 28px; color: #fff; padding: clamp(36px, 5.6vw, 84px) clamp(22px, 5.6vw, 80px); box-sizing: border-box; box-shadow: 0 40px 80px rgba(9,15,31,0.28); text-align: center }
-.sy-appel-titre { margin: 0 auto 20px; max-width: 900px; font-size: clamp(36px, 4.7vw, 68px); line-height: 1.05; font-weight: 500; letter-spacing: -0.05em }
+.sy-appel-carte { max-width: 1240px; margin: 0 auto; border-radius: 28px; color: #fff; padding: clamp(36px, 5.6vw / var(--sy-z), 84px) clamp(22px, 5.6vw / var(--sy-z), 80px); box-sizing: border-box; box-shadow: 0 40px 80px rgba(9,15,31,0.28); text-align: center }
+.sy-appel-titre { margin: 0 auto 20px; max-width: 900px; font-size: clamp(36px, 4.7vw / var(--sy-z), 68px); line-height: 1.05; font-weight: 500; letter-spacing: -0.05em }
 .sy-appel-texte { margin: 0 auto 36px; max-width: 640px; font-size: 18px; color: var(--sy-gris-nuit) }
 .sy-appel-ligne { display: flex; flex-wrap: wrap; gap: 10px; max-width: 760px; margin: 0 auto; background: #fff; border-radius: 34px; padding: 8px }
 .sy-appel-label { flex: 1 1 260px; min-width: 0; display: flex }
@@ -256,7 +256,7 @@ summary::-webkit-details-marker { display: none }
 
 /* --- Services : les quatre dossiers --- */
 .sy-dossier-image { width: 100%; height: 100%; object-fit: cover; display: block }
-.sy-dossier-titre { margin: 0 0 12px; font-size: clamp(27px, 2.35vw, 34px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.14 }
+.sy-dossier-titre { margin: 0 0 12px; font-size: clamp(27px, 2.35vw / var(--sy-z), 34px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.14 }
 .sy-dossier-texte { margin: 0 0 24px; color: var(--sy-gris) }
 .sy-dossier-action { margin: auto 0 0; padding-top: 30px }
 .sy-inclus-photo { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 18px; display: block }
@@ -264,7 +264,7 @@ summary::-webkit-details-marker { display: none }
 .sy-centre { text-align: center }
 
 /* --- Cadre a points autour des captures et des demonstrations --- */
-.sy-cadre { background-color: var(--sy-fond); background-image: radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px); background-size: 11px 11px; border: 1px solid var(--sy-filet); border-radius: 24px; padding: clamp(16px, 3.2vw, 44px) }
+.sy-cadre { background-color: var(--sy-fond); background-image: radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px); background-size: 11px 11px; border: 1px solid var(--sy-filet); border-radius: 24px; padding: clamp(16px, 3.2vw / var(--sy-z), 44px) }
 .sy-capture { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--sy-trait-fonce); box-sizing: border-box; box-shadow: 0 30px 70px rgba(9,15,31,0.22) }
 .sy-figure { margin: 0 }
 .sy-legende { margin: 18px auto 0; max-width: 720px; text-align: center; color: var(--sy-gris) }
@@ -274,8 +274,8 @@ summary::-webkit-details-marker { display: none }
 .sy-choix { background: #fff; border: 1px solid var(--sy-filet); border-radius: 18px; overflow: clip; display: flex; flex-wrap: wrap; box-shadow: 0 30px 70px rgba(9,15,31,0.14) }
 .sy-choix-liste { flex: 1 1 270px; min-width: 0; box-sizing: border-box; padding: 18px; background: #fafbfd; border-right: 1px solid var(--sy-filet); display: flex; flex-direction: column; gap: 6px }
 .sy-choix-bouton { min-height: 60px; text-align: left; border: 0; border-radius: 12px; padding: 14px 18px; font: 600 17px/1.35 var(--font-manrope), sans-serif; cursor: pointer }
-.sy-choix-contenu { flex: 999 1 520px; min-width: 0; min-height: 470px; box-sizing: border-box; padding: clamp(24px, 3.4vw, 48px) }
-.sy-choix-titre { margin: 0 0 16px; font-size: clamp(26px, 2.5vw, 35px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.15 }
+.sy-choix-contenu { flex: 999 1 520px; min-width: 0; min-height: 470px; box-sizing: border-box; padding: clamp(24px, 3.4vw / var(--sy-z), 48px) }
+.sy-choix-titre { margin: 0 0 16px; font-size: clamp(26px, 2.5vw / var(--sy-z), 35px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.15 }
 .sy-choix-texte { margin: 0 0 28px; color: var(--sy-gris) }
 .sy-choix-details { display: grid; --min: 260px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 24px 36px; border-top: 1px solid var(--sy-filet); padding-top: 24px }
 .sy-choix-savoir { margin: 0; font-size: 16px; color: var(--sy-gris) }
@@ -296,7 +296,7 @@ summary::-webkit-details-marker { display: none }
 .sy-outil-mention { display: block; padding-bottom: 2px }
 .sy-outil-ligne { padding: 9px 0 }
 .sy-noeud { width: fit-content; max-width: 100%; margin: 0 auto; box-sizing: border-box; border-radius: 16px; color: #fff; padding: 22px 34px; display: flex; align-items: center; justify-content: center; gap: 18px; box-shadow: 0 22px 50px rgba(9,15,31,.24) }
-.sy-peppol { border-radius: 28px; color: #fff; padding: clamp(32px, 5vw, 76px) }
+.sy-peppol { border-radius: 28px; color: #fff; padding: clamp(32px, 5vw / var(--sy-z), 76px) }
 .sy-peppol-point { display: flex; gap: 14px; border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 18px 20px; color: var(--sy-texte-nuit) }
 .sy-flux { background: #fff; border: 1px solid var(--sy-filet); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 24px }
 .sy-flux-titre { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2 }
@@ -318,9 +318,9 @@ summary::-webkit-details-marker { display: none }
 
 /* --- Realisations --- */
 .sy-projet { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center }
-.sy-projet-image { flex: 1 1 560px; min-width: 0; display: block; background-color: var(--sy-fond); background-image: radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px); background-size: 11px 11px; border: 1px solid var(--sy-filet); border-radius: 24px; overflow: clip; padding: clamp(18px, 3vw, 44px); box-sizing: border-box }
+.sy-projet-image { flex: 1 1 560px; min-width: 0; display: block; background-color: var(--sy-fond); background-image: radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px); background-size: 11px 11px; border: 1px solid var(--sy-filet); border-radius: 24px; overflow: clip; padding: clamp(18px, 3vw / var(--sy-z), 44px); box-sizing: border-box }
 .sy-projet-texte { flex: 1 1 420px; min-width: 0 }
-.sy-projet-nom { margin: 0 0 8px; font-size: clamp(40px, 4.6vw, 66px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em }
+.sy-projet-nom { margin: 0 0 8px; font-size: clamp(40px, 4.6vw / var(--sy-z), 66px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em }
 .sy-projet-accroche { margin: 0 0 16px; font-size: 23px; line-height: 1.35; font-weight: 600; letter-spacing: -0.025em }
 .sy-projet-description { margin: 0 0 20px; color: var(--sy-gris) }
 .sy-projet-fait { margin: 0; padding: 14px 0; border-top: 1px solid var(--sy-filet); font-size: 16px }
@@ -335,30 +335,30 @@ summary::-webkit-details-marker { display: none }
 /* --- Etudes de cas --- */
 .sy-etude-visuel { max-width: 1360px; margin: 0 auto; box-sizing: border-box; position: relative; padding: 0 32px 36px }
 .sy-etude-image { --delai: .5s; display: block; width: 100%; max-width: 920px; margin: -10px auto 0 }
-.sy-etude-intro { margin: 0 auto; max-width: 1040px; text-align: center; font-size: clamp(22px, 2.05vw, 30px); line-height: 1.45; font-weight: 500; letter-spacing: -0.03em }
+.sy-etude-intro { margin: 0 auto; max-width: 1040px; text-align: center; font-size: clamp(22px, 2.05vw / var(--sy-z), 30px); line-height: 1.45; font-weight: 500; letter-spacing: -0.03em }
 .sy-bref-titre { margin: 56px 0 20px; text-align: center; font-size: 21px; font-weight: 600 }
 .sy-bref { margin: 0; display: grid; --min: 220px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 14px }
 .sy-bref-case { padding: 20px 22px 22px; text-align: center }
 .sy-bref-valeur { margin: 6px 0 0; font-weight: 600; line-height: 1.4 }
-.sy-telephone { border-radius: 28px; color: #fff; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: center }
+.sy-telephone { border-radius: 28px; color: #fff; padding: clamp(28px, 4vw / var(--sy-z), 56px); display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: center }
 .sy-telephone-texte { flex: 1 1 380px; min-width: 0 }
 .sy-telephone-label { margin: 0 0 16px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu-clair) }
-.sy-telephone-titre { margin: 0 0 16px; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em }
+.sy-telephone-titre { margin: 0 0 16px; font-size: clamp(30px, 3.4vw / var(--sy-z), 48px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em }
 .sy-telephone-phrase { margin: 0 0 26px; color: var(--sy-gris-nuit) }
 .sy-telephone-ligne { margin: 0; padding: 15px 0; border-top: 1px solid rgba(255,255,255,0.16); color: var(--sy-texte-nuit) }
 .sy-telephone-images { flex: 1 1 440px; min-width: 0; display: flex; gap: 6%; justify-content: center; align-items: flex-start }
 .sy-telephone-image { width: 44%; max-width: 250px }
-.sy-demo { background: var(--sy-bleu-pale); border-radius: 28px; padding: clamp(34px, 5vw, 72px); text-align: center }
-.sy-demo-titre { margin: 0 0 18px; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.08; font-weight: 500; letter-spacing: -0.045em }
+.sy-demo { background: var(--sy-bleu-pale); border-radius: 28px; padding: clamp(34px, 5vw / var(--sy-z), 72px); text-align: center }
+.sy-demo-titre { margin: 0 0 18px; font-size: clamp(34px, 3.9vw / var(--sy-z), 56px); line-height: 1.08; font-weight: 500; letter-spacing: -0.045em }
 .sy-demo-texte { margin: 0 auto; max-width: 760px; color: var(--sy-gris-fonce) }
 .sy-objectif { padding: 32px 30px 34px; text-align: center; font-size: 20px; line-height: 1.42; font-weight: 600; letter-spacing: -0.025em }
 .sy-suivant { max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px; display: flex; flex-direction: column; gap: 10px; align-items: center; color: var(--sy-encre); text-decoration: none }
-.sy-suivant-nom { font-size: clamp(48px, 7vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -0.06em }
+.sy-suivant-nom { font-size: clamp(48px, 7vw / var(--sy-z), 104px); line-height: 1; font-weight: 500; letter-spacing: -0.06em }
 
 /* --- A propos --- */
-.sy-histoire { margin: 0 auto 60px; max-width: 1060px; text-align: center; font-size: clamp(21px, 1.95vw, 28px); line-height: 1.48; font-weight: 500; letter-spacing: -0.028em }
+.sy-histoire { margin: 0 auto 60px; max-width: 1060px; text-align: center; font-size: clamp(21px, 1.95vw / var(--sy-z), 28px); line-height: 1.48; font-weight: 500; letter-spacing: -0.028em }
 .sy-photo-libre { min-width: 0; width: 0; height: 430px; object-fit: cover; border-radius: 20px }
-.sy-fondateur { padding: 40px clamp(22px, 2.6vw, 40px) 38px; text-align: center; display: flex; flex-direction: column; align-items: center }
+.sy-fondateur { padding: 40px clamp(22px, 2.6vw / var(--sy-z), 40px) 38px; text-align: center; display: flex; flex-direction: column; align-items: center }
 .sy-fondateur-photo { width: 144px; height: 144px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; display: block; box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--sy-bleu-doux) }
 .sy-fondateur-nom { margin: 28px 0 2px; font-size: 28px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.2 }
 .sy-fondateur-metiers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px }
@@ -378,7 +378,7 @@ summary::-webkit-details-marker { display: none }
 .sy-promesses { list-style: none; margin: 40px 0 0; padding: 0; width: 100%; max-width: 860px; display: flex; flex-wrap: wrap; gap: 14px }
 .sy-promesse { flex: 1 1 200px; padding: 18px 16px; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; line-height: 1.45 }
 .sy-promesse-note { font-size: 15.5px; color: var(--sy-gris-nuit) }
-.sy-rdv { --delai: .35s; margin-top: 18px; width: 100%; max-width: 860px; box-sizing: border-box; background: #fff; color: var(--sy-encre); border-radius: 24px; padding: 34px clamp(22px, 4vw, 48px) 32px }
+.sy-rdv { --delai: .35s; margin-top: 18px; width: 100%; max-width: 860px; box-sizing: border-box; background: #fff; color: var(--sy-encre); border-radius: 24px; padding: 34px clamp(22px, 4vw / var(--sy-z), 48px) 32px }
 .sy-rdv-photos { display: flex; justify-content: center; margin-bottom: 18px }
 .sy-rdv-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 3px solid #fff; display: block }
 .sy-rdv-titre { margin: 0 0 8px; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.035em }
@@ -427,8 +427,8 @@ summary::-webkit-details-marker { display: none }
 
 /* --- Complements --- */
 .sy-titre-ecrit { max-width: none }
-.sy-titre-fort { font-size: clamp(36px, 4.6vw, 66px); text-align: inherit }
-.sy-h1-404 { font-size: clamp(40px, 5vw, 72px); letter-spacing: -0.055em; max-width: none }
+.sy-titre-fort { font-size: clamp(36px, 4.6vw / var(--sy-z), 66px); text-align: inherit }
+.sy-h1-404 { font-size: clamp(40px, 5vw / var(--sy-z), 72px); letter-spacing: -0.055em; max-width: none }
 .sy-ha-texte { margin: 24px 0 0; max-width: 720px; font-size: 17px; color: var(--sy-texte-heros) }
 .sy-nuit { color: #fff }
 .sy-deroulant { position: relative }
@@ -446,9 +446,9 @@ summary::-webkit-details-marker { display: none }
 .sy-liste-grille { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px }
 .sy-methode-titre { margin: 0 0 8px; font-size: 25px; font-weight: 600; letter-spacing: -0.03em }
 .sy-note-centree { margin: 56px auto 0; max-width: 900px; text-align: center; color: var(--sy-gris) }
-.sy-note-forte { margin: 52px auto 0; max-width: 940px; text-align: center; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.45; font-weight: 500; letter-spacing: -0.025em }
+.sy-note-forte { margin: 52px auto 0; max-width: 940px; text-align: center; font-size: clamp(20px, 1.8vw / var(--sy-z), 26px); line-height: 1.45; font-weight: 500; letter-spacing: -0.025em }
 .sy-note-suite { margin: 56px auto 0; max-width: 760px; text-align: center; font-size: 18px; color: var(--sy-encre) }
-.sy-conseil-texte { margin: 0 auto 52px; max-width: 1000px; text-align: center; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.45; font-weight: 500; letter-spacing: -0.025em }
+.sy-conseil-texte { margin: 0 auto 52px; max-width: 1000px; text-align: center; font-size: clamp(21px, 1.9vw / var(--sy-z), 27px); line-height: 1.45; font-weight: 500; letter-spacing: -0.025em }
 .sy-conseils { list-style: none; margin: 0 auto; max-width: 940px; padding: 0 }
 .sy-conseil { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; align-items: baseline; padding: 24px 28px; border-top: 0 }
 .sy-conseil + .sy-conseil { border-top: 1px solid var(--sy-filet) }
@@ -457,9 +457,9 @@ summary::-webkit-details-marker { display: none }
 .sy-peppol-label { margin: 0 0 18px; text-align: center; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu-clair) }
 .sy-peppol-sous-titre { margin: 44px 0 20px; text-align: center; font-size: 20px; font-weight: 600 }
 .sy-peppol-liste { list-style: none; margin: 0 auto; max-width: 1040px; padding: 0; display: grid; gap: 14px }
-.sy-noeud-texte { font-size: clamp(19px, 1.7vw, 23px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance }
+.sy-noeud-texte { font-size: clamp(19px, 1.7vw / var(--sy-z), 23px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance }
 .sy-symbole { width: 28px; height: 21px; flex: none }
-.sy-cadre-large { border: 1px solid var(--sy-filet); border-radius: 24px; padding: clamp(16px, 2.4vw, 32px) }
+.sy-cadre-large { border: 1px solid var(--sy-filet); border-radius: 24px; padding: clamp(16px, 2.4vw / var(--sy-z), 32px) }
 .sy-navigateur { background: #fff; border: 1px solid var(--sy-filet); border-radius: 16px; overflow: clip; box-shadow: 0 30px 70px rgba(9,15,31,.14) }
 .sy-navigateur-barre { display: flex; align-items: center; gap: 7px; padding: 13px 20px; border-bottom: 1px solid var(--sy-filet) }
 .sy-navigateur-point { width: 11px; height: 11px; border-radius: 50%; background: var(--sy-trait-fonce) }
@@ -552,7 +552,7 @@ summary::-webkit-details-marker { display: none }
 .sy-service-detail { display: none }
 .sy-service-detail ul { list-style: none; margin: 0; padding: 0 }
 .sy-service-detail li { padding: 9px 0; border-top: 1px solid rgba(255,255,255,.2); font-size: 15.5px; line-height: 1.4; color: #dbe3ef; text-wrap: balance }
-.sy-fil { --b: 64px; --c: 36px; --fil: clamp(56px,calc(50vh - 309px),460px); --r: max(-84px,calc((var(--fil) + var(--c))/-2)); --s: min(-16px,calc(0px - var(--fil) - var(--r))); position: relative; flex: none; width: var(--b); height: var(--b); margin: 0 0 26px }
+.sy-fil { --b: 64px; --c: 36px; --fil: clamp(56px,calc(50vh / var(--sy-z) - 309px),460px); --r: max(-84px,calc((var(--fil) + var(--c))/-2)); --s: min(-16px,calc(0px - var(--fil) - var(--r))); position: relative; flex: none; width: var(--b); height: var(--b); margin: 0 0 26px }
 .sy-fil-ligne { position: absolute; left: 50%; bottom: 100%; width: 2px; height: var(--fil); margin-left: -1px; background: linear-gradient(180deg,rgba(126,162,230,0),rgba(126,162,230,.42)) }
 .sy-fil-tache { position: absolute; z-index: 1; left: 50%; top: var(--r); width: var(--c); height: var(--c); margin-left: calc(var(--c)/-2); border-radius: 11px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1d3161; border: 1px solid rgba(169,194,240,.65); color: #eaf1ff; opacity: 0 }
 .sy-fil-1 { opacity: 1 }
@@ -611,7 +611,7 @@ details[open] .sy-plus { transform: rotate(45deg) }
   .sy-bandeau-piste { animation: sy-bandeau 44s linear infinite }
   .sy-bandeau:hover .sy-bandeau-piste { animation-play-state: paused }
 }
-@media (min-width:1025px) and (hover:none) {
+@media (min-width:923px) and (hover:none) {
   .sy-service-detail { opacity: 1; clip-path: none }
   .sy-service-photo img { filter: brightness(.72) saturate(.9) }
   .sy-service-photo::before { opacity: 1 }
@@ -637,18 +637,18 @@ details[open] .sy-plus { transform: rotate(45deg) }
   .sy-entete { margin: 0!important; border-radius: 0!important; top: 0!important }
   .sy-nav { order: 3; width: 100%; justify-content: space-between; gap: 0 10px!important; font-size: 14.5px!important }
 }
-@media (min-width:1261px) {
+@media (min-width:1135px) {
   .sy-g5 h3 { min-height: 2.44em }
   .sy-g5 p { min-height: 7.5em }
   .sy-g5 .sy-outil-exemples { margin-top: 0!important }
 }
-@media (max-width:1260px) {
+@media (max-width:1134px) {
   .sy-g5 { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .sy-g5>:last-child { grid-column: 1/-1 }
   .sy-si-large { display: none!important }
   .sy-si-etroit { display: block }
 }
-@media (max-width:1080px) {
+@media (max-width:972px) {
   .sy-g3, .sy-g4 { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .sy-g3>.sy-large:first-child { grid-column: 1/-1 }
   .sy-large.sy-large-souple { grid-column: auto }
@@ -690,14 +690,14 @@ details[open] .sy-plus { transform: rotate(45deg) }
   .sy-mot-ecrit { display: block; margin: 0 auto }
   #services h2+p { font-size: 16.5px!important; line-height: 1.55; text-wrap: pretty }
 }
-@media (min-width:1025px) {
+@media (min-width:923px) {
   .sy-service-detail { display: block; margin: auto 0; opacity: 0; clip-path: inset(0 0 100% 0); transition: clip-path .6s cubic-bezier(.23,1,.32,1),opacity .3s }
   .sy-service:last-child .sy-service-detail { margin: 20px 0 0 }
   .sy-service:hover .sy-service-detail, .sy-service:focus-visible .sy-service-detail { opacity: 1; clip-path: inset(0); transition: clip-path .6s cubic-bezier(.23,1,.32,1),opacity .4s .12s }
   .sy-service:hover img, .sy-service:focus-visible img { filter: brightness(.72) saturate(.9) }
   .sy-service:hover .sy-service-photo::before, .sy-service:focus-visible .sy-service-photo::before { opacity: 1 }
 }
-@media (max-width:1180px) {
+@media (max-width:1062px) {
   .sy-services { gap: 22px }
   .sy-service { height: 360px }
   .sy-service-texte { left: 28px; right: 28px; top: 28px; bottom: 24px }
@@ -721,9 +721,9 @@ details[open] .sy-plus { transform: rotate(45deg) }
 @media (max-width:374px) {
   .sy-service-texte strong { font-size: 26px }
 }
-@media (min-width:821px) and (max-height:790px) {
+@media (min-width:821px) and (max-height:711px) {
   .sy-heros-accueil>.sy-heros-contenu { padding-top: 104px!important; padding-bottom: 34px!important }
-  .sy-fil { --b: 56px; --c: 32px; --fil: clamp(44px,calc(50vh - 272px),160px); margin-bottom: 18px }
+  .sy-fil { --b: 56px; --c: 32px; --fil: clamp(44px,calc(50vh / var(--sy-z) - 272px),160px); margin-bottom: 18px }
   .sy-ha-surtitre { margin-bottom: 14px!important }
   .sy-ha-texte { margin-top: 18px!important; max-width: 880px!important }
   .sy-ha-boutons { margin-top: 26px!important }
@@ -769,7 +769,7 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 /* Un numéro de téléphone ne se coupe pas en fin de ligne. */
 :where(.sy-page a[href^="tel:"]) { white-space: nowrap }
 /* Pages légales : quand le sommaire passe au-dessus du texte, il ne reste plus collé (il le recouvrirait). */
-@media (max-width:1080px) { .sy-sommaire { position: static; flex-basis: 100% } }
+@media (max-width:972px) { .sy-sommaire { position: static; flex-basis: 100% } }
 /* Très petits téléphones : l'en-tête tient toujours sur deux lignes. */
 @media (max-width:359px) {
   .sy-entete-droite { gap: 10px }
@@ -881,4 +881,15 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
   .sy-service-texte strong, .sy-cas-resume, .sy-scene-description, .sy-limite-icone, .sy-effet-icone { margin-inline: auto }
   .sy-conseil>* { flex-basis: 100% }
   .sy-formulaire-pied, .sy-ag-pied { justify-content: center }
+}
+
+/* LA TAILLE DU SITE SUR ORDINATEUR : 90 % de la maquette (demande d'Antonino, 24/12/2026 : « une page en 100 % doit avoir la même
+   taille que le 90 % actuel »). Téléphones et petites tablettes gardent leurs tailles. Comme `zoom` réduit aussi les vw et les
+   vh, ceux de la feuille sont divisés par --sy-z, et les seuils d'ordinateur sont ceux de la maquette x 0,9 (1260 devient 1134). */
+:root { --sy-z: 1 }
+@supports (zoom:.9) {
+  @media (min-width:821px) {
+    :root { --sy-z: .9 }
+    .sy-page { zoom: .9 }
+  }
 }

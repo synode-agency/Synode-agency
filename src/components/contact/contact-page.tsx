@@ -65,7 +65,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />
 
       <Heros nom={pieces.presentation} marges="170px 32px 90px">
-        <h1 className="sy-h1" style={{ fontSize: "clamp(42px, 5vw, 72px)" }}>
+        <h1 className="sy-h1" style={{ fontSize: "clamp(42px, 5vw / var(--sy-z), 72px)" }}>
           {titreHeros(heros.titre)}
         </h1>
         <p className="sy-heros-texte" style={{ maxWidth: 560 }}>

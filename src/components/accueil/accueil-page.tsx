@@ -88,7 +88,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
       >
         <FilDuHeros />
         <h1 className="sy-surtitre sy-ha-surtitre">{heros.titre}</h1>
-        <p className="sy-h1" style={{ maxWidth: 1080, fontSize: "clamp(34px, 3.9vw, 56px)" }}>
+        <p className="sy-h1" style={{ maxWidth: 1080, fontSize: "clamp(34px, 3.9vw / var(--sy-z), 56px)" }}>
           {titreHeros(heros.slogan)}
         </p>
         <p className="sy-ha-texte">{heros.texte}</p>

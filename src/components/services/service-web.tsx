@@ -134,7 +134,7 @@ function Colonne({ titre, points, accentuee }: { titre: string; points: readonly
 /** SIX FORMATS, dans une fenêtre de navigateur : quatre petits sites et deux téléphones, coupés par le bas. */
 function Formats({ formats: { adresse, vitrine, boutique, reservation, espace, clients, equipes, inclus } }: { formats: PageWeb["formats"] }) {
   return (
-    <div className="sy-cadre-large sy-points" style={{ padding: "clamp(14px, 2.8vw, 38px)" }}>
+    <div className="sy-cadre-large sy-points" style={{ padding: "clamp(14px, 2.8vw / var(--sy-z), 38px)" }}>
       <div className="sy-navigateur sy-apparait">
         <div className="sy-navigateur-barre" aria-hidden="true">
           <span className="sy-navigateur-point" />
@@ -143,7 +143,7 @@ function Formats({ formats: { adresse, vitrine, boutique, reservation, espace, c
           <span className="sy-navigateur-adresse sy-mono">{adresse}</span>
         </div>
 
-        <div className="sy-scenes sy-g3" style={{ padding: "clamp(14px, 1.8vw, 24px)" }}>
+        <div className="sy-scenes sy-g3" style={{ padding: "clamp(14px, 1.8vw / var(--sy-z), 24px)" }}>
           <Scene carte={vitrine} plate>
             <div className="sy-mini-site sy-mini">
               <HautDeSite />
