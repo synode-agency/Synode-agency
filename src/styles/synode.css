@@ -110,7 +110,7 @@ summary::-webkit-details-marker { display: none }
 .sy-bouton-contact { background: var(--sy-bleu); color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 22px; border-radius: 999px }
 
 /* --- Heros --- */
-.sy-heros { margin-top: -78px; position: relative; overflow: clip; color: #fff }
+.sy-heros { margin-top: -76px; position: relative; overflow: clip; color: #fff }
 .sy-heros-points { position: absolute; inset: 0; background-image: radial-gradient(rgba(126,162,230,0.42) 1px, transparent 1.4px); background-size: 14px 14px; -webkit-mask-image: radial-gradient(60% 90% at 50% 45%, transparent 55%, #000 130%); mask-image: radial-gradient(60% 90% at 50% 45%, transparent 55%, #000 130%) }
 .sy-404-points { position: absolute; inset: 0; background-image: radial-gradient(rgba(126,162,230,0.38) 1px, transparent 1.4px); background-size: 14px 14px; mask-image: linear-gradient(transparent, #000) }
 .sy-heros-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
@@ -122,7 +122,7 @@ summary::-webkit-details-marker { display: none }
 .sy-heros-texte { margin: 24px 0 0; max-width: 680px; font-size: 18px; color: var(--sy-texte-heros) }
 .sy-404-texte { margin: 28px 0 36px; font-size: 19px; color: var(--sy-texte-heros) }
 .sy-ha-boutons { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center }
-.sy-heros-bas { position: relative; border-top: 1px solid rgba(255,255,255,0.14) }
+.sy-heros-bas { position: relative }
 .sy-heros-liens { position: relative; display: grid; border-top: 1px solid rgba(255,255,255,0.14) }
 .sy-heros-lien { display: block; padding: 26px 12px 28px; border-right: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; text-align: center; line-height: 1.45 }
 .sy-heros-lien-titre { display: block; white-space: nowrap; font-size: clamp(13px, 1.04vw / var(--sy-z), 17px); font-weight: 600; letter-spacing: -0.025em }
@@ -893,3 +893,7 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
     .sy-page { zoom: .9 }
   }
 }
+
+/* LE HÉROS FAIT EXACTEMENT LA FENÊTRE : il remonte de la hauteur de la barre (12 px de marge + 64 px), d'où une hauteur fixe,
+   que les filets arrondis au pixel ne peuvent pas décaler. */
+@media (min-width:821px) { .sy-entete { height: 64px } }
