@@ -17,7 +17,6 @@ export const integration = {
      ceux qui n'ont pas de connexion prévue, pour lesquels on fait un pont. */
   outils: {
     nom: "Ce qu’on relie",
-    note: "Cinq familles d’outils",
     titre: "On relie votre CRM, votre comptabilité, votre boutique en ligne et _votre agenda_.",
     exemple: "Par exemple",
     relie: "relié",
@@ -57,7 +56,6 @@ export const integration = {
 
   peppol: {
     nom: "Peppol",
-    note: "Depuis le 1er janvier 2026",
     obligatoire: "Obligatoire en Belgique depuis le 1er janvier 2026",
     titre: "Facturation électronique *Peppol*.",
     texte:
@@ -73,7 +71,6 @@ export const integration = {
 
   flux: {
     nom: "Des flux solides",
-    note: "Trois exemples",
     titre: "Des flux qui *tiennent dans le temps*.",
     texte: "Relier deux outils prend une heure. Faire en sorte que ça fonctionne encore dans un an, avec des erreurs gérées et des doublons évités, c’est notre travail.",
     exemples: [
@@ -97,7 +94,6 @@ export const integration = {
 
   noms: {
     nom: "Vos outils",
-    note: "Et bien d’autres",
     titre: "Des outils que nous pouvons *relier*.",
     liste: [
       "HubSpot",
@@ -125,7 +121,6 @@ export const integration = {
 
   demarche: {
     nom: "La démarche",
-    note: "4 étapes",
     titre: "Comment se déroule _une intégration_.",
     texte: "Avant de connecter quoi que ce soit, on comprend ce qui circule chez vous, et pourquoi.",
     etapes: [

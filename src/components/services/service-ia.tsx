@@ -27,13 +27,13 @@ export function ServiceIaPage({ locale }: { locale: Locale }) {
       <DonneesService locale={locale} service="ai" description={page.metaDescription} />
       <HerosService locale={locale} service="ai" heros={heros} />
 
-      <Barre num={1} nom={solutions.nom} note={solutions.note} premiere />
+      <Barre num={1} nom={solutions.nom} premiere />
       <section className="sy-section">
         <Tete titre={solutions.titre} large />
         <Solutions solutions={solutions} />
       </section>
 
-      <Barre num={2} nom={cas.nom} note={cas.note} />
+      <Barre num={2} nom={cas.nom} />
       <section className="sy-section">
         <h2 className="sy-titre sy-titre-large sy-apparait">{riche(cas.titre)}</h2>
         <SousTitre texte={cas.texte} />
@@ -44,7 +44,7 @@ export function ServiceIaPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Barre num={3} nom={controle.nom} note={controle.note} />
+      <Barre num={3} nom={controle.nom} />
       <section className="sy-gris">
         <div className="sy-section">
           <Tete titre={controle.titre} texte={controle.texte} />
@@ -52,7 +52,7 @@ export function ServiceIaPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Barre num={4} nom={demarrage.nom} note={demarrage.note} />
+      <Barre num={4} nom={demarrage.nom} />
       <section className="sy-section">
         <Tete titre={demarrage.titre} texte={demarrage.texte} />
         <Etapes etapes={demarrage.etapes} mot={pieces.etape} min={250} />
@@ -60,7 +60,7 @@ export function ServiceIaPage({ locale }: { locale: Locale }) {
       </section>
 
       <div className="sy-nuit">
-        <Barre num={5} nom={limites.nom} note={limites.note} nuit />
+        <Barre num={5} nom={limites.nom} nuit />
         <section className="sy-section">
           <Tete titre={limites.titre} texte={limites.texte} />
           <ul className="sy-liste-grille sy-g3">

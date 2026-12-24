@@ -73,7 +73,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
         </p>
       </Heros>
 
-      <Barre num={1} nom={histoire.nom} note={histoire.note} premiere />
+      <Barre num={1} nom={histoire.nom} premiere />
       <section className="sy-section">
         <p className="sy-histoire sy-apparait">{riche(histoire.texte)}</p>
         <div className="sy-photos-larges">
@@ -98,7 +98,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Barre num={2} nom={fondateurs.nom} note={fondateurs.note} />
+      <Barre num={2} nom={fondateurs.nom} />
       <section className="sy-section">
         <Tete titre={fondateurs.titre} texte={fondateurs.texte} />
         <div className="sy-points" style={{ border: "1px solid #dfe4ec", borderRadius: 28, padding: "clamp(16px, 2.8vw / var(--sy-z), 40px)" }}>
@@ -117,7 +117,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Barre num={3} nom={principes.nom} note={principes.note} />
+      <Barre num={3} nom={principes.nom} />
       <section className="sy-gris">
         <div className="sy-section">
           <Tete titre={principes.titre} texte={principes.texte} />
@@ -138,7 +138,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Barre num={4} nom={metiers.nom} note={metiers.note} />
+      <Barre num={4} nom={metiers.nom} />
       <section className="sy-section">
         <Tete titre={metiers.titre} />
         <div className="sy-g2">
@@ -159,7 +159,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
       <GrandePhrase texte={phrase} />
 
       <div className="sy-nuit">
-        <Barre num={5} nom={clients.nom} note={clients.note} nuit />
+        <Barre num={5} nom={clients.nom} nuit />
         <LogosClients textes={pieces.clients} />
       </div>
 

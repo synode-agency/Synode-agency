@@ -14,7 +14,6 @@ export const software = {
 
   offres: {
     nom: "What we build",
-    note: "Seven types of software",
     titre: "_We build_ SaaS platforms, internal tools, client portals and MVPs.",
     saas: {
       titre: "SaaS platforms",
@@ -95,7 +94,6 @@ export const software = {
 
   conseil: {
     nom: "Our advice",
-    note: "Depending on your needs",
     texte:
       "Custom software is an investment. For invoicing, scheduling or email marketing, an off-the-shelf tool often does the job. If your tools don’t talk to each other, an integration is sometimes enough. Custom software makes sense when your way of working is unique to you, and a SaaS platform when you want to sell your software to others.",
     promesse: "We’ll tell you which on the very first call.",
@@ -109,7 +107,6 @@ export const software = {
 
   compris: {
     nom: "Included",
-    note: "In every build",
     titre: "What’s included in *every build*.",
     cartes: [
       { titre: "Access tailored to each person", texte: "An employee, a manager and a client don’t see the same information. You decide who can view, edit or delete what." },
@@ -124,7 +121,6 @@ export const software = {
 
   deroulement: {
     nom: "The process",
-    note: "5 steps",
     titre: "How we run a _software project_.",
     texte: "You always know where your software stands, and nothing is developed without your approval.",
     etapes: [

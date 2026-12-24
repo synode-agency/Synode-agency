@@ -17,7 +17,6 @@ export const pageRealisations = {
 
   projets: {
     nom: "Nos projets",
-    note: "Nexus et Coory",
     fait: "Ce qu’on a fait\u00a0:",
     statut: "Statut\u00a0:",
     nexus: {
@@ -44,7 +43,6 @@ export const pageRealisations = {
 
   sites: {
     nom: "Sites clients",
-    note: "Quatre sites en ligne",
     titre: "Des sites pour des associations, des commerces, des communautés et *des entreprises*.",
     filtrer: "Filtrer les sites",
     filtres: { tous: "Tous", association: "Association", communaute: "Communauté", commerce: "Commerce", entreprise: "Entreprise" },
@@ -101,7 +99,6 @@ export const nexus = {
 
   contexte: {
     nom: "Le contexte",
-    note: "En bref",
     texte:
       "Une équipe commerciale passe des heures à chercher des entreprises, à comprendre leur activité et à décider qui contacter. Nous avons construit Nexus pour faire ce travail de veille et de qualification _à notre place_, et pour préparer un premier contact adapté à chaque\u00a0entreprise.",
     bref: "En bref",
@@ -115,7 +112,6 @@ export const nexus = {
 
   construit: {
     nom: "Ce qu’on a construit",
-    note: "Nexus",
     titre: "Ce qu’on a *construit*.",
     veille: {
       titre: "Veille des entreprises",
@@ -143,7 +139,6 @@ export const nexus = {
      côte. `image` : ce que montre la capture. */
   ecrans: {
     nom: "Les écrans",
-    note: "Données d’exemple",
     grand: { image: "Discovery", titre: "Discovery.", texte: "Les recherches se lancent à la main ou selon un planning, et la file de traitement se suit en direct." },
     telephone: {
       etiquette: "Sur téléphone",
@@ -162,7 +157,6 @@ export const nexus = {
 
   demo: {
     nom: "La démo",
-    note: "Un aperçu en démo",
     titre: "Un outil que nous gardons *pour nous*.",
     texte:
       "Nexus est notre propre logiciel de prospection\u00a0: nous l’utilisons pour notre activité et il n’est pas à vendre. La démo le présente avec des données d’exemple, et aucune action n’y est réellement envoyée. Une solution similaire peut en revanche être conçue sur mesure pour votre équipe\u00a0commerciale.",
@@ -171,7 +165,6 @@ export const nexus = {
 
   ia: {
     nom: "L’IA",
-    note: "Toujours validée",
     titre: "L’IA analyse, *une personne valide*.",
     texte:
       "L’IA analyse et synthétise les informations publiques recueillies sur chaque entreprise. Elle aide à comprendre son activité, à repérer des besoins possibles et à préparer le premier message.",
@@ -180,7 +173,6 @@ export const nexus = {
 
   objectifs: {
     nom: "Les objectifs",
-    note: "Avant mesure",
     titre: "Ce que nous cherchons à _obtenir_.",
     texte: "Ce sont des objectifs, pas des résultats mesurés\u00a0: rien ne sera publié avant d’avoir été mesuré en conditions réelles.",
     points: [
@@ -216,7 +208,6 @@ export const coory = {
 
   contexte: {
     nom: "Le contexte",
-    note: "En bref",
     texte:
       "Le coach préparait ses programmes dans des tableurs, recopiait à la main les exercices, les allures et les charges, puis exportait chaque programme en PDF. Ses séances, ses sportifs et ses paiements vivaient dans des outils séparés. GLB Coaching a imaginé Coory pour rassembler tout ce travail dans _une seule application_, avec l’IA pour lui faire gagner du temps.",
     bref: "En bref",
@@ -231,7 +222,6 @@ export const coory = {
 
   construit: {
     nom: "Ce qu’on a construit",
-    note: "Coory",
     titre: "Ce qu’on a *construit*.",
     fiches: {
       titre: "Fiches des sportifs",
@@ -257,7 +247,6 @@ export const coory = {
 
   ecrans: {
     nom: "Les écrans",
-    note: "Ordinateur et téléphone",
     grand: { image: "Tableau de bord", titre: "Tableau de bord.", texte: "La prochaine séance, les tâches, les paiements de la semaine et les séances à venir, en un coup d’œil." },
     telephone: {
       etiquette: "Sur téléphone",
@@ -278,7 +267,6 @@ export const coory = {
      d'environnement (`COORY_DEMO`), jamais d'ici. */
   demo: {
     nom: "La démo",
-    note: "Démo en ligne",
     titre: "Essayez Coory *vous-même*.",
     texte: "Un compte de démonstration partagé, avec l’assistant IA inclus. N’y mettez aucune donnée réelle\u00a0: tout est remis à zéro chaque nuit.",
     adresse: "Adresse\u00a0:",
@@ -288,7 +276,6 @@ export const coory = {
 
   ia: {
     nom: "L’IA",
-    note: "Toujours validée",
     titre: "Une IA qui propose, *le coach décide*.",
     texte:
       "L’assistant aide le coach dans ses tâches courantes\u00a0: ajouter une séance à l’agenda, créer une tâche, retrouver une information ou préparer un brouillon de programme à partir d’une simple demande.",
@@ -297,7 +284,6 @@ export const coory = {
 
   objectifs: {
     nom: "Les objectifs",
-    note: "Avant mesure",
     titre: "Ce que Coory change _pour le coach_.",
     texte:
       "Coory est une grosse application, encore en développement. GLB Coaching utilise la bêta chaque jour et ses retours guident la suite. Les résultats chiffrés seront publiés une fois mesurés.",

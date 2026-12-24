@@ -37,7 +37,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
       <DonneesService locale={locale} service="web" description={page.metaDescription} />
       <HerosService locale={locale} service="web" heros={heros} />
 
-      <Barre num={1} nom={formats.nom} note={formats.note} premiere />
+      <Barre num={1} nom={formats.nom} premiere />
       <section className="sy-section" style={{ padding: "92px 32px 0px" }}>
         <div className="sy-tete">
           <h2 className="sy-titre sy-titre-ecrit sy-apparait" style={{ maxWidth: 1060 }}>
@@ -66,7 +66,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
 
       <GrandePhrase texte={phrase} />
 
-      <Barre num={2} nom={effets.nom} note={effets.note} />
+      <Barre num={2} nom={effets.nom} />
       <section className="sy-gris">
         <div className="sy-section">
           <Tete titre={effets.titre} />
@@ -80,7 +80,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
       </section>
 
       <div className="sy-nuit">
-        <Barre num={3} nom={refonte.nom} note={refonte.note} nuit />
+        <Barre num={3} nom={refonte.nom} nuit />
         <section className="sy-section">
           <h2 className="sy-titre sy-apparait">{riche(refonte.titre)}</h2>
           <SousTitre texte={refonte.texte} />
@@ -91,7 +91,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
         </section>
       </div>
 
-      <Barre num={4} nom={methode.nom} note={methode.note} />
+      <Barre num={4} nom={methode.nom} />
       <section className="sy-section">
         <Tete titre={methode.titre} texte={methode.texte} />
         <Etapes etapes={methode.etapes} mot={pieces.etape} min={210} />

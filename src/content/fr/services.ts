@@ -19,7 +19,6 @@ export const services = {
 
   approche: {
     nom: "Notre approche",
-    note: "Sans solution toute faite",
     titre: "Entreprise ou indépendant, chacun a *ses outils*, ses données et ses _règles_.",
     texte:
       "On ne vend pas de solution toute faite\u00a0: on développe des logiciels sur mesure, on connecte ce qui existe déjà et on ajoute de l’intelligence artificielle seulement quand elle apporte quelque chose.",
@@ -27,7 +26,6 @@ export const services = {
 
   liste: {
     nom: "Nos services",
-    note: "Quatre métiers",
     titre: "Quatre services pour développer, automatiser, connecter et *se lancer*.",
   },
 
@@ -74,7 +72,6 @@ export const services = {
 
   inclus: {
     nom: "Inclus",
-    note: "Dans chaque projet",
     titre: "Inclus dans _chaque projet_.",
     texte: "Logiciel, IA, intégration, site ou application\u00a0: on ne s’arrête pas à la livraison. Vous repartez avec un projet en service, compris et documenté.",
     installation: { titre: "Installation", texte: "Site mis en ligne, application publiée, logiciel ou agent IA mis en service, avec vos données." },
@@ -87,7 +84,6 @@ export const services = {
 
   chiffrage: {
     nom: "Le chiffrage",
-    note: "3 étapes",
     titre: "Comment nous chiffrons votre projet, chaque étape, *sans surprise*.",
     etapes: [
       { titre: "Un premier appel gratuit.", texte: "30 minutes pour comprendre votre activité et ce que vous aimeriez améliorer." },

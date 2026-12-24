@@ -24,7 +24,6 @@ export const home = {
 
   methode: {
     nom: "Notre méthode",
-    note: "Bruxelles",
     titre: "Chaque entreprise a ses ambitions, ses besoins et _sa manière_ de fonctionner.",
     texte:
       "Du développement de *logiciels* sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’*intelligence artificielle* et connectons vos systèmes pour simplifier vos processus et accompagner votre\u00a0croissance.",
@@ -41,7 +40,6 @@ export const home = {
      lisent les lecteurs d'écran. */
   services: {
     nom: "Nos services",
-    note: "Quatre métiers",
     titre: "Conçus pour les TPE, les PME, les entreprises et les indépendants.",
     debut: "Conçus pour les",
     mots: [
@@ -63,7 +61,6 @@ export const home = {
 
   etapes: {
     nom: "Les étapes",
-    note: "Pas à pas",
     titre: "Construisons la suite, _ensemble_, pour votre entreprise et pas à pas.",
     appel: { titre: "Un appel de 30 min.", texte: "Vous nous présentez votre activité et ce que vous aimeriez améliorer." },
     cadrage: { titre: "Un cadrage écrit.", texte: "Gratuit\u00a0: ce qu’on vous propose, comment, pourquoi, et le prix calculé en détail." },

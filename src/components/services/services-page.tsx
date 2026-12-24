@@ -88,7 +88,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         <p className="sy-heros-texte">{heros.texte}</p>
       </Heros>
 
-      <Barre num={1} nom={approche.nom} note={approche.note} premiere />
+      <Barre num={1} nom={approche.nom} premiere />
       <section className="sy-section" style={{ padding: "92px 32px 96px" }}>
         <h2 className="sy-titre sy-apparait" style={{ fontSize: "clamp(36px, 4.1vw / var(--sy-z), 60px)" }}>
           {riche(approche.titre)}
@@ -96,7 +96,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         <SousTitre texte={approche.texte} largeur={760} />
       </section>
 
-      <Barre num={2} nom={liste.nom} note={liste.note} />
+      <Barre num={2} nom={liste.nom} />
       <section className="sy-gris">
         <div className="sy-section">
           <Tete titre={liste.titre} marge={60} />
@@ -108,7 +108,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Barre num={3} nom={inclus.nom} note={inclus.note} id={includedAnchor(locale)} />
+      <Barre num={3} nom={inclus.nom} id={includedAnchor(locale)} />
       <section className="sy-section">
         <Tete titre={inclus.titre} texte={inclus.texte} />
         <div className="sy-grille sy-grille-haut">
@@ -130,7 +130,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         <p className="sy-note-centree sy-apparait">{inclus.suite}</p>
       </section>
 
-      <Barre num={4} nom={chiffrage.nom} note={chiffrage.note} />
+      <Barre num={4} nom={chiffrage.nom} />
       <section className="sy-section">
         <Tete titre={chiffrage.titre} />
         <Etapes etapes={chiffrage.etapes} mot={pieces.etape} />

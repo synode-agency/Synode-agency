@@ -82,7 +82,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
         <AgendaContact locale={locale} copy={agenda} id={bookingAnchor(locale)} nouvelOnglet={site.nouvelOnglet} />
       </Heros>
 
-      <Barre num={1} nom={ecrire.nom} note={ecrire.note} premiere />
+      <Barre num={1} nom={ecrire.nom} premiere />
       <section className="sy-section" id={ANCHORS.form}>
         <Tete titre={ecrire.titre} texte={ecrire.texte} marge={26} />
         <p className="sy-coordonnees sy-apparait">
@@ -100,7 +100,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
       </section>
 
       <div id={ANCHORS.next}>
-        <Barre num={2} nom={ensuite.nom} note={ensuite.note} />
+        <Barre num={2} nom={ensuite.nom} />
         <section className="sy-section">
           <Tete titre={ensuite.titre} texte={ensuite.texte} />
           <Etapes etapes={ensuite.etapes} mot={pieces.etape} />

@@ -16,7 +16,6 @@ export const aPropos = {
 
   histoire: {
     nom: "Our story",
-    note: "Founded in Brussels in 2026",
     texte:
       "It all started with a conversation between two friends, both developers. As we talked about technology and our work, one thing became clear: many companies have the same problems. Tools that aren’t connected, no dedicated software, processes done by hand and a website that doesn’t reflect who they are. That’s how the idea was born: bring our neurons together and form _a strong node_. Synode, a blend of *synapse* and *node*.",
     photos: { tableau: "The two founders at a whiteboard", debout: "One of the founders explains a diagram on screen" },
@@ -24,7 +23,6 @@ export const aPropos = {
 
   fondateurs: {
     nom: "The founders",
-    note: "Antonino and Killian",
     titre: "The people who _build_ your tools.",
     texte: "From the first call to ongoing support, you deal directly with the two founders. They are the ones who design and develop your project.",
     role: "Co-founder",
@@ -43,7 +41,6 @@ export const aPropos = {
 
   principes: {
     nom: "Our principles",
-    note: "Four principles",
     titre: "What guides *every project*.",
     texte: "Four principles we stick to, from the first call to ongoing support, whatever the size of the project.",
     liste: [
@@ -72,7 +69,6 @@ export const aPropos = {
 
   metiers: {
     nom: "What we do",
-    note: "What we do",
     titre: "Four specialisms for your software, your AI, your tools and *your website*.",
     textes: {
       software: "Custom software for desktop, the web or as SaaS.",
@@ -85,7 +81,7 @@ export const aPropos = {
   phrase:
     "When you call Synode, you talk to *the people who build it*. No middleman between you and the code: the two founders stay with your project _from the first call_ to launch, and beyond.",
 
-  clients: { nom: "Clients who trust us", note: "Eight clients" },
+  clients: { nom: "Clients who trust us" },
 
   appel: {
     titre: "What if we built your *next project*?",

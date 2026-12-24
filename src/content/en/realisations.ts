@@ -15,7 +15,6 @@ export const pageRealisations = {
 
   projets: {
     nom: "Our projects",
-    note: "Nexus and Coory",
     fait: "What we did:",
     statut: "Status:",
     nexus: {
@@ -42,7 +41,6 @@ export const pageRealisations = {
 
   sites: {
     nom: "Client websites",
-    note: "Four websites online",
     titre: "Websites for non-profits, shops, communities and *companies*.",
     filtrer: "Filter the websites",
     filtres: { tous: "All", association: "Non-profit", communaute: "Community", commerce: "Shop", entreprise: "Company" },
@@ -96,7 +94,6 @@ export const nexus = {
 
   contexte: {
     nom: "The context",
-    note: "At a glance",
     texte:
       "A sales team spends hours looking for companies, understanding what they do and deciding who to contact. We built Nexus to do this research and qualification _for us_, and to prepare a first approach tailored to each\u00a0company.",
     bref: "At a glance",
@@ -110,7 +107,6 @@ export const nexus = {
 
   construit: {
     nom: "What we built",
-    note: "Nexus",
     titre: "What we *built*.",
     veille: {
       titre: "Company research",
@@ -136,7 +132,6 @@ export const nexus = {
 
   ecrans: {
     nom: "The screens",
-    note: "Sample data",
     grand: { image: "Discovery", titre: "Discovery.", texte: "Searches run on demand or on a schedule, and you can watch the processing queue live." },
     telephone: {
       etiquette: "On mobile",
@@ -155,7 +150,6 @@ export const nexus = {
 
   demo: {
     nom: "The demo",
-    note: "A demo preview",
     titre: "A tool we keep *for ourselves*.",
     texte:
       "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo is in French only: it shows Nexus with sample data, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales\u00a0team.",
@@ -164,7 +158,6 @@ export const nexus = {
 
   ia: {
     nom: "AI",
-    note: "Always approved",
     titre: "AI analyses, *a person approves*.",
     texte:
       "AI analyses and summarises the public information gathered about each company. It helps us understand what the company does, spot possible needs and prepare the first message.",
@@ -173,7 +166,6 @@ export const nexus = {
 
   objectifs: {
     nom: "The goals",
-    note: "Before measurement",
     titre: "What we are _aiming for_.",
     texte: "These are goals, not measured results: nothing will be published until it has been measured in real-world conditions.",
     points: [
@@ -209,7 +201,6 @@ export const coory = {
 
   contexte: {
     nom: "The context",
-    note: "At a glance",
     texte:
       "The coach built his programmes in spreadsheets, copied exercises, paces and loads by hand, then exported each programme to PDF. His sessions, athletes and payments lived in separate tools. GLB Coaching came up with Coory to bring all this work into _a single app_, with AI to save him time.",
     bref: "At a glance",
@@ -224,7 +215,6 @@ export const coory = {
 
   construit: {
     nom: "What we built",
-    note: "Coory",
     titre: "What we *built*.",
     fiches: {
       titre: "Athlete profiles",
@@ -250,7 +240,6 @@ export const coory = {
 
   ecrans: {
     nom: "The screens",
-    note: "Desktop and mobile",
     grand: { image: "Dashboard", titre: "Dashboard.", texte: "The next session, tasks, this week’s payments and upcoming sessions, at a glance." },
     telephone: {
       etiquette: "On mobile",
@@ -269,7 +258,6 @@ export const coory = {
 
   demo: {
     nom: "The demo",
-    note: "Live demo",
     titre: "Try Coory *for yourself*.",
     texte: "A shared demo account, AI assistant included. Coory is currently available in French only. Don’t enter any real data: everything is reset every night.",
     adresse: "Email:",
@@ -279,7 +267,6 @@ export const coory = {
 
   ia: {
     nom: "AI",
-    note: "Always approved",
     titre: "An AI that suggests, *the coach decides*.",
     texte:
       "The assistant helps the coach with everyday tasks: adding a session to the calendar, creating a task, finding information or drafting a programme from a simple request.",
@@ -288,7 +275,6 @@ export const coory = {
 
   objectifs: {
     nom: "The goals",
-    note: "Before measurement",
     titre: "What Coory changes _for the coach_.",
     texte:
       "Coory is a large app, still in development. GLB Coaching uses the beta every day and his feedback shapes what comes next. Figures will be published once they have been measured.",

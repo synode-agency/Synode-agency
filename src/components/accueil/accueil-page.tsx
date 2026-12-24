@@ -102,7 +102,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
         </div>
       </Heros>
 
-      <Barre num={1} nom={methode.nom} note={methode.note} premiere />
+      <Barre num={1} nom={methode.nom} premiere />
       <section className="sy-section" id="approche">
         <Tete titre={methode.titre} texte={methode.texte} marge={64} largeurTexte={780} />
         {/* `--d` : de combien chaque photo dérive pendant qu'on défile. */}
@@ -137,7 +137,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Barre num={2} nom={services.nom} note={services.note} />
+      <Barre num={2} nom={services.nom} />
       <section className="sy-section" id="services">
         <div className="sy-tete">
           <h2 className="sy-titre sy-titre-ecrit sy-apparait" aria-label={services.titre}>
@@ -157,7 +157,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
 
       <section id="realisations">
         <div className="sy-nuit">
-          <Barre num={3} nom={realisations.nom} note={pieces.realisations} href={path(locale, ROUTES.work)} nuit />
+          <Barre num={3} nom={realisations.nom} nuit />
           <div className="sy-realisations-tete">
             <h2 className="sy-titre sy-titre-fort sy-apparait">{riche(realisations.titre)}</h2>
           </div>
@@ -167,9 +167,14 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             <VignetteEtude key={slug} locale={locale} slug={slug} nom={name} image={image} texte={summary} />
           ))}
         </div>
+        <div className="sy-realisations-suite">
+          <Link className="sy-bouton-contour sy-souleve" href={path(locale, ROUTES.work)}>
+            {pieces.voirRealisations}
+          </Link>
+        </div>
       </section>
 
-      <Barre num={4} nom={etapes.nom} note={etapes.note} />
+      <Barre num={4} nom={etapes.nom} />
       <section className="sy-section" id="etapes">
         <Tete titre={etapes.titre} />
         <div className="sy-etapes-ligne sy-trait" />

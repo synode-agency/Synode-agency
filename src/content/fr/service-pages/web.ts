@@ -16,7 +16,6 @@ export const web = {
   /* SIX FORMATS. `ecran` : les mots de leur mini-écran. */
   formats: {
     nom: "Ce qu’on crée",
-    note: "Six formats",
     titre: "On crée des sites vitrines, des espaces clients, des applications mobiles et des *sites de réservation*.",
     adresse: "Votre projet",
     vitrine: {
@@ -69,7 +68,6 @@ export const web = {
 
   effets: {
     nom: "Ce que ça change",
-    note: "Quatre effets concrets",
     titre: "Ce que ça change pour vos clients, pour votre équipe et pour *votre image*.",
     demandes: { titre: "Plus de demandes.", texte: "Un parcours clair, des formulaires courts et une réponse rapide\u00a0: vos visiteurs passent plus facilement à l’action." },
     administratif: { titre: "Moins d’administratif.", texte: "Réservations, paiements et documents se gèrent en ligne au lieu d’arriver par téléphone et par e-mail." },
@@ -79,7 +77,6 @@ export const web = {
 
   refonte: {
     nom: "Refonte",
-    note: "Sans perdre l’existant",
     titre: "Votre site ou votre app *ne vous ressemble plus*\u00a0?",
     texte: "On les reconstruit sans perdre ce qui fonctionne\u00a0: vos anciennes adresses sont redirigées, vos utilisateurs retrouvent leurs comptes.",
     garde: { titre: "Ce qu’on garde", points: ["Vos contenus qui fonctionnent", "Vos anciennes adresses", "Les comptes de vos utilisateurs"] },
@@ -88,7 +85,6 @@ export const web = {
 
   methode: {
     nom: "La méthode",
-    note: "5 étapes",
     titre: "De l’idée à la _mise en ligne_.",
     texte: "Vous validez chaque étape avant de passer à la suivante.",
     etapes: [

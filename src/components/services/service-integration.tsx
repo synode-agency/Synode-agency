@@ -31,7 +31,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
       <DonneesService locale={locale} service="connect" description={page.metaDescription} />
       <HerosService locale={locale} service="connect" heros={heros} />
 
-      <Barre num={1} nom={outils.nom} note={outils.note} premiere />
+      <Barre num={1} nom={outils.nom} premiere />
       <section className="sy-section">
         <Tete titre={outils.titre} />
         <OutilsRelies outils={outils} />
@@ -39,7 +39,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
 
       <GrandePhrase texte={phrase} />
 
-      <Barre num={2} nom={peppol.nom} note={peppol.note} />
+      <Barre num={2} nom={peppol.nom} />
       <section className="sy-section" style={{ padding: "72px 32px" }}>
         <div className="sy-peppol sy-nuit sy-apparait">
           <p className="sy-peppol-label">{peppol.obligatoire}</p>
@@ -57,7 +57,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Barre num={3} nom={flux.nom} note={flux.note} />
+      <Barre num={3} nom={flux.nom} />
       <section className="sy-gris">
         <div className="sy-section">
           <h2 className="sy-titre sy-apparait">{riche(flux.titre)}</h2>
@@ -71,7 +71,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
       </section>
 
       <div className="sy-nuit">
-        <Barre num={4} nom={noms.nom} note={noms.note} nuit />
+        <Barre num={4} nom={noms.nom} nuit />
         <section className="sy-section">
           <Tete titre={noms.titre} />
           <ul className="sy-noms-outils">
@@ -84,7 +84,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
         </section>
       </div>
 
-      <Barre num={5} nom={demarche.nom} note={demarche.note} />
+      <Barre num={5} nom={demarche.nom} />
       <section className="sy-section">
         <Tete titre={demarche.titre} texte={demarche.texte} />
         <Etapes etapes={demarche.etapes} mot={pieces.etape} min={250} />

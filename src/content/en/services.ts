@@ -12,14 +12,12 @@ export const services = {
 
   approche: {
     nom: "Our approach",
-    note: "No off-the-shelf solution",
     titre: "Company or freelancer, everyone has *their own tools*, data and _rules_.",
     texte: "We don’t sell off-the-shelf solutions: we build custom software, connect what already exists and add artificial intelligence only when it genuinely helps.",
   },
 
   liste: {
     nom: "Our services",
-    note: "Four specialisms",
     titre: "Four services to build, automate, connect and *launch*.",
   },
 
@@ -61,7 +59,6 @@ export const services = {
 
   inclus: {
     nom: "Included",
-    note: "In every project",
     titre: "Included in _every project_.",
     texte: "Software, AI, integrations, website or app: we don’t stop at delivery. You walk away with a project that is live, understood and documented.",
     installation: { titre: "Installation", texte: "Website launched, app published, software or AI agent up and running, with your data." },
@@ -74,7 +71,6 @@ export const services = {
 
   chiffrage: {
     nom: "Pricing",
-    note: "3 steps",
     titre: "How we price your project, every step, with *no surprises*.",
     etapes: [
       { titre: "A first call, free of charge.", texte: "30 minutes to understand your business and what you’d like to improve." },

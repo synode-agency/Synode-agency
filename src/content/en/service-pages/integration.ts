@@ -12,7 +12,6 @@ export const integration = {
 
   outils: {
     nom: "What we connect",
-    note: "Five families of tools",
     titre: "We connect your CRM, your accounting, your online shop and _your calendar_.",
     exemple: "For example",
     relie: "connected",
@@ -52,7 +51,6 @@ export const integration = {
 
   peppol: {
     nom: "Peppol",
-    note: "Since 1 January 2026",
     obligatoire: "Mandatory in Belgium since 1 January 2026",
     titre: "E-invoicing with *Peppol*.",
     texte:
@@ -68,7 +66,6 @@ export const integration = {
 
   flux: {
     nom: "Solid flows",
-    note: "Three examples",
     titre: "Flows that *hold up over time*.",
     texte: "Connecting two tools takes an hour. Making sure it still works a year from now, with errors handled and duplicates avoided, is our job.",
     exemples: [
@@ -92,7 +89,6 @@ export const integration = {
 
   noms: {
     nom: "Your tools",
-    note: "And many more",
     titre: "Tools we can *connect*.",
     liste: [
       "HubSpot",
@@ -120,7 +116,6 @@ export const integration = {
 
   demarche: {
     nom: "The approach",
-    note: "4 steps",
     titre: "How we run _an integration_.",
     texte: "Before we connect anything, we work out what flows through your business, and why.",
     etapes: [

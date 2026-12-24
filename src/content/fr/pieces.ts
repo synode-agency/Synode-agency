@@ -18,6 +18,7 @@ export const pieces = {
   service: "Découvrir ce service →",
   etudeDeCas: "Voir l’étude de cas →",
   realisations: "Toutes nos réalisations →",
+  voirRealisations: "Voir toutes nos réalisations →",
   exemples: "Exemples",
 
   /* L'APPEL FINAL : la phrase du visiteur suit son rendez-vous jusqu'à
@@ -29,7 +30,6 @@ export const pieces = {
 
   questions: {
     nom: "Questions",
-    reponses: "réponses",
     titre: "Questions *fréquentes*",
     relance: "Une autre question\u00a0?",
   },
@@ -37,7 +37,6 @@ export const pieces = {
   /* LES TÉMOIGNAGES : trois clients, avec leurs textes approuvés. */
   temoignages: {
     nom: "Témoignages",
-    note: "Trois clients",
     titre: "Ce qu’en disent *nos clients*",
     avis: [
       {

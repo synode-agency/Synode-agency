@@ -18,7 +18,6 @@ export const logiciel = {
   /* SEPT TYPES DE LOGICIELS. `ecran` : les mots de leur mini-écran. */
   offres: {
     nom: "Ce qu’on construit",
-    note: "Sept types de logiciels",
     titre: "_On construit_ des plateformes SaaS, des outils internes, des portails clients et des MVP.",
     saas: {
       titre: "Plateformes SaaS",
@@ -99,7 +98,6 @@ export const logiciel = {
 
   conseil: {
     nom: "Notre conseil",
-    note: "Selon votre besoin",
     texte:
       "Un logiciel sur mesure est un investissement. Pour la facturation, l’agenda ou l’e-mailing, un outil du marché fait souvent l’affaire. Si vos outils ne se parlent pas, une intégration suffit parfois. Le sur mesure se justifie quand votre méthode de travail vous est propre, et une plateforme SaaS quand vous voulez vendre votre logiciel à d’autres.",
     promesse: "On vous le dit dès le premier\u00a0appel.",
@@ -113,7 +111,6 @@ export const logiciel = {
 
   compris: {
     nom: "Compris",
-    note: "Dans chaque logiciel",
     titre: "Ce qui est compris dans *chaque logiciel*.",
     cartes: [
       {
@@ -132,7 +129,6 @@ export const logiciel = {
 
   deroulement: {
     nom: "Le déroulement",
-    note: "5 étapes",
     titre: "Comment se déroule un _projet logiciel_.",
     texte: "Vous savez à chaque moment où en est votre logiciel,\net rien n’est développé sans votre accord.",
     etapes: [

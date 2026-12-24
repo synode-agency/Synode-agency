@@ -16,7 +16,6 @@ export const home = {
 
   methode: {
     nom: "Our method",
-    note: "Brussels",
     titre: "Every company has its own ambitions, needs and _way of working_.",
     texte:
       "From custom *software* development to websites and mobile apps, we design tools suited to your business, integrate *artificial intelligence* and connect your systems to simplify your processes and support your\u00a0growth.",
@@ -29,7 +28,6 @@ export const home = {
 
   services: {
     nom: "Our services",
-    note: "Four specialisms",
     titre: "Built for small businesses, SMEs, companies and freelancers.",
     debut: "Built for",
     mots: [
@@ -51,7 +49,6 @@ export const home = {
 
   etapes: {
     nom: "The steps",
-    note: "Step by step",
     titre: "Let’s build what’s next, _together_, for your business and step by step.",
     appel: { titre: "A 30-min call.", texte: "You tell us about your business and what you’d like to improve." },
     cadrage: { titre: "A written scope.", texte: "Free of charge: what we propose, how, why, and the price worked out in detail." },

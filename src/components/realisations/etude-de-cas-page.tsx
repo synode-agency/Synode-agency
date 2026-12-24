@@ -53,7 +53,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
         </p>
       </Heros>
 
-      <Barre num={1} nom={contexte.nom} note={contexte.note} premiere />
+      <Barre num={1} nom={contexte.nom} premiere />
       <section className="sy-section" style={{ padding: "92px 32px 92px" }}>
         <p className="sy-etude-intro sy-apparait">{riche(contexte.texte)}</p>
         <h2 className="sy-bref-titre">{contexte.bref}</h2>
@@ -67,7 +67,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
         </dl>
       </section>
 
-      <Barre num={2} nom={construit.nom} note={construit.note} />
+      <Barre num={2} nom={construit.nom} />
       <section className="sy-gris">
         <div className="sy-section">
           <Tete titre={construit.titre} />
@@ -75,16 +75,16 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
         </div>
       </section>
 
-      <Barre num={3} nom={ecrans.nom} note={ecrans.note} />
+      <Barre num={3} nom={ecrans.nom} />
       <Ecrans etude={etude} />
 
-      <Barre num={4} nom={demo.nom} note={demo.note} />
+      <Barre num={4} nom={demo.nom} />
       <section className="sy-section" style={{ padding: "72px 32px" }}>
         <Demo etude={etude} nouvelOnglet={site.nouvelOnglet} />
       </section>
 
       <div className="sy-nuit">
-        <Barre num={5} nom={ia.nom} note={ia.note} nuit />
+        <Barre num={5} nom={ia.nom} nuit />
         <section className="sy-section sy-section-84">
           <h2 className="sy-titre sy-apparait">{riche(ia.titre)}</h2>
           <SousTitre texte={ia.texte} largeur={740} />
@@ -92,7 +92,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
         </section>
       </div>
 
-      <Barre num={6} nom={objectifs.nom} note={objectifs.note} />
+      <Barre num={6} nom={objectifs.nom} />
       <section className="sy-section">
         <Tete titre={objectifs.titre} texte={objectifs.texte} largeurTexte={760} />
         <ul className="sy-liste-grille sy-g3">

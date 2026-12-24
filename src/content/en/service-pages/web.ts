@@ -12,7 +12,6 @@ export const web = {
 
   formats: {
     nom: "What we create",
-    note: "Six formats",
     titre: "We create brochure websites, client areas, mobile apps and *booking websites*.",
     adresse: "Your project",
     vitrine: {
@@ -64,7 +63,6 @@ export const web = {
 
   effets: {
     nom: "The difference it makes",
-    note: "Four concrete effects",
     titre: "The difference it makes for your customers, for your team and for *your image*.",
     demandes: { titre: "More enquiries.", texte: "A clear journey, short forms and a quick reply make it easier for your visitors to take action." },
     administratif: { titre: "Less admin.", texte: "Bookings, payments and documents are handled online instead of arriving by phone and email." },
@@ -74,7 +72,6 @@ export const web = {
 
   refonte: {
     nom: "Redesign",
-    note: "Without losing what you have",
     titre: "Your website or app *no longer reflects you*?",
     texte: "We rebuild it without losing what works: your old links are redirected and your users keep their accounts.",
     garde: { titre: "What we keep", points: ["Your content that works", "Your existing web addresses", "Your users’ accounts"] },
@@ -83,7 +80,6 @@ export const web = {
 
   methode: {
     nom: "The method",
-    note: "5 steps",
     titre: "From idea to _launch_.",
     texte: "You approve each stage before we move on to the next.",
     etapes: [

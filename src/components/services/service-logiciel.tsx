@@ -28,7 +28,7 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
       <DonneesService locale={locale} service="software" description={page.metaDescription} />
       <HerosService locale={locale} service="software" heros={heros} />
 
-      <Barre num={1} nom={offres.nom} note={offres.note} premiere />
+      <Barre num={1} nom={offres.nom} premiere />
       <section className="sy-section" style={{ padding: "92px 32px 0px" }}>
         <Tete titre={offres.titre} large />
         <Offres offres={offres} />
@@ -47,7 +47,7 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
         </p>
       </div>
 
-      <Barre num={2} nom={conseil.nom} note={conseil.note} />
+      <Barre num={2} nom={conseil.nom} />
       <section className="sy-section sy-section-84">
         <p className="sy-conseil-texte sy-apparait">
           {riche(conseil.texte)} <span className="sy-bleu">{conseil.promesse}</span>
@@ -63,7 +63,7 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
       </section>
 
       <div className="sy-nuit">
-        <Barre num={3} nom={compris.nom} note={compris.note} nuit />
+        <Barre num={3} nom={compris.nom} nuit />
         <section className="sy-section sy-section-84">
           <Tete titre={compris.titre} />
           <div className="sy-grille">
@@ -78,7 +78,7 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
         </section>
       </div>
 
-      <Barre num={4} nom={deroulement.nom} note={deroulement.note} />
+      <Barre num={4} nom={deroulement.nom} />
       <section className="sy-section sy-section-84">
         <Tete titre={deroulement.titre} texte={deroulement.texte} />
         <Etapes etapes={deroulement.etapes} mot={pieces.etape} min={210} />

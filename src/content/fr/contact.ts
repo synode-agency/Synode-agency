@@ -54,7 +54,6 @@ export const contact = {
 
   ecrire: {
     nom: "Écrire",
-    note: "Réponse par e-mail",
     titre: "Vous préférez *écrire*\u00a0?",
     texte: "Décrivez votre projet en quelques lignes\u00a0: on vous répond par e-mail. Un exemple concret vaut mieux qu’une description générale.",
   },
@@ -88,7 +87,6 @@ export const contact = {
 
   ensuite: {
     nom: "La suite",
-    note: "3 étapes",
     titre: "Ce qui se passe _ensuite_.",
     texte: "Pas de discours commercial\u00a0: une vraie conversation sur votre projet.",
     etapes: [

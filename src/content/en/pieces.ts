@@ -10,6 +10,7 @@ export const pieces = {
   service: "Explore this service →",
   etudeDeCas: "Read the case study →",
   realisations: "All our work →",
+  voirRealisations: "See all our work →",
   exemples: "Examples",
 
   appel: {
@@ -19,14 +20,12 @@ export const pieces = {
 
   questions: {
     nom: "Questions",
-    reponses: "answers",
     titre: "Common *questions*",
     relance: "Any other questions?",
   },
 
   temoignages: {
     nom: "Testimonials",
-    note: "Three clients",
     titre: "What *our clients* say",
     avis: [
       {

@@ -17,7 +17,6 @@ export const aPropos = {
 
   histoire: {
     nom: "Notre histoire",
-    note: "Fondée en 2026 à Bruxelles",
     texte:
       "Tout est parti d’une discussion entre deux amis, tous deux développeurs. En parlant de technologie et de nos métiers, un constat s’est imposé\u00a0: beaucoup d’entreprises ont les mêmes problèmes. Des outils qui ne sont pas connectés, pas de logiciel dédié, des processus faits à la main et un site qui ne leur ressemble pas. C’est là qu’est née l’idée de rassembler nos neurones et de former _un nœud solide_\u00a0: Synode, le mélange de *synapse* et de *node*.",
     photos: { tableau: "Les deux fondateurs devant un tableau blanc", debout: "L’un des fondateurs explique un schéma affiché à l’écran" },
@@ -25,7 +24,6 @@ export const aPropos = {
 
   fondateurs: {
     nom: "Les fondateurs",
-    note: "Antonino et Killian",
     titre: "Ceux qui _construisent_ vos outils.",
     texte: "Du premier appel au suivi, vous parlez directement aux deux fondateurs. Ce sont eux qui conçoivent et développent votre projet.",
     role: "Cofondateur",
@@ -45,7 +43,6 @@ export const aPropos = {
 
   principes: {
     nom: "Nos principes",
-    note: "Quatre principes",
     titre: "Ce qui guide *chaque projet*.",
     texte: "Quatre principes qu’on applique du premier appel au suivi, quelle que soit la taille du projet.",
     liste: [
@@ -76,7 +73,6 @@ export const aPropos = {
 
   metiers: {
     nom: "Nos métiers",
-    note: "Ce que nous faisons",
     titre: "Quatre métiers pour vos logiciels, votre IA, vos outils et *votre site*.",
     textes: {
       software: "Des logiciels sur mesure, sur ordinateur, sur le web ou en SaaS.",
@@ -89,7 +85,7 @@ export const aPropos = {
   phrase:
     "Quand vous appelez Synode, vous parlez à *ceux qui construisent*. Pas d’intermédiaire entre vous et le code\u00a0: les deux fondateurs suivent votre projet _du premier appel_ à la mise en ligne, et après.",
 
-  clients: { nom: "Ils nous font confiance", note: "Huit clients" },
+  clients: { nom: "Ils nous font confiance" },
 
   appel: {
     titre: "Et si on construisait votre *prochain projet*\u00a0?",

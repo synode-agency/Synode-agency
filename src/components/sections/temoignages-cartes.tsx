@@ -13,11 +13,11 @@ const HAUTEURS: Record<Temoin, number> = { betapro: 58, behybrid: 18, "batisseur
  * client en noir, sa phrase, son nom et son rôle.
  */
 export function TemoignagesCartes({ locale, num }: { locale: Locale; num: number }) {
-  const { nom, note, titre, avis } = getContent(locale).pieces.temoignages;
+  const { nom, titre, avis } = getContent(locale).pieces.temoignages;
 
   return (
     <>
-      <Barre num={num} nom={nom} note={note} />
+      <Barre num={num} nom={nom} />
       <section className="sy-section" id="temoignages">
         <Tete titre={titre} />
         <div className="sy-avis-grille">

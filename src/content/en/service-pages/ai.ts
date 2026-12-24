@@ -12,7 +12,6 @@ export const ai = {
 
   solutions: {
     nom: "What we set up",
-    note: "Four solutions",
     titre: "We set up AI agents, automations, analysis and _reporting_.",
     agents: {
       titre: "AI agents",
@@ -43,7 +42,6 @@ export const ai = {
 
   cas: {
     nom: "Real cases",
-    note: "Click on a case",
     titre: "AI agents that prepare your quotes, answer your customers, know your documents and *process your invoices*.",
     texte: "No gimmicks: agents that work inside your tools, on tasks that matter to your business. Click a case to see what it involves.",
     choisir: "Choose a case",
@@ -87,7 +85,6 @@ export const ai = {
 
   controle: {
     nom: "Control",
-    note: "Adjustable at any time",
     titre: "*You* set the rules.",
     texte: "For each task, you choose how far the AI can go. You can change this setting at any time.",
     autonomie: "AI autonomy",
@@ -100,7 +97,6 @@ export const ai = {
 
   demarrage: {
     nom: "Getting started",
-    note: "4 steps",
     titre: "How we start _an AI project_.",
     texte: "We start small, on a specific case, and measure the result before going further.",
     etapes: [
@@ -114,7 +110,6 @@ export const ai = {
 
   limites: {
     nom: "Our limits",
-    note: "Written into the scope",
     titre: "What we *won’t do*.",
     texte: "That’s also why every project starts with a written scope.",
     points: [

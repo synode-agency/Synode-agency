@@ -67,7 +67,7 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
         <p className="sy-heros-texte">{heros.texte}</p>
       </Heros>
 
-      <Barre num={1} nom={projets.nom} note={projets.note} premiere />
+      <Barre num={1} nom={projets.nom} premiere />
       <section className="sy-projets">
         {etudes.map(({ key, nom, href }, i) => {
           const projet = projets[key];
@@ -97,7 +97,7 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
       </section>
 
       <FiltreSites
-        barre={<Barre num={2} nom={sites.nom} note={sites.note} nuit />}
+        barre={<Barre num={2} nom={sites.nom} nuit />}
         titre={
           <h2 className="sy-titre sy-titre-ecrit sy-apparait" style={{ maxWidth: 1060 }}>
             {riche(sites.titre)}

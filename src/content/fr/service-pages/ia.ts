@@ -16,7 +16,6 @@ export const ia = {
   /* QUATRE SOLUTIONS. `ecran` : les mots de leur mini-écran. */
   solutions: {
     nom: "Ce qu’on met en place",
-    note: "Quatre solutions",
     titre: "On met en place des agents IA, des automatisations, des analyses et _des rapports_.",
     agents: {
       titre: "Agents IA",
@@ -47,7 +46,6 @@ export const ia = {
 
   cas: {
     nom: "Des cas concrets",
-    note: "Cliquez sur un cas",
     titre: "Des agents IA qui préparent vos devis, répondent à vos clients, connaissent vos documents et *traitent vos factures*.",
     texte:
       "Pas des gadgets\u00a0: des agents qui travaillent dans vos outils, sur des tâches qui comptent pour votre activité. Cliquez sur un cas pour voir ce qu’il implique.",
@@ -92,7 +90,6 @@ export const ia = {
 
   controle: {
     nom: "Le contrôle",
-    note: "Réglable à tout moment",
     titre: "C’est *vous* qui fixez la règle.",
     texte: "Pour chaque tâche, vous choisissez jusqu’où l’IA peut aller. Vous pouvez changer ce réglage à tout moment.",
     autonomie: "Autonomie de l’IA",
@@ -105,7 +102,6 @@ export const ia = {
 
   demarrage: {
     nom: "Le démarrage",
-    note: "4 étapes",
     titre: "Comment démarre un _projet IA_.",
     texte: "On commence petit, sur un cas précis, et on mesure le résultat avant d’aller plus loin.",
     etapes: [
@@ -119,7 +115,6 @@ export const ia = {
 
   limites: {
     nom: "Nos limites",
-    note: "Écrites dans le cadrage",
     titre: "Ce qu’on ne fera *pas*.",
     texte: "C’est aussi pour ça que chaque projet commence par un cadrage écrit.",
     points: [

@@ -14,11 +14,11 @@ type Question = { question: string; reponse: string };
  */
 export function Questions({ locale, num, questions, serree = false }: { locale: Locale; num: number; questions: readonly Question[]; serree?: boolean }) {
   const { pieces } = getContent(locale);
-  const { nom, reponses, titre, relance } = pieces.questions;
+  const { nom, titre, relance } = pieces.questions;
 
   return (
     <>
-      <Barre num={num} nom={nom} note={`${questions.length} ${reponses}`} />
+      <Barre num={num} nom={nom} />
       <section className={cx("sy-section", serree && "sy-section-84")} id="faq">
         <Tete titre={titre} marge={44} />
         <div className="sy-faq sy-carte">
