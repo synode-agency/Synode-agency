@@ -4,7 +4,7 @@ import type { EtudeCoory, EtudeDeCas, EtudeNexus } from "@/content";
 /** CE QU'ON A CONSTRUIT : quatre cartes, avec les mini-écrans propres à chaque étude de cas. */
 export function Construit({ etude }: { etude: EtudeDeCas }) {
   return (
-    <div className="sy-scenes-auto sy-scenes sy-g4 sy-apparait">
+    <div className="sy-scenes-auto sy-scenes sy-g4 sy-cascade">
       {etude.key === "nexus" ? <Nexus {...etude.construit} /> : <Coory {...etude.construit} />}
     </div>
   );

@@ -106,9 +106,9 @@ export function AccueilPage({ locale }: { locale: Locale }) {
       <section className="sy-section" id="approche">
         <Tete titre={methode.titre} texte={methode.texte} marge={64} largeurTexte={780} />
         {/* `--d` : de combien chaque photo dérive pendant qu'on défile. */}
-        <div className="sy-trio">
+        <div className="sy-trio sy-cascade">
           <Image
-            className="sy-trio-photo sy-derive"
+            className="sy-trio-photo sy-derive sy-rideau"
             src="/images/approche-tableau-blanc.jpg"
             alt={methode.photos.tableau}
             width={798}
@@ -117,7 +117,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             style={{ "--d": 26 }}
           />
           <Image
-            className="sy-trio-photo sy-derive"
+            className="sy-trio-photo sy-derive sy-rideau"
             src="/images/approche-equipe-bureau.jpg"
             alt={methode.photos.bureau}
             width={1600}
@@ -126,7 +126,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             style={{ "--d": 0, height: 430 }}
           />
           <Image
-            className="sy-trio-photo sy-derive"
+            className="sy-trio-photo sy-derive sy-rideau"
             src="/images/approche-equipe-debout.jpg"
             alt={methode.photos.debout}
             width={796}
@@ -148,7 +148,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
           <SousTitre texte={services.texte} largeur={780} />
         </div>
         <CartesServices locale={locale} />
-        <div className="sy-suite sy-suite-bloc">
+        <div className="sy-suite sy-suite-bloc sy-apparait">
           <Link className="sy-bouton sy-souleve" href={path(locale, ROUTES.services)}>
             {services.tous}
           </Link>
@@ -167,7 +167,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             <VignetteEtude key={slug} locale={locale} slug={slug} nom={name} image={image} texte={summary} />
           ))}
         </div>
-        <div className="sy-realisations-suite">
+        <div className="sy-realisations-suite sy-apparait">
           <Link className="sy-bouton-contour sy-souleve" href={path(locale, ROUTES.work)}>
             {pieces.voirRealisations}
           </Link>

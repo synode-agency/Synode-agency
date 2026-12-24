@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { SiteContent } from "@/content/types";
 import type { Locale } from "@/lib/routes";
+import { Apparitions } from "./apparitions";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
@@ -20,6 +21,7 @@ export function Enveloppe({ locale, site, route, children }: { locale: Locale; s
       </a>
       <SiteHeader locale={locale} site={site} route={route} />
       <main id="contenu">{children}</main>
+      <Apparitions />
       <SiteFooter locale={locale} site={site} />
     </div>
   );

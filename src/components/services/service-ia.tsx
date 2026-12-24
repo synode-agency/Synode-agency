@@ -37,7 +37,7 @@ export function ServiceIaPage({ locale }: { locale: Locale }) {
       <section className="sy-section">
         <h2 className="sy-titre sy-titre-large sy-apparait">{riche(cas.titre)}</h2>
         <SousTitre texte={cas.texte} />
-        <div className="sy-choix-bloc">
+        <div className="sy-choix-bloc sy-apparait">
           <div className="sy-cadre">
             <ChoixDeCas nom={cas.choisir} cas={cas.liste.map((un) => ({ titre: un.titre, contenu: <CasConcret cas={un} savoir={cas.savoir} exemple={cas.exemple} /> }))} />
           </div>
@@ -89,7 +89,7 @@ const BARRES = ["42%", "58%", "50%", "72%", "64%", "96%"];
 /** QUATRE SOLUTIONS, chacune avec son mini-écran : un devis à valider, un tri de demandes, un rapport, une conversation. */
 function Solutions({ solutions: { agents, automatisations, rapports, formation } }: { solutions: PageIa["solutions"] }) {
   return (
-    <div className="sy-scenes sy-g4 sy-apparait">
+    <div className="sy-scenes sy-g4 sy-cascade">
       <Scene carte={agents}>
         <div className="sy-mini-liste sy-mini">
           <MiniTitre texte={agents.ecran.titre} />

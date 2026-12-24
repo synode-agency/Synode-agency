@@ -56,8 +56,8 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
       <Barre num={1} nom={contexte.nom} premiere />
       <section className="sy-section" style={{ padding: "92px 32px 92px" }}>
         <p className="sy-etude-intro sy-apparait">{riche(contexte.texte)}</p>
-        <h2 className="sy-bref-titre">{contexte.bref}</h2>
-        <dl className="sy-bref sy-apparait">
+        <h2 className="sy-bref-titre sy-apparait">{contexte.bref}</h2>
+        <dl className="sy-bref sy-cascade">
           {contexte.lignes.map(({ nom, valeur }) => (
             <div key={nom} className="sy-bref-case sy-carte">
               <dt className="sy-label">{nom}</dt>
@@ -107,7 +107,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
       <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
 
       <section className="sy-filet-haut">
-        <Link className="sy-suivant sy-vignette" href={path(locale, `${ROUTES.work}/${autre.key}`)}>
+        <Link className="sy-suivant sy-vignette sy-apparait" href={path(locale, `${ROUTES.work}/${autre.key}`)}>
           <span className="sy-label">{autre.etiquette}</span>
           <span className="sy-suivant-nom">{autre.nom}</span>
         </Link>

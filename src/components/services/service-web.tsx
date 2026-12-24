@@ -51,13 +51,13 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
         <h3 className="sy-sous-section sy-apparait">{pieces.exemples}</h3>
         <div className="sy-grille" style={{ "--min": "260px", alignItems: "start" }}>
           {SITES_CLIENTS.map((site) => (
-            <Link key={site.key} className="sy-site-vignette sy-vignette sy-apparait" href={path(locale, ROUTES.work)} aria-label={pieces.sites[site.key].nom}>
+            <Link key={site.key} className="sy-site-vignette sy-vignette sy-rideau sy-apparait" href={path(locale, ROUTES.work)} aria-label={pieces.sites[site.key].nom}>
               <ImageSite locale={locale} site={site} sizes="(max-width: 616px) 120vw, (max-width: 1184px) 60vw, 380px" />
             </Link>
           ))}
         </div>
         <p className="sy-note-exemples sy-apparait">{riche(exemples)}</p>
-        <p className="sy-suite">
+        <p className="sy-suite sy-apparait">
           <Link className="sy-lien-fort" href={path(locale, ROUTES.work)}>
             {pieces.realisations}
           </Link>
@@ -120,10 +120,10 @@ function Effet({ titre, texte, icone }: { titre: string; texte: string; icone: s
 /** Une colonne de la refonte : ce qu'on garde (bordée) ou ce qu'on change (sur bleu). */
 function Colonne({ titre, points, accentuee }: { titre: string; points: readonly string[]; accentuee?: boolean }) {
   return (
-    <div className={cx("sy-refonte-colonne", accentuee && "est-accentuee")}>
+    <div className={cx("sy-refonte-colonne sy-apparait", accentuee && "est-accentuee")}>
       <p className="sy-label sy-label-bas">{titre}</p>
       {points.map((point) => (
-        <p key={point} className="sy-refonte-ligne sy-apparait">
+        <p key={point} className="sy-refonte-ligne">
           {point}
         </p>
       ))}

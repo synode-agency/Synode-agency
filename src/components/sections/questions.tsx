@@ -21,7 +21,7 @@ export function Questions({ locale, num, questions, serree = false }: { locale: 
       <Barre num={num} nom={nom} />
       <section className={cx("sy-section", serree && "sy-section-84")} id="faq">
         <Tete titre={titre} marge={44} />
-        <div className="sy-faq sy-carte">
+        <div className="sy-faq sy-carte sy-apparait">
           {questions.map(({ question, reponse }, i) => (
             <details key={question} className="sy-faq-item" open={i === 0}>
               <summary className="sy-faq-question">
@@ -35,7 +35,7 @@ export function Questions({ locale, num, questions, serree = false }: { locale: 
             </details>
           ))}
         </div>
-        <div className="sy-faq-suite">
+        <div className="sy-faq-suite sy-apparait">
           <p className="sy-faq-relance">{relance}</p>
           <Link className="sy-bouton sy-souleve" href={bookingHref(locale)}>
             {pieces.reserver}

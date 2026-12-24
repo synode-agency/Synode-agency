@@ -40,7 +40,7 @@ export function Ecrans({ etude: { key, ecrans } }: { etude: EtudeDeCas }) {
       <Figure capture={captures.grand} {...grand} sizes="(max-width: 1360px) 90vw, 1210px" />
 
       <div className="sy-telephone sy-nuit">
-        <div className="sy-telephone-texte">
+        <div className="sy-telephone-texte sy-apparait">
           <p className="sy-telephone-label">{telephone.etiquette}</p>
           <h3 className="sy-telephone-titre">{telephone.titre}</h3>
           <p className="sy-telephone-phrase">{riche(telephone.texte)}</p>
@@ -50,7 +50,7 @@ export function Ecrans({ etude: { key, ecrans } }: { etude: EtudeDeCas }) {
             </p>
           ))}
         </div>
-        <div className="sy-telephone-images">
+        <div className="sy-telephone-images sy-cascade">
           {telephone.captures.map(({ image }, i) => (
             <Image
               key={image}
@@ -78,7 +78,7 @@ function Figure({ capture, image, titre, texte, sizes }: { capture: Capture; ima
   return (
     <figure className="sy-figure sy-apparait">
       <div className="sy-cadre">
-        <Image className="sy-capture sy-apparait" {...capture} alt={image} sizes={sizes} />
+        <Image className="sy-capture" {...capture} alt={image} sizes={sizes} />
       </div>
       <figcaption className="sy-legende">
         <strong className="sy-legende-titre">{titre}</strong> {texte}

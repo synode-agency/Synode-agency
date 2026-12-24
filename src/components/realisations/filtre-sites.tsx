@@ -31,7 +31,7 @@ export function FiltreSites({
         {barre}
         <div className="sy-sites-tete">
           {titre}
-          <div className="sy-filtres" role="group" aria-label={nom}>
+          <div className="sy-filtres sy-apparait" role="group" aria-label={nom}>
             {[{ key: undefined, nom: tous }, ...categories].map(({ key, nom }) => (
               <button key={nom} className="sy-filtre" type="button" aria-pressed={key === choisie} onClick={() => setChoisie(key)}>
                 {nom}

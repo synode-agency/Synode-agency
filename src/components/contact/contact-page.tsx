@@ -94,7 +94,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
           </a>
         </p>
         <FormulaireContact locale={locale} copy={form} />
-        <p className="sy-rgpd">
+        <p className="sy-rgpd sy-apparait">
           {riche(form.rgpd)} <Link href={path(locale, ROUTES.privacy)}>{form.rgpdLien}</Link>
         </p>
       </section>

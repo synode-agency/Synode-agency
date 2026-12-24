@@ -40,7 +40,7 @@ export function PageLegale({ locale, kind }: { locale: Locale; kind: keyof Legal
         <div className="sy-legal-texte">
           {sections.map(({ title, blocks }, i) => (
             <section key={title} className="sy-legal-section" id={`s${i + 1}`}>
-              <h2 className="sy-legal-titre sy-apparait">{title}</h2>
+              <h2 className="sy-legal-titre">{title}</h2>
               {blocks.map((bloc, j) =>
                 typeof bloc === "string" ? (
                   <p key={j} className="sy-legal-p">

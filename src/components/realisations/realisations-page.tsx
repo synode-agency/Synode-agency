@@ -73,8 +73,8 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
           const projet = projets[key];
 
           return (
-            <div key={key} className={cx("sy-projet", i % 2 === 1 && "est-inverse", "sy-apparait")}>
-              <Link className="sy-projet-image sy-vignette" href={href} aria-label={nom}>
+            <div key={key} className={cx("sy-projet sy-cascade", i % 2 === 1 && "est-inverse")}>
+              <Link className="sy-projet-image sy-vignette sy-rideau" href={href} aria-label={nom}>
                 <Image className="sy-zoom" {...APERCUS[key]} alt={projet.image} sizes="(max-width: 1108px) 92vw, 600px" style={{ display: "block", width: "100%" }} />
               </Link>
               <div className="sy-projet-texte">

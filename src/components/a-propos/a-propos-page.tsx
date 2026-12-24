@@ -78,7 +78,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
         <p className="sy-histoire sy-apparait">{riche(histoire.texte)}</p>
         <div className="sy-photos-larges">
           <Image
-            className="sy-photo-libre sy-apparait"
+            className="sy-photo-libre sy-rideau sy-apparait"
             src="/images/approche-tableau-blanc.jpg"
             alt={histoire.photos.tableau}
             width={798}
@@ -87,7 +87,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
             style={{ flex: "1.5 1 420px" }}
           />
           <Image
-            className="sy-photo-libre sy-apparait"
+            className="sy-photo-libre sy-rideau sy-apparait"
             src="/images/approche-equipe-debout.jpg"
             alt={histoire.photos.debout}
             width={796}
@@ -104,7 +104,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
         <div className="sy-points" style={{ border: "1px solid #dfe4ec", borderRadius: 28, padding: "clamp(16px, 2.8vw / var(--sy-z), 40px)" }}>
           <div className="sy-duo">
             <Fondateur {...fondateurs.antonino} photo={PHOTOS.antonino} role={fondateurs.role} />
-            <div className="sy-duo-noeud" aria-hidden="true">
+            <div className="sy-duo-noeud sy-apparait" aria-hidden="true">
               <svg className="sy-duo-fils" width="100%" height="4" preserveAspectRatio="none">
                 <line className="sy-courant" x1="0" y1="2" x2="100%" y2="2" stroke="#3a64ae" strokeWidth="2" strokeDasharray="6 5" />
               </svg>

@@ -43,7 +43,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
       <section className="sy-section" style={{ padding: "72px 32px" }}>
         <div className="sy-peppol sy-nuit sy-apparait">
           <p className="sy-peppol-label">{peppol.obligatoire}</p>
-          <h2 className="sy-titre sy-apparait">{riche(peppol.titre)}</h2>
+          <h2 className="sy-titre">{riche(peppol.titre)}</h2>
           <SousTitre texte={peppol.texte} largeur={760} />
           <p className="sy-peppol-sous-titre">{peppol.sousTitre}</p>
           <ul className="sy-peppol-liste sy-g2">
@@ -74,9 +74,9 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
         <Barre num={4} nom={noms.nom} nuit />
         <section className="sy-section">
           <Tete titre={noms.titre} />
-          <ul className="sy-noms-outils">
+          <ul className="sy-noms-outils sy-cascade">
             {noms.liste.map((nom) => (
-              <li key={nom} className="sy-nom-outil sy-apparait">
+              <li key={nom} className="sy-nom-outil">
                 {nom}
               </li>
             ))}
@@ -113,7 +113,7 @@ function OutilsRelies({ outils: { exemple, relie, pont, familles, sansConnexion,
         ))}
         <Outil {...sansConnexion} exemple={exemple} etat={pont} />
       </div>
-      <svg className="sy-si-large" aria-hidden="true" viewBox="0 0 1000 120" preserveAspectRatio="none">
+      <svg className="sy-si-large sy-apparait" aria-hidden="true" viewBox="0 0 1000 120" preserveAspectRatio="none">
         {DEPARTS.map((x) => (
           <path
             key={x}
@@ -128,7 +128,7 @@ function OutilsRelies({ outils: { exemple, relie, pont, familles, sansConnexion,
         ))}
       </svg>
       <span className="sy-si-etroit" />
-      <div className="sy-noeud sy-nuit">
+      <div className="sy-noeud sy-nuit sy-apparait">
         <Image className="sy-symbole" src="/logo/symbole-blanc.png" alt="" width={290} height={217} sizes="52px" style={{ width: 52, height: 39 }} />
         <strong className="sy-noeud-texte">{noeud}</strong>
       </div>

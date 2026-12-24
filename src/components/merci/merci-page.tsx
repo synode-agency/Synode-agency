@@ -42,7 +42,7 @@ export function MerciPage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
-        <div className="sy-merci-boutons">
+        <div className="sy-merci-boutons sy-apparait">
           <Link className="sy-bouton sy-souleve" href={bookingHref(locale)}>
             {pieces.reserver}
           </Link>

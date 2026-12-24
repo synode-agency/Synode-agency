@@ -40,7 +40,7 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
           <VignetteEtude locale={locale} slug="coory" nom="Coory" image="Coory" {...exemples.coory} />
           <VignetteEtude locale={locale} slug="nexus" nom="Nexus" image="Nexus" {...exemples.nexus} />
         </div>
-        <p className="sy-suite">
+        <p className="sy-suite sy-apparait">
           <Link className="sy-lien-fort" href={path(locale, ROUTES.work)}>
             {pieces.realisations}
           </Link>
@@ -52,9 +52,9 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
         <p className="sy-conseil-texte sy-apparait">
           {riche(conseil.texte)} <span className="sy-bleu">{conseil.promesse}</span>
         </p>
-        <ul className="sy-conseils sy-carte">
+        <ul className="sy-conseils sy-carte sy-apparait">
           {conseil.besoins.map(({ besoin, reponse }) => (
-            <li key={besoin} className="sy-conseil sy-apparait">
+            <li key={besoin} className="sy-conseil">
               <span className="sy-conseil-besoin">{riche(besoin)}</span>
               <strong className="sy-conseil-reponse">{reponse}</strong>
             </li>
@@ -93,7 +93,7 @@ export function ServiceLogicielPage({ locale }: { locale: Locale }) {
 /** SEPT TYPES DE LOGICIELS, chacun avec son mini-écran. La première carte et la dernière prennent deux colonnes. */
 function Offres({ offres: { saas, metier, bureau, interne, portail, mvp, reprise } }: { offres: PageLogiciel["offres"] }) {
   return (
-    <div className="sy-scenes sy-g3 sy-apparait">
+    <div className="sy-scenes sy-g3 sy-cascade">
       <Scene carte={saas} className="sy-large">
         <div className="sy-mini" style={{ alignSelf: "flex-end", maxWidth: 720, borderRadius: "14px 14px 0 0", borderBottom: 0, display: "flex", height: 196 }}>
           <div className="sy-cache-tel" style={{ flex: "0 0 190px", padding: "18px 14px", borderRight: "1px solid #dfe4ec", boxSizing: "border-box" }}>

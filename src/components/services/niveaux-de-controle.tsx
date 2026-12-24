@@ -16,7 +16,7 @@ export function NiveauxDeControle({ autonomie, niveaux }: { autonomie: string; n
   const [choisi, setChoisi] = useState(0);
 
   return (
-    <div className="sy-g3">
+    <div className="sy-g3 sy-cascade">
       {niveaux.map(({ titre, texte }, i) => (
         <button key={titre} className="sy-niveau sy-souleve" type="button" aria-pressed={i === choisi} onClick={() => setChoisi(i)}>
           <strong className="sy-niveau-titre">{titre}</strong>

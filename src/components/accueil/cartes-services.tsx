@@ -14,7 +14,7 @@ export function CartesServices({ locale }: { locale: Locale }) {
   const { site, services, home } = getContent(locale);
 
   return (
-    <div className="sy-services sy-apparait">
+    <div className="sy-services sy-cascade">
       {site.services.map(({ key, nom, note }) => (
         <Link key={key} className="sy-service" href={servicePageHref(locale, key)}>
           <span className="sy-service-photo">
