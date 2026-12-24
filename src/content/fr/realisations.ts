@@ -120,7 +120,7 @@ export const nexus = {
     },
     qualification: {
       titre: "Qualification par l’IA",
-      texte: "Rassembler les informations utiles, comprendre l’activité de chaque entreprise et lui attribuer un score de pertinence.",
+      texte: "Rassembler les informations utiles, comprendre l’activité de chaque entreprise et lui attribuer un score de\u00a0pertinence.",
       ecran: { titre: "Score de pertinence", activite: { nom: "Activité", etat: "comprise" }, informations: { nom: "Informations", etat: "réunies" } },
     },
     contact: {
@@ -300,7 +300,7 @@ export const coory = {
       "Une salle de sport, un club ou une structure de coaching qui veut centraliser son activité\u00a0: décrivez votre besoin en une phrase, on en parle pendant 30 minutes.",
   },
 
-  autre: { key: "nexus", etiquette: "Projet précédent", nom: "Nexus →" },
+  autre: { key: "nexus", etiquette: "Projet précédent", nom: "← Nexus" },
 } as const;
 
 export const etudes = [nexus, coory] as const;

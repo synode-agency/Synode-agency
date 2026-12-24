@@ -112,7 +112,7 @@ export const software = {
       { titre: "Access tailored to each person", texte: "An employee, a manager and a client don’t see the same information. You decide who can view, edit or delete what." },
       { titre: "Automatic backups", texte: "Your data is copied every day. If something goes wrong, it can be restored." },
       { titre: "Change history", texte: "You know who changed what, and when. A mistake is easy to find and fix." },
-      { titre: "Secure sign-in", texte: "Protected passwords, two-factor authentication if needed and encrypted communications." },
+      { titre: "Secure sign-in", texte: "Protected passwords, two-factor authentication if needed and encrypted\u00a0communications." },
       { titre: "Tests before every update", texte: "We check that a new version doesn’t break what already worked." },
       { titre: "Clear, documented code", texte: "Another developer can take over your software without relearning everything." },
     ],

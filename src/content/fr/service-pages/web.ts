@@ -26,13 +26,13 @@ export const web = {
     },
     boutique: {
       titre: "Boutiques en ligne",
-      texte: "Vos produits en ligne, avec le paiement, les stocks et les livraisons.",
+      texte: "Vos produits en ligne, avec le paiement, les stocks et les\u00a0livraisons.",
       pour: "Pour les commerces et les marques qui vendent en ligne",
       ecran: { panier: "Panier" },
     },
     reservation: {
       titre: "Réservation et paiement en ligne",
-      texte: "Rendez-vous, réservations ou ventes, sans échange d’e-mails.",
+      texte: "Rendez-vous, réservations ou ventes, sans échange\u00a0d’e-mails.",
       pour: "Pour les commerces, cabinets et prestataires",
       ecran: { creneau: "Votre créneau", payer: "Payer" },
     },
@@ -50,7 +50,7 @@ export const web = {
     },
     equipes: {
       titre: "Applications pour vos équipes",
-      texte: "Interventions, photos, signatures et rapports sur le terrain, même sans connexion.",
+      texte: "Interventions, photos, signatures et rapports sur le terrain, même sans\u00a0connexion.",
       pour: "Pour les équipes qui travaillent hors du bureau",
       ecran: { titre: "Intervention", signee: "signée" },
     },

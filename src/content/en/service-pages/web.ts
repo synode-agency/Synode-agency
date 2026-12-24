@@ -28,7 +28,7 @@ export const web = {
     },
     reservation: {
       titre: "Online booking and payment",
-      texte: "Appointments, bookings or sales, without back-and-forth emails.",
+      texte: "Appointments, bookings or sales, without back-and-forth\u00a0emails.",
       pour: "For shops, practices and service providers",
       ecran: { creneau: "Your slot", payer: "Pay" },
     },

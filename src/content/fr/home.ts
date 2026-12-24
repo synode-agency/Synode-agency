@@ -24,7 +24,7 @@ export const home = {
 
   methode: {
     nom: "Notre méthode",
-    titre: "Chaque entreprise a ses ambitions, ses besoins et _sa manière_ de fonctionner.",
+    titre: "Chaque entreprise a ses ambitions, ses besoins et _sa manière_ de\u00a0fonctionner.",
     texte:
       "Du développement de *logiciels* sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’*intelligence artificielle* et connectons vos systèmes pour simplifier vos processus et accompagner votre\u00a0croissance.",
     /* Ce qu'on voit sur les trois photos. */

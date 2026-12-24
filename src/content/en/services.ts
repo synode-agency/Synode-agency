@@ -43,13 +43,13 @@ export const services = {
     connect: {
       titre: "Tools that finally talk to each other.",
       texte: "CRM, accounting, online shop, calendar: we connect your tools so your data is accurate everywhere, with no double entry.",
-      points: ["API, CRM, ERP and invoicing connections", "Duplicates and errors handled, alerts when a flow gets stuck", "Every flow documented"],
+      points: ["API, CRM, ERP and invoicing\u00a0connections", "Duplicates and errors handled, alerts when a flow gets stuck", "Every flow documented"],
     },
     web: {
       titre: "An online presence that reflects you.",
       texte: "Fast, polished websites and iPhone and Android apps, connected to your tools.",
       points: [
-        "Brochure websites, online shops, online booking and payments",
+        "Brochure websites, online shops, online booking and\u00a0payments",
         "Client areas and admin dashboards",
         "iPhone and Android apps, published on the app stores",
         "Performance, accessibility, GDPR",

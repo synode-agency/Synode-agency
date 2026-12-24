@@ -20,7 +20,7 @@ export const ia = {
     agents: {
       titre: "Agents IA",
       texte:
-        "Ils exécutent une tâche du début à la fin dans vos outils, et vous rendent la main quand une décision vous revient. Un agent IA peut aussi travailler en interne\u00a0: il répond aux questions de votre équipe à partir de vos propres informations.",
+        "Ils exécutent une tâche du début à la fin dans vos outils, et vous rendent la main quand une décision vous revient. Un agent IA peut aussi travailler en interne\u00a0: il répond aux questions de votre équipe à partir de vos propres\u00a0informations.",
       pour: "Pour les équipes débordées par des tâches répétitives ou des recherches",
       ecran: { titre: "Devis à valider", demande: "Demande d’un client", etat: "préparé par l’agent", modifier: "Modifier", valider: "Valider" },
     },
@@ -54,7 +54,7 @@ export const ia = {
     exemple: "Par exemple",
     liste: [
       {
-        titre: "Devis à partir de demandes incomplètes",
+        titre: "Devis à partir de demandes\u00a0incomplètes",
         texte:
           "Les demandes arrivent par e-mail ou par formulaire, avec un plan, des photos ou trois lignes de texte. L’agent les lit, retrouve le client dans votre CRM, applique votre grille de prix et vos marges, et prépare un devis détaillé. S’il manque une information, il prépare la question à poser au client.",
         savoir:

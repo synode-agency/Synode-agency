@@ -21,7 +21,7 @@ export const logiciel = {
     titre: "_On construit_ des plateformes SaaS, des outils internes, des portails clients et des MVP.",
     saas: {
       titre: "Plateformes SaaS",
-      texte: "Un logiciel que vous vendez sur abonnement à vos propres clients\u00a0: comptes, paiements, espaces séparés par client et administration.",
+      texte: "Un logiciel que vous vendez sur abonnement à vos propres clients\u00a0: comptes, paiements, espaces séparés par client et\u00a0administration.",
       pour: "Pour les porteurs de projet et les entreprises qui lancent un produit",
       ecran: {
         menu: ["Clients", "Abonnements", "Paiements", "Administration"],
@@ -130,7 +130,7 @@ export const logiciel = {
   deroulement: {
     nom: "Le déroulement",
     titre: "Comment se déroule un _projet logiciel_.",
-    texte: "Vous savez à chaque moment où en est votre logiciel,\net rien n’est développé sans votre accord.",
+    texte: "Vous savez à chaque moment où en est votre logiciel,\net rien n’est développé sans votre\u00a0accord.",
     etapes: [
       { titre: "Cadrage", texte: "Gratuit\u00a0: on comprend votre activité et on écrit ce que le logiciel doit faire, le délai et le prix, calcul à l’appui." },
       { titre: "Maquettes", texte: "Vous voyez les écrans avant le développement et vous les validez avec votre équipe." },

@@ -29,7 +29,7 @@ export const aPropos = {
     antonino: {
       nom: "Antonino Lo Bianco",
       metiers: ["Software developer", "Mobile apps", "Websites"],
-      texte: "Antonino builds our clients’ software, mobile apps and websites. He starts from your processes and delivers a solution that fits into your environment.",
+      texte: "Antonino builds our clients’ software, mobile apps and websites. He starts from your processes and delivers a solution that fits into your\u00a0environment.",
     },
     killian: {
       nom: "Killian Schoebben",
@@ -79,7 +79,7 @@ export const aPropos = {
   },
 
   phrase:
-    "When you call Synode, you talk to *the people who build it*. No middleman between you and the code: the two founders stay with your project _from the first call_ to launch, and beyond.",
+    "When you call Synode, you talk to *the people who build it*. No middleman between you and the code: the two founders stay with your project _from the first call_ to launch, and\u00a0beyond.",
 
   clients: { nom: "Clients who trust us" },
 

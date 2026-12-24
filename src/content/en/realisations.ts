@@ -69,7 +69,7 @@ export const pageRealisations = {
   },
 
   phrase:
-    "Behind every project is a team that now *works differently*. We don’t hand over a file and vanish: we set it up, we explain it and _we stay on hand_ when the tool needs to evolve.",
+    "Behind every project is a team that now *works differently*. We don’t hand over a file and vanish: we set it up, we explain it and _we stay on hand_ when the tool needs to\u00a0evolve.",
 
   appel: {
     titre: "What if your project were *the next one*?",
@@ -125,7 +125,7 @@ export const nexus = {
     },
     suivi: {
       titre: "Pipeline tracking",
-      texte: "An overview of the whole journey, from discovery to first contact, with calls and follow-ups.",
+      texte: "An overview of the whole journey, from discovery to first contact, with calls and\u00a0follow-ups.",
       ecran: { reperee: "Found", qualifiee: "Qualified", contact: "Contact" },
     },
   },
@@ -291,7 +291,7 @@ export const coory = {
       "A gym, a club or a coaching business that wants to run everything from one place: describe what you need in one sentence and we’ll talk it through on a 30-minute call.",
   },
 
-  autre: { key: "nexus", etiquette: "Previous project", nom: "Nexus →" },
+  autre: { key: "nexus", etiquette: "Previous project", nom: "← Nexus" },
 } as const satisfies EtudeCoory;
 
 export const etudes = [nexus, coory] as const;

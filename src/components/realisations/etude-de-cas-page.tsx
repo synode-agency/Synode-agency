@@ -133,9 +133,9 @@ function Demo({ etude, nouvelOnglet }: { etude: EtudeDeCas; nouvelOnglet: string
       <p className="sy-demo-texte">{texte}</p>
       {etude.key === "coory" && adresse && COORY_DEMO.email && COORY_DEMO.password && (
         <p className="sy-demo-acces">
-          {etude.demo.adresse} {COORY_DEMO.email}
+          {etude.demo.adresse} <span>{COORY_DEMO.email}</span>
           <br />
-          {etude.demo.motDePasse} {COORY_DEMO.password}
+          {etude.demo.motDePasse} <span>{COORY_DEMO.password}</span>
         </p>
       )}
       {adresse && (

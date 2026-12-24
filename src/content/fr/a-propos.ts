@@ -31,7 +31,7 @@ export const aPropos = {
       nom: "Antonino Lo Bianco",
       metiers: ["Développeur logiciel", "Applications mobiles", "Sites web"],
       texte:
-        "Antonino développe les logiciels, les applications mobiles et les sites web de nos clients. Il part de vos processus pour livrer une solution intégrée à votre environnement.",
+        "Antonino développe les logiciels, les applications mobiles et les sites web de nos clients. Il part de vos processus pour livrer une solution intégrée à votre\u00a0environnement.",
     },
     killian: {
       nom: "Killian Schoebben",
@@ -55,7 +55,7 @@ export const aPropos = {
       {
         titre: "Du sur-mesure, construit pour durer.",
         resume: "Solide, sécurisé et prêt à évoluer.",
-        texte: "Chaque logiciel, application ou site est pensé pour grandir avec vous, avec des choix techniques expliqués simplement.",
+        texte: "Chaque logiciel, application ou site est pensé pour grandir avec vous, avec des choix techniques expliqués\u00a0simplement.",
       },
       {
         titre: "Tout est écrit avant de commencer.",
@@ -83,7 +83,7 @@ export const aPropos = {
   },
 
   phrase:
-    "Quand vous appelez Synode, vous parlez à *ceux qui construisent*. Pas d’intermédiaire entre vous et le code\u00a0: les deux fondateurs suivent votre projet _du premier appel_ à la mise en ligne, et après.",
+    "Quand vous appelez Synode, vous parlez à *ceux qui construisent*. Pas d’intermédiaire entre vous et le code\u00a0: les deux fondateurs suivent votre projet _du premier appel_ à la mise en ligne, et\u00a0après.",
 
   clients: { nom: "Ils nous font confiance" },
 

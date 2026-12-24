@@ -42,7 +42,7 @@ export const pieces = {
       },
       {
         key: "batisseurs-espoir",
-        texte: "For a non-profit like ours, every hour counts. Synode built our website in four languages, easy to keep up to date, without ever making things complicated.",
+        texte: "For a non-profit like ours, every hour counts. Synode built our website in four languages, easy to keep up to date, without ever making things\u00a0complicated.",
         nom: "Paolo L.",
         role: "Founder, Bâtisseurs d’Espoir",
       },

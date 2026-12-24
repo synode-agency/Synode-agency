@@ -52,7 +52,7 @@ export const integration = {
   },
 
   phrase:
-    "Chaque entreprise travaille avec plusieurs logiciels\u00a0: un CRM, une comptabilité, une boutique, un agenda, parfois un outil métier. Notre rôle est de les faire travailler ensemble, pour que l’information *circule seule*, au bon endroit et au bon moment, et que vos outils forment _un seul système_ au lieu de garder chacun une partie de vos données.",
+    "Chaque entreprise travaille avec plusieurs logiciels\u00a0: un CRM, une comptabilité, une boutique, un agenda, parfois un outil métier. Notre rôle est de les faire travailler ensemble, pour que l’information *circule seule*, au bon endroit et au bon moment, et que vos outils forment _un seul système_ au lieu de garder chacun une partie de vos\u00a0données.",
 
   peppol: {
     nom: "Peppol",
@@ -64,7 +64,7 @@ export const integration = {
     points: [
       "L’envoi et la réception de vos factures via Peppol, depuis vos outils actuels",
       "La synchronisation automatique avec votre comptabilité",
-      "Le contrôle des factures reçues avant paiement",
+      "Le contrôle des factures reçues avant\u00a0paiement",
       "Des bases prêtes pour l’e-\u2060reporting prévu en 2028",
     ],
   },
