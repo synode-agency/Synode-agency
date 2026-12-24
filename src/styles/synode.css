@@ -574,7 +574,7 @@ details[open] .sy-plus { transform: rotate(45deg) }
 /* Bleu nuit tant que la barre est sur le héros (son texte passe dessous), blanche une fois le héros dépassé. Pas de filet : une
    petite ombre, dès que la page défile. */
 @keyframes sy-entete-nuit { to { background: rgba(9,15,31,.94); box-shadow: 0 4px 16px rgba(9,15,31,.12) } }
-@keyframes sy-entete { 40% { color: #fff } 44% { color: var(--sy-encre) } to { background: #fff; color: var(--sy-encre); box-shadow: 0 4px 16px rgba(9,15,31,.12) } }
+@keyframes sy-entete { 40% { color: #fff } 44% { color: var(--sy-encre) } to { background: #fff; color: var(--sy-encre); border-color: transparent; box-shadow: 0 4px 16px rgba(9,15,31,.12) } }
 @keyframes sy-logo-blanc { 40% { opacity: 1 } 44%, to { opacity: 0 } }
 @keyframes sy-logo-bleu { 40% { opacity: 0 } 44%, to { opacity: 1 } }
 @keyframes sy-monte { from { transform: translateY(48px); opacity: 0 } }
@@ -773,10 +773,10 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
    y est simplement déjà en place. */
 @supports not (animation-timeline:view()) {
   @media (prefers-reduced-motion:no-preference) {
-    .sy-entete { position: sticky; top: 12px; transition: background .35s, color .35s, box-shadow .35s }
+    .sy-entete { position: sticky; top: 12px; transition: background .35s, color .35s, border-color .35s, box-shadow .35s }
     .sy-logo-image { transition: opacity .35s }
     .sy-entete.est-sombre { background: rgba(9,15,31,.94); box-shadow: 0 4px 16px rgba(9,15,31,.12) }
-    .sy-entete.est-defile { background: #fff; color: var(--sy-encre) }
+    .sy-entete.est-defile { background: #fff; color: var(--sy-encre); border-color: transparent }
     .sy-entete.est-defile .sy-logo-blanc { opacity: 0 }
     .sy-entete.est-defile .sy-logo-bleu { opacity: 1 }
   }
@@ -890,6 +890,12 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 /* LE HÉROS FAIT EXACTEMENT LA FENÊTRE : il remonte de la hauteur de la barre, 64 px (et ses 12 px de marge sur ordinateur).
    D'où une hauteur fixe, que les arrondis au pixel ne peuvent pas décaler. */
 .sy-entete { height: 64px }
+/* Sur ordinateur, tant qu'elle est sur le héros, la barre n'est qu'un contour fin sur fond transparent (demande d'Antonino,
+   24/12/2026). Il s'efface quand elle devient blanche. */
+@media (min-width:821px) {
+  .sy-entete { border: 1px solid rgba(255,255,255,.18) }
+  .sy-entete-ligne { padding-block: 9px }
+}
 .sy-logo-bleu { opacity: 0 }
 
 /* LE TÉLÉPHONE (demande d'Antonino, 24/12/2026) : la barre et le menu du site d'avant. La barre : le N et le bouton ☰, rien
