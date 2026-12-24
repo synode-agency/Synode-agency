@@ -6,6 +6,7 @@ import type { SiteContent } from "@/content/types";
 import { ROUTES, homePath, path, servicePageRoute, switchLocalePath, type Locale } from "@/lib/routes";
 import { EnteteDefilee } from "./entete-defilee";
 import { LienLangue } from "./lien-langue";
+import { LienLogo } from "./lien-logo";
 import { MenuTelephone } from "./menu-telephone";
 
 /**
@@ -28,6 +29,9 @@ import { MenuTelephone } from "./menu-telephone";
  * SOUS 821 px, la barre ne garde que le N et le bouton ☰ : bleu nuit tant
  * que le héros passe dessous, blanche ensuite, avec le N bleu. Tous ses
  * liens sont dans `MenuTelephone`, le menu du bouton ☰ aux deux tailles.
+ *
+ * Le logo mène à l'accueil ; quand on y est déjà, il remonte tout en haut de
+ * la page (`LienLogo`).
  *
  * `route` est l'adresse française de la page (`ROUTES`) : elle donne la page
  * en cours et la même page dans l'autre langue. Sans elle (404, page
@@ -60,14 +64,14 @@ export function SiteHeader({ locale, site, route }: { locale: Locale; site: Site
         <span />
       </div>
       <div className="sy-entete-ligne">
-        <Link className="sy-logo" href={homePath(locale)} aria-label={site.logo}>
+        <LienLogo href={homePath(locale)} nom={site.logo}>
           <span className="sy-logo-lettres" aria-hidden="true">SY</span>
           <span className="sy-logo-symbole" aria-hidden="true">
             <Image className="sy-logo-image sy-logo-blanc" src="/logo/symbole-blanc.png" alt="" width={290} height={217} sizes="40px" loading="eager" />
             <Image className="sy-logo-image sy-logo-bleu" src="/logo/symbole-bleu.png" alt="" width={290} height={217} sizes="40px" loading="eager" />
           </span>
           <span className="sy-logo-lettres" aria-hidden="true">ODE</span>
-        </Link>
+        </LienLogo>
         <nav className="sy-nav" aria-label={site.navigation}>
           {site.nav.map(({ href, label }) =>
             href === ROUTES.services ? (
