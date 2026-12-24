@@ -4,13 +4,14 @@ import type { SiteContent } from "@/content/types";
 import { ROUTES, homePath, path, servicePageRoute, switchLocalePath, type Locale } from "@/lib/routes";
 import { EnteteDefilee } from "./entete-defilee";
 import { LienLangue } from "./lien-langue";
+import { MenuTelephone } from "./menu-telephone";
 
 /**
  * L'EN-TÊTE : une barre arrondie posée sur le héros, transparente en haut
  * de la page, bleu nuit pendant le héros, blanche une fois le héros dépassé. Le menu « Services » s'ouvre au
  * survol et au clavier, en CSS ; « Services » reste un lien vers sa page,
- * le menu n'est donc jamais indispensable. Sous 820 px, l'en-tête passe sur
- * deux lignes, sans bouton ☰.
+ * le menu n'est donc jamais indispensable. Sous 820 px, la barre ne garde
+ * que le logo et le bouton ☰ : tous ses liens sont dans `MenuTelephone`.
  *
  * `route` est l'adresse française de la page (`ROUTES`) : elle donne la page
  * en cours et la même page dans l'autre langue. Sans elle (404, page
@@ -20,6 +21,13 @@ export function SiteHeader({ locale, site, route }: { locale: Locale; site: Site
   const autre: Locale = locale === "fr" ? "en" : "fr";
   const versAutre = <LienLangue href={switchLocalePath(path(locale, route), autre)} langue={autre} nom={site.autreLangue} />;
   const enCours = <span aria-current="true">{locale.toUpperCase()}</span>;
+  const langues = (
+    <span className="sy-langue">
+      {locale === "fr" ? enCours : versAutre}
+      {" / "}
+      {locale === "fr" ? versAutre : enCours}
+    </span>
+  );
   const lien = (adresse: string) => ({ href: path(locale, adresse), "aria-current": adresse === route ? ("page" as const) : undefined });
 
   return (
@@ -60,15 +68,26 @@ export function SiteHeader({ locale, site, route }: { locale: Locale; site: Site
           )}
         </nav>
         <div className="sy-entete-droite">
-          <span className="sy-langue">
-            {locale === "fr" ? enCours : versAutre}
-            {" / "}
-            {locale === "fr" ? versAutre : enCours}
-          </span>
+          {langues}
           <Link className="sy-bouton-contact" {...lien(ROUTES.contact)}>
             {site.contact}
           </Link>
         </div>
+        <MenuTelephone nom={site.menu}>
+          <nav className="sy-menu-liens" aria-label={site.navigation}>
+            {site.nav.map(({ href, label }) => (
+              <Link key={href} className="sy-menu-lien" {...lien(href)}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="sy-menu-bas">
+            {langues}
+            <Link className="sy-bouton" {...lien(ROUTES.contact)}>
+              {site.contact}
+            </Link>
+          </div>
+        </MenuTelephone>
       </div>
     </header>
   );
