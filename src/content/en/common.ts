@@ -11,7 +11,7 @@ export const site = {
   evitement: "Skip to content",
   logo: "Synode, home",
   navigation: "Main navigation",
-  menu: "Menu",
+  menu: { nom: "Menu", ouvrir: "Open menu", fermer: "Close menu", tousServices: "See all our services" },
   nav: [
     { href: ROUTES.home, label: "Home" },
     { href: ROUTES.services, label: "Services" },

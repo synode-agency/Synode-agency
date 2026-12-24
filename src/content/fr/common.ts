@@ -16,7 +16,8 @@ export const site = {
   evitement: "Aller au contenu",
   logo: "Synode, accueil",
   navigation: "Navigation principale",
-  menu: "Menu",
+  /* Le menu du téléphone. */
+  menu: { nom: "Menu", ouvrir: "Ouvrir le menu", fermer: "Fermer le menu", tousServices: "Voir tous nos services" },
   /* Les pages de l'en-tête et du pied. « Services » y ouvre aussi le menu
      des quatre services ; « Contact » est le bouton de droite. */
   nav: [

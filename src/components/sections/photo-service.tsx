@@ -9,11 +9,22 @@ const PHOTOS: Record<ServiceKey, string> = {
 };
 
 /**
- * LA PHOTO D'UN SERVICE, sur l'accueil et sur la page Services. `position` :
- * le point de la photo gardé au cadrage. Elle est décorative : le nom du
+ * LA PHOTO D'UN SERVICE, sur l'accueil, sur la page Services et dans les
+ * menus. `position` : le point de la photo gardé au cadrage. `sizes` : la
+ * largeur affichée, si elle est petite. Elle est décorative : le nom du
  * service est écrit à côté.
  */
-export function PhotoService({ service, position, className }: { service: ServiceKey; position: string; className?: string }) {
+export function PhotoService({
+  service,
+  position,
+  className,
+  sizes = "(max-width: 760px) 100vw, (max-width: 1400px) 50vw, 660px",
+}: {
+  service: ServiceKey;
+  position: string;
+  className?: string;
+  sizes?: string;
+}) {
   return (
     <Image
       className={className}
@@ -21,7 +32,7 @@ export function PhotoService({ service, position, className }: { service: Servic
       alt=""
       width={1122}
       height={1402}
-      sizes="(max-width: 760px) 100vw, (max-width: 1400px) 50vw, 660px"
+      sizes={sizes}
       style={{ objectPosition: position }}
     />
   );

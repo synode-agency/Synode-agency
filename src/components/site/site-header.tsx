@@ -7,11 +7,14 @@ import { LienLangue } from "./lien-langue";
 import { MenuTelephone } from "./menu-telephone";
 
 /**
- * L'EN-TÊTE : une barre arrondie posée sur le héros, transparente en haut
- * de la page, bleu nuit pendant le héros, blanche une fois le héros dépassé. Le menu « Services » s'ouvre au
- * survol et au clavier, en CSS ; « Services » reste un lien vers sa page,
- * le menu n'est donc jamais indispensable. Sous 820 px, la barre ne garde
- * que le logo et le bouton ☰ : tous ses liens sont dans `MenuTelephone`.
+ * L'EN-TÊTE, posé sur le héros : transparent en haut de la page, bleu nuit
+ * tant que le héros passe dessous, blanc une fois le héros dépassé. Le logo
+ * est tout blanc, puis son N devient bleu avec la barre blanche.
+ *
+ * Le menu « Services » s'ouvre au survol et au clavier, en CSS ;
+ * « Services » reste un lien vers sa page, le menu n'est donc jamais
+ * indispensable. Sous 821 px, la barre ne garde que le N et le bouton ☰ :
+ * tous ses liens sont dans `MenuTelephone`.
  *
  * `route` est l'adresse française de la page (`ROUTES`) : elle donne la page
  * en cours et la même page dans l'autre langue. Sans elle (404, page
@@ -35,11 +38,12 @@ export function SiteHeader({ locale, site, route }: { locale: Locale; site: Site
       <EnteteDefilee />
       <div className="sy-entete-ligne">
         <Link className="sy-logo" href={homePath(locale)} aria-label={site.logo}>
-          <span aria-hidden="true">SY</span>
+          <span className="sy-logo-lettres" aria-hidden="true">SY</span>
           <span className="sy-logo-symbole" aria-hidden="true">
-            <Image className="sy-logo-image" src="/logo/symbole-bleu.png" alt="" width={290} height={217} sizes="40px" loading="eager" />
+            <Image className="sy-logo-image sy-logo-blanc" src="/logo/symbole-blanc.png" alt="" width={290} height={217} sizes="40px" loading="eager" />
+            <Image className="sy-logo-image sy-logo-bleu" src="/logo/symbole-bleu.png" alt="" width={290} height={217} sizes="40px" loading="eager" />
           </span>
-          <span aria-hidden="true">ODE</span>
+          <span className="sy-logo-lettres" aria-hidden="true">ODE</span>
         </Link>
         <nav className="sy-nav" aria-label={site.navigation}>
           {site.nav.map(({ href, label }) =>
@@ -73,21 +77,7 @@ export function SiteHeader({ locale, site, route }: { locale: Locale; site: Site
             {site.contact}
           </Link>
         </div>
-        <MenuTelephone nom={site.menu}>
-          <nav className="sy-menu-liens" aria-label={site.navigation}>
-            {site.nav.map(({ href, label }) => (
-              <Link key={href} className="sy-menu-lien" {...lien(href)}>
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <div className="sy-menu-bas">
-            {langues}
-            <Link className="sy-bouton" {...lien(ROUTES.contact)}>
-              {site.contact}
-            </Link>
-          </div>
-        </MenuTelephone>
+        <MenuTelephone locale={locale} site={site} route={route} langues={langues} />
       </div>
     </header>
   );
