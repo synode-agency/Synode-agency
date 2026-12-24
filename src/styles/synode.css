@@ -573,6 +573,8 @@ details[open] .sy-plus { transform: rotate(45deg) }
 .sy-champ:focus { border-bottom-color: var(--sy-bleu) }
 
 /* ===== 8. Animations (coupées si le visiteur demande moins de mouvement) ===== */
+/* Bleu nuit tant que la barre est sur le héros (son texte passe dessous), blanche une fois le héros dépassé. */
+@keyframes sy-entete-nuit { to { background: rgba(9,15,31,.94) } }
 @keyframes sy-entete { 40% { color: #fff } 44% { color: var(--sy-encre) } to { background: #fff; color: var(--sy-encre); border-color: var(--sy-filet); box-shadow: 0 10px 30px rgba(9,15,31,.10) } }
 @keyframes sy-monte { from { transform: translateY(48px); opacity: 0 } }
 @keyframes sy-derive { from { transform: translateY(calc(var(--d)*1px)) } to { transform: translateY(calc(var(--d)*-1px)) } }
@@ -591,7 +593,9 @@ details[open] .sy-plus { transform: rotate(45deg) }
 @keyframes sy-fil-coche { 0%,64% { transform: scale(0); animation-timing-function: cubic-bezier(.3,1.7,.5,1) } 73%,93% { transform: none; animation-timing-function: ease-in } 99%,100% { transform: scale(0) } }
 @media (prefers-reduced-motion:no-preference) {
   @supports (animation-timeline:view()) {
-    .sy-entete { position: sticky!important; top: 12px; animation: sy-entete linear both; animation-timeline: scroll(); animation-range: 16px 112px }
+    .sy-page { timeline-scope: --sy-heros }
+    .sy-heros { view-timeline: --sy-heros block }
+    .sy-entete { position: sticky!important; top: 12px; animation: sy-entete-nuit linear both, sy-entete linear forwards; animation-timeline: scroll(), --sy-heros; animation-range: 16px 80px, exit calc(100% - 88px) exit calc(100% - 68px) }
     .sy-apparait { animation: sy-monte linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; animation-range: entry 0% entry min(90%,320px) }
     .sy-derive { animation: sy-derive linear both; animation-timeline: view() }
     .sy-surligne { animation: sy-surligne linear both; animation-timeline: view(); animation-range: entry 40% cover 20% }
@@ -773,10 +777,12 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 }
 
 /* Navigateurs sans animations liées au défilement (Firefox) : l'en-tête suit quand même la page. Un petit script pose
-   « est-defile » dès que la page a défilé de 60 px. Tout le reste (apparitions, surligneur) y est simplement déjà en place. */
+   « est-sombre » dès que la page défile, « est-defile » une fois le héros dépassé. Tout le reste (apparitions, surligneur)
+   y est simplement déjà en place. */
 @supports not (animation-timeline:view()) {
   @media (prefers-reduced-motion:no-preference) {
     .sy-entete { position: sticky; top: 12px; transition: background .35s, color .35s, border-color .35s, box-shadow .35s }
+    .sy-entete.est-sombre { background: rgba(9,15,31,.94) }
     .sy-entete.est-defile { background: #fff; color: var(--sy-encre); border-color: var(--sy-filet); box-shadow: 0 10px 30px rgba(9,15,31,.10) }
   }
 }

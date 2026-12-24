@@ -7,7 +7,7 @@ import { LienLangue } from "./lien-langue";
 
 /**
  * L'EN-TÊTE : une barre arrondie posée sur le héros, transparente en haut
- * de la page, blanche dès qu'on défile. Le menu « Services » s'ouvre au
+ * de la page, bleu nuit pendant le héros, blanche une fois le héros dépassé. Le menu « Services » s'ouvre au
  * survol et au clavier, en CSS ; « Services » reste un lien vers sa page,
  * le menu n'est donc jamais indispensable. Sous 820 px, l'en-tête passe sur
  * deux lignes, sans bouton ☰.
