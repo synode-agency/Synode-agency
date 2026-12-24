@@ -886,14 +886,14 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 .sy-logo-bleu { opacity: 0 }
 
 /* LE BOUTON ☰ ET SON MENU (demandes d'Antonino, 24/12/2026) : ceux du site d'avant. Le bouton : trois traits inégaux, qui
-   deviennent une croix. Le menu : un écran blanc qui glisse depuis la droite, de grands liens tous dans la même police,
-   « Services » qui déplie ses quatre services. Sur téléphone, la barre ne garde que le N et ce bouton. Sur ordinateur, le
-   bouton n'existe qu'une fois la barre repliée, le menu est un panneau à droite et il sort du bouton : voir « LA BARRE SE
-   REPLIE » et « L'OUVERTURE DU MENU », à la fin de la feuille. */
+   deviennent une croix. Le menu : un écran blanc qui sort du bouton (voir « L'OUVERTURE DU MENU », à la fin de la feuille ;
+   sans mouvement, un fondu), de grands liens tous dans la même police, « Services » qui déplie ses quatre services. Sur
+   téléphone, la barre ne garde que le N et ce bouton. Sur ordinateur, le bouton n'existe qu'une fois la barre repliée et
+   le menu est un panneau à droite : voir « LA BARRE SE REPLIE ». */
 .sy-entete-voile, .sy-menu-fond { display: none }
 .sy-menu-bouton { position: relative; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
 .sy-menu-traits { display: grid; justify-items: end; gap: 5px; width: 22px }
-.sy-menu-traits>span { display: block; width: 22px; border-top: 2px solid currentColor; border-radius: 2px; transition: width .35s cubic-bezier(.2,.8,.2,1), translate .35s cubic-bezier(.2,.8,.2,1), rotate .35s cubic-bezier(.2,.8,.2,1), opacity .2s }
+.sy-menu-traits>span { display: block; width: 22px; border-top: 2px solid currentColor; border-radius: 2px; transition: width .35s cubic-bezier(.2,.8,.2,1), translate .35s cubic-bezier(.2,.8,.2,1), rotate .35s cubic-bezier(.2,.8,.2,1), opacity .2s, border-top-color var(--croix-duree, 0s) linear var(--croix-delai, 0s) }
 .sy-menu-traits>span:nth-child(2) { width: 12px }
 .sy-menu-traits>span:nth-child(3) { width: 17px }
 .est-ouvert .sy-menu-bouton { color: var(--sy-encre) }
@@ -1243,16 +1243,20 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
   .sy-menu-tous { grid-column: 1 / -1; justify-self: start; margin-top: 4px }
   .sy-menu-bas { flex-direction: row-reverse; justify-content: space-between; margin: 0 47px 0 64px; padding: 20px 0 30px; border-top: 1px solid #eceef2 }
 }
-/* L'OUVERTURE DU MENU, SUR ORDINATEUR (demande d'Antonino, 24/12/2026) : celle de l'essai « plein écran ». Le blanc sort du
-   bouton ☰, en haut à droite, et gagne le bas à gauche ; à la fermeture, il y retourne. Les liens montent quand le blanc
-   les atteint. La croix reste foncée tant que du blanc passe sous elle : `--croix-delai` retient sa couleur le temps du
-   retour. Sans mouvement, rien de tout cela : le panneau garde son fondu. */
-@media (min-width:821px) and (prefers-reduced-motion:no-preference) {
-  .sy-menu-ecran { transform: none; clip-path: circle(0 at calc(100% - 58px) 44px); transition: clip-path .5s cubic-bezier(.7,0,.2,1), visibility 0s .5s }
-  .est-ouvert .sy-menu-ecran { clip-path: circle(150vmax at calc(100% - 58px) 44px); transition: clip-path 1s cubic-bezier(.7,0,.2,1), visibility 0s }
+/* L'OUVERTURE DU MENU (demandes d'Antonino, 24/12/2026) : celle de l'essai « plein écran », sur ordinateur comme sur
+   téléphone. Le blanc sort du bouton ☰, en haut à droite, et gagne le bas à gauche ; à la fermeture, il y retourne.
+   `--bouton` est le centre du bouton dans l'écran du menu. Les liens montent quand le blanc les atteint. La croix reste
+   foncée tant que du blanc passe sous elle : `--croix-delai` retient sa couleur le temps du retour. Sans mouvement, rien
+   de tout cela : l'écran garde son fondu. */
+@media (prefers-reduced-motion:no-preference) {
+  .sy-menu-ecran { --bouton: calc(100% - 43px) 32px; transform: none; clip-path: circle(0 at var(--bouton)); transition: clip-path .5s cubic-bezier(.7,0,.2,1), visibility 0s .5s }
+  .est-ouvert .sy-menu-ecran { clip-path: circle(150vmax at var(--bouton)); transition: clip-path 1s cubic-bezier(.7,0,.2,1), visibility 0s }
   .est-ouvert .sy-menu-lien { transition-delay: calc(.22s + var(--i) * .07s), 0s, 0s }
   .sy-entete .sy-menu-traits>span { --croix-delai: .46s }
   .sy-entete .est-ouvert .sy-menu-traits>span { border-top-color: var(--sy-encre); --croix-duree: .3s; --croix-delai: 0s }
+}
+@media (min-width:821px) and (prefers-reduced-motion:no-preference) {
+  .sy-menu-ecran { --bouton: calc(100% - 58px) 44px }
 }
 @media (min-width:821px) and (hover:hover) {
   .sy-menu-bouton:hover .sy-menu-traits>span { width: 22px }
