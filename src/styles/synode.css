@@ -1072,3 +1072,20 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 @media (max-width:374px) {
   .sy-navigateur .sy-mini-site { padding-inline: 13px }
 }
+/* « Réduire les animations » activé sur l'appareil : la barre suit la page elle aussi. Rien ne bouge, seules ses couleurs changent. */
+@media (prefers-reduced-motion:reduce) {
+  .sy-entete { position: sticky!important; top: 12px }
+  @supports (animation-timeline:view()) {
+    .sy-page { timeline-scope: --sy-heros }
+    .sy-heros { view-timeline: --sy-heros block }
+    .sy-entete { animation: sy-entete-nuit linear both, sy-entete linear forwards; animation-timeline: scroll(), --sy-heros; animation-range: 16px 80px, exit calc(100% - 88px) exit calc(100% - 68px) }
+    .sy-logo-blanc, .sy-logo-bleu { animation: sy-logo-blanc linear both; animation-timeline: --sy-heros; animation-range: exit calc(100% - 88px) exit calc(100% - 68px) }
+    .sy-logo-bleu { animation-name: sy-logo-bleu }
+  }
+  @supports not (animation-timeline:view()) {
+    .sy-entete.est-sombre { background: rgba(9,15,31,.94); box-shadow: 0 4px 16px rgba(9,15,31,.12) }
+    .sy-entete.est-defile { background: #fff; color: var(--sy-encre); border-color: transparent }
+    .sy-entete.est-defile .sy-logo-blanc { opacity: 0 }
+    .sy-entete.est-defile .sy-logo-bleu { opacity: 1 }
+  }
+}
