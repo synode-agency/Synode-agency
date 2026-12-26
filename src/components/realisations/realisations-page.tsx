@@ -13,9 +13,10 @@ import { ETUDES, REALISATIONS, ROUTES, getContent, path, type Locale } from "@/c
 import { cx } from "@/lib/cx";
 import { filAriane } from "@/lib/fil-ariane";
 import { siteUrl } from "@/lib/site-url";
+import { PlansDuHeros } from "./plans";
 
 /**
- * LA PAGE RÉALISATIONS : le héros ; nos deux projets, Nexus et Coory, en
+ * LA PAGE RÉALISATIONS : le héros et ses plans ; nos deux projets, Nexus et Coory, en
  * grandes fiches alternées, dont l'image mène à l'étude de cas ; les sites
  * clients, dont le bleu nuit s'arrête à la moitié de la première image ; une
  * grande phrase ; l'appel final.
@@ -60,7 +61,7 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
     <Shell locale={locale} route={ROUTES.work}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <Heros nom={pieces.presentation}>
+      <Heros nom={pieces.presentation} fond={<PlansDuHeros />}>
         <h1 className="sy-h1">{titreHeros(heros.titre)}</h1>
         <p className="sy-heros-texte">{heros.texte}</p>
       </Heros>

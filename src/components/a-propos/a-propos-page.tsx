@@ -13,6 +13,7 @@ import { Shell } from "@/components/site/shell";
 import { A_PROPOS, ROUTES, getContent, homePath, path, servicePageHref, type Locale } from "@/content";
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
+import { NeuronesDuHeros } from "./neurones";
 
 const PHOTOS = { antonino: "/equipe/antonino-lo-bianco.webp", killian: "/equipe/killian-schoebben.webp" };
 
@@ -66,7 +67,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
     <Shell locale={locale} route={ROUTES.about}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <Heros nom={pieces.presentation}>
+      <Heros nom={pieces.presentation} fond={<NeuronesDuHeros />}>
         <h1 className="sy-h1">{titreHeros(heros.titre)}</h1>
         <p className="sy-heros-texte" style={{ maxWidth: 760 }}>
           {heros.texte}
