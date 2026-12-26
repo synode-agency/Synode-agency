@@ -16,8 +16,9 @@ const LOGOS: Record<Client, { width: number; height: number; bandeau: number }> 
 };
 
 /**
- * Le logo d'un client, blanc sur fond transparent, à la hauteur voulue. Ses
- * proportions sont imposées : les copies réduites par Next les arrondissent.
+ * Le logo d'un client, blanc sur fond transparent, à la hauteur voulue
+ * (`--logos` la réduit sur un petit téléphone). Ses proportions sont
+ * imposées : les copies réduites par Next les arrondissent.
  */
 export function LogoClient({ client, nom, hauteur, className, tout = false }: { client: Client; nom: string; hauteur: number; className?: string; tout?: boolean }) {
   const { width, height } = LOGOS[client];
@@ -30,16 +31,16 @@ export function LogoClient({ client, nom, hauteur, className, tout = false }: { 
       height={height}
       sizes={`${Math.ceil((hauteur * width) / height)}px`}
       loading={tout ? "eager" : undefined}
-      style={{ height: hauteur, aspectRatio: `${width} / ${height}` }}
+      style={{ height: `calc(${hauteur}px * var(--logos, 1))`, aspectRatio: `${width} / ${height}` }}
     />
   );
 }
 
 /**
- * LE BANDEAU DES CLIENTS, au bas du héros de l'accueil : les huit logos
- * défilent sans fin, estompés aux deux bords, et s'arrêtent au survol. La
- * piste porte trois copies de la liste ; les deux dernières sont cachées
- * aux lecteurs d'écran.
+ * LE BANDEAU DES CLIENTS, au bas du héros de l'accueil et dans « Nos
+ * métiers » (À propos) : les huit logos défilent sans fin, estompés aux deux
+ * bords, et s'arrêtent au survol. La piste porte trois copies de la liste ;
+ * les deux dernières sont cachées aux lecteurs d'écran.
  */
 export function LogosClients({ textes }: { textes: SiteContent["pieces"]["clients"] }) {
   const clients = Object.keys(LOGOS) as Client[];

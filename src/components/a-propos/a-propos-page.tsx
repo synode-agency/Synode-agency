@@ -17,9 +17,9 @@ import { siteUrl } from "@/lib/site-url";
 const PHOTOS = { antonino: "/equipe/antonino-lo-bianco.webp", killian: "/equipe/killian-schoebben.webp" };
 
 /**
- * LA PAGE À PROPOS : le héros ; notre histoire ; les deux fondateurs,
- * reliés par le symbole de Synode ; nos principes ; nos métiers ; une grande
- * phrase ; les clients ; les témoignages ; l'appel final.
+ * LA PAGE À PROPOS : le héros ; notre histoire ; les deux fondateurs ; nos
+ * principes ; nos métiers et les logos de nos clients ; une grande phrase ;
+ * les témoignages ; l'appel final.
  */
 export function AProposPage({ locale }: { locale: Locale }) {
   const { site, pieces } = getContent(locale);
@@ -76,6 +76,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
       <Barre num={1} nom={histoire.nom} premiere />
       <section className="sy-section">
         <p className="sy-histoire sy-apparait">{riche(histoire.texte)}</p>
+        {/* `flex` suit les proportions de chaque photo : côte à côte, elles ont la même hauteur. */}
         <div className="sy-photos-larges">
           <Image
             className="sy-photo-libre sy-rideau sy-apparait"
@@ -83,8 +84,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
             alt={histoire.photos.tableau}
             width={798}
             height={608}
-            sizes="(max-width: 824px) 100vw, 745px"
-            style={{ flex: "1.5 1 420px" }}
+            sizes="(max-width: 600px) 100vw, 420px"
+            style={{ flex: "1.3125 1 262px" }}
           />
           <Image
             className="sy-photo-libre sy-rideau sy-apparait"
@@ -92,8 +93,8 @@ export function AProposPage({ locale }: { locale: Locale }) {
             alt={histoire.photos.debout}
             width={796}
             height={672}
-            sizes="(max-width: 824px) 100vw, 535px"
-            style={{ flex: "1 1 320px" }}
+            sizes="(max-width: 600px) 100vw, 380px"
+            style={{ flex: "1.1845 1 237px" }}
           />
         </div>
       </section>
@@ -101,19 +102,9 @@ export function AProposPage({ locale }: { locale: Locale }) {
       <Barre num={2} nom={fondateurs.nom} />
       <section className="sy-section">
         <Tete titre={fondateurs.titre} texte={fondateurs.texte} />
-        <div className="sy-points" style={{ border: "1px solid #dfe4ec", borderRadius: 28, padding: "clamp(16px, 2.8vw / var(--sy-z), 40px)" }}>
-          <div className="sy-duo">
-            <Fondateur {...fondateurs.antonino} photo={PHOTOS.antonino} role={fondateurs.role} />
-            <div className="sy-duo-noeud sy-apparait" aria-hidden="true">
-              <svg className="sy-duo-fils" width="100%" height="4" preserveAspectRatio="none">
-                <line className="sy-courant" x1="0" y1="2" x2="100%" y2="2" stroke="#3a64ae" strokeWidth="2" strokeDasharray="6 5" />
-              </svg>
-              <span className="sy-duo-rond sy-nuit">
-                <Image className="sy-symbole" src="/logo/symbole-blanc.png" alt="" width={290} height={217} sizes="50px" style={{ width: 50, height: 38 }} />
-              </span>
-            </div>
-            <Fondateur {...fondateurs.killian} photo={PHOTOS.killian} role={fondateurs.role} />
-          </div>
+        <div className="sy-fondateurs sy-g2">
+          <Fondateur {...fondateurs.antonino} photo={PHOTOS.antonino} role={fondateurs.role} />
+          <Fondateur {...fondateurs.killian} photo={PHOTOS.killian} role={fondateurs.role} />
         </div>
       </section>
 
@@ -139,7 +130,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
       </section>
 
       <Barre num={4} nom={metiers.nom} />
-      <section className="sy-section">
+      <section className="sy-section sy-metiers">
         <Tete titre={metiers.titre} />
         <div className="sy-g2">
           {site.services.map(({ key, nom }) => (
@@ -155,15 +146,14 @@ export function AProposPage({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
-
-      <GrandePhrase texte={phrase} />
-
-      <div className="sy-nuit">
-        <Barre num={5} nom={clients.nom} nuit />
+      <div className="sy-confiance">
+        <p className="sy-label sy-apparait">{clients.nom}</p>
         <LogosClients textes={pieces.clients} />
       </div>
 
-      <TemoignagesCartes locale={locale} num={6} />
+      <GrandePhrase texte={phrase} />
+
+      <TemoignagesCartes locale={locale} num={5} />
       <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
     </Shell>
   );
@@ -173,7 +163,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
 function Fondateur({ photo, nom, role, metiers, texte }: { photo: string; nom: string; role: string; metiers: readonly string[]; texte: string }) {
   return (
     <article className="sy-fondateur sy-carte sy-apparait">
-      <Image className="sy-fondateur-photo" src={photo} alt={nom} width={1100} height={1100} sizes="144px" />
+      <Image className="sy-fondateur-photo" src={photo} alt={nom} width={1100} height={1100} sizes="(max-width: 820px) 190px, 240px" />
       <h3 className="sy-fondateur-nom">{nom}</h3>
       <p className="sy-label sy-label-18">{role}</p>
       <div className="sy-fondateur-metiers">
