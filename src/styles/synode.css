@@ -1114,7 +1114,7 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
   .sy-nav-menu { position: relative }
   .sy-nav-menu svg { transition: transform .25s cubic-bezier(.22,1,.36,1) }
   .sy-entete { transition: background-color .3s .15s, color .3s .15s, border-color .3s .15s, border-radius 0s .5s, box-shadow .35s .15s }
-  .sy-logo-image { transition: opacity .3s .15s }
+  .sy-logo-image { transition: opacity .3s .15s, filter .3s }
   /* Fermé : replié sous la barre. Il attend un instant avant de se refermer, le temps que la souris le rejoigne. */
   .sy-deroulant .sy-panneau { left: -1px; right: -1px; top: 100%; width: auto; max-width: none; border: 0; border-radius: 0 0 16px 16px; padding: 24px 32px 26px; box-shadow: 0 30px 60px rgba(9,15,31,.28); text-align: center; opacity: 1; clip-path: inset(0 -80px 100% -80px); transition: clip-path .35s cubic-bezier(.22,1,.36,1) .15s, visibility 0s .5s }
   .sy-panneau-grille { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; max-width: 1360px; margin: 0 auto 20px }
@@ -1200,20 +1200,20 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
   .sy-entete .est-ouvert .sy-menu-traits>span { transform-origin: 50% 50% }
 
   /* Le logo : « SY » et « ODE » s'effacent, le N glisse à la place du S en faisant un tour. Au retour, il refait son tour
-     en regagnant sa place, puis les lettres reviennent. Replié : blanc sur un fond sombre, bleu sur un fond clair. */
+     en regagnant sa place, puis les lettres reviennent. Replié : blanc sur un fond sombre, noir sur un fond clair (demande
+     d'Antonino, 26/12/2026) : le N blanc, noirci. */
   .sy-entete.est-animee .sy-logo-lettres { transition: opacity .35s ease .85s }
   .sy-entete.est-replie .sy-logo-lettres { opacity: 0 }
   .sy-entete.est-animee.est-replie .sy-logo-lettres { transition: opacity .3s ease }
   .sy-entete.est-animee .sy-logo-symbole { transition: translate .55s cubic-bezier(.65,0,.35,1); animation: sy-n-retour .9s cubic-bezier(.65,0,.35,1) }
   .sy-entete.est-replie .sy-logo-symbole { translate: calc(-1 * var(--recul-n, 34px)) 0 }
   .sy-entete.est-animee.est-replie .sy-logo-symbole { animation: sy-n-tour .9s cubic-bezier(.65,0,.35,1) .05s }
-  .sy-entete.est-replie[data-fond-logo="clair"] .sy-logo-blanc { opacity: 0 }
-  .sy-entete.est-replie[data-fond-logo="clair"] .sy-logo-bleu { opacity: 1 }
+  .sy-entete.est-replie[data-fond-logo="clair"] .sy-logo-blanc { filter: brightness(0) }
 
   /* LE VOILE DU HAUT DE L'ÉCRAN, barre repliée : il se floute, de plus en plus vers le haut, sur 170 px. Trois couches de
      flou (2, 5 et 10 px), chacune effacée par un masque en dégradé et plus courte que la précédente : le flou monte
      doucement, sans bord. Puis une teinte, effacée en courbe douce : bleu nuit sur une partie sombre de la page (comme sur
-     le site d'avant), blanche sur une partie claire, où le N est bleu. Chaque couche apparaît seule : un parent à demi
+     le site d'avant), blanche sur une partie claire, où le N est noir. Chaque couche apparaît seule : un parent à demi
      transparent couperait le flou de ses enfants. Il dépasse l'écran de 2 px en haut et sur les côtés (la page le rogne) :
      aucun liseré net ne reste au bord. */
   .sy-entete-voile { display: block; position: absolute; z-index: -1; inset: -15px -27px auto; height: 172px; pointer-events: none }
