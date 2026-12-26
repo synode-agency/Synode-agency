@@ -204,7 +204,8 @@ export function EnteteDefilee() {
     const ordinateur = window.matchMedia("(min-width: 821px)");
     const suivre = () => {
       const barre = document.querySelector(".sy-entete");
-      const heros = document.querySelector(".sy-heros");
+      /* Le héros, ou son bleu nuit seul quand quelque chose descend sur le blanc. */
+      const heros = document.querySelector(".sy-cheval-nuit") ?? document.querySelector(".sy-heros");
       if (!barre || !heros) return;
       barre.classList.toggle("est-sombre", !ordinateur.matches && window.scrollY > 16);
       barre.classList.toggle("est-defile", !ordinateur.matches && heros.getBoundingClientRect().bottom <= barre.getBoundingClientRect().bottom);

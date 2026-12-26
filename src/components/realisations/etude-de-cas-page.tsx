@@ -15,10 +15,12 @@ import { cx } from "@/lib/cx";
 import { filAriane } from "@/lib/fil-ariane";
 import { Construit } from "./construit";
 import { Ecrans } from "./ecrans";
+import { CooryVisuel } from "./visuels/coory-visuel";
+import { NexusVisuel } from "./visuels/nexus-visuel";
 
 /**
- * UNE ÉTUDE DE CAS, Nexus ou Coory : le héros et l'image du projet ; le
- * contexte, « En bref » ; ce qu'on a construit ; les écrans ; la démo ; la
+ * UNE ÉTUDE DE CAS, Nexus ou Coory : le héros et l'illustration animée du
+ * projet, à cheval sur le bleu nuit et le blanc ; le contexte, « En bref » ; ce qu'on a construit ; les écrans ; la démo ; la
  * place de l'IA ; les objectifs ; l'appel final ; l'autre étude, dans une
  * petite carte.
  */
@@ -42,12 +44,8 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
 
       <Heros
         nom={pieces.presentation}
-        marges="170px 32px 50px"
-        bas={
-          <div className="sy-etude-visuel">
-            <Image className="sy-etude-image sy-entre" {...APERCUS[etude.key]} alt={heros.image} sizes="(max-width: 984px) 94vw, 920px" preload />
-          </div>
-        }
+        className={`sy-cheval-${etude.key}`}
+        cheval={etude.key === "nexus" ? <NexusVisuel label={heros.image} /> : <CooryVisuel label={heros.image} />}
       >
         <FilAriane locale={locale} parent={ROUTES.work} page={etude.nom} />
         <h1 className="sy-h1">{titreHeros(heros.titre)}</h1>
