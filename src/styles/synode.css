@@ -1298,3 +1298,10 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 
 /* Les captures des sites clients, entières : leur cadre a leurs proportions, plus rien n'est coupé sur les côtés. */
 .sy-site-vignette, .sy-site-cadre { aspect-ratio: 1425 / 891 }
+
+/* Réalisations : l'image de Nexus et celle de Coory ouvrent leur étude de cas. Une pastille le montre, sans survol. */
+.sy-projet-image { position: relative }
+.sy-projet-ouvrir { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 46px; height: 46px; box-sizing: border-box; border: 1px solid var(--sy-filet); border-radius: 50%; background: #fff; color: var(--sy-bleu); box-shadow: 0 8px 20px rgba(9,15,31,.12); transition: background-color .3s, border-color .3s, color .3s }
+.sy-projet-ouvrir svg { width: 20px; height: 20px }
+.sy-projet-image:is(:hover, :focus-visible) .sy-projet-ouvrir { border-color: var(--sy-bleu); background: var(--sy-bleu); color: #fff }
+@media (max-width:820px) { .sy-projet-ouvrir { right: 8px; bottom: 8px; width: 34px; height: 34px } .sy-projet-ouvrir svg { width: 16px; height: 16px } }
