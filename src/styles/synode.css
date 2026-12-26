@@ -1297,7 +1297,16 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 /* Jamais un mot seul à la dernière ligne : `src/content/fins-de-ligne.ts` lie les derniers mots de chaque texte. Ici, ce qui
    reste à la feuille : équilibrer les textes courts et centrés, et laisser la place à ces mots liés sur un très petit écran. */
 .sy-label, .sy-fondateur-texte, .sy-noeud-texte { text-wrap: balance }
-@media (max-width:349px) { .sy-peppol { padding-inline: 18px } .sy-peppol-point { gap: 10px; padding-inline: 14px } .sy-nom-outil { font-size: 12.5px } }
+@media (max-width:349px) {
+  .sy-peppol { padding-inline: 18px }
+  .sy-peppol-point { gap: 10px; padding-inline: 14px }
+  .sy-nom-outil { font-size: 12.5px }
+  .sy-faq-question { gap: 12px; padding-inline: 20px }
+  .sy-faq-reponse { padding-left: 49px }
+  .sy-mini { font-size: 13px }
+  .sy-mini .sy-etiquette { font-size: 11px; padding-inline: 5px }
+  .sy-mini-tuile { padding-inline: 8px }
+}
 
 /* Le pied de page : le numéro de chaque fondateur, précédé de son prénom. */
 .sy-pied-prenom { display: inline-block; min-width: 74px; color: var(--sy-bleu-clair) }
