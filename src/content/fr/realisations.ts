@@ -44,8 +44,6 @@ export const pageRealisations = {
   sites: {
     nom: "Sites clients",
     titre: "Des sites pour des associations, des commerces, des communautés et *des entreprises*.",
-    filtrer: "Filtrer les sites",
-    filtres: { tous: "Tous", association: "Association", communaute: "Communauté", commerce: "Commerce", entreprise: "Entreprise" },
     liste: {
       "batisseurs-espoir": {
         categorie: "ASBL · Site associatif",

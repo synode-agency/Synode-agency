@@ -42,8 +42,6 @@ export const pageRealisations = {
   sites: {
     nom: "Client websites",
     titre: "Websites for non-profits, shops, communities and *companies*.",
-    filtrer: "Filter the websites",
-    filtres: { tous: "All", association: "Non-profit", communaute: "Community", commerce: "Shop", entreprise: "Company" },
     liste: {
       "batisseurs-espoir": {
         categorie: "Non-profit · Charity website",

@@ -321,8 +321,6 @@ summary::-webkit-details-marker { display: none }
 .sy-projet-accroche { margin: 0 0 16px; font-size: 23px; line-height: 1.35; font-weight: 600; letter-spacing: -0.025em }
 .sy-projet-description { margin: 0 0 20px; color: var(--sy-gris) }
 .sy-projet-fait { margin: 0; padding: 14px 0; border-top: 1px solid var(--sy-filet); font-size: 16px }
-.sy-filtres { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center }
-.sy-filtre { min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--sy-focus); font: 600 16px var(--font-manrope), sans-serif; cursor: pointer }
 .sy-site-cadre { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 20px; overflow: clip; border: 1px solid var(--sy-filet); background: var(--sy-bleu-pale) }
 .sy-site-categorie { margin: 24px 0 6px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu) }
 .sy-site-nom { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.035em }
@@ -519,8 +517,6 @@ summary::-webkit-details-marker { display: none }
 .sy-choix-bouton[aria-pressed="true"] { background: var(--sy-bleu); color: #fff }
 .sy-niveau { background: #fff }
 .sy-niveau[aria-pressed="true"] { background: var(--sy-bleu-pale) }
-.sy-filtre { background: #fff; color: var(--sy-encre) }
-.sy-filtre[aria-pressed="true"] { background: var(--sy-bleu); color: #fff }
 [hidden] { display: none !important }
 
 /* ===== 6. Accueil : cartes des services, fil du héros, mot qui s’écrit ===== */
@@ -1289,3 +1285,13 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 .sy-pied { position: relative; overflow: clip; color: var(--sy-texte-pied) }
 .sy-pied-contenu { position: relative }
 .sy-pied .sy-heros-points { -webkit-mask-image: radial-gradient(60% 100% at 50% 50%, transparent 45%, #000 112%); mask-image: radial-gradient(60% 100% at 50% 50%, transparent 45%, #000 112%) }
+
+/* LE BLEU NUIT S'ARRÊTE À LA MOITIÉ DE LA PREMIÈRE IMAGE : sur l'accueil (« Nos réalisations ») et sur Réalisations (« Sites
+   clients »), à toutes les tailles. `--moitie`, la moitié de la hauteur de cette image, se calcule depuis la largeur de la
+   page : deux images côte à côte sur ordinateur, une seule sur téléphone. */
+.sy-realisations-tete, .sy-realisations-grille { --moitie: calc((min(100%, 1360px) - 92px) / 6) }
+.sy-sites-tete, .sy-sites-grille { --moitie: calc((min(100%, 1360px) - 92px) * .1563) }
+@media (max-width:838px) { .sy-realisations-tete, .sy-realisations-grille { --moitie: calc((100% - 64px) / 3) } }
+@media (max-width:874px) { .sy-sites-tete, .sy-sites-grille { --moitie: calc((100% - 64px) * .3126) } }
+.sy-realisations-tete, .sy-sites-tete { padding-bottom: calc(66px + var(--moitie)) }
+.sy-realisations-grille, .sy-sites-grille { margin-top: calc(-1 * var(--moitie)) }

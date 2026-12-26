@@ -12,15 +12,12 @@ import { ETUDES, REALISATIONS, ROUTES, getContent, path, type Locale } from "@/c
 import { cx } from "@/lib/cx";
 import { filAriane } from "@/lib/fil-ariane";
 import { siteUrl } from "@/lib/site-url";
-import { FiltreSites } from "./filtre-sites";
-
-/** Les catégories des sites clients, dans l'ordre de leurs filtres. */
-const CATEGORIES = ["association", "communaute", "commerce", "entreprise"] as const;
 
 /**
  * LA PAGE RÉALISATIONS : le héros ; nos deux projets, Nexus et Coory, en
- * grandes fiches alternées ; les sites clients et leurs filtres ; une grande
- * phrase ; l'appel final.
+ * grandes fiches alternées, dont l'image mène à l'étude de cas ; les sites
+ * clients, dont le bleu nuit s'arrête à la moitié de la première image ; une
+ * grande phrase ; l'appel final.
  */
 export function RealisationsPage({ locale }: { locale: Locale }) {
   const { site, pieces } = getContent(locale);
@@ -96,39 +93,33 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
         })}
       </section>
 
-      <FiltreSites
-        barre={<Barre num={2} nom={sites.nom} nuit />}
-        titre={
+      <div className="sy-nuit">
+        <Barre num={2} nom={sites.nom} nuit />
+        <div className="sy-sites-tete">
           <h2 className="sy-titre sy-titre-ecrit sy-apparait" style={{ maxWidth: 1060 }}>
             {riche(sites.titre)}
           </h2>
-        }
-        nom={sites.filtrer}
-        tous={sites.filtres.tous}
-        categories={CATEGORIES.map((key) => ({ key, nom: sites.filtres[key] }))}
-        sites={SITES_CLIENTS.map((client) => {
+        </div>
+      </div>
+      <section className="sy-sites-grille">
+        {SITES_CLIENTS.map((client) => {
           const { categorie, texte, fait } = sites.liste[client.key];
 
-          return {
-            key: client.key,
-            categorie: client.categorie,
-            contenu: (
-              <>
-                <a className="sy-site-cadre sy-vignette" href={client.url} target="_blank" rel="noopener">
-                  {/* Seul dans la grille, après un filtre, un site en prend toute la largeur. */}
-                  <ImageSite locale={locale} site={client} sizes="(max-width: 1360px) 100vw, 1300px" />
-                  <span className="sy-voile sy-voile-site">{new URL(client.url).hostname.replace("www.", "")} ↗</span>
-                  <span className="sy-invisible"> {site.nouvelOnglet}</span>
-                </a>
-                <p className="sy-site-categorie">{categorie}</p>
-                <h3 className="sy-site-nom">{pieces.sites[client.key].nom}</h3>
-                <p className="sy-site-texte">{texte}</p>
-                <Fait className="sy-site-fait" nom={projets.fait} texte={fait} />
-              </>
-            ),
-          };
+          return (
+            <div key={client.key} className="sy-apparait">
+              <a className="sy-site-cadre sy-vignette" href={client.url} target="_blank" rel="noopener">
+                <ImageSite locale={locale} site={client} sizes="(max-width: 874px) 100vw, 580px" />
+                <span className="sy-voile sy-voile-site">{new URL(client.url).hostname.replace("www.", "")} ↗</span>
+                <span className="sy-invisible"> {site.nouvelOnglet}</span>
+              </a>
+              <p className="sy-site-categorie">{categorie}</p>
+              <h3 className="sy-site-nom">{pieces.sites[client.key].nom}</h3>
+              <p className="sy-site-texte">{texte}</p>
+              <Fait className="sy-site-fait" nom={projets.fait} texte={fait} />
+            </div>
+          );
         })}
-      />
+      </section>
 
       <GrandePhrase texte={phrase} />
       <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
