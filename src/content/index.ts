@@ -48,6 +48,7 @@ import { pageRealisations as realisationsEn, etudes as etudesEn } from "./en/rea
 import type { PageAPropos } from "./a-propos-types";
 import { aPropos as aProposFr } from "./fr/a-propos";
 import { aPropos as aProposEn } from "./en/a-propos";
+import { lierLesFins } from "./fins-de-ligne";
 
 export { ANCHORS, ROUTES, bookingAnchor, bookingHref, homePath, includedAnchor, localePrefix, locales, path, serviceAnchor, serviceHref, servicePageHref, servicePageRoute, serviceSlug, switchLocalePath, translateHash } from "@/lib/routes";
 export type { Locale, ServiceKey } from "@/lib/routes";
@@ -57,7 +58,8 @@ export type { PageIa, PageIntegration, PageLogiciel, PageWeb } from "./service-p
 export type { EtudeCoory, EtudeDeCas, EtudeNexus, PageRealisations } from "./realisations-types";
 export type { PageAPropos } from "./a-propos-types";
 
-export const content: Record<Locale, SiteContent> = { fr, en };
+/* `lierLesFins`, ici et plus bas : jamais un mot seul à la dernière ligne. */
+export const content: Record<Locale, SiteContent> = lierLesFins({ fr, en });
 
 export function getContent(locale: Locale): SiteContent {
   return content[locale];
@@ -70,21 +72,21 @@ export const LEGAL: Record<Locale, LegalTexts> = { fr: legalFr, en: legalEn };
  * Les réalisations, dans l'ordre de leurs cartes. Le premier cas client
  * avec un résultat chiffré viendra ici, quand il existera (brief, 6.1).
  */
-export const CASES: Record<Locale, readonly CaseCard[]> = {
+export const CASES: Record<Locale, readonly CaseCard[]> = lierLesFins({
   fr: [nexusFr, cooryFr],
   en: [nexusEn, cooryEn],
-};
+});
 
 /**
  * LES PAGES RÉALISATIONS : la page `/realisations` et les deux études de
  * cas, Nexus puis Coory. (`CASES` reste la source des vignettes de l'accueil
  * et du plan du site.)
  */
-export const REALISATIONS: Record<Locale, PageRealisations> = { fr: realisationsFr, en: realisationsEn };
-export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = { fr: etudesFr, en: etudesEn };
+export const REALISATIONS: Record<Locale, PageRealisations> = lierLesFins({ fr: realisationsFr, en: realisationsEn });
+export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = lierLesFins({ fr: etudesFr, en: etudesEn });
 
 /** LA PAGE À PROPOS. */
-export const A_PROPOS: Record<Locale, PageAPropos> = { fr: aProposFr, en: aProposEn };
+export const A_PROPOS: Record<Locale, PageAPropos> = lierLesFins({ fr: aProposFr, en: aProposEn });
 
 /** Une étude de cas par son adresse, ou rien. */
 export function findEtude(locale: Locale, slug: string) {
@@ -96,10 +98,10 @@ export function findEtude(locale: Locale, slug: string) {
  * Services. Leur adresse vient de `@/lib/routes` (`serviceSlug`).
  */
 type PagesServices = { software: PageLogiciel; ai: PageIa; connect: PageIntegration; web: PageWeb };
-export const SERVICE_PAGES: Record<Locale, PagesServices> = {
+export const SERVICE_PAGES: Record<Locale, PagesServices> = lierLesFins({
   fr: { software: logicielFr, ai: iaFr, connect: integrationFr, web: webFr },
   en: { software: softwareEn, ai: aiEn, connect: integrationEn, web: webEn },
-};
+});
 
 /** Les clés des quatre services, dans l'ordre de la page Services. */
 export const SERVICE_KEYS: readonly ServiceKey[] = ["software", "ai", "connect", "web"];

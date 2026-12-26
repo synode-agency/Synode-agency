@@ -272,7 +272,7 @@ summary::-webkit-details-marker { display: none }
 .sy-choix-liste { flex: 1 1 270px; min-width: 0; box-sizing: border-box; padding: 18px; background: #fafbfd; border-right: 1px solid var(--sy-filet); display: flex; flex-direction: column; gap: 6px }
 .sy-choix-bouton { min-height: 60px; text-align: left; border: 0; border-radius: 12px; padding: 14px 18px; font: 600 17px/1.35 var(--font-manrope), sans-serif; cursor: pointer }
 .sy-choix-contenu { flex: 999 1 520px; min-width: 0; min-height: 470px; box-sizing: border-box; padding: clamp(24px, 3.4vw / var(--sy-z), 48px) }
-.sy-choix-titre { margin: 0 0 16px; font-size: clamp(26px, 2.5vw / var(--sy-z), 35px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.15 }
+.sy-choix-titre { margin: 0 0 14px; font-size: clamp(21px, 2vw / var(--sy-z), 28px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2 }
 .sy-choix-texte { margin: 0 0 28px; color: var(--sy-gris) }
 .sy-choix-details { display: grid; --min: 260px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 24px 36px; border-top: 1px solid var(--sy-filet); padding-top: 24px }
 .sy-choix-savoir { margin: 0; font-size: 16px; color: var(--sy-gris) }
@@ -1311,3 +1311,8 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 .sy-confiance .sy-label { margin: 0 0 6px; padding: 0 20px }
 .sy-confiance img { filter: brightness(0) }
 @media (max-width:820px) { .sy-fondateur-photo { width: 190px; height: 190px } }
+
+/* Jamais un mot seul à la dernière ligne : `src/content/fins-de-ligne.ts` lie les derniers mots de chaque texte. Ici, ce qui
+   reste à la feuille : équilibrer les textes courts et centrés, et laisser la place à ces mots liés sur un très petit écran. */
+.sy-label, .sy-fondateur-texte, .sy-noeud-texte { text-wrap: balance }
+@media (max-width:349px) { .sy-peppol { padding-inline: 18px } .sy-peppol-point { gap: 10px; padding-inline: 14px } }
