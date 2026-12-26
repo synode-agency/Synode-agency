@@ -25,7 +25,8 @@ const DERRIERE = ".sy-page > main, .sy-page > footer, .sy-evitement, .sy-logo";
  *
  * « Services » est un bouton : il déplie les quatre services, et les liens
  * réduisent pour leur faire de la place. La page Services est au bout de la
- * liste.
+ * liste. Le lien de la page en cours est en bleu, « Services » compris, mais
+ * pas quand on est sur la page d'un seul service.
  *
  * Fermé, l'écran est `inert` ; ouvert, c'est la page derrière lui qui
  * l'est. Échap le referme et rend le focus au bouton.
@@ -98,6 +99,7 @@ export function MenuTelephone({ locale, site, route, langues }: { locale: Locale
                   <button
                     className="sy-menu-lien sy-menu-services"
                     type="button"
+                    aria-current={href === route ? "page" : undefined}
                     style={{ "--i": i } as CSSProperties}
                     aria-expanded={services}
                     aria-controls="menu-services"
