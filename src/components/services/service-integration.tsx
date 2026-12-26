@@ -14,6 +14,7 @@ import { SERVICE_PAGES, getContent, servicePageRoute, type Locale, type PageInte
 import { cx } from "@/lib/cx";
 import { DonneesService } from "./donnees-service";
 import { HerosService } from "./heros-service";
+import { LogoOutil } from "./logo-outil";
 
 /**
  * LA PAGE « INTÉGRATION & SYSTÈMES CONNECTÉS » : le héros ; cinq familles
@@ -77,6 +78,7 @@ export function ServiceIntegrationPage({ locale }: { locale: Locale }) {
           <ul className="sy-noms-outils sy-cascade">
             {noms.liste.map((nom) => (
               <li key={nom} className="sy-nom-outil">
+                <LogoOutil nom={nom} />
                 {nom}
               </li>
             ))}
