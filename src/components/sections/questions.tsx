@@ -9,8 +9,9 @@ type Question = { question: string; reponse: string };
 
 /**
  * LES QUESTIONS FRÉQUENTES, avec leur barre numérotée : des `<details>`, qui
- * s'ouvrent sans script. La première est ouverte au départ. `serree` : des
- * marges un peu plus petites, comme le reste de la page.
+ * s'ouvrent sans script. Toutes sont fermées au départ (demande d'Antonino,
+ * 26/12/2026). `serree` : des marges un peu plus petites, comme le reste de
+ * la page.
  */
 export function Questions({ locale, num, questions, serree = false }: { locale: Locale; num: number; questions: readonly Question[]; serree?: boolean }) {
   const { pieces } = getContent(locale);
@@ -23,7 +24,7 @@ export function Questions({ locale, num, questions, serree = false }: { locale: 
         <Tete titre={titre} marge={44} />
         <div className="sy-faq sy-carte sy-apparait">
           {questions.map(({ question, reponse }, i) => (
-            <details key={question} className="sy-faq-item" open={i === 0}>
+            <details key={question} className="sy-faq-item">
               <summary className="sy-faq-question">
                 <span className="sy-faq-num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="sy-faq-intitule">{riche(question)}</span>
