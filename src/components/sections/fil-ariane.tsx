@@ -2,8 +2,8 @@ import Link from "next/link";
 import { getContent, path, type Locale } from "@/content";
 
 /**
- * LE FIL D'ARIANE, la petite ligne au-dessus du titre des pages d'un
- * service et des études de cas : « Services / Développement logiciel ».
+ * LE FIL D'ARIANE, la petite ligne au-dessus du titre d'une étude de cas :
+ * « Réalisations / Nexus ». (Les pages des services n'en ont plus.)
  * `parent` : la route de la page du dessus, `page` le nom de celle-ci.
  */
 export function FilAriane({ locale, parent, page }: { locale: Locale; parent: string; page: string }) {

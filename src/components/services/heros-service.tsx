@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { FilAriane } from "@/components/sections/fil-ariane";
 import { Heros } from "@/components/sections/heros";
 import { titreHeros } from "@/components/sections/riche";
-import { ROUTES, getContent, type Locale, type ServiceKey } from "@/content";
+import { getContent, type Locale, type ServiceKey } from "@/content";
 
 /* La photo de chaque service, et le point gardé au cadrage. */
 const PHOTOS: Record<ServiceKey, { src: string; position: string }> = {
@@ -13,12 +12,12 @@ const PHOTOS: Record<ServiceKey, { src: string; position: string }> = {
 };
 
 /**
- * LE HÉROS D'UN SERVICE : sa photo couvre tout l'écran, un voile sombre au
- * centre garde le texte lisible, et le fil d'Ariane ramène à la page
- * Services.
+ * LE HÉROS D'UN SERVICE : sa photo couvre tout l'écran, et un voile sombre au
+ * centre garde le texte lisible. Rien au-dessus du titre (demande d'Antonino,
+ * 26/12/2026) : le fil d'Ariane n'est plus que dans les données structurées.
  */
 export function HerosService({ locale, service, heros }: { locale: Locale; service: ServiceKey; heros: { titre: string; texte: string } }) {
-  const { site, pieces } = getContent(locale);
+  const { pieces } = getContent(locale);
   const { src, position } = PHOTOS[service];
 
   return (
@@ -31,7 +30,6 @@ export function HerosService({ locale, service, heros }: { locale: Locale; servi
         </>
       }
     >
-      <FilAriane locale={locale} parent={ROUTES.services} page={site.services.find(({ key }) => key === service)!.nom} />
       <h1 className="sy-h1">{titreHeros(heros.titre)}</h1>
       <p className="sy-heros-texte">{heros.texte}</p>
     </Heros>
