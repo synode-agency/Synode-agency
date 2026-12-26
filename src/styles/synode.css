@@ -1272,3 +1272,9 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
   .sy-entete .sy-logo-symbole { animation: none!important }
   .sy-menu-service:hover .sy-menu-photo { transform: none }
 }
+
+/* ===== LES 30 DEMANDES D'ANTONINO DU 26/12/2026 ===== */
+
+/* Services, sur téléphone : le héros ne garde que son titre et son texte. Ses quatre liens y prenaient trop de place, et les
+   quatre services viennent juste après. */
+@media (max-width:820px) { .sy-heros-liens { display: none } }
