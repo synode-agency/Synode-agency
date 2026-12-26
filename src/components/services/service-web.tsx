@@ -52,7 +52,7 @@ export function ServiceWebPage({ locale }: { locale: Locale }) {
         <div className="sy-grille" style={{ "--min": "260px", alignItems: "start" }}>
           {SITES_CLIENTS.map((site) => (
             <Link key={site.key} className="sy-site-vignette sy-vignette sy-rideau sy-apparait" href={path(locale, ROUTES.work)} aria-label={pieces.sites[site.key].nom}>
-              <ImageSite locale={locale} site={site} sizes="(max-width: 616px) 120vw, (max-width: 1184px) 60vw, 380px" />
+              <ImageSite locale={locale} site={site} sizes="(max-width: 616px) 100vw, (max-width: 1184px) 50vw, 330px" />
             </Link>
           ))}
         </div>

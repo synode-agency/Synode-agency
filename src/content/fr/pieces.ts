@@ -19,7 +19,8 @@ export const pieces = {
   etudeDeCas: "Voir l’étude de cas →",
   realisations: "Toutes nos réalisations →",
   voirRealisations: "Voir toutes nos réalisations →",
-  exemples: "Exemples",
+  /* Le titre des exemples sur les pages des services. */
+  exemples: "Nos réalisations",
 
   /* L'APPEL FINAL : la phrase du visiteur suit son rendez-vous jusqu'à
      Cal.com (`@/lib/projet`). */

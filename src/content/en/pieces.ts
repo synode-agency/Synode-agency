@@ -11,7 +11,7 @@ export const pieces = {
   etudeDeCas: "Read the case study →",
   realisations: "All our work →",
   voirRealisations: "See all our work →",
-  exemples: "Examples",
+  exemples: "Our work",
 
   appel: {
     champ: "Your project in one sentence",

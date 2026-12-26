@@ -1295,3 +1295,6 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 @media (max-width:874px) { .sy-sites-tete, .sy-sites-grille { --moitie: calc((100% - 64px) * .3126) } }
 .sy-realisations-tete, .sy-sites-tete { padding-bottom: calc(66px + var(--moitie)) }
 .sy-realisations-grille, .sy-sites-grille { margin-top: calc(-1 * var(--moitie)) }
+
+/* Les captures des sites clients, entières : leur cadre a leurs proportions, plus rien n'est coupé sur les côtés. */
+.sy-site-vignette, .sy-site-cadre { aspect-ratio: 1425 / 891 }

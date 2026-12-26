@@ -55,7 +55,7 @@ export const home = {
   },
 
   realisations: {
-    nom: "Réalisations",
+    nom: "Nos réalisations",
     titre: "Ce que nous avons développé, connecté, intégré et *automatisé*.",
   },
 

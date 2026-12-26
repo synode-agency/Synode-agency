@@ -43,7 +43,7 @@ export const home = {
   },
 
   realisations: {
-    nom: "Work",
+    nom: "Our work",
     titre: "What we’ve developed, connected, integrated and *automated*.",
   },
 
