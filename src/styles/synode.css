@@ -1316,3 +1316,6 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
    reste à la feuille : équilibrer les textes courts et centrés, et laisser la place à ces mots liés sur un très petit écran. */
 .sy-label, .sy-fondateur-texte, .sy-noeud-texte { text-wrap: balance }
 @media (max-width:349px) { .sy-peppol { padding-inline: 18px } .sy-peppol-point { gap: 10px; padding-inline: 14px } }
+
+/* Le pied de page : le numéro de chaque fondateur, précédé de son prénom. */
+.sy-pied-prenom { display: inline-block; min-width: 74px; color: var(--sy-bleu-clair) }

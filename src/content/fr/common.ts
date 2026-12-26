@@ -1,5 +1,5 @@
 import { ROUTES } from "@/lib/routes";
-import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
+import { EMAIL, TELEPHONE, TELEPHONES, TELEPHONE_LIEN } from "../coordonnees";
 
 /**
  * LE SOCLE COMMUN : le nom, les coordonnées, l'en-tête et le pied de page.
@@ -12,6 +12,7 @@ export const site = {
   email: EMAIL,
   telephone: TELEPHONE,
   telephoneLien: `tel:${TELEPHONE_LIEN}`,
+  telephones: TELEPHONES,
 
   evitement: "Aller au contenu",
   logo: "Synode, accueil",

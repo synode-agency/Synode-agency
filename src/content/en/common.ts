@@ -1,5 +1,5 @@
 import { ROUTES } from "@/lib/routes";
-import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
+import { EMAIL, TELEPHONE, TELEPHONES, TELEPHONE_LIEN } from "../coordonnees";
 import type { SiteContent } from "../types";
 
 /** The shared base in English: contact details, header and footer (see `../fr/common.ts`). */
@@ -7,6 +7,7 @@ export const site = {
   email: EMAIL,
   telephone: TELEPHONE,
   telephoneLien: `tel:${TELEPHONE_LIEN}`,
+  telephones: TELEPHONES,
 
   evitement: "Skip to content",
   logo: "Synode, home",

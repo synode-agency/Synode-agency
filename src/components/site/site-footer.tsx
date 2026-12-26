@@ -52,9 +52,11 @@ export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent
             <a className="sy-pied-lien" href={`mailto:${site.email}`}>
               {site.email}
             </a>
-            <a className="sy-pied-lien" href={site.telephoneLien}>
-              {site.telephone}
-            </a>
+            {site.telephones.map(({ prenom, numero, lien }) => (
+              <a key={prenom} className="sy-pied-lien" href={lien}>
+                <span className="sy-pied-prenom">{prenom}</span> {numero}
+              </a>
+            ))}
             <a className="sy-pied-lien" href={LINKEDIN} target="_blank" rel="noopener">
               LinkedIn<span className="sy-invisible"> {site.nouvelOnglet}</span>
             </a>
