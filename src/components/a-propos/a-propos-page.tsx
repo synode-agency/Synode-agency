@@ -153,7 +153,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
 
       <GrandePhrase texte={phrase} />
 
-      <TemoignagesCartes locale={locale} num={5} />
+      <TemoignagesCartes locale={locale} num={5} serif />
       <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
     </Shell>
   );

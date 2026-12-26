@@ -52,7 +52,7 @@ export const integration = {
   },
 
   phrase:
-    "Chaque entreprise travaille avec plusieurs logiciels\u00a0: un CRM, une comptabilité, une boutique, un agenda, parfois un outil métier. Notre rôle est de les faire travailler ensemble, pour que l’information *circule seule*, au bon endroit et au bon moment, et que vos outils forment _un seul système_ au lieu de garder chacun une partie de vos\u00a0données.",
+    "Chaque entreprise travaille avec plusieurs logiciels\u00a0: un CRM, une comptabilité, une boutique, un agenda, parfois un outil métier. Notre rôle est de les faire travailler ensemble, pour que _l’information circule seule_, au bon endroit et au bon moment, et que vos outils forment _un seul système_ au lieu de garder chacun une partie de vos\u00a0données.",
 
   peppol: {
     nom: "Peppol",
@@ -71,7 +71,7 @@ export const integration = {
 
   flux: {
     nom: "Des flux solides",
-    titre: "Des flux qui *tiennent dans le temps*.",
+    titre: "Des flux qui _tiennent dans le temps_.",
     texte: "Relier deux outils prend une heure. Faire en sorte que ça fonctionne encore dans un an, avec des erreurs gérées et des doublons évités, c’est notre travail.",
     exemples: [
       {

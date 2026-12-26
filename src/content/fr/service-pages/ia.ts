@@ -96,7 +96,7 @@ export const ia = {
 
   controle: {
     nom: "Le contrôle",
-    titre: "C’est *vous* qui fixez la règle.",
+    titre: "C’est _vous_ qui fixez la règle.",
     texte: "Pour chaque tâche, vous choisissez jusqu’où l’IA peut aller. Vous pouvez changer ce réglage à tout moment.",
     autonomie: "Autonomie de l’IA",
     niveaux: [
@@ -108,7 +108,7 @@ export const ia = {
 
   demarrage: {
     nom: "Le démarrage",
-    titre: "Comment démarre un _projet IA_.",
+    titre: "Comment démarre un *projet IA*.",
     texte: "On commence petit, sur un cas précis, et on mesure le résultat avant d’aller plus loin.",
     etapes: [
       { titre: "Cadrage", texte: "Gratuit\u00a0: on analyse vos processus et vos données pour repérer les tâches où l’IA apportera vraiment quelque chose." },
@@ -121,7 +121,7 @@ export const ia = {
 
   limites: {
     nom: "Nos limites",
-    titre: "Ce qu’on ne fera *pas*.",
+    titre: "Ce qu’on ne fera _pas_.",
     texte: "C’est aussi pour ça que chaque projet commence par un cadrage écrit.",
     points: [
       "Brancher une IA sur toutes vos données sans limiter ses accès.",

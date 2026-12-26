@@ -16,7 +16,7 @@ export const web = {
   /* SIX FORMATS. `ecran` : les mots de leur mini-écran. */
   formats: {
     nom: "Ce qu’on crée",
-    titre: "On crée des sites vitrines, des espaces clients, des applications mobiles et des *sites de réservation*.",
+    titre: "On crée des sites vitrines, des espaces clients, des applications mobiles et des _sites de réservation_.",
     adresse: "Votre projet",
     vitrine: {
       titre: "Sites vitrines",
@@ -64,11 +64,11 @@ export const web = {
   exemples: "Bâtisseurs d’Espoir, BEHYBRID Run Club, Baert Antiquités et Group Cleaning & Services\u00a0: une association, une communauté, un commerce et une entreprise.",
 
   phrase:
-    "Un site ou une application, c’est souvent la première chose que vos clients voient de vous. On les conçoit pour qu’on les comprenne *en quelques secondes*, qu’on les utilise sans effort et qu’ils travaillent pour vous, _jour et nuit_.",
+    "Un site ou une application, c’est souvent la première chose que vos clients voient de vous. On les conçoit pour qu’on les comprenne en quelques secondes, qu’on les utilise sans effort et qu’ils travaillent pour vous, *jour et nuit*.",
 
   effets: {
     nom: "Ce que ça change",
-    titre: "Ce que ça change pour vos clients, pour votre équipe et pour *votre image*.",
+    titre: "Ce que ça change pour vos clients, pour votre équipe et pour _votre image_.",
     demandes: { titre: "Plus de demandes.", texte: "Un parcours clair, des formulaires courts et une réponse rapide\u00a0: vos visiteurs passent plus facilement à l’action." },
     administratif: { titre: "Moins d’administratif.", texte: "Réservations, paiements et documents se gèrent en ligne au lieu d’arriver par téléphone et par e-mail." },
     informations: { titre: "Des informations au bon endroit.", texte: "Chaque demande, commande ou inscription arrive directement dans vos outils, sans ressaisie." },

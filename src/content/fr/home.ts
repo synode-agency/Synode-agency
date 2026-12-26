@@ -26,7 +26,7 @@ export const home = {
     nom: "Notre méthode",
     titre: "Chaque entreprise a ses ambitions, ses besoins et _sa manière_ de\u00a0fonctionner.",
     texte:
-      "Du développement de *logiciels* sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’*intelligence artificielle* et connectons vos systèmes pour simplifier vos processus et accompagner votre\u00a0croissance.",
+      "Du développement de logiciels sur mesure à la création de sites web et d’applications mobiles, nous concevons des outils adaptés à votre activité, intégrons l’intelligence artificielle et connectons vos systèmes pour simplifier vos processus et accompagner votre\u00a0croissance.",
     /* Ce qu'on voit sur les trois photos. */
     photos: {
       tableau: "Les deux fondateurs devant un tableau blanc",
@@ -56,12 +56,12 @@ export const home = {
 
   realisations: {
     nom: "Nos réalisations",
-    titre: "Ce que nous avons développé, connecté, intégré et *automatisé*.",
+    titre: "Ce que nous avons développé, connecté, intégré et _automatisé_.",
   },
 
   etapes: {
     nom: "Les étapes",
-    titre: "Construisons la suite, _ensemble_, pour votre entreprise et pas à pas.",
+    titre: "Construisons la suite, *ensemble*, pour votre entreprise et pas à pas.",
     appel: { titre: "Un appel de 30 min.", texte: "Vous nous présentez votre activité et ce que vous aimeriez améliorer." },
     cadrage: { titre: "Un cadrage écrit.", texte: "Gratuit\u00a0: ce qu’on vous propose, comment, pourquoi, et le prix calculé en détail." },
     livraison: { titre: "Livraison et suivi.", texte: "On installe, on forme votre équipe si besoin, puis la maintenance continue par abonnement." },

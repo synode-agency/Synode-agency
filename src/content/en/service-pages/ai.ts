@@ -90,7 +90,7 @@ export const ai = {
 
   controle: {
     nom: "Control",
-    titre: "*You* set the rules.",
+    titre: "_You_ set the rules.",
     texte: "For each task, you choose how far the AI can go. You can change this setting at any time.",
     autonomie: "AI autonomy",
     niveaux: [
@@ -102,7 +102,7 @@ export const ai = {
 
   demarrage: {
     nom: "Getting started",
-    titre: "How we start _an AI project_.",
+    titre: "How we start *an AI project*.",
     texte: "We start small, on a specific case, and measure the result before going further.",
     etapes: [
       { titre: "Scoping", texte: "Free of charge: we analyse your processes and your data to spot the tasks where AI will really make a difference." },
@@ -115,7 +115,7 @@ export const ai = {
 
   limites: {
     nom: "Our limits",
-    titre: "What we *won’t do*.",
+    titre: "What we _won’t do_.",
     texte: "That’s also why every project starts with a written scope.",
     points: [
       "Connect an AI to all your data without limiting its access.",

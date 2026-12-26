@@ -20,13 +20,13 @@ export const pieces = {
 
   questions: {
     nom: "Questions",
-    titre: "Common *questions*",
+    titre: "Common _questions_",
     relance: "Any other questions?",
   },
 
   temoignages: {
     nom: "Testimonials",
-    titre: "What *our clients* say",
+    titre: "What _our clients_ say",
     avis: [
       {
         key: "betapro",

@@ -12,7 +12,7 @@ export const services = {
 
   approche: {
     nom: "Our approach",
-    titre: "Company or freelancer, everyone has *their own tools*, data and _rules_.",
+    titre: "Company or freelancer, everyone has their own tools, data and _rules_.",
     texte: "We don’t sell off-the-shelf solutions: we build custom software, connect what already exists and add artificial intelligence only when it genuinely helps.",
   },
 

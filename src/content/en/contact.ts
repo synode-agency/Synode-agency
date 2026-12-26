@@ -45,7 +45,7 @@ export const contact = {
 
   ecrire: {
     nom: "Write",
-    titre: "Prefer to *write*?",
+    titre: "Prefer to _write_?",
     texte: "Describe your project in a few lines and we’ll reply by email. One concrete example beats a general description.",
   },
 
@@ -77,7 +77,7 @@ export const contact = {
 
   ensuite: {
     nom: "What’s next",
-    titre: "What happens _next_.",
+    titre: "What happens *next*.",
     texte: "No sales pitch: just a real conversation about your project.",
     etapes: [
       { titre: "We get to know your project.", texte: "Your business, your tools, what wastes your time and what you would like to build." },

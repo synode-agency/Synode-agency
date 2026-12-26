@@ -6,6 +6,10 @@ import { ctaLabel } from "../cta";
  *
  * Dans tous les textes du site : `*mot*` en serif bleu, `_mot_` surligné,
  * `\n` à la ligne (`riche()`).
+ *
+ * UN SEUL EFFET PAR SECTION, et les deux alternent d'une section à l'autre
+ * (demande d'Antonino, 26/12/2026) : le héros en serif, la première section
+ * surlignée, la suivante en serif, et ainsi de suite.
  */
 export const pieces = {
   /* Le nom du héros, pour les lecteurs d'écran. */
@@ -31,14 +35,14 @@ export const pieces = {
 
   questions: {
     nom: "Questions",
-    titre: "Questions *fréquentes*",
+    titre: "Questions _fréquentes_",
     relance: "Une autre question\u00a0?",
   },
 
   /* LES TÉMOIGNAGES : trois clients, avec leurs textes approuvés. */
   temoignages: {
     nom: "Témoignages",
-    titre: "Ce qu’en disent *nos clients*",
+    titre: "Ce qu’en disent _nos clients_",
     avis: [
       {
         key: "betapro",

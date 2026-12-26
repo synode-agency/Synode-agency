@@ -47,7 +47,7 @@ export const integration = {
   },
 
   phrase:
-    "Every company works with several pieces of software: a CRM, an accounting package, a shop, a calendar, sometimes an industry-specific tool. Our job is to make them work together, so that information *flows on its own*, to the right place at the right time, and your tools form _a single system_ instead of each holding a piece of your data.",
+    "Every company works with several pieces of software: a CRM, an accounting package, a shop, a calendar, sometimes an industry-specific tool. Our job is to make them work together, so that _information flows on its own_, to the right place at the right time, and your tools form _a single system_ instead of each holding a piece of your data.",
 
   peppol: {
     nom: "Peppol",
@@ -66,7 +66,7 @@ export const integration = {
 
   flux: {
     nom: "Solid flows",
-    titre: "Flows that *hold up over time*.",
+    titre: "Flows that _hold up over time_.",
     texte: "Connecting two tools takes an hour. Making sure it still works a year from now, with errors handled and duplicates avoided, is our job.",
     exemples: [
       {

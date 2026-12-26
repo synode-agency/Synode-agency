@@ -43,7 +43,7 @@ export const pageRealisations = {
 
   sites: {
     nom: "Sites clients",
-    titre: "Des sites pour des associations, des commerces, des communautés et *des entreprises*.",
+    titre: "Des sites pour des associations, des commerces, des communautés et _des entreprises_.",
     liste: {
       "batisseurs-espoir": {
         categorie: "ASBL · Site associatif",
@@ -71,10 +71,10 @@ export const pageRealisations = {
   },
 
   phrase:
-    "Derrière chaque projet, il y a une équipe qui *travaille autrement* aujourd’hui. On ne livre pas un fichier pour disparaître\u00a0: on installe, on explique et _on reste là_ quand l’outil doit évoluer.",
+    "Derrière chaque projet, il y a une équipe qui *travaille autrement* aujourd’hui. On ne livre pas un fichier pour disparaître\u00a0: on installe, on explique et on reste là quand l’outil doit évoluer.",
 
   appel: {
-    titre: "Et si votre projet était *le prochain*\u00a0?",
+    titre: "Et si votre projet était _le prochain_\u00a0?",
     texte: "Un logiciel, un site, une application, un agent IA ou des outils à relier\u00a0: décrivez votre projet en une phrase, on en parle pendant 30 minutes.",
   },
 } as const;
@@ -155,7 +155,7 @@ export const nexus = {
 
   demo: {
     nom: "La démo",
-    titre: "Un outil que nous gardons *pour nous*.",
+    titre: "Un outil que nous gardons _pour nous_.",
     texte:
       "Nexus est notre propre logiciel de prospection\u00a0: nous l’utilisons pour notre activité et il n’est pas à vendre. La démo le présente avec des données d’exemple, et aucune action n’y est réellement envoyée. Une solution similaire peut en revanche être conçue sur mesure pour votre équipe\u00a0commerciale.",
     bouton: "Ouvrir la démo ↗",
@@ -265,7 +265,7 @@ export const coory = {
      d'environnement (`COORY_DEMO`), jamais d'ici. */
   demo: {
     nom: "La démo",
-    titre: "Essayez Coory *vous-même*.",
+    titre: "Essayez Coory _vous-même_.",
     texte: "Un compte de démonstration partagé, avec l’assistant IA inclus. N’y mettez aucune donnée réelle\u00a0: tout est remis à zéro chaque nuit.",
     adresse: "Adresse\u00a0:",
     motDePasse: "Mot de passe\u00a0:",

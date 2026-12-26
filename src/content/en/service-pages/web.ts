@@ -12,7 +12,7 @@ export const web = {
 
   formats: {
     nom: "What we create",
-    titre: "We create brochure websites, client areas, mobile apps and *booking websites*.",
+    titre: "We create brochure websites, client areas, mobile apps and _booking websites_.",
     adresse: "Your project",
     vitrine: {
       titre: "Brochure websites",
@@ -59,11 +59,11 @@ export const web = {
   exemples: "Bâtisseurs d’Espoir, BEHYBRID Run Club, Baert Antiquités and Group Cleaning & Services: a non-profit, a community, a shop and a company.",
 
   phrase:
-    "A website or an app is often the first thing your customers see of you. We design them to be understood *in seconds*, used without effort and to work for you, _day and night_.",
+    "A website or an app is often the first thing your customers see of you. We design them to be understood in seconds, used without effort and to work for you, *day and night*.",
 
   effets: {
     nom: "The difference it makes",
-    titre: "The difference it makes for your customers, for your team and for *your image*.",
+    titre: "The difference it makes for your customers, for your team and for _your image_.",
     demandes: { titre: "More enquiries.", texte: "A clear journey, short forms and a quick reply make it easier for your visitors to take action." },
     administratif: { titre: "Less admin.", texte: "Bookings, payments and documents are handled online instead of arriving by phone and email." },
     informations: { titre: "Information in the right place.", texte: "Every enquiry, order or sign-up goes straight into your tools, with no re-keying." },

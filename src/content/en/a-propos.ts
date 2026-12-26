@@ -17,13 +17,13 @@ export const aPropos = {
   histoire: {
     nom: "Our story",
     texte:
-      "It all started with a conversation between two friends, both developers. As we talked about technology and our work, one thing became clear: many companies have the same problems. Tools that aren’t connected, no dedicated software, processes done by hand and a website that doesn’t reflect who they are. That’s how the idea was born: bring our neurons together and form _a strong node_. Synode, a blend of *synapse* and *node*.",
+      "It all started with a conversation between two friends, both developers. As we talked about technology and our work, one thing became clear: many companies have the same problems. Tools that aren’t connected, no dedicated software, processes done by hand and a website that doesn’t reflect who they are. That’s how the idea was born: bring our neurons together and form _a strong node_. Synode, a blend of “synapse” and “node”.",
     photos: { tableau: "The two founders at a whiteboard", debout: "One of the founders explains a diagram on screen" },
   },
 
   fondateurs: {
     nom: "The founders",
-    titre: "The people who _build_ your tools.",
+    titre: "The people who *build* your tools.",
     texte: "From the first call to ongoing support, you deal directly with the two founders. They are the ones who design and develop your project.",
     role: "Co-founder",
     antonino: {
@@ -41,7 +41,7 @@ export const aPropos = {
 
   principes: {
     nom: "Our principles",
-    titre: "What guides *every project*.",
+    titre: "What guides _every project_.",
     texte: "Four principles we stick to, from the first call to ongoing support, whatever the size of the project.",
     liste: [
       {
@@ -79,12 +79,12 @@ export const aPropos = {
   },
 
   phrase:
-    "When you call Synode, you talk to *the people who build it*. No middleman between you and the code: the two founders stay with your project _from the first call_ to launch, and\u00a0beyond.",
+    "When you call Synode, you talk to _the people who build it_. No middleman between you and the code: the two founders stay with your project from the first call to launch, and\u00a0beyond.",
 
   clients: { nom: "Clients who trust us" },
 
   appel: {
-    titre: "What if we built your *next project*?",
+    titre: "What if we built your _next project_?",
     texte: "Software, an app, a website or AI: describe your project in one sentence and we’ll talk it through on a 30-minute call.",
   },
 } as const satisfies PageAPropos;

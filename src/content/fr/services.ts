@@ -19,7 +19,7 @@ export const services = {
 
   approche: {
     nom: "Notre approche",
-    titre: "Entreprise ou indépendant, chacun a *ses outils*, ses données et ses _règles_.",
+    titre: "Entreprise ou indépendant, chacun a ses outils, ses données et _ses règles_.",
     texte:
       "On ne vend pas de solution toute faite\u00a0: on développe des logiciels sur mesure, on connecte ce qui existe déjà et on ajoute de l’intelligence artificielle seulement quand elle apporte quelque chose.",
   },

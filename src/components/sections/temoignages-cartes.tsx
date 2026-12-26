@@ -10,16 +10,18 @@ const HAUTEURS: Record<Temoin, number> = { betapro: 58, behybrid: 18, "batisseur
 
 /**
  * LES TÉMOIGNAGES, avec leur barre numérotée : trois cartes, le logo du
- * client en noir, sa phrase, son nom et son rôle.
+ * client en noir, sa phrase, son nom et son rôle. `serif` : les mots mis en
+ * valeur dans le titre passent du surligneur au serif, quand la section
+ * d'avant a déjà le surligneur.
  */
-export function TemoignagesCartes({ locale, num }: { locale: Locale; num: number }) {
+export function TemoignagesCartes({ locale, num, serif = false }: { locale: Locale; num: number; serif?: boolean }) {
   const { nom, titre, avis } = getContent(locale).pieces.temoignages;
 
   return (
     <>
       <Barre num={num} nom={nom} />
       <section className="sy-section" id="temoignages">
-        <Tete titre={titre} />
+        <Tete titre={serif ? titre.replaceAll("_", "*") : titre} />
         <div className="sy-avis-grille">
           {avis.map((item) => (
             <figure key={item.key} className="sy-avis sy-carte sy-souleve sy-apparait">

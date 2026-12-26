@@ -18,7 +18,7 @@ export const home = {
     nom: "Our method",
     titre: "Every company has its own ambitions, needs and _way of working_.",
     texte:
-      "From custom *software* development to websites and mobile apps, we design tools suited to your business, integrate *artificial intelligence* and connect your systems to simplify your processes and support your\u00a0growth.",
+      "From custom software development to websites and mobile apps, we design tools suited to your business, integrate artificial intelligence and connect your systems to simplify your processes and support your\u00a0growth.",
     photos: {
       tableau: "The two founders at a whiteboard",
       bureau: "Antonino and Killian, the two founders, working at their screens",
@@ -44,12 +44,12 @@ export const home = {
 
   realisations: {
     nom: "Our work",
-    titre: "What we’ve developed, connected, integrated and *automated*.",
+    titre: "What we’ve developed, connected, integrated and _automated_.",
   },
 
   etapes: {
     nom: "The steps",
-    titre: "Let’s build what’s next, _together_, for your business and step by step.",
+    titre: "Let’s build what’s next, *together*, for your business and step by step.",
     appel: { titre: "A 30-min call.", texte: "You tell us about your business and what you’d like to improve." },
     cadrage: { titre: "A written scope.", texte: "Free of charge: what we propose, how, why, and the price worked out in detail." },
     livraison: { titre: "Delivery and support.", texte: "We install it, train your team if needed, then maintenance continues by subscription." },

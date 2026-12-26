@@ -41,7 +41,7 @@ export const pageRealisations = {
 
   sites: {
     nom: "Client websites",
-    titre: "Websites for non-profits, shops, communities and *companies*.",
+    titre: "Websites for non-profits, shops, communities and _companies_.",
     liste: {
       "batisseurs-espoir": {
         categorie: "Non-profit · Charity website",
@@ -67,10 +67,10 @@ export const pageRealisations = {
   },
 
   phrase:
-    "Behind every project is a team that now *works differently*. We don’t hand over a file and vanish: we set it up, we explain it and _we stay on hand_ when the tool needs to\u00a0evolve.",
+    "Behind every project is a team that now *works differently*. We don’t hand over a file and vanish: we set it up, we explain it and we stay on hand when the tool needs to\u00a0evolve.",
 
   appel: {
-    titre: "What if your project were *the next one*?",
+    titre: "What if your project were _the next one_?",
     texte: "Software, a website, an app, an AI agent or tools to connect: describe your project in one sentence and we’ll talk it through on a 30-minute call.",
   },
 } as const satisfies PageRealisations;
@@ -148,7 +148,7 @@ export const nexus = {
 
   demo: {
     nom: "The demo",
-    titre: "A tool we keep *for ourselves*.",
+    titre: "A tool we keep _for ourselves_.",
     texte:
       "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo is in French only: it shows Nexus with sample data, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales\u00a0team.",
     bouton: "Open the demo ↗",
@@ -256,7 +256,7 @@ export const coory = {
 
   demo: {
     nom: "The demo",
-    titre: "Try Coory *for yourself*.",
+    titre: "Try Coory _for yourself_.",
     texte: "A shared demo account, AI assistant included. Coory is currently available in French only. Don’t enter any real data: everything is reset every night.",
     adresse: "Email:",
     motDePasse: "Password:",

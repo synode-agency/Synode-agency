@@ -18,13 +18,13 @@ export const aPropos = {
   histoire: {
     nom: "Notre histoire",
     texte:
-      "Tout est parti d’une discussion entre deux amis, tous deux développeurs. En parlant de technologie et de nos métiers, un constat s’est imposé\u00a0: beaucoup d’entreprises ont les mêmes problèmes. Des outils qui ne sont pas connectés, pas de logiciel dédié, des processus faits à la main et un site qui ne leur ressemble pas. C’est là qu’est née l’idée de rassembler nos neurones et de former _un nœud solide_\u00a0: Synode, le mélange de *synapse* et de *node*.",
+      "Tout est parti d’une discussion entre deux amis, tous deux développeurs. En parlant de technologie et de nos métiers, un constat s’est imposé\u00a0: beaucoup d’entreprises ont les mêmes problèmes. Des outils qui ne sont pas connectés, pas de logiciel dédié, des processus faits à la main et un site qui ne leur ressemble pas. C’est là qu’est née l’idée de rassembler nos neurones et de former _un nœud solide_\u00a0: Synode, le mélange de «\u00a0synapse\u00a0» et de «\u00a0node\u00a0».",
     photos: { tableau: "Les deux fondateurs devant un tableau blanc", debout: "L’un des fondateurs explique un schéma affiché à l’écran" },
   },
 
   fondateurs: {
     nom: "Les fondateurs",
-    titre: "Ceux qui _construisent_ vos outils.",
+    titre: "Ceux qui *construisent* vos outils.",
     texte: "Du premier appel au suivi, vous parlez directement aux deux fondateurs. Ce sont eux qui conçoivent et développent votre projet.",
     role: "Cofondateur",
     antonino: {
@@ -43,7 +43,7 @@ export const aPropos = {
 
   principes: {
     nom: "Nos principes",
-    titre: "Ce qui guide *chaque projet*.",
+    titre: "Ce qui guide _chaque projet_.",
     texte: "Quatre principes qu’on applique du premier appel au suivi, quelle que soit la taille du projet.",
     liste: [
       {
@@ -83,12 +83,12 @@ export const aPropos = {
   },
 
   phrase:
-    "Quand vous appelez Synode, vous parlez à *ceux qui construisent*. Pas d’intermédiaire entre vous et le code\u00a0: les deux fondateurs suivent votre projet _du premier appel_ à la mise en ligne, et\u00a0après.",
+    "Quand vous appelez Synode, vous parlez à _ceux qui construisent_. Pas d’intermédiaire entre vous et le code\u00a0: les deux fondateurs suivent votre projet du premier appel à la mise en ligne, et\u00a0après.",
 
   clients: { nom: "Ils nous font confiance" },
 
   appel: {
-    titre: "Et si on construisait votre *prochain projet*\u00a0?",
+    titre: "Et si on construisait votre _prochain projet_\u00a0?",
     texte: "Un logiciel, une application, un site web ou de l’IA\u00a0: décrivez votre projet en une phrase, on en parle pendant 30 minutes.",
   },
 } as const;
