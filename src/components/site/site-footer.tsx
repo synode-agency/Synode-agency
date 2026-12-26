@@ -11,15 +11,16 @@ import { CurrentYear } from "./current-year";
 const LINKEDIN = organizationProfiles.find((adresse) => adresse.includes("linkedin.com"));
 
 /**
- * LE PIED DE PAGE : fond bleu foncé, quatre colonnes (l'agence, la
- * navigation, les services, le contact), puis le copyright et les pages
- * légales.
+ * LE PIED DE PAGE : le bleu nuit des héros et leurs petits points, quatre
+ * colonnes (l'agence, la navigation, les services, le contact), puis le
+ * copyright et les pages légales.
  */
 export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent["site"] }) {
   const { pied } = site;
 
   return (
-    <footer className="sy-pied">
+    <footer className="sy-pied sy-nuit">
+      <div className="sy-heros-points" />
       <div className="sy-pied-contenu">
         <div className="sy-pied-grille">
           <div>

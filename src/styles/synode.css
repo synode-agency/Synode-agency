@@ -5,7 +5,7 @@
 /* ===== 2. Couleurs ===== */
 :root {
   --sy-bleu: #3a64ae; /* boutons, liens, numéros, mots en serif sur blanc */
-  --sy-bleu-fonce: #26467d; /* pied de page, survol des liens, texte des étiquettes */
+  --sy-bleu-fonce: #26467d; /* survol des liens, texte des étiquettes */
   --sy-encre: #0b1424; /* texte et titres sur blanc */
   --sy-gris: #5a6272; /* texte courant sur blanc */
   --sy-gris-fonce: #3f4a5e; /* texte long des pages légales et des démos */
@@ -410,7 +410,7 @@ summary::-webkit-details-marker { display: none }
 .sy-legal-date { margin: 0; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-gris) }
 
 /* --- Pied de page --- */
-.sy-pied { background: var(--sy-bleu-fonce); color: var(--sy-texte-pied) }
+.sy-pied { color: var(--sy-texte-pied) }
 .sy-pied-contenu { max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 60px 32px 24px }
 .sy-pied-grille { display: grid; --min: 210px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 36px 32px; font-size: 16px; line-height: 2.1 }
 .sy-pied-logo { display: inline-flex; align-items: center; gap: 5px; color: #fff; text-decoration: none; font-size: 17px; line-height: 1; font-weight: 500; letter-spacing: 0.24em }
@@ -1284,3 +1284,8 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
    déjà un bouton bleu. */
 :is(.sy-nav-lien, .sy-nav-menu)[aria-current="page"] { color: var(--sy-serif-heros); color: color-mix(in srgb, currentColor 32%, #508aef) }
 .sy-menu-lien[aria-current="page"] { color: var(--sy-bleu) }
+
+/* Le pied de page : le fond bleu nuit des héros (`sy-nuit`) et leurs petits points, plutôt que le bleu foncé d'avant. */
+.sy-pied { position: relative; overflow: clip; color: var(--sy-texte-pied) }
+.sy-pied-contenu { position: relative }
+.sy-pied .sy-heros-points { -webkit-mask-image: radial-gradient(60% 100% at 50% 50%, transparent 45%, #000 112%); mask-image: radial-gradient(60% 100% at 50% 50%, transparent 45%, #000 112%) }
