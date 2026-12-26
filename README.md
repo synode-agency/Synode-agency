@@ -61,10 +61,12 @@ les nouvelles (`next.config.ts`).
 
 ## Ce que fait le site
 
-- **Prise de rendez-vous** (page Contact) : la carte n'appelle Cal.com
-  **qu'au clic**. Les jours et les heures s'affichent alors dans le dessin du
-  site, puis le formulaire de Cal.com pour l'heure choisie. Si Cal.com ne
-  répond pas, son agenda complet prend la place.
+- **Prise de rendez-vous** (page Contact) : l'agenda s'affiche dès l'arrivée,
+  dans le dessin du site. Les heures viennent de **notre serveur**, qui les lit
+  chez Cal.com (`src/app/api/rendez-vous/`) : le navigateur du visiteur ne
+  demande rien à Cal.com avant un clic. « Confirmer » charge le formulaire de
+  Cal.com pour l'heure choisie. Si les heures ne viennent pas, un bouton ouvre
+  l'agenda chez Cal.com.
 - **La phrase du projet** : le champ « Votre projet en une phrase », en bas des
   pages, garde ce qu'on y écrit dans le navigateur (stockage de session) et le
   transmet au rendez-vous (`src/lib/projet.ts`).
@@ -108,6 +110,7 @@ src/
 │   ├── (en)/en/            Pages anglaises, sous /en
 │   ├── (carte)/            Cartes de visite virtuelles
 │   ├── api/contact/        Réception du formulaire
+│   ├── api/rendez-vous/    Heures de rendez-vous d'un mois, lues chez Cal.com
 │   ├── site-shell.tsx      <html>, polices et feuilles de style des deux langues
 │   ├── sitemap.ts, robots.ts, global-not-found.tsx, global-error.tsx
 │   └── globals.css         Tailwind, et rien d'autre
@@ -161,10 +164,11 @@ appels finaux), le blanc et un gris-bleu très pâle.
 - **Manrope** pour tout le texte, **Geist Mono** pour les repères (barre
   numérotée, étiquettes), **Instrument Serif** italique pour les mots mis en
   valeur.
-- Sous 820 px de large, l'en-tête passe sur deux lignes ; sous 760 px, tout
-  passe sur une colonne et les textes des cartes se centrent. Restent à gauche
-  les questions, les listes à coches, les champs du formulaire, les pages
-  légales et le pied de page.
+- Sur ordinateur, l'en-tête se replie dès que la page défile : il ne reste que
+  le N du logo et le bouton ☰. Sous 820 px de large, il est toujours ainsi.
+- Sous 760 px, tout passe sur une colonne et les textes des cartes se centrent.
+  Restent à gauche les questions, les listes à coches, les champs du
+  formulaire, les pages légales et le pied de page.
 
 ---
 
@@ -182,7 +186,7 @@ npm run dev                  # http://localhost:3000
 
 Le site se consulte en entier sans aucune variable d'environnement : le
 formulaire indique alors qu'il n'est pas configuré, et la carte du rendez-vous
-s'affiche sans son bouton.
+que ses heures ne s'affichent pas pour le moment.
 
 Pour le voir depuis un téléphone sur le même réseau : `http://<ip-de-l-ordinateur>:3000`.
 

@@ -54,7 +54,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
         </p>
       </Heros>
 
-      <Barre num={1} nom={contexte.nom} premiere />
+      <Barre num={1} nom={contexte.nom} />
       <section className="sy-section" style={{ padding: "92px 32px 92px" }}>
         <p className="sy-etude-intro sy-apparait">{riche(contexte.texte)}</p>
         <h2 className="sy-bref-titre sy-apparait">{contexte.bref}</h2>

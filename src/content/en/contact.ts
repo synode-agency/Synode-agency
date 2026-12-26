@@ -8,20 +8,13 @@ export const contact = {
   heros: {
     titre: "Let’s talk about *your project.*",
     texte: "A 30-minute video call to understand your needs and see whether we can help. Free, with no obligation.",
-    promesses: [
-      { titre: "30-minute video call", texte: "By appointment." },
-      { titre: "Free, no obligation", texte: "You owe us nothing." },
-      { titre: "In French or English", texte: "With both founders." },
-    ],
   },
 
   agenda: {
     fondateurs: ["Antonino Lo Bianco", "Killian Schoebben"],
     titre: "Choose your appointment",
-    texte: "A free first call, by appointment. A project only starts once a written scope has been agreed.",
     votreProjet: "Your project:",
     guillemets: ["“", "”"],
-    bouton: "Book an appointment",
     enSavoirPlus: "Learn more",
     direct: "Open on Cal.com",
     infos: ["30 min", "Google Meet", "French or English"],
@@ -29,7 +22,7 @@ export const contact = {
     moisSuivant: "Next month",
     semaine: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     heures: "Appointment times",
-    chargementHeures: "Finding appointment times…",
+    chargementHeures: "Finding times…",
     aucunJour: "No appointment times this month",
     voirMoisSuivant: "See next month",
     fuseau: "Time zone:",
@@ -38,9 +31,10 @@ export const contact = {
     aucunChoix: "pick a day, then a time",
     confirmer: "Confirm",
     changer: "Choose another time",
-    chargement: "Loading the calendar…",
     chargementFormulaire: "Loading the form…",
-    note: "The calendar and bookings are handled by Cal.com, loaded only when you ask. Its form may then use its own cookies.",
+    panne: "Appointment times can’t be shown right now. You can pick yours directly on Cal.com.",
+    sansJavascript: "This calendar needs JavaScript. You can open it on Cal.com, below.",
+    note: "Bookings are handled by Cal.com, loaded only once you confirm. Its form may then use its own cookies.",
   },
 
   ecrire: {

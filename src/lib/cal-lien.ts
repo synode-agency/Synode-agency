@@ -27,3 +27,6 @@ export function bookingUrl(value: string | undefined) {
     return null;
   }
 }
+
+/** Le chemin du rendez-vous, sans `/embed` : « synode-agency/30min ». */
+export const cheminCal = (url: URL) => url.pathname.replace(/^\/+|\/+$/g, "").replace(/\/embed$/, "");

@@ -19,7 +19,7 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: { notice: "19 décembre 2026", privacy: "23 décembre 2026" },
+  updated: { notice: "19 décembre 2026", privacy: "26 décembre 2026" },
 
   /* --------------------------------------------------- Mentions légales */
   notice: [
@@ -158,7 +158,7 @@ export const legalTexts: LegalTexts = {
         {
           list: [
             "**Stockage de session** : la phrase qui décrit votre projet, écrite dans le champ « Votre projet en une phrase », reste dans votre navigateur jusqu’à la fermeture de l’onglet ; elle n’est transmise à Cal.com que lorsque vous ouvrez son formulaire de réservation (voir ci-dessous).",
-            "**Cal.com** : rien n’est demandé à Cal.com avant que vous cliquiez sur « Prendre rendez-vous ». Votre navigateur lui demande alors les heures de rendez-vous possibles, sans cookie ; comme pour toute connexion, Cal.com reçoit votre adresse IP et des informations techniques sur votre navigateur. Son formulaire de réservation ne se charge qu’une fois une heure choisie et confirmée : Cal.com dépose alors un cookie technique de sécurité (« __cf_bm », 30 minutes) et un identifiant de session (« uid »), effacé à la fermeture du navigateur. Si ces heures ne peuvent pas être lues, l’agenda complet de Cal.com se charge dès votre clic, avec les mêmes cookies.",
+            "**Cal.com** : la page Contact affiche les heures de rendez-vous possibles. C’est notre serveur qui les demande à Cal.com, sans rien lui transmettre de vous : votre navigateur, lui, ne contacte pas Cal.com. Le formulaire de réservation ne se charge qu’une fois une heure choisie et confirmée. Comme pour toute connexion, Cal.com reçoit alors votre adresse IP et des informations techniques sur votre navigateur, et dépose un cookie technique de sécurité (« __cf_bm », 30 minutes) et un identifiant de session (« uid »), effacé à la fermeture du navigateur. Si ces heures ne peuvent pas être lues, un lien vous propose d’ouvrir l’agenda sur le site de Cal.com.",
             "**E-mails** : Brevo mesure l’ouverture et les clics de manière anonymisée, sans lien avec votre adresse.",
           ],
         },

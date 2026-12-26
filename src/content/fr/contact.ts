@@ -1,7 +1,7 @@
 /**
  * LA PAGE CONTACT : le héros et la carte du rendez-vous, puis « Écrire »
- * (les coordonnées et le formulaire) et « La suite » en trois étapes. Pas
- * de questions ni d'appel final : la page est elle-même l'appel.
+ * (la carte des coordonnées et du formulaire) et « La suite » en trois
+ * étapes. Pas de questions ni d'appel final : la page est elle-même l'appel.
  *
  * LE VOCABULAIRE DU RENDEZ-VOUS (05/12/2026, accord d'Antonino) : ni
  * « créneaux libres » ni « disponibilités » à l'écran : l'agenda fixe un
@@ -14,22 +14,15 @@ export const contact = {
   heros: {
     titre: "Parlons de *votre projet.*",
     texte: "30 minutes en visio pour comprendre votre besoin et voir si nous pouvons vous aider. Gratuit et sans engagement.",
-    promesses: [
-      { titre: "30 minutes en visio", texte: "Sur rendez-vous." },
-      { titre: "Gratuit, sans engagement", texte: "Vous ne nous devez rien." },
-      { titre: "En français ou en anglais", texte: "Avec les deux fondateurs." },
-    ],
   },
 
-  /* LA CARTE DU RENDEZ-VOUS. Fermée : les deux photos, un texte et le
-     bouton. Ouverte : le mois, les heures, puis le formulaire de Cal.com. */
+  /* LA CARTE DU RENDEZ-VOUS : les deux photos, les trois conditions, le mois
+     et ses heures, puis le formulaire de Cal.com. */
   agenda: {
     fondateurs: ["Antonino Lo Bianco", "Killian Schoebben"],
     titre: "Choisissez votre rendez-vous",
-    texte: "Un premier échange gratuit, sur rendez-vous. Un projet ne démarre qu’après un cadrage écrit et accepté.",
     votreProjet: "Votre projet\u00a0:",
     guillemets: ["«\u00a0", "\u00a0»"],
-    bouton: "Prendre rendez-vous",
     enSavoirPlus: "En savoir plus",
     direct: "Ouvrir sur Cal.com",
     infos: ["30 min", "Google Meet", "Français ou anglais"],
@@ -37,7 +30,7 @@ export const contact = {
     moisSuivant: "Mois suivant",
     semaine: ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."],
     heures: "Heures de rendez-vous",
-    chargementHeures: "Recherche des heures de rendez-vous…",
+    chargementHeures: "Recherche des heures…",
     aucunJour: "Aucun rendez-vous possible ce mois-ci",
     voirMoisSuivant: "Voir le mois suivant",
     fuseau: "Fuseau horaire\u00a0:",
@@ -47,9 +40,10 @@ export const contact = {
     aucunChoix: "choisissez un jour, puis une heure",
     confirmer: "Confirmer",
     changer: "Choisir une autre heure",
-    chargement: "Chargement de l’agenda…",
     chargementFormulaire: "Chargement du formulaire…",
-    note: "L’agenda et la réservation sont gérés par Cal.com, chargé seulement à votre demande. Son formulaire peut alors utiliser ses propres cookies.",
+    panne: "Les heures de rendez-vous ne s’affichent pas pour le moment. Vous pouvez choisir la vôtre directement sur Cal.com.",
+    sansJavascript: "Cet agenda a besoin de JavaScript. Vous pouvez l’ouvrir sur Cal.com, ci-dessous.",
+    note: "La réservation est gérée par Cal.com, chargé seulement quand vous confirmez. Son formulaire peut alors utiliser ses propres cookies.",
   },
 
   ecrire: {

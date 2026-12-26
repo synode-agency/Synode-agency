@@ -134,7 +134,7 @@ export function FormulaireContact({ locale, copy }: { locale: Locale; copy: Cont
     /* `method="post"` et le bouton désactivé tant que React n'a pas pris la
        main : sans ça, un clic trop tôt envoyait le formulaire en GET, avec
        les données dans l'adresse. */
-    <form ref={formulaire} className="sy-formulaire sy-apparait sy-g2" method="post" noValidate onSubmit={envoyer}>
+    <form ref={formulaire} className="sy-formulaire sy-g2" method="post" noValidate onSubmit={envoyer}>
       <noscript>
         <p className="sy-message">{textes.sansJavascript}</p>
       </noscript>

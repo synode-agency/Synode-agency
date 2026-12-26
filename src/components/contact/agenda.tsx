@@ -2,23 +2,26 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { AgendaCopy } from "@/content";
+import { creneauxDuMois, jourDans, type JoursLibres } from "@/lib/cal-creneaux";
 import { agendaCal } from "@/lib/cal-embed";
-import { creneauxDuMois, lireLienCal, type JoursLibres } from "@/lib/cal-creneaux";
-import { bookingUrl, lienCal } from "@/lib/cal-lien";
+import { bookingUrl, cheminCal, lienCal } from "@/lib/cal-lien";
 import { cx } from "@/lib/cx";
 import { CHAMP_CAL_PROJET, lireProjet } from "@/lib/projet";
-import { ANCHORS, ROUTES, path, type Locale } from "@/lib/routes";
+import { ROUTES, path, type Locale } from "@/lib/routes";
+import { Cellules } from "./cellules";
 
 /* Lu dans le navigateur seulement (rien côté serveur) : la page est
-   construite d'avance, et la date du serveur n'est pas celle du visiteur. */
+   construite d'avance, et ni la date ni le fuseau du serveur ne sont ceux
+   du visiteur. */
 const suivreRien = () => () => {};
 const rienCoteServeur = () => null;
 const deux = (n: number) => String(n).padStart(2, "0");
 const cleMois = (d: Date) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}`;
 const cleJour = (d: Date) => `${cleMois(d)}-${deux(d.getDate())}`;
 const lireAujourdhui = () => cleJour(new Date());
+const lireFuseau = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Brussels";
 const decaler = (mois: string, n: number) => {
   const [a, m] = mois.split("-").map(Number);
   return cleMois(new Date(a, m - 1 + n, 1));
@@ -29,15 +32,18 @@ const dateDe = (jour: string) => {
 };
 const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-/** Les cases d'un mois, lundi d'abord : des vides, puis les jours. */
-function casesDuMois(mois: string): (number | null)[] {
+/** Les cases d'un mois, lundi d'abord : des vides, les jours, et des vides encore pour cinq semaines au moins. */
+function casesDuMois(mois: string | null): (number | null)[] {
+  const vides = (n: number) => Array<null>(Math.max(0, n)).fill(null);
+  if (!mois) return vides(35);
   const [annee, m] = mois.split("-").map(Number);
   const decalage = (new Date(annee, m - 1, 1).getDay() + 6) % 7;
   const jours = new Date(annee, m, 0).getDate();
-  return [...Array<null>(decalage).fill(null), ...Array.from({ length: jours }, (_, i) => i + 1)];
+  return [...vides(decalage), ...Array.from({ length: jours }, (_, i) => i + 1), ...vides(35 - decalage - jours)];
 }
 
 const PHOTOS = ["/equipe/antonino-lo-bianco.webp", "/equipe/killian-schoebben.webp"];
+const PICTOS_INFOS = ["duree", "visio", "langues"] as const;
 
 /** L'espace de noms de l'agenda dans le script de Cal.com (un nouveau, numéroté, à chaque chargement). */
 const ESPACE = "rdv";
@@ -65,22 +71,22 @@ const COULEURS = {
 type Choix = { debut: string; libelle: string };
 
 /**
- * LA CARTE DU RENDEZ-VOUS, en bas du héros de la page Contact.
+ * LA CARTE DU RENDEZ-VOUS, à cheval sur le bas du héros de la page Contact :
+ * les deux fondateurs, les trois conditions, puis l'agenda, affiché tout de
+ * suite (demande d'Antonino, 26/12/2026).
  *
- * RIEN N'EST DEMANDÉ À CAL.COM AVANT LE CLIC (règle du 29/11/2026) :
- * - fermée, elle montre les deux fondateurs, un texte et le bouton
- *   « Prendre rendez-vous » ; si le visiteur a écrit une phrase dans
- *   l'appel final d'une autre page, elle la reprend ;
- * - au clic, les jours et les heures viennent de Cal.com (`creneauxDuMois`,
- *   sans cookie) ; le premier jour possible est choisi d'avance, l'heure
- *   jamais ;
- * - « Confirmer » charge le FORMULAIRE DE CAL.COM pour l'heure choisie
- *   (son script officiel, `agendaCal`), à la place du mois ; « Choisir une
- *   autre heure » y revient ;
- * - si les heures ne viennent pas (Cal.com injoignable, son API changée),
- *   l'agenda complet de Cal.com prend la place (vue « secours »).
- * Le lien est celui de la langue de la page (`lienCal`) ; la phrase du
- * projet est transmise à Cal.com, dans ses notes.
+ * LE NAVIGATEUR NE DEMANDE RIEN À CAL.COM AVANT UN CLIC (règle du
+ * 29/11/2026) :
+ * - les heures du mois viennent de notre serveur, qui les lit chez Cal.com
+ *   (`creneauxDuMois`) ; le premier jour possible est choisi d'avance,
+ *   l'heure jamais ;
+ * - « Confirmer » charge le FORMULAIRE DE CAL.COM pour l'heure choisie (son
+ *   script officiel, `agendaCal`), à la place du mois ; « Choisir une autre
+ *   heure » y revient ;
+ * - si les heures ne viennent pas, un lien ouvre l'agenda chez Cal.com.
+ * Le lien est celui de la langue de la page (`lienCal`). Si le visiteur a
+ * écrit une phrase dans l'appel final d'une autre page, la carte la reprend
+ * et la transmet à Cal.com, dans ses notes.
  */
 export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Locale; copy: AgendaCopy; id: string; nouvelOnglet: string }) {
   const fr = locale === "fr";
@@ -88,30 +94,25 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
   const url = bookingUrl(lienCal(locale));
   const projet = useSyncExternalStore(suivreRien, lireProjet, rienCoteServeur);
   if (url && projet) url.searchParams.set(CHAMP_CAL_PROJET, projet);
-  /* Le chemin de l'événement (« synode/30min »), sans `/embed`. */
-  const lien = url ? url.pathname.replace(/^\/+|\/+$/g, "").replace(/\/embed$/, "") : "";
-  const compteCal = lien ? lireLienCal(lien) : null;
-  const compte = compteCal?.compte;
-  const evenement = compteCal?.evenement;
+  /* Le chemin du rendez-vous (« synode/30min »). */
+  const lien = url ? cheminCal(url) : "";
 
   const aujourdhui = useSyncExternalStore(suivreRien, lireAujourdhui, rienCoteServeur);
-  const [vue, setVue] = useState<"ferme" | "calendrier" | "formulaire" | "secours">("ferme");
+  const fuseau = useSyncExternalStore(suivreRien, lireFuseau, rienCoteServeur);
+  const [vue, setVue] = useState<"calendrier" | "formulaire" | "panne">(lien ? "calendrier" : "panne");
   const [moisChoisi, setMoisChoisi] = useState<string | null>(null);
   const mois = moisChoisi ?? (aujourdhui ? aujourdhui.slice(0, 7) : null);
-  const [fuseau, setFuseau] = useState<{ id: string; nom: string } | null>(null);
   const [donnees, setDonnees] = useState<Record<string, JoursLibres>>({});
   const [jourChoisi, setJourChoisi] = useState<string | null>(null);
   const [choix, setChoix] = useState<Choix | null>(null);
   const [calPret, setCalPret] = useState(false);
-  /* À l'ouverture, un mois sans rendez-vous passe au suivant (deux fois au
+  /* À l'arrivée, un mois sans rendez-vous passe au suivant (deux fois au
      plus) ; plus après un choix du visiteur. */
-  const avance = useRef(0);
+  const avance = useRef(2);
   const boite = useRef<HTMLDivElement>(null);
-  const titreMois = useRef<HTMLElement>(null);
   const titreJour = useRef<HTMLParagraphElement>(null);
   const conteneur = useRef<HTMLDivElement>(null);
-  /* Ce que le cadre de Cal.com montre déjà (l'heure, ou « secours ») : rien
-     n'est rechargé deux fois. */
+  /* L'heure que le cadre de Cal.com montre déjà : rien n'est rechargé deux fois. */
   const charge = useRef<string | null>(null);
   const numero = useRef(0);
 
@@ -119,7 +120,8 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
     () => ({
       mois: new Intl.DateTimeFormat(langue, { month: "long", year: "numeric" }),
       jour: new Intl.DateTimeFormat(langue, { weekday: "long", day: "numeric", month: "long" }),
-      heure: new Intl.DateTimeFormat(langue, { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: fuseau?.id }),
+      heure: new Intl.DateTimeFormat(langue, { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: fuseau ?? undefined }),
+      fuseau: new Intl.DateTimeFormat(langue, { timeZoneName: "longGeneric", timeZone: fuseau ?? undefined }),
     }),
     [langue, fuseau],
   );
@@ -131,39 +133,13 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
     return fr ? `${Number(h)}\u00a0h\u00a0${m}` : `${h}:${m}`;
   };
   const libelleJour = (jour: string) => formats.jour.format(dateDe(jour));
+  const nomDuFuseau = () => formats.fuseau.formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value ?? fuseau;
 
-  const secours = useCallback(() => {
-    setCalPret(false);
-    setVue("secours");
-  }, []);
-
-  /* La carte change de hauteur d'une vue à l'autre : elle reste à l'écran. */
-  const montrerCarte = (block: ScrollLogicalPosition) => boite.current?.scrollIntoView({ block });
-
-  const ouvrir = () => {
-    if (!compte) {
-      secours();
-      return;
-    }
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Brussels";
-    const nom = new Intl.DateTimeFormat(langue, { timeZoneName: "longGeneric", timeZone: zone })
-      .formatToParts(new Date())
-      .find((p) => p.type === "timeZoneName")?.value;
-    setFuseau({ id: zone, nom: nom || zone });
-    avance.current = 2;
-    setVue("calendrier");
-    /* Le bouton cliqué disparaît : le focus va au mois. */
-    requestAnimationFrame(() => {
-      montrerCarte("nearest");
-      titreMois.current?.focus({ preventScroll: true });
-    });
-  };
-
-  /* Les jours et les heures du mois, lus chez Cal.com après le clic. */
+  /* Les jours et les heures du mois affiché. */
   useEffect(() => {
-    if (vue !== "calendrier" || !compte || !evenement || !fuseau || !mois || donnees[mois]) return;
+    if (vue !== "calendrier" || !fuseau || !mois || donnees[mois]) return;
     const arret = new AbortController();
-    creneauxDuMois({ compte, evenement }, mois, fuseau.id, arret.signal).then(
+    creneauxDuMois(locale, mois, fuseau, arret.signal).then(
       (jours) => {
         setDonnees((d) => ({ ...d, [mois]: jours }));
         if (avance.current > 0 && Object.keys(jours).length === 0) {
@@ -172,19 +148,18 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
         }
       },
       () => {
-        if (!arret.signal.aborted) secours();
+        if (!arret.signal.aborted) setVue("panne");
       },
     );
     return () => arret.abort();
-  }, [vue, compte, evenement, fuseau, mois, donnees, secours]);
+  }, [vue, locale, fuseau, mois, donnees]);
 
-  /* Le formulaire de Cal.com (ou son agenda complet, en secours). */
+  /* Le formulaire de Cal.com, pour l'heure confirmée. */
   useEffect(() => {
     const el = conteneur.current;
-    if ((vue !== "formulaire" && vue !== "secours") || !el || !lien) return;
-    const cle = vue === "formulaire" ? (choix?.debut ?? "") : "secours";
-    if (charge.current !== cle) {
-      charge.current = cle;
+    if (vue !== "formulaire" || !el || !choix || !fuseau) return;
+    if (charge.current !== choix.debut) {
+      charge.current = choix.debut;
       numero.current += 1;
       el.replaceChildren();
       const cal = agendaCal(`${ESPACE}${numero.current}`);
@@ -195,18 +170,19 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
           el.querySelector("iframe")?.focus();
         },
       });
-      const heure =
-        vue === "formulaire" && choix
-          ? (() => {
-              const d = new Date(choix.debut);
-              const jour = fuseau ? new Intl.DateTimeFormat("en-CA", { timeZone: fuseau.id }).format(d) : choix.debut.slice(0, 10);
-              return { date: jour, month: jour.slice(0, 7), slot: d.toISOString() };
-            })()
-          : {};
+      const debut = new Date(choix.debut);
+      const jour = jourDans(fuseau)(debut);
       cal("inline", {
         elementOrSelector: el,
         calLink: lien,
-        config: { layout: "month_view", theme: "light", ...heure, ...(projet ? { [CHAMP_CAL_PROJET]: projet } : {}) },
+        config: {
+          layout: "month_view",
+          theme: "light",
+          date: jour,
+          month: jour.slice(0, 7),
+          slot: debut.toISOString(),
+          ...(projet ? { [CHAMP_CAL_PROJET]: projet } : {}),
+        },
       });
       cal("ui", { theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: { light: COULEURS } });
     }
@@ -236,7 +212,8 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
     if (!choix) return;
     setCalPret(false);
     setVue("formulaire");
-    requestAnimationFrame(() => montrerCarte("start"));
+    /* La carte change de hauteur : elle reste à l'écran. */
+    requestAnimationFrame(() => boite.current?.scrollIntoView({ block: "start" }));
   };
   const changer = () => {
     charge.current = null;
@@ -244,75 +221,33 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
     requestAnimationFrame(() => titreJour.current?.focus({ preventScroll: true }));
   };
 
-  /* « · Ouvrir sur Cal.com ↗ », sous la carte fermée comme sous l'agenda. */
-  const ailleurs = url && (
-    <>
-      {" · "}
-      <a href={url.toString()} target="_blank" rel="noopener">
+  const surCal = (classe?: string) =>
+    url && (
+      <a className={classe} href={url.toString()} target="_blank" rel="noopener">
         {copy.direct} ↗<span className="sy-invisible"> {nouvelOnglet}</span>
       </a>
-    </>
-  );
-
-  const fermee = (
-    <>
-      <div className="sy-rdv-photos">
-        {PHOTOS.map((photo, i) => (
-          <Image
-            key={photo}
-            className="sy-rdv-photo"
-            src={photo}
-            alt={copy.fondateurs[i]}
-            width={1100}
-            height={1100}
-            sizes="70px"
-            style={i > 0 ? { marginLeft: -14 } : undefined}
-          />
-        ))}
-      </div>
-      <h2 className="sy-rdv-titre">{copy.titre}</h2>
-      <p className="sy-rdv-texte" style={projet ? { marginBottom: 12 } : undefined}>
-        {copy.texte}
-      </p>
-      {projet && (
-        <p className="sy-rdv-projet">
-          <span>{copy.votreProjet}</span> {copy.guillemets[0]}
-          {projet}
-          {copy.guillemets[1]}
-        </p>
-      )}
-      {lien && (
-        <button className="sy-rdv-bouton" type="button" onClick={ouvrir}>
-          {copy.bouton}
-        </button>
-      )}
-      <p className="sy-rdv-liens">
-        <a href={`#${ANCHORS.next}`}>{copy.enSavoirPlus}</a>
-        {ailleurs}
-      </p>
-    </>
-  );
+    );
 
   /* Une `key` pour le calendrier, une pour le cadre : Cal.com écrit dans le
      cadre, qui ne doit pas resservir de colonne au calendrier. */
-  const calendrier = vue === "calendrier" && mois && (
+  const calendrier = (
     <div key="calendrier" className="sy-ag">
       <div>
         <div className="sy-ag-mois">
-          <b ref={titreMois} id={`${id}-mois`} tabIndex={-1} aria-live="polite">
-            {majuscule(formats.mois.format(dateDe(`${mois}-01`)))}
+          <b id={`${id}-mois`} aria-live="polite">
+            {mois ? majuscule(formats.mois.format(dateDe(`${mois}-01`))) : "\u00a0"}
           </b>
           <span className="sy-ag-fleches">
             <button
               className="sy-ag-fleche"
               type="button"
               aria-label={copy.moisPrecedent}
-              disabled={!aujourdhui || mois <= aujourdhui.slice(0, 7)}
+              disabled={!mois || !aujourdhui || mois <= aujourdhui.slice(0, 7)}
               onClick={() => aller(-1)}
             >
               <Chevron trace="M8 2L4 6l4 4" />
             </button>
-            <button className="sy-ag-fleche" type="button" aria-label={copy.moisSuivant} onClick={() => aller(1)}>
+            <button className="sy-ag-fleche" type="button" aria-label={copy.moisSuivant} disabled={!mois} onClick={() => aller(1)}>
               <Chevron trace="M4 2l4 4-4 4" />
             </button>
           </span>
@@ -346,16 +281,27 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
 
       <div className="sy-ag-cote">
         {!jours && (
-          <p className="sy-ag-etat" role="status">
-            {copy.chargementHeures}
-          </p>
+          /* La place des heures, le temps qu'elles arrivent. */
+          <>
+            <p className="sy-ag-titre" role="status">
+              {mois ? copy.chargementHeures : "\u00a0"}
+            </p>
+            <noscript>
+              <p className="sy-ag-fuseau">{copy.sansJavascript}</p>
+            </noscript>
+            <div className="sy-ag-heures est-attente" aria-hidden="true">
+              {Array.from({ length: 21 }, (_, i) => (
+                <span key={i} className="sy-ag-heure" />
+              ))}
+            </div>
+          </>
         )}
         {jours && jourActif && (
           <>
             <p ref={titreJour} className="sy-ag-titre" tabIndex={-1}>
               {majuscule(libelleJour(jourActif))}
             </p>
-            <div className={cx("sy-ag-heures", heures.length > 6 && "est-double")} role="group" aria-label={copy.heures}>
+            <div className="sy-ag-heures" role="group" aria-label={copy.heures}>
               {heures.map((debut) => (
                 <button
                   key={debut}
@@ -369,7 +315,7 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
               ))}
             </div>
             <p className="sy-ag-fuseau">
-              {copy.fuseau} {fuseau?.nom}
+              {copy.fuseau} {nomDuFuseau()}
             </p>
           </>
         )}
@@ -385,54 +331,68 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
     </div>
   );
 
-  const cadre = (vue === "formulaire" || vue === "secours") && (
+  const cadre = (
     <div key="cadre" className="sy-ag-cadre">
       {!calPret && (
         <p className="sy-ag-etat" role="status">
-          {vue === "formulaire" ? copy.chargementFormulaire : copy.chargement}
+          {copy.chargementFormulaire}
         </p>
       )}
       <div ref={conteneur} className="sy-ag-cadre-cal" data-pret={calPret ? "" : undefined} />
     </div>
   );
 
-  const ouverte = (
-    <>
-      <h2 className="sy-rdv-titre">{copy.titre}</h2>
-      <p className="sy-ag-infos">
-        {copy.infos.map((info) => (
-          <span key={info}>{info}</span>
-        ))}
-      </p>
-      {calendrier || cadre}
-      {vue !== "secours" && (
-        <div className="sy-ag-pied">
-          <p>
-            {copy.votreRdv} {choix ? <b>{choix.libelle}</b> : <span>{copy.aucunChoix}</span>}
-          </p>
-          {vue === "formulaire" ? (
-            <button className="sy-bouton-contour" type="button" onClick={changer}>
-              {copy.changer}
-            </button>
-          ) : (
-            <button className="sy-bouton" type="button" disabled={!choix} onClick={confirmer}>
-              {copy.confirmer}
-            </button>
-          )}
-        </div>
-      )}
-      <p className="sy-ag-note">
-        {copy.note} <Link href={path(locale, ROUTES.privacy)}>{copy.enSavoirPlus}</Link>
-        {ailleurs}
-      </p>
-    </>
-  );
-
   return (
     /* L'ancre est sur cette boîte, pas sur la carte : la carte glisse vers sa
        place en arrivant, et la page se serait arrêtée trop bas. */
-    <div ref={boite} id={id} style={{ width: "100%", maxWidth: 860 }}>
-      <div className="sy-rdv sy-entre">{vue === "ferme" ? fermee : ouverte}</div>
+    <div ref={boite} id={id} className="sy-rdv-boite">
+      <div className="sy-rdv sy-entre">
+        <div className="sy-rdv-photos">
+          {PHOTOS.map((photo, i) => (
+            <Image key={photo} className="sy-rdv-photo" src={photo} alt={copy.fondateurs[i]} width={1100} height={1100} sizes="90px" />
+          ))}
+        </div>
+        <h2 className="sy-rdv-titre">{copy.titre}</h2>
+        <Cellules cellules={PICTOS_INFOS.map((picto, i) => ({ cle: picto, picto, contenu: copy.infos[i] }))} />
+
+        <div className="sy-rdv-corps">
+          {projet && (
+            <p className="sy-rdv-projet">
+              <span>{copy.votreProjet}</span> {copy.guillemets[0]}
+              {projet}
+              {copy.guillemets[1]}
+            </p>
+          )}
+          {vue === "calendrier" && calendrier}
+          {vue === "formulaire" && cadre}
+          {vue === "panne" ? (
+            <div className="sy-ag-panne" role="status">
+              <p>{copy.panne}</p>
+              {surCal("sy-bouton")}
+            </div>
+          ) : (
+            <>
+              <div className="sy-ag-pied">
+                <p>
+                  {copy.votreRdv} {choix ? <b>{choix.libelle}</b> : <span>{copy.aucunChoix}</span>}
+                </p>
+                {vue === "formulaire" ? (
+                  <button className="sy-bouton-contour" type="button" onClick={changer}>
+                    {copy.changer}
+                  </button>
+                ) : (
+                  <button className="sy-bouton" type="button" disabled={!choix} onClick={confirmer}>
+                    {copy.confirmer}
+                  </button>
+                )}
+              </div>
+              <p className="sy-ag-note">
+                {copy.note} <Link href={path(locale, ROUTES.privacy)}>{copy.enSavoirPlus}</Link> · {surCal()}
+              </p>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

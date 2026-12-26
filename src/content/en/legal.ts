@@ -19,7 +19,7 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: { notice: "19 December 2026", privacy: "23 December 2026" },
+  updated: { notice: "19 December 2026", privacy: "26 December 2026" },
 
   /* ------------------------------------------------------- Legal notice */
   notice: [
@@ -158,7 +158,7 @@ export const legalTexts: LegalTexts = {
         {
           list: [
             "**Session storage**: the sentence describing your project, typed into the “Your project in one sentence” field, stays in your browser until you close the tab; it is only sent to Cal.com when you open its booking form (see below).",
-            "**Cal.com**: nothing is requested from Cal.com until you click “Book an appointment”. Your browser then asks it for the available appointment times, without cookies; as with any connection, Cal.com receives your IP address and technical information about your browser. Its booking form only loads once you choose and confirm a time: Cal.com then sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. If these times cannot be retrieved, the full Cal.com calendar loads as soon as you click, with the same cookies.",
+            "**Cal.com**: the Contact page shows the available appointment times. Our server requests them from Cal.com without passing on anything about you; your browser itself does not contact Cal.com. The booking form only loads once you choose and confirm a time. As with any connection, Cal.com then receives your IP address and technical information about your browser, and sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. If these times cannot be retrieved, a link lets you open the calendar on Cal.com’s own website.",
             "**Emails**: Brevo measures opens and clicks in anonymised form, without linking them to your address.",
           ],
         },

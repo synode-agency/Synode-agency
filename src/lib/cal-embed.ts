@@ -2,8 +2,8 @@
  * LE SCRIPT D'INTÉGRATION OFFICIEL DE CAL.COM (29/11/2026, page Contact) :
  * l'extrait que Cal.com donne pour intégrer un agenda, réécrit en
  * TypeScript. Il ne fait RIEN tant qu'on ne l'appelle pas : la page Contact
- * ne l'appelle qu'au clic sur « Afficher les créneaux » (les cookies de
- * Cal.com, voir `AgendaContact`). Il pose alors `window.Cal`, une file
+ * ne l'appelle qu'au clic sur « Confirmer », une heure choisie (les cookies
+ * de Cal.com, voir `AgendaContact`). Il pose alors `window.Cal`, une file
  * d'attente des commandes, et charge `embed.js` depuis Cal.com, qui les
  * exécute une fois arrivé.
  *

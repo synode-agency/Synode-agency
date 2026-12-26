@@ -9,13 +9,14 @@ import { ANCHORS, ROUTES, bookingAnchor, getContent, homePath, path, type Locale
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
 import { AgendaContact } from "./agenda";
+import { Cellules } from "./cellules";
 import { FormulaireContact } from "./formulaire";
 
 /**
- * LA PAGE CONTACT : le héros, avec trois promesses et la carte du
+ * LA PAGE CONTACT : le héros et, à cheval sur son bas, la carte du
  * rendez-vous (l'ancre des boutons de réservation de tout le site) ;
- * « Écrire », les coordonnées et le formulaire ; « La suite », en trois
- * étapes.
+ * « Écrire », la carte des coordonnées et du formulaire ; « La suite », en
+ * trois étapes.
  */
 export function ContactPage({ locale }: { locale: Locale }) {
   const { site, pieces, contact } = getContent(locale);
@@ -64,36 +65,41 @@ export function ContactPage({ locale }: { locale: Locale }) {
     <Shell locale={locale} route={ROUTES.contact}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />
 
-      <Heros nom={pieces.presentation} marges="170px 32px 90px">
+      <Heros
+        nom={pieces.presentation}
+        className="sy-cheval-contact"
+        cheval={<AgendaContact locale={locale} copy={agenda} id={bookingAnchor(locale)} nouvelOnglet={site.nouvelOnglet} />}
+      >
         <h1 className="sy-h1" style={{ fontSize: "clamp(42px, 5vw / var(--sy-z), 72px)" }}>
           {titreHeros(heros.titre)}
         </h1>
         <p className="sy-heros-texte" style={{ maxWidth: 560 }}>
           {heros.texte}
         </p>
-        <ul className="sy-promesses">
-          {heros.promesses.map(({ titre, texte }) => (
-            <li key={titre} className="sy-promesse">
-              <strong className="sy-avis-nom">{titre}</strong>
-              <span className="sy-promesse-note">{texte}</span>
-            </li>
-          ))}
-        </ul>
-        <AgendaContact locale={locale} copy={agenda} id={bookingAnchor(locale)} nouvelOnglet={site.nouvelOnglet} />
       </Heros>
 
-      <Barre num={1} nom={ecrire.nom} premiere />
+      <Barre num={1} nom={ecrire.nom} />
       <section className="sy-section" id={ANCHORS.form}>
-        <Tete titre={ecrire.titre} texte={ecrire.texte} marge={26} />
-        <p className="sy-coordonnees sy-apparait">
-          <a className="sy-coordonnee" href={`mailto:${site.email}`}>
-            {site.email} <span className="sy-bleu">→</span>
-          </a>{" "}
-          <a className="sy-coordonnee" href={site.telephoneLien}>
-            {site.telephone} <span className="sy-bleu">→</span>
-          </a>
-        </p>
-        <FormulaireContact locale={locale} copy={form} />
+        <Tete titre={ecrire.titre} texte={ecrire.texte} />
+        <div className="sy-ecrire sy-apparait">
+          <Cellules
+            empilees
+            cellules={[
+              { cle: "email", picto: "email", contenu: site.email, lien: `mailto:${site.email}` },
+              ...site.telephones.map(({ prenom, numero, lien }) => ({
+                cle: prenom,
+                picto: "telephone" as const,
+                contenu: (
+                  <>
+                    <span className="sy-bleu">{prenom}</span> {numero}
+                  </>
+                ),
+                lien,
+              })),
+            ]}
+          />
+          <FormulaireContact locale={locale} copy={form} />
+        </div>
         <p className="sy-rgpd sy-apparait">
           {riche(form.rgpd)} <Link href={path(locale, ROUTES.privacy)}>{form.rgpdLien}</Link>
         </p>
