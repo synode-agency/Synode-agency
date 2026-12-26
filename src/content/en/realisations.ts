@@ -178,7 +178,7 @@ export const nexus = {
     texte: "Your criteria, your sources, your CRM: describe how you prospect in one sentence and on a 30-minute call we’ll tell you what a custom tool could do.",
   },
 
-  autre: { key: "coory", etiquette: "Next project", nom: "Coory →" },
+  autre: { key: "coory", etiquette: "Next project", nom: "Coory", precedent: false },
 } as const satisfies EtudeNexus;
 
 export const coory = {
@@ -289,7 +289,7 @@ export const coory = {
       "A gym, a club or a coaching business that wants to run everything from one place: describe what you need in one sentence and we’ll talk it through on a 30-minute call.",
   },
 
-  autre: { key: "nexus", etiquette: "Previous project", nom: "← Nexus" },
+  autre: { key: "nexus", etiquette: "Previous project", nom: "Nexus", precedent: true },
 } as const satisfies EtudeCoory;
 
 export const etudes = [nexus, coory] as const;

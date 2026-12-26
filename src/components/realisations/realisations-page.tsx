@@ -3,6 +3,7 @@ import Link from "next/link";
 import { APERCUS } from "@/components/sections/apercus";
 import { AppelFinal } from "@/components/sections/appel-final";
 import { Barre } from "@/components/sections/barre";
+import { FlecheRonde } from "@/components/sections/fleche-ronde";
 import { GrandePhrase } from "@/components/sections/grande-phrase";
 import { Heros } from "@/components/sections/heros";
 import { riche, titreHeros } from "@/components/sections/riche";
@@ -73,11 +74,7 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
             <div key={key} className={cx("sy-projet sy-cascade", i % 2 === 1 && "est-inverse")}>
               <Link className="sy-projet-image sy-vignette sy-rideau" href={href} aria-label={nom}>
                 <Image className="sy-zoom" {...APERCUS[key]} alt={projet.image} sizes="(max-width: 1108px) 92vw, 600px" style={{ display: "block", width: "100%" }} />
-                <span className="sy-projet-ouvrir" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
+                <FlecheRonde />
               </Link>
               <div className="sy-projet-texte">
                 <p className="sy-label sy-label-bas">{projet.etiquette}</p>

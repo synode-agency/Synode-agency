@@ -105,7 +105,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
       <Barre num={1} nom={methode.nom} premiere />
       <section className="sy-section" id="approche">
         <Tete titre={methode.titre} texte={methode.texte} marge={64} largeurTexte={780} />
-        {/* `--d` : de combien chaque photo dérive pendant qu'on défile. */}
+        {/* `--d` : de combien chaque photo dérive pendant qu'on défile. Sur téléphone, elles sont entières et se chevauchent. */}
         <div className="sy-trio sy-cascade">
           <Image
             className="sy-trio-photo sy-derive sy-rideau"
@@ -113,7 +113,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             alt={methode.photos.tableau}
             width={798}
             height={608}
-            sizes="(max-width: 760px) 60vw, 420px"
+            sizes="(max-width: 760px) 75vw, 420px"
             style={{ "--d": 26 }}
           />
           <Image
@@ -122,7 +122,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             alt={methode.photos.bureau}
             width={1600}
             height={809}
-            sizes="850px"
+            sizes="(max-width: 760px) 92vw, 850px"
             style={{ "--d": 0, height: 430 }}
           />
           <Image
@@ -131,7 +131,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
             alt={methode.photos.debout}
             width={796}
             height={672}
-            sizes="(max-width: 760px) 60vw, 420px"
+            sizes="(max-width: 760px) 75vw, 420px"
             style={{ "--d": -26 }}
           />
         </div>

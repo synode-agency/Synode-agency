@@ -4,12 +4,14 @@ import { APERCUS } from "@/components/sections/apercus";
 import { AppelFinal } from "@/components/sections/appel-final";
 import { Barre } from "@/components/sections/barre";
 import { FilAriane } from "@/components/sections/fil-ariane";
+import { FlecheRonde } from "@/components/sections/fleche-ronde";
 import { Heros } from "@/components/sections/heros";
 import { riche, titreHeros } from "@/components/sections/riche";
 import { SousTitre, Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
-import { ROUTES, getContent, path, type EtudeDeCas, type Locale } from "@/content";
+import { REALISATIONS, ROUTES, getContent, path, type EtudeDeCas, type Locale } from "@/content";
 import { COORY_DEMO } from "@/lib/coory-demo";
+import { cx } from "@/lib/cx";
 import { filAriane } from "@/lib/fil-ariane";
 import { Construit } from "./construit";
 import { Ecrans } from "./ecrans";
@@ -17,7 +19,8 @@ import { Ecrans } from "./ecrans";
 /**
  * UNE ÉTUDE DE CAS, Nexus ou Coory : le héros et l'image du projet ; le
  * contexte, « En bref » ; ce qu'on a construit ; les écrans ; la démo ; la
- * place de l'IA ; les objectifs ; l'appel final ; l'autre étude.
+ * place de l'IA ; les objectifs ; l'appel final ; l'autre étude, dans une
+ * petite carte.
  */
 export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: EtudeDeCas }) {
   const { site, pieces } = getContent(locale);
@@ -106,10 +109,20 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
 
       <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
 
-      <section className="sy-filet-haut">
-        <Link className="sy-suivant sy-vignette sy-apparait" href={path(locale, `${ROUTES.work}/${autre.key}`)}>
-          <span className="sy-label">{autre.etiquette}</span>
-          <span className="sy-suivant-nom">{autre.nom}</span>
+      <section className="sy-autre-section sy-filet-haut">
+        <Link
+          className={cx("sy-autre sy-carte sy-souleve sy-vignette sy-apparait", autre.precedent && "est-precedent")}
+          href={path(locale, `${ROUTES.work}/${autre.key}`)}
+        >
+          <span className="sy-autre-image">
+            <Image className="sy-zoom" {...APERCUS[autre.key]} alt="" sizes="(max-width: 640px) 86vw, 280px" />
+          </span>
+          <span className="sy-autre-texte">
+            <span className="sy-label">{autre.etiquette}</span>
+            <span className="sy-autre-nom">{autre.nom}</span>
+            <span className="sy-autre-accroche">{REALISATIONS[locale].projets[autre.key].accroche}</span>
+          </span>
+          <FlecheRonde />
         </Link>
       </section>
     </Shell>

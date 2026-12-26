@@ -351,8 +351,6 @@ summary::-webkit-details-marker { display: none }
 .sy-demo-titre { margin: 0 0 18px; font-size: clamp(34px, 3.9vw / var(--sy-z), 56px); line-height: 1.08; font-weight: 500; letter-spacing: -0.045em }
 .sy-demo-texte { margin: 0 auto; max-width: 760px; color: var(--sy-gris-fonce) }
 .sy-objectif { padding: 32px 30px 34px; text-align: center; font-size: 20px; line-height: 1.42; font-weight: 600; letter-spacing: -0.025em }
-.sy-suivant { max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px; display: flex; flex-direction: column; gap: 10px; align-items: center; color: var(--sy-encre); text-decoration: none }
-.sy-suivant-nom { font-size: clamp(48px, 7vw / var(--sy-z), 104px); line-height: 1; font-weight: 500; letter-spacing: -0.06em }
 
 /* --- A propos --- */
 .sy-histoire { margin: 0 auto 60px; max-width: 1060px; text-align: center; font-size: clamp(21px, 1.95vw / var(--sy-z), 28px); line-height: 1.48; font-weight: 500; letter-spacing: -0.028em }
@@ -660,8 +658,6 @@ details[open] .sy-plus { transform: rotate(45deg) }
   .sy-dossier { padding-top: 170px }
   .sy-dossier-photo { left: 14px; right: 14px; height: 240px }
   .sy-dossier-onglet { font-size: 13px; padding: 0 14px }
-  .sy-trio { grid-template-columns: repeat(2,minmax(0,1fr))!important }
-  .sy-trio>:nth-child(2) { grid-column: 1/-1; grid-row: 1 }
 }
 @media (max-width:820px) {
   .sy-heros>.sy-heros-contenu { padding-top: 128px!important; padding-bottom: 56px!important }
@@ -821,9 +817,6 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 }
 
 /* ===== Ajouts du site : la feuille de la maquette s'arrête ici. ===== */
-
-/* La grande flèche de « Coory → » : next/font la prendrait dans sa police de secours, agrandie de 3 %. */
-.sy-suivant-nom { font-family: Manrope, sans-serif }
 
 /* « synapse » et « node », dans l'histoire de Synode : un peu plus grands que le texte. */
 .sy-histoire .sy-serif { font-size: 1.12em }
@@ -1301,10 +1294,11 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 
 /* Réalisations : l'image de Nexus et celle de Coory ouvrent leur étude de cas. Une pastille le montre, sans survol. */
 .sy-projet-image { position: relative }
-.sy-projet-ouvrir { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 46px; height: 46px; box-sizing: border-box; border: 1px solid var(--sy-filet); border-radius: 50%; background: #fff; color: var(--sy-bleu); box-shadow: 0 8px 20px rgba(9,15,31,.12); transition: background-color .3s, border-color .3s, color .3s }
-.sy-projet-ouvrir svg { width: 20px; height: 20px }
-.sy-projet-image:is(:hover, :focus-visible) .sy-projet-ouvrir { border-color: var(--sy-bleu); background: var(--sy-bleu); color: #fff }
-@media (max-width:820px) { .sy-projet-ouvrir { right: 8px; bottom: 8px; width: 34px; height: 34px } .sy-projet-ouvrir svg { width: 16px; height: 16px } }
+.sy-fleche-ronde { flex: none; display: grid; place-items: center; width: 46px; height: 46px; box-sizing: border-box; border: 1px solid var(--sy-filet); border-radius: 50%; background: #fff; color: var(--sy-bleu); transition: background-color .3s, border-color .3s, color .3s }
+.sy-fleche-ronde svg { width: 20px; height: 20px }
+.sy-vignette:is(:hover, :focus-visible) .sy-fleche-ronde { border-color: var(--sy-bleu); background: var(--sy-bleu); color: #fff }
+.sy-projet-image .sy-fleche-ronde { position: absolute; right: 16px; bottom: 16px; box-shadow: 0 8px 20px rgba(9,15,31,.12) }
+@media (max-width:820px) { .sy-projet-image .sy-fleche-ronde { right: 8px; bottom: 8px; width: 34px; height: 34px } .sy-projet-image .sy-fleche-ronde svg { width: 16px; height: 16px } }
 
 /* Le bandeau des clients, plus petit sur un téléphone de taille normale (iPhone 16 : 393 px). Sur un grand (iPhone 17 Pro
    Max : 440 px), il garde sa taille. */
@@ -1326,3 +1320,32 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 
 /* Le pied de page : le numéro de chaque fondateur, précédé de son prénom. */
 .sy-pied-prenom { display: inline-block; min-width: 74px; color: var(--sy-bleu-clair) }
+
+/* L'AUTRE ÉTUDE DE CAS, en bas d'une étude : une petite carte (son image, son nom, son accroche, la pastille), à la place d'un
+   nom géant. Le projet précédent est la même carte, retournée. */
+.sy-autre-section { padding: 72px 32px }
+.sy-autre { display: flex; align-items: center; gap: 28px; max-width: 820px; margin: 0 auto; padding: 16px 30px 16px 16px; color: var(--sy-encre); text-align: center; text-decoration: none }
+.sy-autre-image { flex: 0 0 280px; box-sizing: border-box; padding: 18px; border-radius: 12px; overflow: clip; background: var(--sy-fond) radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px) 0 0 / 11px 11px }
+.sy-autre-image img { display: block; width: 100%; height: auto }
+.sy-autre-texte { flex: 1; min-width: 0; display: grid; gap: 8px }
+.sy-autre-nom { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.045em }
+.sy-autre-accroche { color: var(--sy-gris); font-size: 17px; line-height: 1.45; text-wrap: balance }
+.sy-autre.est-precedent { flex-direction: row-reverse; padding: 16px 16px 16px 30px }
+.sy-autre.est-precedent .sy-fleche-ronde svg { transform: scaleX(-1) }
+@media (max-width:680px) {
+  .sy-autre-section { padding: 48px 32px }
+  .sy-autre, .sy-autre.est-precedent { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; max-width: 420px; padding: 12px 12px 24px }
+  .sy-autre-image { grid-area: 1 / 1; padding: 6px 17% }
+  .sy-autre .sy-fleche-ronde { grid-area: 1 / 1; place-self: end; margin: 8px; width: 34px; height: 34px }
+  .sy-autre.est-precedent .sy-fleche-ronde { justify-self: start }
+  .sy-autre-nom { font-size: 30px }
+}
+
+/* « Notre méthode » sur téléphone : les trois photos entières, à l'horizontale, posées l'une sur l'autre en quinconce. Côte à
+   côte, elles étaient coupées et on n'y voyait plus personne. */
+@media (max-width:760px) {
+  .sy-trio { grid-template-columns: minmax(0,1fr); gap: 0; margin-inline: max(-16px, (100% - 500px) / 2) }
+  .sy-trio>.sy-trio-photo { width: 80%; height: auto!important; box-sizing: border-box; border: 5px solid #fff; border-radius: 22px; box-shadow: 0 18px 40px rgba(9,15,31,.14) }
+  .sy-trio>.sy-trio-photo:nth-child(2) { position: relative; z-index: 1; width: 100%; margin-top: -34px }
+  .sy-trio>.sy-trio-photo:nth-child(3) { position: relative; z-index: 2; justify-self: end; margin-top: -34px }
+}
