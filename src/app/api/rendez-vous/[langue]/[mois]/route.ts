@@ -17,12 +17,25 @@ import type { Locale } from "@/lib/routes";
  * La langue et le mois sont dans le chemin, et non après un « ? » : le cache
  * de l'hébergeur garde une réponse par adresse. Il la garde une minute, pour
  * ne pas interroger Cal.com à chaque visite.
+ *
+ * Derrière ce cache, la route garde elle aussi sa dernière réponse
+ * (27/12/2026). Tous les visiteurs passent par notre serveur, donc par la
+ * même limite chez Cal.com : quelqu'un qui appellerait l'adresse en boucle
+ * n'obtient ainsi que deux appels par minute et par mois affiché, et si
+ * Cal.com ne répond plus, l'agenda montre dix minutes encore les dernières
+ * heures connues.
  */
 
 /* L'API publique de Cal.com : sans clé, ouverte à tous. */
 const API = "https://api.cal.com/v2/slots";
 const VERSION = "2024-09-04";
 
+/* Deux langues et quinze mois au plus : la table ne grossit pas. */
+const memoire = new Map<string, { debuts: string[]; lu: number }>();
+const FRAIS_MS = 30_000;
+const SECOURS_MS = 10 * 60_000;
+
+const reponseOk = (debuts: string[]) => NextResponse.json({ debuts }, { headers: { "Cache-Control": "public, max-age=0, s-maxage=60" } });
 const refus = (status: number) => NextResponse.json({ error: "indisponible" }, { status, headers: { "Cache-Control": "no-store" } });
 const jour = (annee: number, mois: number, numero: number) => new Date(Date.UTC(annee, mois - 1, numero)).toISOString().slice(0, 10);
 
@@ -41,6 +54,11 @@ export async function GET(_requete: Request, { params }: { params: Promise<{ lan
   const [compte, evenement, reste] = url ? cheminCal(url).split("/") : [];
   if (!compte || !evenement || reste) return refus(503);
 
+  const cle = `${langue}/${mois}`;
+  const garde = memoire.get(cle);
+  const age = garde ? Date.now() - garde.lu : Infinity;
+  if (garde && age < FRAIS_MS) return reponseOk(garde.debuts);
+
   const demande = new URLSearchParams({
     username: compte,
     eventTypeSlug: evenement,
@@ -53,7 +71,7 @@ export async function GET(_requete: Request, { params }: { params: Promise<{ lan
     const reponse = await fetch(`${API}?${demande}`, {
       headers: { "cal-api-version": VERSION },
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(5000),
     });
     if (!reponse.ok) throw new Error(`réponse ${reponse.status}`);
     const jours = ((await reponse.json()) as { data?: unknown } | null)?.data;
@@ -64,9 +82,10 @@ export async function GET(_requete: Request, { params }: { params: Promise<{ lan
       .map((creneau) => (creneau as { start?: unknown } | null)?.start)
       .filter((debut): debut is string => typeof debut === "string" && !Number.isNaN(Date.parse(debut)))
       .sort();
-    return NextResponse.json({ debuts }, { headers: { "Cache-Control": "public, max-age=0, s-maxage=60" } });
+    memoire.set(cle, { debuts, lu: Date.now() });
+    return reponseOk(debuts);
   } catch (erreur) {
     console.error("[rendez-vous] Cal.com n'a pas répondu :", erreur instanceof Error ? erreur.message : erreur);
-    return refus(502);
+    return garde && age < SECOURS_MS ? reponseOk(garde.debuts) : refus(502);
   }
 }
