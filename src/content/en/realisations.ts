@@ -222,7 +222,7 @@ export const coory = {
     programmes: {
       titre: "Training programmes",
       texte: "Strength, running, Hyrox or hybrid, built from templates and handed to the athlete as a PDF.",
-      ecran: { titre: "Programme, 12 weeks", phases: ["Base", "Development", "Taper"] },
+      ecran: { titre: "Programme, 12 weeks", phases: ["Base", "Intensity", "Taper"] },
     },
     agenda: {
       titre: "Coach calendar",

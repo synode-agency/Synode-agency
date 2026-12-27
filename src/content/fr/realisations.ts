@@ -229,7 +229,7 @@ export const coory = {
     programmes: {
       titre: "Programmes d’entraînement",
       texte: "Musculation, running, Hyrox ou hybride, construits à partir de modèles et remis au sportif en PDF.",
-      ecran: { titre: "Programme, 12 semaines", phases: ["Base", "Développement", "Affûtage"] },
+      ecran: { titre: "Programme, 12 semaines", phases: ["Base", "Intensité", "Affûtage"] },
     },
     agenda: {
       titre: "Agenda du coach",

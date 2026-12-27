@@ -234,7 +234,7 @@ function valeurs(t: number) {
   ];
   const blocs: readonly (readonly [string, string, string, string, number])[] = [
     ["Sem. 1–4", "Base", "EF 6:00/km", "#27C9B5", 18.2],
-    ["Sem. 5–8", "Développement", "Seuil 5:05/km", "#7B7BFA", 18.55],
+    ["Sem. 5–8", "Intensité", "Seuil 5:05/km", "#7B7BFA", 18.55],
     ["Sem. 9–12", "Affûtage", "VMA 4:25/km", "#E0304A", 18.9],
   ];
 
