@@ -20,3 +20,12 @@
 #nl-badge-frame {
   display: none !important;
 }
+
+/* LA BARRE DES ADRESSES D'ESSAI (27/12/2026). Sur une adresse
+   `deploy-preview-…`, Netlify ajoute aussi sa barre de collaboration, collée
+   en bas de l'écran sur 48 px. La politique de sécurité en refuse le contenu :
+   il en resterait une bande vide, blanche sur les cartes de visite, qui prend
+   les touchers à la place de la page. Le vrai site n'a jamais cette barre. */
+div[data-netlify-deploy-id] {
+  display: none !important;
+}
