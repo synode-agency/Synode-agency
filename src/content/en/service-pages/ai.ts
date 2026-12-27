@@ -135,7 +135,7 @@ export const ai = {
     { question: "Which AI models do you use?", reponse: "We choose the model based on the task, the language and your confidentiality requirements, and we can switch if a better one comes along." },
     {
       question: "How much does AI cost day to day?",
-      reponse: "AI usage costs are listed separately from development in the quote. The quote gives an estimate of what it will cost to run each month.",
+      reponse: "AI usage is included in your maintenance subscription. We estimate it during scoping, and the quote sets the monthly price.",
     },
   ],
 } as const satisfies PageIa;

@@ -169,7 +169,7 @@ export const logiciel = {
     {
       question: "Que se passe-t-il après la livraison\u00a0?",
       reponse:
-        "La maintenance et les mises à jour de sécurité passent par un abonnement mensuel, chiffré dès le devis. Chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
+        "La maintenance passe par un abonnement mensuel, chiffré dès le devis\u00a0: hébergement, base de données et mises à jour de sécurité. Chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
     },
   ],
 } as const;

@@ -151,7 +151,7 @@ export const ia = {
     },
     {
       question: "Combien coûte l’IA au quotidien\u00a0?",
-      reponse: "Les frais d’usage de l’IA sont séparés du développement dans le devis. Le devis donne une estimation de ce que coûte chaque mois de fonctionnement.",
+      reponse: "L’usage de l’IA est compris dans votre abonnement de maintenance. On l’estime pendant le cadrage, et le devis fixe le prix par mois.",
     },
   ],
 } as const;

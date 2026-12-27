@@ -157,6 +157,6 @@ export const software = {
       reponse:
         "Depending on your region and your project, public digitalisation grants may cover part of the cost. We tell you which ones to look into during scoping.",
     },
-    { question: "What happens after delivery?", reponse: "Maintenance and security updates are covered by a monthly subscription, priced upfront in the quote. Each new feature gets its own quote." },
+    { question: "What happens after delivery?", reponse: "Maintenance is covered by a monthly subscription, priced upfront in the quote: hosting, database and security updates. Each new feature gets its own quote." },
   ],
 } as const satisfies PageLogiciel;

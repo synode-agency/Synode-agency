@@ -66,7 +66,7 @@ export const services = {
       titre: "Installation",
       texte: "Website launched, app published, software or AI agent up and running, with your data.",
       detail:
-        "We handle the setup: hosting and domain name, publishing on the App Store and Google Play, setup on your servers or in the cloud. Hosting is included in the maintenance, and other subscriptions are shown in the quote.",
+        "We handle the setup: hosting and domain name, publishing on the App Store and Google Play, setup on your servers or in the cloud. Hosting, the database and AI are then included in the maintenance.",
     },
     formation: {
       titre: "Training",
@@ -85,7 +85,7 @@ export const services = {
       detail: "After launch, we answer your questions, fix what needs fixing and fine-tune the settings, throughout the handover period set out in the quote.",
     },
     suite:
-      "After delivery, maintenance (hosting, security updates, fixes, ongoing support) is covered by a monthly subscription, priced in the quote from the start. Other supplier services, such as AI, are separate subscriptions, and each new feature gets its own quote.",
+      "After delivery, maintenance is covered by a monthly subscription, priced in the quote from the start: hosting, database, AI, security updates, fixes and ongoing support. Each new feature gets its own quote.",
   },
 
   chiffrage: {
@@ -94,7 +94,7 @@ export const services = {
     etapes: [
       { titre: "A first call, free of charge.", texte: "30 minutes to understand your business and what you’d like to improve." },
       { titre: "A written scope.", texte: "Also free of charge: what we propose, how, why, and the price worked out in detail." },
-      { titre: "A detailed quote.", texte: "The price of the project and of its maintenance, hosting included. Other supplier subscriptions are shown separately, from the start." },
+      { titre: "A detailed quote.", texte: "The price of the project and of its maintenance, which includes hosting, the database and AI." },
     ],
   },
 
@@ -112,7 +112,7 @@ export const services = {
     {
       question: "Who pays for AI and hosting costs?",
       reponse:
-        "Hosting is included in your maintenance subscription. AI costs are a separate subscription, monthly or yearly depending on the supplier, and shown in the quote. We manage it for you, or you sign up directly with the supplier.",
+        "We do. Hosting, the database and AI are included in your maintenance subscription, priced upfront in the quote.",
     },
     {
       question: "What happens to our data?",

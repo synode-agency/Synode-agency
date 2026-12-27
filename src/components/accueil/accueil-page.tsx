@@ -110,7 +110,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
         <div className="sy-trio sy-cascade">
           <Image
             className="sy-trio-photo sy-derive sy-rideau"
-            src="/images/approche-tableau-blanc.jpg"
+            src="/images/approche-tableau-projet.jpg"
             alt={methode.photos.tableau}
             width={798}
             height={608}

@@ -82,7 +82,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
         <div className="sy-photos-larges">
           <Image
             className="sy-photo-libre sy-rideau sy-apparait"
-            src="/images/approche-tableau-blanc.jpg"
+            src="/images/approche-tableau-projet.jpg"
             alt={histoire.photos.tableau}
             width={798}
             height={608}
