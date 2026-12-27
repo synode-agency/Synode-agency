@@ -1,12 +1,12 @@
-import { ogAlt, ogContentType, ogSize } from "@/lib/og-card";
-import { ogImage } from "@/lib/og-image";
+import { ogContentType, ogSize } from "@/lib/og-card";
+import { ogAltDe, ogImagePage } from "@/lib/og-image";
 
-/* L'image de partage de la langue, reposée ici parce que la page déclare
+/* L'image de partage de la page, reposée ici parce que la page déclare
    son propre `openGraph`, qui sinon l'effacerait. Voir `@/lib/og-image`. */
-export const alt = ogAlt("fr");
+export const alt = ogAltDe("fr-a-propos");
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage("fr");
+  return ogImagePage("fr-a-propos");
 }

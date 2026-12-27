@@ -32,7 +32,7 @@ import { nexus as nexusFr } from "./fr/cases/nexus";
 import { coory as cooryFr } from "./fr/cases/coory";
 import { nexus as nexusEn } from "./en/cases/nexus";
 import { coory as cooryEn } from "./en/cases/coory";
-import type { ServicePageContent } from "./service-page-types";
+import type { PageIa, PageIntegration, PageLogiciel, PageWeb } from "./service-page-types";
 import { logiciel as logicielFr } from "./fr/service-pages/logiciel";
 import { ia as iaFr } from "./fr/service-pages/ia";
 import { integration as integrationFr } from "./fr/service-pages/integration";
@@ -48,76 +48,69 @@ import { pageRealisations as realisationsEn, etudes as etudesEn } from "./en/rea
 import type { PageAPropos } from "./a-propos-types";
 import { aPropos as aProposFr } from "./fr/a-propos";
 import { aPropos as aProposEn } from "./en/a-propos";
+import { lierLesFins } from "./fins-de-ligne";
 
 export { ANCHORS, ROUTES, bookingAnchor, bookingHref, homePath, includedAnchor, localePrefix, locales, path, serviceAnchor, serviceHref, servicePageHref, servicePageRoute, serviceSlug, switchLocalePath, translateHash } from "@/lib/routes";
 export type { Locale, ServiceKey } from "@/lib/routes";
 export type { CaseCard, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
-export type { ServicePageContent, SectionService } from "./service-page-types";
-export type { EtudeDeCas, ImageRealisation, PageRealisations, ProjetPhare, SiteClient } from "./realisations-types";
-export type { Fondateur, PageAPropos } from "./a-propos-types";
+export type { PageIa, PageIntegration, PageLogiciel, PageWeb } from "./service-page-types";
+export type { EtudeCoory, EtudeDeCas, EtudeNexus, PageRealisations } from "./realisations-types";
+export type { PageAPropos } from "./a-propos-types";
 
-export const content: Record<Locale, SiteContent> = { fr, en };
+/* `lierLesFins`, ici et plus bas : jamais un mot seul à la dernière ligne. */
+export const content: Record<Locale, SiteContent> = lierLesFins({ fr, en });
 
 export function getContent(locale: Locale): SiteContent {
   return content[locale];
 }
 
 /** Le texte des pages légales, par langue. */
-export const LEGAL: Record<Locale, LegalTexts> = { fr: legalFr, en: legalEn };
+export const LEGAL: Record<Locale, LegalTexts> = lierLesFins({ fr: legalFr, en: legalEn });
 
 /**
  * Les réalisations, dans l'ordre de leurs cartes. Le premier cas client
  * avec un résultat chiffré viendra ici, quand il existera (brief, 6.1).
  */
-export const CASES: Record<Locale, readonly CaseCard[]> = {
+export const CASES: Record<Locale, readonly CaseCard[]> = lierLesFins({
   fr: [nexusFr, cooryFr],
   en: [nexusEn, cooryEn],
-};
+});
 
 /**
- * LES PAGES RÉALISATIONS (28/11/2026, fiche d'Antonino) : la page
- * `/realisations` et les deux études de cas, Nexus puis Coory. (`CASES`
- * reste la source des cartes de l'accueil et du plan du site.)
+ * LES PAGES RÉALISATIONS : la page `/realisations` et les deux études de
+ * cas, Nexus puis Coory. (`CASES` reste la source des vignettes de l'accueil
+ * et du plan du site.)
  */
-export const REALISATIONS: Record<Locale, PageRealisations> = { fr: realisationsFr, en: realisationsEn };
-export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = { fr: etudesFr, en: etudesEn };
+export const REALISATIONS: Record<Locale, PageRealisations> = lierLesFins({ fr: realisationsFr, en: realisationsEn });
+export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = lierLesFins({ fr: etudesFr, en: etudesEn });
 
-/** LA PAGE À PROPOS (29/11/2026, fiche d'Antonino). (`about`, dans
-    `SiteContent`, reste la source des fondateurs du JSON-LD de l'accueil.) */
-export const A_PROPOS: Record<Locale, PageAPropos> = { fr: aProposFr, en: aProposEn };
+/** LA PAGE À PROPOS. */
+export const A_PROPOS: Record<Locale, PageAPropos> = lierLesFins({ fr: aProposFr, en: aProposEn });
 
 /** Une étude de cas par son adresse, ou rien. */
 export function findEtude(locale: Locale, slug: string) {
-  return ETUDES[locale].find((e) => e.slug === slug);
+  return ETUDES[locale].find(({ key }) => key === slug);
 }
 
 /**
  * LES PAGES DES QUATRE SERVICES (28/11/2026), dans l'ordre de la page
  * Services. Leur adresse vient de `@/lib/routes` (`serviceSlug`).
  */
-export const SERVICE_PAGES: Record<Locale, Record<ServiceKey, ServicePageContent>> = {
+type PagesServices = { software: PageLogiciel; ai: PageIa; connect: PageIntegration; web: PageWeb };
+export const SERVICE_PAGES: Record<Locale, PagesServices> = lierLesFins({
   fr: { software: logicielFr, ai: iaFr, connect: integrationFr, web: webFr },
   en: { software: softwareEn, ai: aiEn, connect: integrationEn, web: webEn },
-};
+});
 
 /** Les clés des quatre services, dans l'ordre de la page Services. */
 export const SERVICE_KEYS: readonly ServiceKey[] = ["software", "ai", "connect", "web"];
 
-/** Une page de service par le dernier segment de son adresse (`logiciel`, `software`…), ou rien. */
-export function findServicePage(locale: Locale, slug: string) {
-  const key = SERVICE_KEYS.find((k) => serviceSlug(locale, k) === slug);
-  return key ? SERVICE_PAGES[locale][key] : undefined;
+/** Le service d'une page par le dernier segment de son adresse (`developpement-logiciel`, `software-development`…), ou rien. */
+export function findServiceKey(locale: Locale, slug: string) {
+  return SERVICE_KEYS.find((k) => serviceSlug(locale, k) === slug);
 }
 
-/**
- * Les seuls textes dont la barre et les deux menus ont besoin. `Shell`, un
- * composant serveur, les calcule et les passe en props : les composants
- * interactifs n'importent jamais ce dossier (K9).
- */
-export function headerCopy(locale: Locale) {
-  return { site: getContent(locale).site };
-}
-export type HeaderCopy = ReturnType<typeof headerCopy>;
-export type BookingCopy = SiteContent["contact"]["booking"];
+/* Les textes que les composants client de la page Contact reçoivent en props. */
+export type AgendaCopy = SiteContent["contact"]["agenda"];
 export type ContactFormCopy = SiteContent["contact"]["form"];

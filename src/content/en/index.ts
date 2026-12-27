@@ -1,8 +1,8 @@
 import type { SiteContent } from "../types";
 import { site } from "./common";
+import { pieces } from "./pieces";
 import { home } from "./home";
 import { services } from "./services";
-import { about } from "./about";
 import { contact } from "./contact";
 import { thanks } from "./thanks";
 import { notFound } from "./not-found";
@@ -15,11 +15,10 @@ import { legal } from "./legal";
  * offer, the targets and the claims are identical: only the register moves.
  */
 export const en = {
-  locale: "en",
   site,
+  pieces,
   home,
   services,
-  about,
   contact,
   thanks,
   notFound,

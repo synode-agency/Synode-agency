@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
  * Elle remplace tout le document, sans les feuilles de style ni les polices
  * du site (Next ne les charge pas ici) : elle ne dépend donc de rien, styles
  * écrits sur place et polices du système, pour s'afficher quoi qu'il
- * arrive. Le texte reprend celui de la page d'erreur (maquette « A »), en
+ * arrive. Le texte et les couleurs sont ceux de la page d'erreur, en
  * français, avec une ligne en anglais : elle ne sait pas quelle langue
  * avait la page.
  */
@@ -48,8 +48,10 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
     <html lang="fr">
       <body style={corps}>
         <title>Problème technique · Synode</title>
+        {/* Le badge de Netlify, masqué ici aussi : voir `styles/badge-netlify.css`. */}
+        <style>{"#nl-badge-frame { display: none !important; }"}</style>
         <h1 style={{ margin: "0 auto", maxWidth: 900, fontSize: "clamp(2.25rem, 5vw, 4rem)", fontWeight: 500, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
-          Un problème <em style={{ fontFamily: "Georgia, serif", fontWeight: 400, color: "#4a78c8" }}>technique</em> est survenu.
+          Un problème <em style={{ fontFamily: "Georgia, serif", fontWeight: 400, color: "#8fb0ea" }}>technique</em> est survenu.
         </h1>
         <p style={{ margin: "28px auto 0", maxWidth: 640, fontSize: 18, lineHeight: 1.6, color: "#b9c5d8" }}>
           La page n’a pas pu s’afficher. Réessayez dans un instant ; si le problème continue, écrivez-nous à{" "}
@@ -62,7 +64,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
           A technical problem has occurred. Please try again in a moment.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, marginTop: 40 }}>
-          <button type="button" onClick={() => retry()} style={{ ...bouton, border: 0, background: "#325ca4", color: "#ffffff" }}>
+          <button type="button" onClick={() => retry()} style={{ ...bouton, border: 0, background: "#3a64ae", color: "#ffffff" }}>
             Réessayer
           </button>
           {/* Un lien simple, pas `next/link` : le routeur peut être celui qui a planté. */}

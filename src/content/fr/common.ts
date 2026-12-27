@@ -1,86 +1,57 @@
 import { ROUTES } from "@/lib/routes";
-import { ctaLabel } from "../cta";
-import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
-import { services } from "./services";
+import { EMAIL, TELEPHONE, TELEPHONES, TELEPHONE_LIEN } from "../coordonnees";
 
-/* Le menu du haut : l'accueil et trois pages, le bouton mène à Contact
-   (brief, 4.2). « Accueil » ajouté le 25/11/2026 (demande d'Antonino) : au
-   défilement, le logo part dans le bouton ☰, et le menu doit permettre de
-   revenir à l'accueil. Même liste pour la barre, le menu ☰ et le pied. */
-const nav = [
-  { href: ROUTES.home, label: "Accueil" },
-  { href: ROUTES.services, label: "Services" },
-  { href: ROUTES.work, label: "Réalisations" },
-  { href: ROUTES.about, label: "À propos" },
-] as const;
-
-/* Le pied de page : les mêmes, plus Contact (brief, 4.3). */
-const footerNav = [...nav, { href: ROUTES.contact, label: "Contact" }] as const;
-
-/** Le socle commun : nom, contact, menu, bouton, pied de page et appel final. */
-/* La phrase d'un service (celle de la page Services), pour le menu
-   « Services » de la barre, où elle apparaît au survol (28/11/2026). Le
-   retour à la ligne voulu pour la page Services n'y a pas sa place. */
-const phraseDe = (key: string) => services.items.find((item) => item.key === key)?.sentence.replace(/\n/g, " ") ?? "";
-
+/**
+ * LE SOCLE COMMUN : le nom, les coordonnées, l'en-tête et le pied de page.
+ *
+ * La page d'erreur, un composant client, lit ce fichier : n'y mettre que ce
+ * dont l'enveloppe des pages a besoin. Les textes partagés par les pages
+ * sont dans `pieces.ts`.
+ */
 export const site = {
-  name: "Synode",
   email: EMAIL,
-  /* Le téléphone d'Antonino (30/11/2026, `../coordonnees.ts`). */
   telephone: TELEPHONE,
   telephoneLien: `tel:${TELEPHONE_LIEN}`,
-  /* Comment Synode se présente (décision d'Antonino du 24/11/2026). */
-  agency: "Agence de développement logiciel & IA à Bruxelles",
-  nav,
-  footerNav,
-  /* Sous le logo du pied de page (25/11/2026, demande d'Antonino) : les
-     quatre métiers, sans répéter le nom que le logo porte déjà. La ville
-     passe dans la colonne de contact (`location`), comme sur le site en
-     production. */
-  footerTagline: "Logiciel · IA · Systèmes · Web",
-  location: "Bruxelles, Belgique",
-  /* « Sur rendez-vous », sous la ville (05/12/2026). */
-  rendezVous: "Sur rendez-vous",
-  cta: ctaLabel.fr,
-  /* Le bouton de la barre (maquette du 24/11/2026) : « Contact », vers la
-     page Contact. Le bouton principal reste dans les pages. */
-  contactLabel: "Contact",
-  /* LES MENUS (25/11/2026, fiche d'Antonino) : le méga-menu « Services » de
-     la barre et les deux menus plein écran du bouton ☰ (ordinateur et
-     téléphone). Les quatre services y sont les mêmes, avec leur photo (celle
-     des cartes de l'accueil) et son cadrage (`focus`). */
-  menuServices: [
-    { key: "software", title: "Développement logiciel", text: "Logiciels de bureau, web et SaaS", image: "/images/services/service-logiciel.webp", focus: "50% 55%", phrase: phraseDe("software") },
-    { key: "ai", title: "Intelligence artificielle & automatisation", text: "Automatisations, agents IA", image: "/images/services/service-ia.webp", focus: "55% 38%", phrase: phraseDe("ai") },
-    { key: "connect", title: "Intégration & systèmes connectés", text: "CRM, ERP, facturation, API", image: "/images/services/service-integration.webp", focus: "62% 52%", phrase: phraseDe("connect") },
-    { key: "web", title: "Sites web & applications mobiles", text: "Sites, iPhone et Android", image: "/images/services/service-web.webp", focus: "45% 42%", phrase: phraseDe("web") },
-  ] as const,
-  menuOpen: "Ouvrir le menu",
-  /* La petite flèche à côté de « Services » : ouvre la liste des services
-     (le mot, lui, mène à la page Services). */
-  servicesToggle: "Afficher les services",
-  /* Le lien vers la page Services, sous les quatre cartes du menu ☰ de
-     téléphone, où toucher « Services » déplie les cartes (28/11/2026). */
-  servicesAll: "Voir tous nos services",
-  menuClose: "Fermer le menu",
-  menuDialog: "Menu",
-  homeLabel: "Synode, retour à l’accueil",
-  skip: "Aller au contenu",
-  langLabel: "Langue",
-  navLabel: "Navigation principale",
-  /* Le titre de la colonne des liens du pied de page, comme en
-     production ; il nomme aussi cette navigation pour les lecteurs
+  telephones: TELEPHONES,
+
+  evitement: "Aller au contenu",
+  logo: "Synode, accueil",
+  navigation: "Navigation principale",
+  /* Le menu du bouton ☰. */
+  menu: { nom: "Menu", ouvrir: "Ouvrir le menu", fermer: "Fermer le menu", tousServices: "Voir tous nos services" },
+  /* Les pages de l'en-tête et du pied. « Services » y ouvre aussi le menu
+     des quatre services ; « Contact » est le bouton de droite. */
+  nav: [
+    { href: ROUTES.home, label: "Accueil" },
+    { href: ROUTES.services, label: "Services" },
+    { href: ROUTES.work, label: "Réalisations" },
+    { href: ROUTES.about, label: "À propos" },
+  ],
+  contact: "Contact",
+  autreLangue: "English version",
+  /* Après chaque lien qui s'ouvre dans un nouvel onglet, pour les lecteurs
      d'écran. */
-  footerNavLabel: "Navigation",
-  legalLabel: "Informations légales",
-  legalLinks: { notice: "Mentions légales", privacy: "Confidentialité" },
-  /* « Synode Agency » en toutes lettres dans le pied de page (01/12/2026) :
-     c'est ce que les gens tapent dans Google, et le seul endroit visible
-     où les deux mots apparaissent ensemble. */
-  copyright: "Synode Agency",
-  /* L'appel de fin de page, le même partout (brief, 6.1 et 6.2). */
-  finalCta: {
-    title: "Une tâche vous fait perdre du temps ?",
-    text: "Parlons-en 30 minutes. Un seul processus à améliorer suffit pour commencer.",
+  nouvelOnglet: "(nouvel onglet)",
+
+  /* LES QUATRE SERVICES, leur nom et leur précision : menu, pied de page,
+     accueil et page Services. `phrase` : ce que la carte du menu « Services »
+     dévoile au survol. */
+  services: [
+    { key: "software", nom: "Développement logiciel", note: "Logiciels de bureau, web et SaaS", phrase: "Pour votre équipe, vos clients ou tout un marché, on développe le logiciel que vous imaginez, solide et sécurisé." },
+    { key: "ai", nom: "Intelligence artificielle & automatisation", note: "Automatisations, agents IA", phrase: "On automatise les tâches répétitives et on met l’IA au travail sur vos outils et vos documents." },
+    { key: "connect", nom: "Intégration & systèmes connectés", note: "CRM, ERP, facturation, API", phrase: "CRM, comptabilité, boutique, agenda\u00a0: on relie vos outils pour que vos données soient justes partout, sans ressaisie." },
+    { key: "web", nom: "Sites web & applications mobiles", note: "Sites, iPhone et Android", phrase: "Des sites et des applications iPhone et Android rapides, soignés et reliés à vos outils." },
+  ],
+
+  pied: {
+    phrase: "Logiciel · IA · Systèmes · Web\nBruxelles, Belgique\nSur rendez-vous",
+    navigation: "Navigation",
+    services: "Services",
+    contact: "Contact",
+    /* « Synode Agency » en toutes lettres : c'est ce que les gens tapent
+       dans Google. */
+    copyright: "Synode Agency",
+    mentions: "Mentions légales",
+    confidentialite: "Confidentialité",
   },
 } as const;

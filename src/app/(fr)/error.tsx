@@ -1,9 +1,9 @@
 "use client";
 
-import { ErreurPage } from "@/components/site/erreur-page";
+import { PageErreur } from "@/components/erreurs/page-erreur";
 
-/* La page d'erreur des pages françaises (voir `ErreurPage`). Elle ne couvre
+/* La page d'erreur des pages françaises (voir `PageErreur`). Elle ne couvre
    pas le layout racine lui-même : c'est `app/global-error.tsx`. */
 export default function Erreur({ retry }: { error: unknown; retry: () => void }) {
-  return <ErreurPage locale="fr" retry={retry} />;
+  return <PageErreur locale="fr" retry={retry} />;
 }

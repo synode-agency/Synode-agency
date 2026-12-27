@@ -1,97 +1,83 @@
 import type { SiteContent } from "../types";
 
-/** THE CONTACT PAGE IN ENGLISH (29/11/2026): the same substance as the French page. */
+/** The Contact page in English: `/en/contact` (see `../fr/contact.ts`). */
 export const contact = {
   metaTitle: "Contact · Book a free 30-minute call · Synode Agency",
-  metaDescription: "A 30-minute video call to understand your needs and see whether we can help. Free, with no commitment.",
+  metaDescription: "A 30-minute video call to understand your needs and see whether we can help. Free, with no obligation.",
 
-  hero: {
-    lignes: ["Let’s talk about", "*your project.*"],
-    text: "A 30-minute video call to understand your needs and see whether we can help. Free, with no commitment.",
-    faits: [
-      { titre: "30-minute video call", detail: "By appointment." },
-      { titre: "Free, with no commitment", detail: "You owe us nothing." },
-      { titre: "In French or English", detail: "With both founders." },
-    ],
+  heros: {
+    titre: "Let’s talk about *your project.*",
+    texte: "A 30-minute video call to understand your needs and see whether we can help. Free, with no obligation.",
   },
 
-  booking: {
-    title: "Book a 30-minute call",
-    bandeau: "Discovery call · 30 min",
-    visio: "Video · Google Meet",
-    openLabel: "Book an appointment",
-    loading: "Loading the calendar…",
-    reduire: "Collapse",
-    agrandir: "Expand",
-    chargementCreneaux: "Finding appointment times…",
+  agenda: {
+    fondateurs: ["Antonino Lo Bianco", "Killian Schoebben"],
+    titre: "Choose your appointment",
+    texte: "A free first call, by appointment, with both founders: you owe us nothing. A project only starts once you’ve signed a quote.",
+    votreProjet: "Your project:",
+    guillemets: ["“", "”"],
+    enSavoirPlus: "Learn more",
+    direct: "Open on Cal.com",
+    infos: ["30 min", "Google Meet", "French or English"],
     moisPrecedent: "Previous month",
     moisSuivant: "Next month",
+    semaine: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    heures: "Appointment times",
+    chargementHeures: "Finding times…",
     aucunJour: "No appointment times this month",
     voirMoisSuivant: "See next month",
-    fuseau: "Time zone",
+    fuseau: "Time zone:",
     a: "at",
+    votreRdv: "Your appointment:",
+    aucunChoix: "pick a day, then a time",
+    confirmer: "Confirm",
     changer: "Choose another time",
-    votreCreneau: "Your appointment",
     chargementFormulaire: "Loading the form…",
-    closedTitle: "Choose your appointment",
-    closedText: "A free first call, by appointment. A project only starts once a written scope has been agreed.",
-    closedNote: "The calendar and bookings are handled by Cal.com. Its form only loads when you ask for it, and may then use its own cookies.",
-    closedNoteLink: "Learn more",
-    direct: "Open on Cal.com",
-    projetLabel: "Your project",
+    panne: "Appointment times can’t be shown right now. You can pick yours directly on Cal.com.",
+    sansJavascript: "This calendar needs JavaScript. You can open it on Cal.com, below.",
+    note: "Bookings are handled by Cal.com, loaded only once you confirm. Its form may then use its own cookies.",
   },
 
-  write: {
-    lignes: ["Prefer to", "*write?*"],
-    text: "Describe your project in a few lines and we’ll reply by email. One concrete example beats a general description.",
-    rgpd: "Your details are used only to handle your request and are kept for 12 months after the last exchange. Data controllers: Antonino Lo Bianco and Killian Schoebben (Synode). No newsletter, no reselling.",
-    rgpdLien: "How we handle your data",
-  },
-
-  next: {
-    title: "What happens *next.*",
-    phrase: "No sales pitch. Just a real conversation about your project.",
-    items: [
-      {
-        titre: "We get to know your project.",
-        texte: "Your business, your tools, what wastes your time and what you would like to build.",
-      },
-      {
-        titre: "We give you a straight answer.",
-        texte: "If we can help, we explain how. If not, we tell you just as clearly.",
-      },
-      {
-        titre: "We propose a scope.",
-        texte: "Free of charge, it sets out in writing what we propose, how, why, the timeline and the price, with the calculation. Then you decide, at your own pace.",
-      },
-    ],
+  ecrire: {
+    nom: "Write",
+    titre: "Prefer to _write_?",
+    texte: "Describe your project in a few lines and we’ll reply by email. One concrete example beats a general description.",
   },
 
   form: {
-    fields: {
-      name: { label: "Name", placeholder: "Your name" },
-      email: { label: "Email", placeholder: "you@company.com" },
-      need: {
-        label: "Your message",
-        placeholder: "For example: we write our quotes in Excel, then retype them into our invoicing tool…",
-        hint: "One concrete example beats a general description.",
-      },
+    champs: {
+      name: { label: "Name", exemple: "Your name" },
+      email: { label: "Email", exemple: "you@company.com" },
+      need: { label: "Your message", exemple: "For example: we write our quotes in Excel, then retype them into our invoicing tool…" },
     },
-    pied: "We reply by email, in French or English.",
-    submit: "Send my message",
-    sending: "Sending…",
-    privacyNote: "Your details are used only to handle your request and are kept for 12 months after the last exchange. Data controllers: Antonino Lo Bianco and Killian Schoebben (Synode). No newsletter, no reselling.",
-    privacyLink: "How we handle your data",
-    errors: {
+    piege: "Leave empty",
+    note: "We reply by email, in French or English.",
+    envoyer: "Send my message →",
+    envoiEnCours: "Sending…",
+    rgpd:
+      "Your details are used only to handle your enquiry and are kept for 12 months after the last exchange. Data controllers: Antonino Lo Bianco and Killian Schoebben (Synode). No newsletter, no reselling.",
+    rgpdLien: "How we handle your data",
+    erreurs: {
       name: "Please enter your name.",
       email: "Please enter an email address.",
-      emailInvalid: "That email address looks wrong.",
+      emailInvalide: "That email address doesn’t look right.",
       need: "Tell us what you need in a few words (10 characters minimum).",
-      tooLong: "This field is too long.",
-      rateLimited: "You have just sent a request. Give it a moment before trying again.",
-      server: "We couldn’t save your request. Your text is still here, so please try again in a moment.",
-      notConfigured:
+      tropDEnvois: "You’ve just sent a message. Please wait a moment before trying again.",
+      serveur: "We couldn’t send your message. Your text is still here, so please try again in a moment.",
+      nonConfigure:
         "Sending messages isn’t switched on yet in this version of the site. Your text is still below; in the meantime, email us directly at contact@synode-agency.com.",
+      sansJavascript: "This form needs JavaScript. Write to us at contact@synode-agency.com.",
     },
+  },
+
+  ensuite: {
+    nom: "What’s next",
+    titre: "What happens *next*.",
+    texte: "No sales pitch: just a real conversation about your project.",
+    etapes: [
+      { titre: "We get to know your project.", texte: "Your business, your tools, what wastes your time and what you would like to build." },
+      { titre: "We give you a straight answer.", texte: "If we can help, we explain how. If not, we tell you just as clearly." },
+      { titre: "We propose a scope.", texte: "Free of charge, it sets out in writing what we propose, how, why, the timeline and the price, with the calculation. Then you decide, at your own pace." },
+    ],
   },
 } as const satisfies SiteContent["contact"];

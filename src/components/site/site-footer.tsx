@@ -1,91 +1,77 @@
+import Image from "next/image";
 import Link from "next/link";
-import { NavLink } from "./nav-link";
-import { CurrentYear } from "./current-year";
-import { LogoSynode } from "./logo-synode";
-import { ROUTES, path, type Locale } from "@/lib/routes";
+import { riche } from "@/components/sections/riche";
 import type { SiteContent } from "@/content/types";
 import { organizationProfiles } from "@/lib/organization";
-import s from "./site-footer.module.css";
+import { ROUTES, homePath, path, servicePageHref, type Locale } from "@/lib/routes";
+import { CurrentYear } from "./current-year";
 
-/* La page LinkedIn de Synode : un lien visible, et pas seulement dans les
-   données structurées. Google relie le site à l'entité par ces liens
-   réciproques, et un acheteur y vérifie qui est derrière le site. */
-const linkedin = organizationProfiles.find((u) => u.includes("linkedin.com"));
+/* Le LinkedIn de l'agence, le même que celui que déclarent les données
+   structurées : Google relie le site à l'entreprise par ces liens. */
+const LINKEDIN = organizationProfiles.find((adresse) => adresse.includes("linkedin.com"));
 
 /**
- * LE PIED DE PAGE (brief de la refonte, 4.3), disposé comme celui du site
- * en production (25/11/2026, demande d'Antonino) : trois colonnes.
- *  - la marque : le logo, puis les quatre métiers ;
- *  - la navigation : un petit titre bleu et les liens l'un sous l'autre
- *    (les trois pages du menu et Contact) ;
- *  - le contact : l'adresse, LinkedIn et la ville.
- * Puis le copyright et les deux pages légales. Sur téléphone, une seule
- * colonne, le contact juste sous « Contact ».
- *
- * « Sur rendez-vous » sous la ville (05/12/2026).
- *
- * `site` est passé par la page (`Shell`) au lieu d'être lu ici dans tout le
- * contenu (28/11/2026) : la page d'erreur, un composant client, affiche
- * aussi ce pied de page, et lire l'index des contenus y aurait tiré tout le
- * texte du site dans le JavaScript de chaque page.
+ * LE PIED DE PAGE : le bleu nuit des héros et leurs petits points, quatre
+ * colonnes (l'agence, la navigation, les services, le contact), puis le
+ * copyright et les pages légales.
  */
 export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent["site"] }) {
-  const year = new Date().getFullYear();
+  const { pied } = site;
 
   return (
-    <footer className="band band--white">
-      <div className={`col ${s.footer}`}>
-        <div className={s.top}>
-          {/* Chaque bloc du pied de page monte à son arrivée, l'un après
-              l'autre (`ScrollReveal`, 26/11/2026, demande d'Antonino). */}
-          <div className={s.brand} data-rv-bloc="bottom">
-            {/* Le logo recomposé, lettres et N en noir (26/11/2026,
-                demande d'Antonino), comme son fichier « bleu-noir ». */}
-            <LogoSynode className={s.logo} />
-            <p className={s.tagline}>{site.footerTagline}</p>
+    <footer className="sy-pied sy-nuit">
+      <div className="sy-heros-points" />
+      <div className="sy-pied-contenu">
+        <div className="sy-pied-grille">
+          <div>
+            <Link className="sy-pied-logo" href={homePath(locale)} aria-label={site.logo}>
+              <span aria-hidden="true">SY</span>
+              <Image className="sy-pied-symbole" src="/logo/symbole-blanc.png" alt="" width={290} height={217} sizes="44px" />
+              <span aria-hidden="true">ODE</span>
+            </Link>
+            <p className="sy-pied-phrase">{riche(pied.phrase)}</p>
           </div>
-
-          <nav aria-labelledby="pied-navigation" className={s.col} data-rv-bloc="bottom">
-            <h2 id="pied-navigation" className={s.title}>
-              {site.footerNavLabel}
-            </h2>
-            {site.footerNav.map((item) => (
-              <NavLink key={item.href} href={path(locale, item.href)} locale={locale} className={s.link} markCurrent>
-                {item.label}
-              </NavLink>
+          <div>
+            <p className="sy-pied-titre">{pied.navigation}</p>
+            {[...site.nav, { href: ROUTES.contact, label: site.contact }].map(({ href, label }) => (
+              <Link key={href} className="sy-pied-lien" href={path(locale, href)}>
+                {label}
+              </Link>
             ))}
-          </nav>
-
-          <div className={`${s.col} ${s.contact}`} data-rv-bloc="bottom">
-            <a href={`mailto:${site.email}`} className={`${s.link} ${s.mail}`}>
+          </div>
+          <div>
+            <p className="sy-pied-titre">{pied.services}</p>
+            {site.services.map(({ key, nom }) => (
+              <Link key={key} className="sy-pied-lien" href={servicePageHref(locale, key)}>
+                {nom}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <p className="sy-pied-titre">{pied.contact}</p>
+            <a className="sy-pied-lien" href={`mailto:${site.email}`}>
               {site.email}
             </a>
-            {/* Le téléphone d'Antonino, sous l'e-mail (30/11/2026). */}
-            <a href={site.telephoneLien} className={s.link}>
-              {site.telephone}
-            </a>
-            {linkedin && (
-              <a href={linkedin} className={s.link} target="_blank" rel="noopener noreferrer">
-                LinkedIn
+            {site.telephones.map(({ prenom, numero, lien }) => (
+              <a key={prenom} className="sy-pied-lien" href={lien}>
+                <span className="sy-pied-prenom">{prenom}</span> {numero}
               </a>
-            )}
-            <span className={s.place}>{site.location}</span>
-            <span className={s.place}>{site.rendezVous}</span>
+            ))}
+            <a className="sy-pied-lien" href={LINKEDIN} target="_blank" rel="noopener">
+              LinkedIn<span className="sy-invisible"> {site.nouvelOnglet}</span>
+            </a>
           </div>
         </div>
-
-        <div className={s.bottom} data-rv-bloc="bottom">
-          <span>
-            © <CurrentYear buildYear={year} /> {site.copyright}
+        <div className="sy-pied-bas">
+          <span className="sy-pied-copyright">
+            © <CurrentYear buildYear={new Date().getFullYear()} /> {pied.copyright}
           </span>
-          <nav aria-label={site.legalLabel} className={s.legal}>
-            <Link href={path(locale, ROUTES.legalNotice)} className={s.legalLink}>
-              {site.legalLinks.notice}
-            </Link>
-            <Link href={path(locale, ROUTES.privacy)} className={s.legalLink}>
-              {site.legalLinks.privacy}
-            </Link>
-          </nav>
+          <Link className="sy-lien-herite" href={path(locale, ROUTES.legalNotice)}>
+            {pied.mentions}
+          </Link>
+          <Link className="sy-lien-herite" href={path(locale, ROUTES.privacy)}>
+            {pied.confidentialite}
+          </Link>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/app/site-shell";
-import { NotFoundPage } from "@/components/site/simple-pages";
+import { PageIntrouvable } from "@/components/erreurs/page-introuvable";
 
 /**
  * LA 404 DES ADRESSES QUI NE CORRESPONDENT À AUCUNE ROUTE.
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <SiteShell lang="fr">
-      <NotFoundPage locale="fr" />
+      <PageIntrouvable locale="fr" />
     </SiteShell>
   );
 }

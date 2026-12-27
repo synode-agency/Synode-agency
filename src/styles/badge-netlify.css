@@ -1,0 +1,31 @@
+/* LE BADGE « POWERED BY NETLIFY », MASQUÉ SUR TOUTES LES PAGES (27/12/2026).
+
+   Netlify l'ajoute lui-même, après chaque page, aux projets de l'offre
+   gratuite : un cadre `#nl-badge-frame`, en bas à droite. Le réglage qui
+   l'enlève est verrouillé sur ce compte (offre payante). On s'en passe donc
+   de deux façons :
+
+   1. chaque page contient déjà un élément vide de ce nom : le script du
+      badge le trouve et s'arrête là. Sans lui, le cadre serait créé, puis
+      son contenu refusé par la politique de sécurité (`next.config.ts`),
+      avec une erreur dans la console à chaque page ;
+   2. si le cadre arrivait quand même, la règle ci-dessous le cache. Il porte
+      un style en ligne, mais sans `display`, d'où le `!important`.
+
+   ⚠ Chaque racine du site doit avoir les deux : `app/site-shell.tsx` (pages
+   françaises, anglaises et 404) et `app/(carte)/layout.tsx` (cartes de
+   visite virtuelles, où il manquait). `app/global-error.tsx`, qui ne charge
+   aucune feuille, reprend la règle sur place. Si Netlify change le nom du
+   cadre, le badge réapparaîtra. */
+#nl-badge-frame {
+  display: none !important;
+}
+
+/* LA BARRE DES ADRESSES D'ESSAI (27/12/2026). Sur une adresse
+   `deploy-preview-…`, Netlify ajoute aussi sa barre de collaboration, collée
+   en bas de l'écran sur 48 px. La politique de sécurité en refuse le contenu :
+   il en resterait une bande vide, blanche sur les cartes de visite, qui prend
+   les touchers à la place de la page. Le vrai site n'a jamais cette barre. */
+div[data-netlify-deploy-id] {
+  display: none !important;
+}

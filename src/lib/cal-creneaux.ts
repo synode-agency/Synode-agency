@@ -1,60 +1,37 @@
+import type { Locale } from "./routes";
+
 /**
- * LES CRÉNEAUX LIBRES DE L'AGENDA, LUS CHEZ CAL.COM (29/11/2026, page
- * Contact) : la page dessine son propre calendrier (voir
- * `CalendrierContact`) et ne demande à Cal.com que ses disponibilités, par
- * son API publique (version 2, sans clé, ouverte aux navigateurs). Rien
- * n'est envoyé d'autre que le lien de l'agenda, le mois et le fuseau
- * horaire, et la réponse ne laisse aucun cookie (`credentials: "omit"`).
+ * LES HEURES DE RENDEZ-VOUS, CÔTÉ PAGE : la page Contact dessine son propre
+ * agenda et demande les heures d'un mois à notre serveur
+ * (`/api/rendez-vous/…`), qui les lit chez Cal.com. Elles arrivent en temps
+ * universel ; elles sont rangées ici par jour, dans le fuseau du visiteur.
  *
- * Si l'API ne répond pas ou change de forme, la fonction échoue : la page
- * affiche alors l'agenda complet de Cal.com à la place.
+ * Si elles n'arrivent pas, la fonction échoue : la page propose alors
+ * d'ouvrir l'agenda chez Cal.com.
  */
 
-const API = "https://api.cal.com/v2/slots";
-const VERSION = "2024-09-04";
-
-/** Les créneaux libres d'un mois : pour chaque jour (« 2026-12-01 »), le début de chaque créneau (ISO, avec son décalage). */
+/** Les heures libres d'un mois : pour chaque jour (« 2026-12-01 »), le début de chaque rendez-vous possible (ISO). */
 export type JoursLibres = Record<string, string[]>;
 
-/** « synode-agency-k4c8xl/30min » : le compte et l'événement ; `null` pour un lien d'une autre forme (une équipe…). */
-export function lireLienCal(lien: string): { compte: string; evenement: string } | null {
-  const parties = lien.split("/").filter(Boolean);
-  return parties.length === 2 ? { compte: parties[0], evenement: parties[1] } : null;
+/** Le jour d'une date dans un fuseau horaire : « 2026-12-01 ». */
+export function jourDans(fuseau: string) {
+  const format = new Intl.DateTimeFormat("en-GB", { timeZone: fuseau, year: "numeric", month: "2-digit", day: "2-digit" });
+  return (date: Date) => {
+    const parties = Object.fromEntries(format.formatToParts(date).map(({ type, value }) => [type, value]));
+    return `${parties.year}-${parties.month}-${parties.day}`;
+  };
 }
 
-/** « 2026-12 » → les créneaux libres de décembre 2026, dans le fuseau donné. */
-export async function creneauxDuMois(
-  { compte, evenement }: { compte: string; evenement: string },
-  mois: string,
-  fuseau: string,
-  signal?: AbortSignal,
-): Promise<JoursLibres> {
-  const [annee, m] = mois.split("-").map(Number);
-  const dernier = new Date(annee, m, 0).getDate();
-  const params = new URLSearchParams({
-    username: compte,
-    eventTypeSlug: evenement,
-    start: `${mois}-01`,
-    end: `${mois}-${String(dernier).padStart(2, "0")}`,
-    timeZone: fuseau,
-  });
-  const reponse = await fetch(`${API}?${params}`, {
-    headers: { "cal-api-version": VERSION },
-    credentials: "omit",
-    signal,
-  });
-  if (!reponse.ok) throw new Error(`Cal.com : ${reponse.status}`);
-  const corps: unknown = await reponse.json();
-  const donnees = (corps as { data?: unknown })?.data;
-  if (!donnees || typeof donnees !== "object" || Array.isArray(donnees)) throw new Error("Cal.com : réponse inattendue");
-
+/** « 2026-12 » → les heures libres de décembre 2026, par jour, dans le fuseau donné. */
+export async function creneauxDuMois(locale: Locale, mois: string, fuseau: string, signal?: AbortSignal): Promise<JoursLibres> {
+  const reponse = await fetch(`/api/rendez-vous/${locale}/${mois}`, { signal });
+  if (!reponse.ok) throw new Error(`Rendez-vous : ${reponse.status}`);
+  const { debuts } = (await reponse.json()) as { debuts: string[] };
+  const jourDe = jourDans(fuseau);
   const jours: JoursLibres = {};
-  for (const [jour, liste] of Object.entries(donnees as Record<string, unknown>)) {
-    if (!jour.startsWith(mois) || !Array.isArray(liste)) continue;
-    const debuts = liste
-      .map((c) => (c as { start?: unknown })?.start)
-      .filter((d): d is string => typeof d === "string" && !Number.isNaN(Date.parse(d)));
-    if (debuts.length) jours[jour] = debuts;
+  for (const debut of debuts) {
+    const jour = jourDe(new Date(debut));
+    if (jour.startsWith(mois)) (jours[jour] ??= []).push(debut);
   }
   return jours;
 }

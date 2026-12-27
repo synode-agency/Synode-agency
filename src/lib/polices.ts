@@ -16,21 +16,21 @@ export const accentFont = Instrument_Serif({
   display: "swap",
 });
 
-/* LES POLICES DES DEUX ILLUSTRATIONS ANIMÉES DES RÉALISATIONS (28/11/2026) :
-   Inter pour Nexus, Plus Jakarta Sans pour Coory, celles de leurs vraies
-   interfaces. Servies par le site lui-même (`next/font`), jamais depuis
-   les serveurs de Google : aucune adresse de visiteur ne part chez eux.
-   Posées seulement sur les illustrations (`interFont.variable`,
-   `jakartaFont.variable`). */
+/* LES POLICES DES DEUX ILLUSTRATIONS ANIMÉES, dans les héros de Nexus et de
+   Coory : Inter pour l'un, Plus Jakarta Sans pour l'autre, celles de leurs
+   vraies interfaces. Servies par le site lui-même, et chargées seulement là
+   où l'illustration les emploie (`preload: false`). */
 export const interFont = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 export const jakartaFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
   display: "swap",
+  preload: false,
 });

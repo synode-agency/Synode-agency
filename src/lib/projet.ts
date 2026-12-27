@@ -2,14 +2,13 @@
  * LA PHRASE DU PROJET (26/11/2026, demande d'Antonino : « relier la demande
  * à la réservation »).
  *
- * Le visiteur la tape dans l'appel final de l'accueil (`AppelProjet`). Elle
- * est gardée dans son navigateur le temps de l'onglet (`sessionStorage`,
- * aucun cookie), puis la réservation de la page Contact (`Booking`) la
- * reprend : elle l'affiche, et la transmet à Cal.com quand l'agenda s'ouvre,
- * dans « Notes supplémentaires » (identifiant `notes`, une question de base
- * de Cal.com : 30/11/2026, la question `projet` n'avait jamais été créée et
- * la phrase se perdait). Rien ne passe par notre serveur ni par l'adresse
- * du site.
+ * Le visiteur la tape dans l'appel final, en bas des pages (`AppelFinal`).
+ * Elle est gardée dans son navigateur le temps de l'onglet
+ * (`sessionStorage`, aucun cookie), puis l'agenda de la page Contact
+ * (`AgendaContact`) la reprend : il l'affiche, et la transmet à Cal.com
+ * quand son formulaire s'ouvre, dans « Notes supplémentaires » (identifiant
+ * `notes`, une question de base de Cal.com). Rien ne passe par notre
+ * serveur ni par l'adresse du site.
  */
 export const CLE_PROJET = "synode-projet";
 /** L'identifiant de la question de Cal.com qui reçoit la phrase : « Notes supplémentaires ». */

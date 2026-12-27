@@ -4,7 +4,7 @@
  * taille partout).
  *
  * Elle sert :
- * - à l'accusé de réception envoyé par Brevo au prospect (`ack-email.ts`) ;
+ * - à l'accusé de réception envoyé au prospect (`ack-email.ts`) ;
  * - à Gmail, où elle est COPIÉE (Paramètres > Signature). Un changement ici
  *   doit donc être refait à la main dans Gmail.
  *

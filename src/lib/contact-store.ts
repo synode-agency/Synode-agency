@@ -1,7 +1,10 @@
+import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { after } from "next/server";
+import type { Locale } from "@/lib/routes";
 import { ACK } from "./ack-email";
+import { envoyer } from "./envoi-smtp";
 
 /**
  * L'ENREGISTREMENT DES DEMANDES, ET LES DEUX EMAILS QUI SUIVENT.
@@ -27,12 +30,15 @@ import { ACK } from "./ack-email";
  *          par défaut, délibérément : une configuration oubliée doit se
  *          voir, pas se taire.
  *
- * Une fois la demande enregistrée, deux emails partent par Brevo : la
- * notification à l'équipe (`CONTACT_TO`) et l'accusé de réception au
- * prospect. Leur échec ne fait jamais échouer une demande enregistrée.
+ * Une fois la demande enregistrée, deux emails partent : la notification à
+ * l'équipe (`CONTACT_TO`), par Brevo, et l'accusé de réception au prospect,
+ * par notre propre boîte, sans suivi (`envoi-smtp.ts`, 27/12/2026). Leur
+ * échec ne fait jamais échouer une demande enregistrée.
  *
- * ⚠ Ce fichier lit `BREVO_API_KEY`, qui donne accès au compte Brevo. Il ne
- * doit jamais être importé depuis un composant client.
+ * ⚠ Ce fichier lit `BREVO_API_KEY`, qui donne accès au compte Brevo, et
+ * `SMTP_PASSWORD`, qui ouvre la boîte. Il ne doit jamais être importé depuis
+ * un composant client : `server-only`, en tête, fait échouer la construction
+ * du site si cela arrive.
  */
 
 const BREVO_API = "https://api.brevo.com/v3";
@@ -42,12 +48,7 @@ export type ContactRequest = {
   name: string;
   email: string;
   need: string;
-  company?: string;
-  phone?: string;
-  website?: string;
-  timeline?: string;
-  budget?: string;
-  locale: string;
+  locale: Locale;
 };
 
 export type StoreResult =
@@ -87,6 +88,8 @@ function brevoFetch(apiKey: string, endpoint: string, body: unknown) {
     headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify(body),
     cache: "no-store",
+    /* La clé ne suit jamais une redirection vers une autre adresse. */
+    redirect: "error",
     /* 4 s au plus : sans délai, un Brevo qui ne répond pas laissait
        l'hébergeur couper la fonction, le visiteur voyait une erreur alors
        que sa demande était peut-être enregistrée, et il la renvoyait. */
@@ -102,27 +105,19 @@ function brevoFetch(apiKey: string, endpoint: string, body: unknown) {
  * S'il en manque, Brevo refuse le contact : on réessaie alors avec l'adresse
  * seule, pour ne jamais perdre la demande, et le serveur le signale.
  */
-/* ⚠ TOUS les attributs partent à chaque demande. Avec `updateEnabled`, une
-   deuxième demande de la même adresse met la fiche à jour : si les champs
-   facultatifs vides étaient omis, ceux de la demande précédente restaient,
-   et la fiche mélangeait deux demandes.
+/* ⚠ SEULEMENT ce que le formulaire demande (27/12/2026). Avec
+   `updateEnabled`, une nouvelle demande de la même adresse réécrit la fiche :
+   l'entreprise, le téléphone ou le budget, notés à la main par l'équipe,
+   repassaient à « Non renseigné » à chaque envoi.
 
-   ⚠ JAMAIS UNE CHAÎNE VIDE : Brevo la refuse avec une erreur 500, et le
-   formulaire échouait (testé le 23/11/2026 avec deux envois de la même
-   adresse). Un champ laissé vide part donc en « Non renseigné ». */
-const NOT_GIVEN = "Non renseigné";
-
+   ⚠ JAMAIS UNE CHAÎNE VIDE : Brevo la refuse avec une erreur 500 (testé le
+   23/11/2026). Les trois champs sont obligatoires, aucun ne peut l'être. */
 function brevoAttributes(req: ContactRequest) {
   return {
     NOM: req.name,
     DEMANDE: req.need,
     DATE_DEMANDE: req.receivedAt.slice(0, 10),
     LANGUE: req.locale,
-    ENTREPRISE: req.company || NOT_GIVEN,
-    TELEPHONE_DEMANDE: req.phone || NOT_GIVEN,
-    SITE_WEB: req.website || NOT_GIVEN,
-    ECHEANCE: req.timeline || NOT_GIVEN,
-    BUDGET: req.budget || NOT_GIVEN,
   };
 }
 
@@ -145,11 +140,10 @@ const escapeHtml = (value: string) =>
   value.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c] ?? c);
 
 function brevoNoteText(req: ContactRequest) {
-  const line = (label: string, value?: string) => `${label} : ${escapeHtml(value || NOT_GIVEN)}`;
   return [
-    `<p><b>Demande du formulaire, ${escapeHtml(req.receivedAt.slice(0, 16).replace("T", " à "))} UTC (${escapeHtml(req.locale)})</b></p>`,
-    `<p>${escapeHtml(req.need).replace(/\r?\n/g, "<br />")}</p>`,
-    `<p>${[line("Nom", req.name), line("Entreprise", req.company), line("Téléphone", req.phone), line("Site", req.website), line("Échéance", req.timeline), line("Budget", req.budget)].join("<br />")}</p>`,
+    `<p><b>Demande du formulaire, ${escapeHtml(req.receivedAt.slice(0, 16).replace("T", " à "))} UTC (${req.locale})</b></p>`,
+    `<p>${escapeHtml(req.need).replace(/\n/g, "<br />")}</p>`,
+    `<p>Nom : ${escapeHtml(req.name)}</p>`,
   ].join("");
 }
 
@@ -161,6 +155,7 @@ async function addBrevoNote(apiKey: string, email: string, req: ContactRequest, 
       const res = await fetch(`${BREVO_API}/contacts/${encodeURIComponent(email)}`, {
         headers: { "api-key": apiKey, accept: "application/json" },
         cache: "no-store",
+        redirect: "error",
         signal: AbortSignal.timeout(4000),
       });
       if (!res.ok) {
@@ -300,6 +295,12 @@ async function sendEmail(apiKey: string, message: Record<string, unknown>, label
   }
 }
 
+/* Brevo lit `{{ … }}`, `{% … %}` et `{# … #}` dans un e-mail comme des
+   commandes de ses modèles : un message qui en contient pourrait être refusé,
+   et la notification perdue. Un espace sans largeur entre les deux signes en
+   refait du texte. La fiche et la note gardent le message exact. */
+const sansCommande = (texte: string) => texte.replace(/\{(?=[{%#])/g, "{\u200b");
+
 /**
  * La notification à l'équipe.
  *
@@ -315,15 +316,10 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
   const lines = [
     `Nom       : ${req.name}`,
     `Email     : ${req.email}`,
-    req.company && `Entreprise: ${req.company}`,
-    req.phone && `Téléphone : ${req.phone}`,
-    req.website && `Site      : ${req.website}`,
-    req.timeline && `Échéance  : ${req.timeline}`,
-    req.budget && `Budget    : ${req.budget}`,
     `Langue    : ${req.locale}`,
     "",
     req.need,
-  ].filter(Boolean);
+  ];
 
   return sendEmail(config.apiKey, {
     sender: { name: "Site Synode Agency", email: config.from },
@@ -331,15 +327,28 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
     /* L'adresse du visiteur en réponse : répondre depuis la boîte suffit,
        sans avoir à recopier son email. */
     replyTo: { email: req.email, name: req.name },
-    subject: `Nouvelle demande de ${req.name}`,
-    textContent: lines.join("\n"),
+    subject: sansCommande(`Nouvelle demande de ${req.name}`),
+    textContent: sansCommande(lines.join("\n")),
   }, "la notification");
 }
 
+/* La boîte de l'équipe. Son mot de passe est un « mot de passe d'application »
+   créé chez Hostinger : il se retire sans toucher au vrai. */
+function boiteConfig() {
+  const adresse = process.env.CONTACT_FROM;
+  const motDePasse = process.env.SMTP_PASSWORD;
+  if (!adresse || !motDePasse) return null;
+  return { serveur: process.env.SMTP_HOST || "smtp.hostinger.com", nom: "Synode Agency", adresse, motDePasse };
+}
+
 /**
- * L'accusé de réception au prospect. Son texte est dans `ack-email.ts` (sans
- * signature pour l'instant), en version texte ET HTML : la version texte sert de secours
- * aux messageries qui n'affichent pas le HTML.
+ * L'accusé de réception au prospect. Son texte est dans `ack-email.ts`, en
+ * version texte ET HTML : la version texte sert de secours aux messageries
+ * qui n'affichent pas le HTML.
+ *
+ * ⚠ IL PART DE NOTRE BOÎTE, JAMAIS DE BREVO, même en secours : Brevo mesure
+ * les ouvertures et garde l'adresse IP du lecteur, et la politique de
+ * confidentialité dit que nous ne le faisons pas.
  *
  * ⚠ IL NE REPREND RIEN DE CE QUE LE VISITEUR A TAPÉ, pas même son nom. Le
  * formulaire est public : n'importe qui peut y saisir l'adresse d'un tiers.
@@ -351,16 +360,17 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
  * `src/content/`), l'email non plus.
  */
 export async function sendAcknowledgement(req: ContactRequest): Promise<boolean> {
-  const config = mailConfig();
-  if (!config) return false;
-  const ack = ACK[req.locale === "en" ? "en" : "fr"];
-
-  return sendEmail(config.apiKey, {
-    sender: { name: "Synode Agency", email: config.from },
-    to: [{ email: req.email }],
-    replyTo: { email: config.to, name: "Synode Agency" },
-    subject: ack.subject,
-    htmlContent: ack.html,
-    textContent: ack.text,
-  }, "l'accusé de réception");
+  const boite = boiteConfig();
+  if (!boite) {
+    console.error("[contact] CONTACT_FROM ou SMTP_PASSWORD manque : pas d'accusé de réception.");
+    return false;
+  }
+  const ack = ACK[req.locale];
+  try {
+    await envoyer(boite, { a: req.email, sujet: ack.subject, texte: ack.text, html: ack.html });
+    return true;
+  } catch (error) {
+    console.error("[contact] La boîte n'a pas envoyé l'accusé de réception :", error);
+    return false;
+  }
 }

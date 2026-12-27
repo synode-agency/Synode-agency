@@ -10,24 +10,20 @@ import { siteUrl } from "@/lib/site-url";
    moteur de recherche cesserait de croire ce champ. Changer le texte, le
    titre ou la description d'une page, c'est aussi changer sa date ici
    (la même pour ses deux langues). Une page absente prend `PAR_DEFAUT`.
-   Relevé du 04/12/2026 dans l'historique Git (le dernier changement de
-   ses textes), plus les pages changées le jour même.
-   LE 18/12/2026, TOUTES LES PAGES ONT CHANGÉ : la ligne de la structure
-   qui portait l'activité a quitté le pied de page (et, selon la page : les
-   vraies photos des fondateurs, la FAQ des services, les pages
-   légales). ---- */
-const PAR_DEFAUT = "2026-12-18";
+   LE 23/12/2026, TOUTES LES PAGES ONT CHANGÉ : nouveau dessin, textes
+   revus. ---- */
+const PAR_DEFAUT = "2026-12-23";
 const DERNIERE_MODIFICATION: Record<string, string> = {
-  [ROUTES.home]: "2026-12-18",
-  [ROUTES.services]: "2026-12-18",
-  ...Object.fromEntries(SERVICE_KEYS.map((key) => [servicePageRoute(key), "2026-12-18"])),
-  [ROUTES.work]: "2026-12-18",
-  [`${ROUTES.work}/nexus`]: "2026-12-18",
-  [`${ROUTES.work}/coory`]: "2026-12-18",
-  [ROUTES.about]: "2026-12-18",
-  [ROUTES.contact]: "2026-12-18",
-  [ROUTES.legalNotice]: "2026-12-18",
-  [ROUTES.privacy]: "2026-12-18",
+  [ROUTES.home]: "2026-12-23",
+  [ROUTES.services]: "2026-12-23",
+  ...Object.fromEntries(SERVICE_KEYS.map((key) => [servicePageRoute(key), "2026-12-23"])),
+  [ROUTES.work]: "2026-12-23",
+  [`${ROUTES.work}/nexus`]: "2026-12-23",
+  [`${ROUTES.work}/coory`]: "2026-12-23",
+  [ROUTES.about]: "2026-12-23",
+  [ROUTES.contact]: "2026-12-23",
+  [ROUTES.legalNotice]: "2026-12-23",
+  [ROUTES.privacy]: "2026-12-23",
 };
 
 /**
@@ -38,9 +34,8 @@ const DERNIERE_MODIFICATION: Record<string, string> = {
  * anglaises viennent de `path()`, qui connaît leurs traductions
  * (`/en/work`, `/en/about`…).
  *
- * Deux pages n'y figurent pas, et c'est délibéré : `/merci` (`/en/thanks`),
- * qui n'a de sens qu'après un envoi, et `/design-system`, qui n'existe
- * qu'en développement. La première porte en plus un `robots: noindex`.
+ * Une page n'y figure pas, et c'est délibéré : `/merci` (`/en/thanks`), qui
+ * n'a de sens qu'après un envoi. Elle porte en plus un `robots: noindex`.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { route: string; priority: number }[] = [

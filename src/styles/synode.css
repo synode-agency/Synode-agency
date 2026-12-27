@@ -1,0 +1,1478 @@
+/* LA FEUILLE DE STYLE DU SITE : celle de la maquette de décembre 2026, telle quelle, puis les ajouts du site, à la fin.
+   Préfixe « sy- » partout : aucune collision avec Tailwind. L'ordre des règles compte : ne pas les déplacer, ne pas les
+   mettre dans un @layer (sinon les styles de base de Tailwind passeraient devant). */
+
+/* ===== 2. Couleurs ===== */
+:root {
+  --sy-bleu: #3a64ae; /* boutons, liens, numéros, mots en serif sur blanc */
+  --sy-bleu-fonce: #26467d; /* survol des liens, texte des étiquettes */
+  --sy-encre: #0b1424; /* texte et titres sur blanc */
+  --sy-gris: #5a6272; /* texte courant sur blanc */
+  --sy-gris-fonce: #3f4a5e; /* texte long des pages légales et des démos */
+  --sy-filet: #dfe4ec; /* filets et bordures sur blanc */
+  --sy-fond: #f4f6fa; /* fond gris très clair des sections */
+  --sy-bleu-pale: #e4edfb; /* étiquettes, fond des démos */
+  --sy-bleu-doux: #b1c5e7; /* pastilles, points des fonds */
+  --sy-trait: #dbe3f0; /* traits et jauges des mini-écrans */
+  --sy-trait-fonce: #cbd5e6; /* bordures des captures, points de fenêtre */
+  --sy-nuit: #090f1f; /* fond bleu nuit */
+  --sy-nuit-2: #101a33; /* fond de la vignette Coory */
+  --sy-serif-heros: #8fb0ea; /* mots en serif des grands titres de héros */
+  --sy-bleu-clair: #a9c2f0; /* mots en serif et numéros sur bleu nuit */
+  --sy-texte-heros: #c6d0e0; /* paragraphe des héros */
+  --sy-gris-nuit: #b9c5d8; /* texte courant sur bleu nuit */
+  --sy-texte-nuit: #dfe6f2; /* lignes de liste sur bleu nuit */
+  --sy-texte-pied: #dce7fa; /* texte du pied de page */
+  --sy-surligneur: #bcd3fa; /* surligneur sur blanc */
+  --sy-focus: #7ea2e6; /* contour au clavier, fils */
+}
+
+/* ===== 3. Bases ===== */
+body { margin: 0; background: #fff }
+h1, h2, h3 { text-wrap: balance }
+p { text-wrap: pretty }
+summary { list-style: none; cursor: pointer }
+:where(a) { color: var(--sy-bleu); text-decoration: underline }
+:where(a:hover) { color: var(--sy-bleu-fonce) }
+:focus-visible { outline: 3px solid var(--sy-focus); outline-offset: 3px }
+figcaption, .sy-etapes p { text-wrap: balance }
+::placeholder { color: var(--sy-gris) }
+/* Tailwind (preflight) met les images et les dessins en « block » : ici, ils restent dans le texte, à leur taille. */
+:where(.sy-page) :where(img, svg) { display: inline; vertical-align: baseline }
+:where(.sy-page) :where(img) { max-width: none; width: auto; height: auto }
+
+/* ===== 4. Fonds, grilles et petites pièces ===== */
+summary::-webkit-details-marker { display: none }
+.sy-nuit { background-color: var(--sy-nuit); background-image: url("/fonds/grain.svg"),radial-gradient(70% 90% at 82% 8%,#1c2a4a 0,rgba(28,42,74,0) 70%),radial-gradient(50% 70% at 5% 100%,#131f3c 0,rgba(19,31,60,0) 70%) }
+.sy-surligne { background: linear-gradient(var(--hl,var(--sy-surligneur)),var(--hl,var(--sy-surligneur))) no-repeat 0 .74em/100% .42em; padding: 0 .1em; margin: 0 -.1em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.sy-nuit .sy-surligne { --hl: var(--sy-bleu) }
+.sy-souleve { transition: transform .35s ease,box-shadow .35s ease }
+.sy-zoom { transition: transform .8s cubic-bezier(.22,1,.36,1) }
+.sy-voile { opacity: 0; transition: opacity .35s }
+.sy-deroulant .sy-panneau { visibility: hidden; opacity: 0; transition: opacity .2s }
+.sy-plus { transition: transform .25s }
+.sy-etapes { text-align: center }
+.sy-etapes li>span:first-child { margin-left: auto; margin-right: auto }
+.sy-bandeau { overflow: clip; -webkit-mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent) }
+.sy-bandeau-piste { display: flex; width: max-content }
+.sy-bandeau-piste>div { display: flex; align-items: center; gap: calc(104px * var(--logos, 1)); padding-right: calc(104px * var(--logos, 1)); height: calc(116px * var(--logos, 1)) }
+.sy-carte { background: #fff; border: 1px solid var(--sy-filet); border-radius: 20px; box-sizing: border-box }
+.sy-scenes { display: grid; gap: 20px }
+.sy-scenes>div { background: #fff; border: 1px solid var(--sy-filet); border-radius: 20px; overflow: clip; display: flex; flex-direction: column; min-width: 0 }
+.sy-g3 { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.sy-g4 { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.sy-g2 { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.sy-g5 { display: grid; gap: 14px; grid-template-columns: repeat(5,minmax(0,1fr)) }
+.sy-large { grid-column: span 2 }
+.sy-points { background-color: var(--sy-fond); background-image: radial-gradient(var(--sy-bleu-doux) 1.3px,transparent 1.7px); background-size: 11px 11px }
+.sy-scene { height: 232px; box-sizing: border-box; padding: 0 26px; display: flex; align-items: center; justify-content: center; overflow: clip; border-bottom: 1px solid var(--sy-filet) }
+.sy-mini { background: #fff; color: var(--sy-encre); border: 1px solid var(--sy-filet); border-radius: 12px; box-shadow: 0 18px 40px rgba(9,15,31,.13); width: 100%; box-sizing: border-box; font-size: 15px; line-height: 1.4; transition: transform .45s cubic-bezier(.22,1,.36,1) }
+.sy-mini-ligne { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid #e8ecf3 }
+.sy-mini-ligne:first-child { border-top: 0 }
+.sy-etiquette { font: 500 13px/1.3 var(--font-geist-mono),monospace; background: var(--sy-bleu-pale); color: var(--sy-bleu-fonce); border-radius: 5px; padding: 4px 8px; white-space: nowrap; flex: none }
+.sy-etiquette.est-plein { background: var(--sy-bleu); color: #fff }
+.sy-mono { font: 500 13px/1.4 var(--font-geist-mono),monospace; color: var(--sy-gris) }
+.sy-mini-bouton { display: inline-block; border: 1px solid var(--sy-trait-fonce); border-radius: 7px; padding: 7px 14px; font-weight: 600; font-size: 14.5px }
+.sy-mini-bouton.est-plein { background: var(--sy-bleu); border-color: var(--sy-bleu); color: #fff }
+.sy-mini-trait { display: block; height: 8px; border-radius: 4px; background: var(--sy-trait) }
+.sy-si-etroit { display: none }
+.sy-dossier { position: relative; padding-top: 210px; display: flex; flex-direction: column; min-width: 0 }
+.sy-dossier-photo { position: absolute; left: 28px; right: 28px; top: 0; height: 290px; border-radius: 18px; overflow: clip; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.22,1,.36,1) }
+.sy-dossier-corps { position: relative; flex: 1; background: #fff; border: 1px solid var(--sy-filet); border-radius: 0 24px 24px 24px; padding: 34px clamp(22px,2.8vw / var(--sy-z),40px) 36px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start }
+.sy-dossier-onglet { position: absolute; left: -1px; top: -47px; height: 47px; box-sizing: border-box; background: #fff; border: 1px solid var(--sy-filet); border-bottom: 0; border-radius: 16px 16px 0 0; padding: 0 22px; display: flex; align-items: center; font: 500 14px/1.3 var(--font-geist-mono),monospace; color: var(--sy-bleu) }
+.sy-dossier-onglet:after { content: ""; position: absolute; left: 100%; bottom: 0; width: 20px; height: 20px; background: radial-gradient(circle at 100% 0,transparent 19px,var(--sy-filet) 19px 20px,#fff 20.5px) }
+.sy-champ { border: 0; border-bottom: 1px solid #aeb8c8; background: transparent; font: 18px var(--font-manrope),sans-serif; color: var(--sy-encre); padding: 12px 2px 16px; width: 100%; box-sizing: border-box; border-radius: 0 }
+.sy-champ::placeholder { color: #69727f }
+.sy-plein { display: flex; flex-direction: column; min-height: calc(100vh / var(--sy-z)); min-height: calc(100svh / var(--sy-z)) }
+.sy-plein>.sy-heros-contenu { flex: 1 0 auto; width: 100% }
+.sy-g2, .sy-g3, .sy-g4 { display: grid; gap: 20px }
+
+/* ===== 5. Composants ===== */
+
+/* --- Page --- */
+.sy-page { background: #fff; color: var(--sy-encre); font-family: var(--font-manrope), 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip }
+
+/* --- En-tete --- */
+.sy-entete { position: relative; z-index: 20; margin: 12px 24px 0; box-sizing: border-box; border-radius: 16px; color: #fff }
+.sy-entete-ligne { padding: 10px 10px 10px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px }
+.sy-logo { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 5px; min-height: 44px; font-size: 17px; font-weight: 500; letter-spacing: 0.24em }
+.sy-logo-symbole { position: relative; width: 40px; height: 30px; margin-right: 4px }
+.sy-logo-image { position: absolute; inset: 0; width: 40px; height: 30px }
+.sy-nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 15px; font-weight: 500 }
+.sy-nav-lien { color: inherit; text-decoration: none; padding: 10px 0 }
+.sy-nav-menu { color: inherit; text-decoration: none; padding: 10px 0; display: flex; align-items: center; gap: 6px }
+.sy-panneau { position: absolute; left: -24px; top: 44px; width: 360px; max-width: calc(86vw / var(--sy-z)); background: #fff; border: 1px solid var(--sy-filet); border-radius: 16px; box-shadow: 0 24px 60px rgba(9,15,31,0.18); padding: 8px 20px; box-sizing: border-box }
+.sy-panneau-lien { display: block; padding: 13px 0; color: var(--sy-encre); text-decoration: none; font-weight: 600; line-height: 1.35 }
+.sy-panneau-note { display: block; font-size: 14px; font-weight: 400; color: var(--sy-gris) }
+.sy-entete-droite { display: flex; align-items: center; gap: 18px }
+.sy-langue { font: 500 13px var(--font-geist-mono), monospace }
+.sy-bouton-contact { background: var(--sy-bleu); color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 22px; border-radius: 999px }
+
+/* --- Heros --- */
+.sy-heros { margin-top: -76px; position: relative; overflow: clip; color: #fff }
+.sy-heros-points { position: absolute; inset: 0; background-image: radial-gradient(rgba(126,162,230,0.42) 1px, transparent 1.4px); background-size: 14px 14px; -webkit-mask-image: radial-gradient(60% 90% at 50% 45%, transparent 55%, #000 130%); mask-image: radial-gradient(60% 90% at 50% 45%, transparent 55%, #000 130%) }
+.sy-404-points { position: absolute; inset: 0; background-image: radial-gradient(rgba(126,162,230,0.38) 1px, transparent 1.4px); background-size: 14px 14px; mask-image: linear-gradient(transparent, #000) }
+.sy-heros-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.sy-heros-ombre { position: absolute; inset: 0; background: radial-gradient(70% 85% at 50% 52%, rgba(9,15,31,0.86) 0, rgba(9,15,31,0.66) 50%, rgba(9,15,31,0.3) 100%) }
+.sy-heros-contenu { max-width: 1360px; margin: 0 auto; box-sizing: border-box; position: relative; padding: 180px 32px 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center }
+.sy-surtitre { margin: 0 0 22px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-gris-nuit) }
+.sy-404-surtitre { margin: 0 0 24px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu-clair) }
+.sy-h1 { margin: 0; max-width: 980px; font-size: clamp(38px, 4.55vw / var(--sy-z), 65px); line-height: 1.03; font-weight: 500; letter-spacing: -0.05em }
+.sy-heros-texte { margin: 24px 0 0; max-width: 680px; font-size: 18px; color: var(--sy-texte-heros) }
+.sy-404-texte { margin: 28px 0 36px; font-size: 19px; color: var(--sy-texte-heros) }
+.sy-ha-boutons { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center }
+.sy-heros-bas { position: relative }
+.sy-heros-liens { position: relative; display: grid; border-top: 1px solid rgba(255,255,255,0.14) }
+.sy-heros-lien { display: block; padding: 26px 12px 28px; border-right: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; text-align: center; line-height: 1.45 }
+.sy-heros-lien-titre { display: block; white-space: nowrap; font-size: clamp(13px, 1.04vw / var(--sy-z), 17px); font-weight: 600; letter-spacing: -0.025em }
+.sy-heros-lien-note { font-size: 14.5px; color: var(--sy-gris-nuit) }
+
+/* --- Boutons et liens --- */
+.sy-bouton { display: inline-block; background: var(--sy-bleu); color: #fff; padding: 15px 28px; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 999px }
+.sy-bouton-clair { display: inline-block; border: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 14px 28px; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 999px }
+.sy-bouton-contour { display: inline-block; border: 1px solid #b9c3d4; color: var(--sy-encre); padding: 14px 28px; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 999px }
+.sy-lien-fort { font-weight: 600 }
+
+/* --- Barre numerotee, en tete de chaque section --- */
+.sy-barre { border-top: 1px solid var(--sy-filet); border-bottom: 1px solid var(--sy-filet); font: 500 14px/1.4 var(--font-geist-mono), monospace; display: flex; align-items: center; background: #fff }
+.sy-barre-premiere { border-top: 0 }
+.sy-barre-nuit { border-bottom: 1px solid rgba(255,255,255,0.14); border-top: 0; background: none }
+.sy-barre-num { padding: 15px 20px; border-right: 1px solid var(--sy-filet); color: var(--sy-bleu) }
+.sy-barre-nuit .sy-barre-num { border-right: 1px solid rgba(255,255,255,0.14); color: var(--sy-bleu-clair) }
+.sy-barre-nom { padding: 15px 20px; flex: 1 }
+
+/* --- Sections, titres et textes --- */
+.sy-section { max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 92px 32px 100px }
+.sy-section-84 { padding: 84px 32px 90px }
+.sy-gris { background: var(--sy-fond) }
+.sy-filet-haut { border-top: 1px solid var(--sy-filet) }
+.sy-tete { margin-bottom: 52px }
+.sy-titre { margin: 0 auto; max-width: 980px; text-align: center; font-size: clamp(34px, 3.9vw / var(--sy-z), 56px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em }
+.sy-sous-titre { margin: 20px auto 0; max-width: 700px; text-align: center; font-size: 18px; color: var(--sy-gris) }
+.sy-nuit .sy-sous-titre { color: var(--sy-gris-nuit) }
+.sy-serif { font-family: var(--font-accent), Georgia, serif; font-weight: 400; letter-spacing: -0.02em; color: var(--sy-bleu) }
+.sy-nuit .sy-serif { color: var(--sy-bleu-clair) }
+.sy-serif-texte { font-family: var(--font-accent), Georgia, serif; font-size: 1.14em; color: var(--sy-bleu) }
+.sy-insecable { white-space: nowrap }
+.sy-gris-texte { margin: 0; color: var(--sy-gris) }
+.sy-phrase-bloc { max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 120px 32px; text-align: center }
+.sy-phrase { margin: 0; font-size: clamp(26px, 2.95vw / var(--sy-z), 43px); line-height: 1.3; font-weight: 500; letter-spacing: -0.035em }
+.sy-citation { margin: 24px auto 0; max-width: 740px; text-align: center; font-size: 21px; line-height: 1.45; font-weight: 600; letter-spacing: -0.02em }
+.sy-sous-section { margin: 0 0 34px; text-align: center; font-size: clamp(28px, 2.6vw / var(--sy-z), 38px); font-weight: 500; letter-spacing: -0.04em }
+.sy-suite { margin: 44px 0 0; text-align: center }
+.sy-suite-bloc { margin-top: 44px }
+.sy-label { font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu) }
+.sy-label-bloc { display: block }
+.sy-label-bas { margin: 0 0 14px }
+.sy-nuit .sy-label-bas { color: var(--sy-bleu-clair) }
+.sy-label-8 { margin: 0 0 8px }
+.sy-label-18 { margin: 0 0 18px }
+
+/* --- Etapes --- */
+.sy-etapes { list-style: none; margin: 0; padding: 0; display: grid; --min: 300px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 36px 36px }
+.sy-etapes-ligne { height: 2px; background: var(--sy-bleu) }
+.sy-etape { padding-top: 26px }
+.sy-etape-num { display: inline-block; font: 500 14px/1.4 var(--font-geist-mono), monospace; background: var(--sy-bleu-pale); color: var(--sy-bleu-fonce); border-radius: 6px; padding: 5px 11px }
+.sy-etape-num.est-plein { background: var(--sy-bleu); color: #fff }
+.sy-etape-titre { margin: 26px 0 8px; font-size: 25px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2 }
+.sy-etape-icone { position: relative; display: block; width: 84px; height: 80px; margin-bottom: 26px }
+.sy-pastille { position: absolute; right: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--sy-bleu-doux) }
+
+/* --- Cartes avec un mini-ecran --- */
+.sy-scene-texte { padding: 26px 28px 28px; flex: 1; display: flex; flex-direction: column }
+.sy-scene-titre { margin: 0 0 8px; font-size: 23px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.22 }
+.sy-scene-description { margin: 0; max-width: 560px; color: var(--sy-gris) }
+.sy-pour-qui { margin: auto 0 0; padding-top: 20px; font: 500 14px/1.4 var(--font-geist-mono), monospace; line-height: 1.5; color: var(--sy-bleu) }
+.sy-mini-liste { padding: 8px 18px }
+.sy-mini-frise { display: flex }
+.sy-mini-frise-etape { flex: 1; position: relative; text-align: center }
+.sy-mini-frise-fait { position: absolute; left: 50%; right: -50%; top: 9px; border-top: 2px solid var(--sy-bleu) }
+.sy-mini-frise-reste { position: absolute; left: 50%; right: -50%; top: 9px; border-top: 2px dashed var(--sy-bleu-doux) }
+.sy-mini-frise-point { position: relative; display: inline-block; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; background: var(--sy-bleu) }
+.sy-mini-frise-nom { display: block; margin-top: 10px; color: var(--sy-gris) }
+.sy-mini-barres { display: flex; align-items: flex-end; gap: 7px; height: 66px; padding: 12px 0 10px; border-top: 1px solid #e8ecf3 }
+.sy-mini-signature { margin: 10px 0 8px; height: 60px; border: 1px dashed #9db6e2; border-radius: 10px }
+.sy-mini-actions { display: flex; gap: 8px; padding-bottom: 10px }
+
+/* --- Carte sombre (sur bleu nuit) --- */
+.sy-carte-nuit { border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; background: rgba(126,162,230,0.07); padding: 30px 30px 32px }
+.sy-carte-nuit-titre { margin: 0 0 10px; font-size: 23px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2 }
+.sy-carte-nuit-texte { margin: 0; color: var(--sy-gris-nuit) }
+
+/* --- Liste a coches --- */
+.sy-coches { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px }
+.sy-coche { display: flex; gap: 14px; color: var(--sy-encre) }
+.sy-coche-icone { flex: none; margin-top: 3px }
+
+/* --- Temoignages --- */
+.sy-avis-grille { display: grid; --min: 320px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 20px }
+.sy-avis { margin: 0; overflow: clip; display: flex; flex-direction: column }
+.sy-avis-logo { height: 128px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--sy-filet) }
+.sy-avis-image { filter: brightness(0) }
+.sy-avis-texte { margin: 0; padding: 32px 32px 30px; flex: 1; font-size: 20px; line-height: 1.5; font-weight: 500; letter-spacing: -0.02em }
+.sy-avis-auteur { margin: 0 32px; padding: 20px 0 26px; border-top: 1px solid var(--sy-filet); line-height: 1.45 }
+.sy-avis-nom { display: block; font-weight: 600 }
+.sy-avis-role { font-size: 15px; color: var(--sy-gris) }
+
+/* --- Appel final --- */
+.sy-appel { border-top: 1px solid var(--sy-filet); padding: 60px 24px; overflow: clip }
+.sy-appel-carte { max-width: 1240px; margin: 0 auto; border-radius: 28px; color: #fff; padding: clamp(36px, 5.6vw / var(--sy-z), 84px) clamp(22px, 5.6vw / var(--sy-z), 80px); box-sizing: border-box; box-shadow: 0 40px 80px rgba(9,15,31,0.28); text-align: center }
+.sy-appel-titre { margin: 0 auto 20px; max-width: 900px; font-size: clamp(36px, 4.7vw / var(--sy-z), 68px); line-height: 1.05; font-weight: 500; letter-spacing: -0.05em }
+.sy-appel-texte { margin: 0 auto 36px; max-width: 640px; font-size: 18px; color: var(--sy-gris-nuit) }
+.sy-appel-ligne { display: flex; flex-wrap: wrap; gap: 10px; max-width: 760px; margin: 0 auto; background: #fff; border-radius: 34px; padding: 8px }
+.sy-appel-label { flex: 1 1 260px; min-width: 0; display: flex }
+.sy-invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.sy-appel-champ { flex: 1; min-width: 0; height: 52px; border: 0; border-radius: 26px; background: transparent; padding: 0 22px; font: 17px var(--font-manrope), sans-serif; color: var(--sy-encre) }
+.sy-appel-bouton { flex: 0 1 auto; margin: 0 auto; background: var(--sy-bleu); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.35; padding: 15px 26px; border-radius: 26px }
+
+/* --- Questions frequentes --- */
+.sy-faq { max-width: 940px; margin: 0 auto; overflow: clip }
+.sy-faq-item { background: #fff }
+.sy-faq-question { display: flex; gap: 20px; align-items: baseline; padding: 24px 28px; font-size: 19px; font-weight: 600; letter-spacing: -0.02em }
+.sy-faq-num { font: 500 14px var(--font-geist-mono), monospace; color: var(--sy-bleu) }
+.sy-faq-intitule { flex: 1 }
+.sy-plus { font-size: 24px; line-height: 1; font-weight: 400; color: var(--sy-bleu) }
+.sy-faq-reponse { margin: 0; padding: 0 64px 28px 65px; color: var(--sy-gris) }
+.sy-faq-suite { margin-top: 38px; text-align: center }
+.sy-faq-relance { margin: 0 0 14px; font-size: 18px; color: var(--sy-gris) }
+
+/* --- Etudes de cas en vignettes --- */
+.sy-cas { display: block; color: var(--sy-encre); text-decoration: none }
+.sy-cas-cadre { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 20px; overflow: clip; background: var(--sy-bleu-pale) }
+.sy-cas-image { width: 100%; height: 100%; object-fit: contain; padding: 26px; box-sizing: border-box; display: block }
+.sy-voile { position: absolute; inset: 0; background: rgba(9,15,31,0.72); color: #fff; display: flex; align-items: flex-end; padding: 32px; font-size: 24px; font-weight: 600 }
+.sy-cas-texte { display: block; padding: 26px 4px 0 }
+.sy-cas-nom { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.03em }
+.sy-cas-resume { display: block; max-width: 520px; color: var(--sy-gris) }
+
+/* --- Accueil : methode --- */
+.sy-trio { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 20px; align-items: center }
+.sy-trio-photo { width: 100%; height: 320px; object-fit: cover; border-radius: 20px; display: block }
+.sy-mot-ecrit { font-family: var(--font-accent), Georgia, serif; font-weight: 400; letter-spacing: -0.02em; font-style: italic; font-size: 1.1em; color: var(--sy-bleu) }
+.sy-curseur { font-style: normal }
+
+/* --- Services : les quatre dossiers --- */
+.sy-dossier-image { width: 100%; height: 100%; object-fit: cover; display: block }
+.sy-dossier-titre { margin: 0 0 12px; font-size: clamp(27px, 2.35vw / var(--sy-z), 34px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.14 }
+.sy-dossier-texte { margin: 0 0 24px; color: var(--sy-gris) }
+.sy-dossier-action { margin: auto 0 0; padding-top: 30px }
+.sy-inclus-photo { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 18px; display: block }
+.sy-inclus-titre { margin: 20px 0 6px; font-size: 23px; font-weight: 600; letter-spacing: -0.03em }
+.sy-centre { text-align: center }
+
+/* --- Cadre a points autour des captures et des demonstrations --- */
+.sy-cadre { background-color: var(--sy-fond); background-image: radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px); background-size: 11px 11px; border: 1px solid var(--sy-filet); border-radius: 24px; padding: clamp(16px, 3.2vw / var(--sy-z), 44px) }
+.sy-capture { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--sy-trait-fonce); box-sizing: border-box; box-shadow: 0 30px 70px rgba(9,15,31,0.22) }
+.sy-figure { margin: 0 }
+.sy-legende { margin: 18px auto 0; max-width: 720px; text-align: center; color: var(--sy-gris) }
+.sy-legende-titre { color: var(--sy-encre); font-weight: 600 }
+
+/* --- IA : les cas concrets et les niveaux de controle --- */
+.sy-choix { background: #fff; border: 1px solid var(--sy-filet); border-radius: 18px; overflow: clip; display: flex; flex-wrap: wrap; box-shadow: 0 30px 70px rgba(9,15,31,0.14) }
+.sy-choix-liste { flex: 1 1 270px; min-width: 0; box-sizing: border-box; padding: 18px; background: #fafbfd; border-right: 1px solid var(--sy-filet); display: flex; flex-direction: column; gap: 6px }
+.sy-choix-bouton { min-height: 60px; text-align: left; border: 0; border-radius: 12px; padding: 14px 18px; font: 600 17px/1.35 var(--font-manrope), sans-serif; cursor: pointer }
+.sy-choix-contenu { flex: 999 1 520px; min-width: 0; min-height: 470px; box-sizing: border-box; padding: clamp(24px, 3.4vw / var(--sy-z), 48px) }
+.sy-choix-titre { margin: 0 0 14px; font-size: clamp(21px, 2vw / var(--sy-z), 28px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2 }
+.sy-choix-texte { margin: 0 0 28px; color: var(--sy-gris) }
+.sy-choix-details { display: grid; --min: 260px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 24px 36px; border-top: 1px solid var(--sy-filet); padding-top: 24px }
+.sy-choix-savoir { margin: 0; font-size: 16px; color: var(--sy-gris) }
+.sy-choix-exemple { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600; letter-spacing: -0.02em }
+.sy-niveau { display: flex; flex-direction: column; text-align: left; font: inherit; color: var(--sy-encre); cursor: pointer; border: 1px solid var(--sy-bleu-doux); border-radius: 20px; padding: 32px 32px 34px }
+.sy-niveau-titre { display: block; font-size: 25px; font-weight: 600; letter-spacing: -0.03em }
+.sy-niveau-texte { display: block; margin: 8px 0 28px; color: var(--sy-gris) }
+.sy-niveau-jauge { display: block; width: 100%; height: 6px; margin-top: 10px; border-radius: 3px; background: var(--sy-trait) }
+.sy-jauge { display: block; height: 100%; border-radius: 3px; background: var(--sy-bleu) }
+.sy-limite { border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; background: rgba(126,162,230,0.07); padding: 30px 30px 34px; font-size: 21px; line-height: 1.4; font-weight: 500; letter-spacing: -0.02em }
+.sy-limite-icone { flex: none; display: block; margin-bottom: 22px }
+
+/* --- Integration : outils, noeud Synode, Peppol, flux --- */
+.sy-outil { padding: 22px 18px 12px; display: flex; flex-direction: column }
+.sy-outil-titre { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.22 }
+.sy-outil-texte { margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: var(--sy-gris) }
+.sy-outil-exemples { margin-top: auto; border-top: 1px solid var(--sy-filet); padding-top: 10px }
+.sy-outil-mention { display: block; padding-bottom: 2px }
+.sy-outil-ligne { padding: 9px 0 }
+.sy-noeud { width: fit-content; max-width: 100%; margin: 0 auto; box-sizing: border-box; border-radius: 16px; color: #fff; padding: 22px 34px; display: flex; align-items: center; justify-content: center; gap: 18px; box-shadow: 0 22px 50px rgba(9,15,31,.24) }
+.sy-peppol { border-radius: 28px; color: #fff; padding: clamp(32px, 5vw / var(--sy-z), 76px) }
+.sy-peppol-point { display: flex; gap: 14px; border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 18px 20px; color: var(--sy-texte-nuit) }
+.sy-flux { background: #fff; border: 1px solid var(--sy-filet); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 24px }
+.sy-flux-titre { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2 }
+.sy-flux-schema { background-color: var(--sy-fond); background-image: radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px); background-size: 11px 11px; border-radius: 14px; padding: 24px; flex: 1 }
+.sy-flux-etape { display: block; background: #fff; color: var(--sy-encre); border: 1px solid var(--sy-bleu-doux); border-radius: 10px; padding: 12px 18px; font-size: 16px; font-weight: 600; line-height: 1.4 }
+.sy-flux-etape.est-plein { background: var(--sy-bleu); color: #fff }
+.sy-flux-lien { display: block; width: 2px; height: 16px; margin-left: 22px; background: var(--sy-focus) }
+.sy-nom-outil { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; align-content: start; gap: 14px; border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; background: rgba(126,162,230,0.07); padding: 26px 12px 22px; text-align: center; text-wrap: balance; font-size: 18px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em }
+/* Le logo de l'outil dans un carré blanc, comme une icône d'application. Le filet détache celui de Mollie, noir. */
+.sy-nom-outil-logo { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 17px; overflow: clip; background: #fff; outline: 1px solid rgba(255,255,255,0.2) }
+.sy-nom-outil-logo img { object-fit: contain }
+.sy-nom-outil-logo .sy-icone { stroke: var(--sy-bleu) }
+
+/* --- Web : exemples, effets, refonte --- */
+.sy-site-vignette { display: block; border-radius: 16px; overflow: clip; border: 1px solid var(--sy-filet); aspect-ratio: 4 / 3 }
+.sy-site-image { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block }
+.sy-effet { padding: 32px 30px 34px }
+.sy-effet-icone { position: relative; display: block; width: 68px; height: 64px }
+.sy-effet-pastille { position: absolute; right: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--sy-bleu-doux) }
+.sy-effet-titre { margin: 24px 0 8px; font-size: 23px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.22 }
+.sy-refonte-colonne { flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: 36px; border: 1px solid rgba(255,255,255,0.18); border-radius: 20px }
+.sy-refonte-ligne { margin: 0; padding: 15px 0; border-top: 1px solid rgba(255,255,255,0.16); font-size: 21px; font-weight: 500; letter-spacing: -0.02em }
+
+/* --- Realisations --- */
+.sy-projet { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center }
+.sy-projet-image { flex: 1 1 560px; min-width: 0; display: block; background-color: var(--sy-fond); background-image: radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px); background-size: 11px 11px; border: 1px solid var(--sy-filet); border-radius: 24px; overflow: clip; padding: clamp(18px, 3vw / var(--sy-z), 44px); box-sizing: border-box }
+.sy-projet-texte { flex: 1 1 420px; min-width: 0 }
+.sy-projet-nom { margin: 0 0 8px; font-size: clamp(40px, 4.6vw / var(--sy-z), 66px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em }
+.sy-projet-accroche { margin: 0 0 16px; font-size: 23px; line-height: 1.35; font-weight: 600; letter-spacing: -0.025em }
+.sy-projet-description { margin: 0 0 20px; color: var(--sy-gris) }
+.sy-projet-fait { margin: 0; padding: 14px 0; border-top: 1px solid var(--sy-filet); font-size: 16px }
+.sy-site-cadre { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 20px; overflow: clip; border: 1px solid var(--sy-filet); background: var(--sy-bleu-pale) }
+.sy-site-categorie { margin: 24px 0 6px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu) }
+.sy-site-nom { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.035em }
+.sy-site-texte { margin: 0 0 14px; color: var(--sy-gris) }
+.sy-site-fait { margin: 0; padding-top: 14px; border-top: 1px solid var(--sy-filet); font-size: 16px }
+
+/* --- Etudes de cas --- */
+.sy-etude-intro { margin: 0 auto; max-width: 1040px; text-align: center; font-size: clamp(22px, 2.05vw / var(--sy-z), 30px); line-height: 1.45; font-weight: 500; letter-spacing: -0.03em }
+.sy-bref-titre { margin: 56px 0 20px; text-align: center; font-size: 21px; font-weight: 600 }
+.sy-bref { margin: 0; display: grid; --min: 220px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 14px }
+.sy-bref-case { padding: 20px 22px 22px; text-align: center }
+.sy-bref-valeur { margin: 6px 0 0; font-weight: 600; line-height: 1.4 }
+.sy-telephone { border-radius: 28px; color: #fff; padding: clamp(28px, 4vw / var(--sy-z), 56px); display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: center }
+.sy-telephone-texte { flex: 1 1 380px; min-width: 0 }
+.sy-telephone-label { margin: 0 0 16px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu-clair) }
+.sy-telephone-titre { margin: 0 0 16px; font-size: clamp(30px, 3.4vw / var(--sy-z), 48px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em }
+.sy-telephone-phrase { margin: 0 0 26px; color: var(--sy-gris-nuit) }
+.sy-telephone-ligne { margin: 0; padding: 15px 0; border-top: 1px solid rgba(255,255,255,0.16); color: var(--sy-texte-nuit) }
+.sy-telephone-images { flex: 1 1 440px; min-width: 0; display: flex; gap: 6%; justify-content: center; align-items: flex-start }
+.sy-telephone-image { width: 44%; max-width: 250px }
+.sy-demo { background: var(--sy-bleu-pale); border-radius: 28px; padding: clamp(34px, 5vw / var(--sy-z), 72px); text-align: center }
+.sy-demo-titre { margin: 0 0 18px; font-size: clamp(34px, 3.9vw / var(--sy-z), 56px); line-height: 1.08; font-weight: 500; letter-spacing: -0.045em }
+.sy-demo-texte { margin: 0 auto; max-width: 760px; color: var(--sy-gris-fonce) }
+.sy-objectif { padding: 32px 30px 34px; text-align: center; font-size: 20px; line-height: 1.42; font-weight: 600; letter-spacing: -0.025em }
+
+/* --- A propos --- */
+.sy-histoire { margin: 0 auto 60px; max-width: 1060px; text-align: center; font-size: clamp(21px, 1.95vw / var(--sy-z), 28px); line-height: 1.48; font-weight: 500; letter-spacing: -0.028em }
+.sy-photo-libre { min-width: 0; border-radius: 20px }
+.sy-fondateur { padding: 40px clamp(22px, 2.6vw / var(--sy-z), 40px) 38px; text-align: center; display: flex; flex-direction: column; align-items: center }
+.sy-fondateur-photo { width: 240px; height: 240px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; display: block; box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--sy-bleu-doux) }
+.sy-fondateur-nom { margin: 28px 0 2px; font-size: 28px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.2 }
+.sy-fondateur-metiers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px }
+.sy-fondateur-texte { margin: 0; max-width: 440px; color: var(--sy-gris) }
+.sy-principe { padding: 36px 38px 38px; display: flex; gap: 30px }
+.sy-principe-num { font-family: var(--font-accent), Georgia, serif; font-weight: 400; letter-spacing: -0.02em; font-style: italic; font-size: 76px; line-height: 0.86; color: var(--sy-bleu); flex: 0 0 46px }
+.sy-principe-titre { margin: 0 0 6px; font-size: 25px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2 }
+.sy-principe-resume { margin: 0 0 10px; font-weight: 600 }
+.sy-metier { padding: 34px 36px 34px }
+.sy-metier-titre { margin: 0 0 10px; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2 }
+.sy-metier-lien { margin: 20px 0 0 }
+
+/* --- Contact : deux cartes jumelles, celle du rendez-vous et celle du formulaire --- */
+.sy-rdv, .sy-ecrire { box-sizing: border-box; width: 100%; max-width: 980px; margin: 0 auto; border: 1px solid var(--sy-filet); border-radius: 24px; background: #fff; color: var(--sy-encre); box-shadow: 0 34px 70px -42px rgba(9,15,31,.42) }
+.sy-rdv { --delai: .35s; text-align: center }
+.sy-ecrire { overflow: clip }
+.sy-rdv-boite { scroll-margin-top: 124px }
+/* Les deux fondateurs, à cheval sur le haut de la carte. */
+.sy-rdv-photos { display: flex; justify-content: center; margin: -45px 0 14px }
+.sy-rdv-photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 4px solid #fff; display: block }
+.sy-rdv-photo+.sy-rdv-photo { margin-left: -16px }
+.sy-rdv-titre { margin: 0 0 10px; padding: 0 22px; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.035em }
+.sy-rdv-texte { margin: 0 auto 24px; max-width: 720px; box-sizing: border-box; padding: 0 22px; color: var(--sy-gris); text-wrap: balance }
+.sy-rdv-corps { padding: 30px clamp(20px, 4vw / var(--sy-z), 48px) }
+/* Le bandeau de trois cellules, en haut des deux cartes. */
+.sy-cellules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-block: 1px solid var(--sy-filet); background: var(--sy-fond); font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; text-align: center }
+.sy-cellules>li+li { border-left: 1px solid var(--sy-filet) }
+.sy-ecrire>.sy-cellules { border-top: 0 }
+.sy-cellule { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 62px; height: 100%; box-sizing: border-box; padding: 8px 12px; color: inherit; text-decoration: none; transition: background-color .25s }
+.sy-cellule .sy-icone { flex: none; stroke: var(--sy-bleu) }
+a.sy-cellule:hover { background: #fff; color: inherit }
+a.sy-cellule:focus-visible { outline-offset: -4px }
+.sy-formulaire { display: grid; gap: 40px 36px; padding: 44px 48px 40px }
+.sy-champ-bloc { display: flex; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 500 }
+.sy-champ-large { grid-column: 1 / -1 }
+.sy-champ-long { resize: vertical; line-height: 1.6 }
+.sy-formulaire-pied { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between }
+.sy-formulaire-note { font-size: 16px; color: var(--sy-gris) }
+.sy-bleu { color: var(--sy-bleu) }
+.sy-rgpd { margin: 34px auto 0; max-width: 820px; text-align: center; font-size: 15px; line-height: 1.7; color: var(--sy-gris) }
+
+/* --- Merci --- */
+.sy-merci-titre { margin: 24px 0 8px; font-size: 26px; font-weight: 600; letter-spacing: -0.03em }
+.sy-merci-boutons { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center }
+
+/* --- Pages legales --- */
+.sy-legal { max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 88px 32px 70px; display: flex; flex-wrap: wrap; gap: 48px 80px }
+.sy-sommaire { flex: 1 1 320px; min-width: 0; position: sticky; top: 110px; align-self: flex-start }
+.sy-sommaire-liste { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--sy-filet) }
+.sy-sommaire-lien { display: block; padding: 12px 0; color: var(--sy-encre); text-decoration: none; font-size: 16px; line-height: 1.45 }
+.sy-legal-texte { flex: 2 1 600px; min-width: 0; max-width: 800px }
+.sy-legal-section { scroll-margin-top: 110px; padding: 0 0 44px }
+.sy-legal-titre { margin: 0 0 16px; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.035em }
+.sy-legal-p { margin: 0 0 14px; color: var(--sy-gris-fonce) }
+.sy-legal-liste { margin: 0 0 14px; padding-left: 22px; color: var(--sy-gris-fonce); display: flex; flex-direction: column; gap: 10px }
+.sy-legal-date { margin: 0; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-gris) }
+
+/* --- Pied de page --- */
+.sy-pied { color: var(--sy-texte-pied) }
+.sy-pied-contenu { max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 60px 32px 24px }
+.sy-pied-grille { display: grid; --min: 210px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 36px 32px; font-size: 16px; line-height: 2.1 }
+.sy-pied-logo { display: inline-flex; align-items: center; gap: 5px; color: #fff; text-decoration: none; font-size: 17px; line-height: 1; font-weight: 500; letter-spacing: 0.24em }
+.sy-pied-symbole { width: 44px; height: 33px; margin-right: 4px }
+.sy-pied-phrase { margin: 16px 0 0; line-height: 1.7 }
+.sy-pied-titre { margin: 0 0 6px; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: #fff }
+.sy-pied-lien { display: block; color: inherit; text-decoration: none }
+.sy-pied-bas { margin-top: 44px; border-top: 1px solid rgba(255,255,255,0.28); padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 28px; font: 500 14px/1.4 var(--font-geist-mono), monospace; line-height: 1.8 }
+.sy-pied-copyright { flex: 1 1 auto }
+.sy-lien-herite { color: inherit }
+
+/* --- Complements --- */
+.sy-titre-ecrit { max-width: none }
+.sy-titre-fort { font-size: clamp(36px, 4.6vw / var(--sy-z), 66px); text-align: inherit }
+.sy-h1-404 { font-size: clamp(40px, 5vw / var(--sy-z), 72px); letter-spacing: -0.055em; max-width: none }
+.sy-ha-texte { margin: 24px 0 0; max-width: 720px; font-size: 17px; color: var(--sy-texte-heros) }
+.sy-nuit { color: #fff }
+.sy-deroulant { position: relative }
+.sy-icone { position: relative }
+.sy-surtitre-page { color: #fff }
+.sy-blanc { color: #fff }
+.sy-faq-item + .sy-faq-item { border-top: 1px solid var(--sy-filet) }
+.sy-panneau-lien + .sy-panneau-lien { border-top: 1px solid var(--sy-filet) }
+.sy-realisations-tete { padding: 84px 32px 280px; text-align: center }
+.sy-realisations-grille { max-width: 1360px; margin: -214px auto 0; box-sizing: border-box; padding: 0 32px 92px; display: grid; --min: 420px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 40px 28px }
+.sy-grille { display: grid; --min: 380px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 20px }
+.sy-grille-haut { --min: 250px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 32px 24px; align-items: start }
+.sy-grille-52 { margin-top: 52px; --min: 330px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 24px }
+.sy-noms-outils { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14px }
+@media (max-width:1000px) { .sy-noms-outils { grid-template-columns: repeat(4, minmax(0,1fr)) } }
+.sy-liste-grille { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px }
+.sy-methode-titre { margin: 0 0 8px; font-size: 25px; font-weight: 600; letter-spacing: -0.03em }
+.sy-note-centree { margin: 56px auto 0; max-width: 900px; text-align: center; color: var(--sy-gris) }
+.sy-note-forte { margin: 52px auto 0; max-width: 940px; text-align: center; font-size: clamp(20px, 1.8vw / var(--sy-z), 26px); line-height: 1.45; font-weight: 500; letter-spacing: -0.025em }
+.sy-note-suite { margin: 56px auto 0; max-width: 760px; text-align: center; font-size: 18px; color: var(--sy-encre) }
+.sy-conseil-texte { margin: 0 auto 52px; max-width: 1000px; text-align: center; font-size: clamp(21px, 1.9vw / var(--sy-z), 27px); line-height: 1.45; font-weight: 500; letter-spacing: -0.025em }
+.sy-conseils { list-style: none; margin: 0 auto; max-width: 940px; padding: 0 }
+.sy-conseil { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; align-items: baseline; padding: 24px 28px; border-top: 0 }
+.sy-conseil + .sy-conseil { border-top: 1px solid var(--sy-filet) }
+.sy-conseil-besoin { flex: 1 1 260px; color: var(--sy-gris) }
+.sy-conseil-reponse { flex: 1 1 240px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--sy-bleu) }
+.sy-peppol-label { margin: 0 0 18px; text-align: center; font: 500 14px/1.4 var(--font-geist-mono), monospace; color: var(--sy-bleu-clair) }
+.sy-peppol-sous-titre { margin: 44px 0 20px; text-align: center; font-size: 20px; font-weight: 600 }
+.sy-peppol-liste { list-style: none; margin: 0 auto; max-width: 1040px; padding: 0; display: grid; gap: 14px }
+.sy-noeud-texte { font-size: clamp(19px, 1.7vw / var(--sy-z), 23px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance }
+.sy-symbole { width: 28px; height: 21px; flex: none }
+.sy-cadre-large { border: 1px solid var(--sy-filet); border-radius: 24px; padding: clamp(16px, 2.4vw / var(--sy-z), 32px) }
+.sy-navigateur { background: #fff; border: 1px solid var(--sy-filet); border-radius: 16px; overflow: clip; box-shadow: 0 30px 70px rgba(9,15,31,.14) }
+.sy-navigateur-barre { display: flex; align-items: center; gap: 7px; padding: 13px 20px; border-bottom: 1px solid var(--sy-filet) }
+.sy-navigateur-point { width: 11px; height: 11px; border-radius: 50%; background: var(--sy-trait-fonce) }
+.sy-navigateur-adresse { margin: 0 auto; background: var(--sy-fond); border-radius: 7px; padding: 5px 26px; transform: translateX(-23px) }
+.sy-toujours-inclus { margin: 0; border-top: 1px solid var(--sy-filet); padding: 22px 28px; text-align: center; font-size: 16px; color: var(--sy-encre) }
+.sy-refonte { margin-top: 52px; display: flex; flex-wrap: wrap; gap: 24px }
+.sy-mini-jour { text-align: center; padding: 7px 0; border-radius: 7px; font-size: 14px; color: var(--sy-gris) }
+.sy-mini-jour.est-plein { background: var(--sy-bleu); color: #fff; font-weight: 600 }
+.sy-mini-site { align-self: flex-end; max-width: 300px; height: 168px; border-radius: 12px 12px 0 0; border-bottom: 0; padding: 16px 18px; box-shadow: 0 14px 34px rgba(9,15,31,.10) }
+.sy-mini-telephone { align-self: flex-end; width: 176px; height: 190px; border: 5px solid var(--sy-encre); border-bottom: 0; border-radius: 26px 26px 0 0; padding: 0 14px; box-shadow: 0 14px 34px rgba(9,15,31,.14) }
+.sy-mini-encoche { display: block; width: 54px; height: 13px; margin: 6px auto 12px; border-radius: 8px; background: var(--sy-encre) }
+.sy-mini-haut { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px }
+.sy-mini-point { width: 9px; height: 9px; border-radius: 50%; background: var(--sy-trait-fonce) }
+.sy-mini-fidelite { width: 15px; height: 15px; border-radius: 50%; box-sizing: border-box; background: var(--sy-bleu) }
+.sy-mini-fidelite.est-vide { border: 1.5px solid var(--sy-bleu); background: none }
+.sy-mini-barre { display: flex; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--sy-filet) }
+.sy-mini-menu { display: block; padding: 7px 12px; border-radius: 7px; color: var(--sy-gris) }
+.sy-mini-menu.est-actif { background: var(--sy-bleu-pale); font-weight: 600; color: inherit }
+.sy-mini-tuile { border: 1px solid var(--sy-filet); border-radius: 8px; padding: 12px 14px; font-weight: 600 }
+.sy-mini-tuile.est-plein { background: var(--sy-bleu); color: #fff; border-color: var(--sy-bleu) }
+.sy-mini-case { height: 30px; border-radius: 6px }
+.sy-reprise { display: flex; align-items: center; width: 100%; max-width: 720px }
+.sy-reprise-etape { flex: 1 1 0; min-width: 0; padding: 18px 18px 20px }
+.sy-reprise-nom { display: block; margin-top: 8px; font-size: 18px; letter-spacing: -0.02em }
+.sy-scenes.sy-scenes-auto { --min: 270px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)) }
+.sy-projets { max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 92px 32px 110px; display: flex; flex-direction: column; gap: 100px }
+.sy-projet-action { margin-top: 18px }
+.sy-sites-tete { padding: 88px 32px 290px; text-align: center }
+.sy-sites-grille { max-width: 1360px; margin: 0 auto; box-sizing: border-box; margin-top: -232px; padding: 0 32px 100px; position: relative; display: grid; --min: 440px; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: 52px 28px }
+.sy-ecrans { max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 52px 32px 64px; display: flex; flex-direction: column; gap: 44px }
+.sy-demo-action { margin-top: 30px }
+.sy-demo-acces { margin: 24px 0 0; font: 500 14px/1.4 var(--font-geist-mono), monospace; line-height: 1.8; color: var(--sy-bleu-fonce) }
+.sy-photos-larges { display: flex; flex-wrap: wrap; gap: 20px; max-width: 800px; margin: 0 auto }
+.sy-histoire-date { margin: 28px 0 0; text-align: center }
+.sy-si-large { display: block; width: 100%; height: 120px }
+.sy-si-etroit { width: 0; height: 44px; margin: 0 auto; border-left: 2px dashed var(--sy-bleu) }
+.sy-choix-bloc { margin-top: 48px }
+.sy-fort { font-weight: 600 }
+.sy-cas-cadre.est-nuit { background: var(--sy-nuit-2) }
+.sy-cas-texte-22 { padding: 22px 4px 0 }
+.sy-bouton-petit { padding: 12px 24px }
+.sy-voile-site { background: rgba(9,15,31,0.74); font-size: 23px }
+.sy-scene-plate { background: var(--sy-fond); height: 206px }
+.sy-refonte-colonne.est-accentuee { background: rgba(58,100,174,0.34) }
+.sy-projet.est-inverse { flex-direction: row-reverse }
+.sy-titre-large { max-width: 1120px }
+.sy-mini-frise-nom.est-actif { font-weight: 600; color: inherit }
+.sy-mini-frise-point.est-vide { background: #fff; border: 2px solid var(--sy-bleu-doux) }
+.sy-note-exemples { margin: 34px auto 0; max-width: 820px; text-align: center; color: var(--sy-gris) }
+.sy-mot { display: inline-block; --delai: calc(.08s + var(--i, 0) * .06s) }
+.sy-h1, .sy-surtitre, .sy-heros-texte, .sy-ha-texte, .sy-404-surtitre, .sy-404-texte, .sy-demo-acces, .sy-sous-titre, .sy-appel-texte, .sy-faq-relance, p.sy-suite, .sy-citation, .sy-note-centree, .sy-note-forte, .sy-note-suite, .sy-note-exemples, .sy-conseil-texte, .sy-peppol-label, .sy-peppol-sous-titre, .sy-toujours-inclus, .sy-etude-intro, .sy-demo-texte, .sy-histoire, .sy-rgpd { text-wrap: balance }
+.sy-serif, .sy-mot.sy-serif { font-style: italic }
+.sy-mot.sy-serif { font-family: var(--font-accent), Georgia, serif; font-weight: 400; letter-spacing: -0.02em; color: var(--sy-serif-heros) }
+.sy-heros-liens { gap: 0 }
+/* Ces boîtes-là se mesurent SANS leur bordure ni leur marge intérieure (Tailwind compte tout, par défaut). */
+.sy-avis-logo, .sy-appel-ligne, .sy-site-cadre, .sy-site-vignette, .sy-rdv-photo, .sy-mini-barres, .sy-mini-signature { box-sizing: content-box }
+.sy-legal-liste { list-style: disc }
+.sy-choix-bouton { background: transparent; color: var(--sy-encre) }
+.sy-choix-bouton[aria-pressed="true"] { background: var(--sy-bleu); color: #fff }
+.sy-niveau { background: #fff }
+.sy-niveau[aria-pressed="true"] { background: var(--sy-bleu-pale) }
+[hidden] { display: none !important }
+
+/* ===== 6. Accueil : cartes des services, fil du héros, mot qui s’écrit ===== */
+.sy-titre-mots { white-space: nowrap }
+.sy-mot-ecrit { display: inline-block; text-align: left; line-height: 1.16 }
+#services h2+p { text-wrap: balance }
+.sy-services { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px }
+.sy-service { position: relative; display: block; height: 392px; border-radius: 28px; color: #fff; text-decoration: none }
+.sy-service-photo { position: absolute; inset: 0; display: block; overflow: hidden; isolation: isolate; border-radius: 28px 28px 0 28px; background: #0a1124 }
+.sy-service-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(.2,.8,.2,1),filter .6s }
+.sy-service:hover, .sy-service:focus-visible { color: #fff }
+.sy-service:hover img, .sy-service:focus-visible img { transform: scale(1.04) }
+.sy-service:focus-visible { outline: 2px solid var(--sy-bleu); outline-offset: 5px }
+.sy-service-photo::before, .sy-service-photo::after { content: ""; position: absolute; z-index: 1; inset: 0 }
+.sy-service-photo::before { opacity: 0; transition: opacity .5s; background: linear-gradient(180deg,rgba(9,15,31,.2) 0,rgba(9,15,31,.56) 42%,rgba(9,15,31,.6) 78%,rgba(9,15,31,.42) 100%) }
+.sy-service-photo::after { background: linear-gradient(180deg,rgba(9,16,36,.76) 0,rgba(9,16,36,.68) 34%,rgba(9,16,36,.2) 60%,rgba(9,16,36,.08) 100%) }
+.sy-service-texte { position: absolute; z-index: 1; left: 36px; right: 36px; top: 34px; bottom: 12px; display: flex; flex-direction: column }
+.sy-service-texte strong { display: block; max-width: 330px; font-size: 34px; line-height: 1.12; font-weight: 500; letter-spacing: -.045em; text-wrap: balance }
+.sy-service-texte>span { display: block; margin-top: 10px; font-size: 17px; line-height: 1.4; color: #d0d9e7 }
+.sy-service-onglet { position: absolute; z-index: 2; right: -3px; bottom: -3px; width: 153px; height: 79px; display: block; color: var(--sy-bleu); font: 500 14px/1 var(--font-geist-mono),monospace }
+.sy-service-onglet svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.sy-service-onglet span { position: absolute; left: 22px; right: 3px; top: 22px; bottom: 3px; box-sizing: border-box; padding: 6px 6px 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; white-space: nowrap }
+.sy-service-onglet i { font-style: normal; transition: transform .4s cubic-bezier(.22,1,.36,1) }
+.sy-service:hover .sy-service-onglet i { transform: translateX(5px) }
+.sy-service-detail { display: none }
+.sy-service-detail ul { list-style: none; margin: 0; padding: 0 }
+.sy-service-detail li { padding: 9px 0; border-top: 1px solid rgba(255,255,255,.2); font-size: 15.5px; line-height: 1.4; color: #dbe3ef; text-wrap: balance }
+.sy-fil { --b: 64px; --c: 36px; --fil: clamp(56px,calc(50vh / var(--sy-z) - 309px),460px); --r: max(-84px,calc((var(--fil) + var(--c))/-2)); --s: min(-16px,calc(0px - var(--fil) - var(--r))); position: relative; flex: none; width: var(--b); height: var(--b); margin: 0 0 26px }
+.sy-fil-ligne { position: absolute; left: 50%; bottom: 100%; width: 2px; height: var(--fil); margin-left: -1px; background: linear-gradient(180deg,rgba(126,162,230,0),rgba(126,162,230,.42)) }
+.sy-fil-tache { position: absolute; z-index: 1; left: 50%; top: var(--r); width: var(--c); height: var(--c); margin-left: calc(var(--c)/-2); border-radius: 11px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1d3161; border: 1px solid rgba(169,194,240,.65); color: #eaf1ff; opacity: 0 }
+.sy-fil-1 { opacity: 1 }
+.sy-fil-tache svg { display: block; width: 54%; height: 54% }
+.sy-fil-noyau { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #101b36; border: 1px solid rgba(169,194,240,.5); box-sizing: border-box; box-shadow: 0 0 26px rgba(110,155,240,.28) }
+.sy-fil-noyau img { width: 44%!important; height: auto!important }
+.sy-fil-anneau { position: absolute; z-index: 3; inset: -6px; border-radius: 50%; background: conic-gradient(rgba(169,194,240,0) 25%,#a9c8ff 88%,#fff 100%); -webkit-mask: radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.4px)); mask: radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.4px)); opacity: 0 }
+.sy-fil-coche { position: absolute; z-index: 4; right: -7px; top: -5px; width: 23px; height: 23px; border-radius: 50%; background: #4a7bd3; box-shadow: 0 0 0 3px #0c1429; display: block }
+.sy-fil-coche svg { display: block; width: 100%; height: 100% }
+
+/* ===== 7. Survols et ouvertures ===== */
+.sy-souleve:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(9,15,31,.14) }
+.sy-vignette:hover .sy-zoom { transform: scale(1.05) }
+.sy-vignette:hover .sy-voile, .sy-vignette:focus-visible .sy-voile { opacity: 1 }
+.sy-deroulant:hover .sy-panneau, .sy-deroulant:focus-within .sy-panneau { visibility: visible; opacity: 1 }
+details[open] .sy-plus { transform: rotate(45deg) }
+.sy-scenes>div:hover .sy-mini { transform: translateY(-5px) }
+.sy-dossier:hover .sy-dossier-photo { transform: translateY(-18px) rotate(-1deg) }
+.sy-champ:focus { border-bottom-color: var(--sy-bleu) }
+
+/* ===== 8. Animations (coupées si le visiteur demande moins de mouvement) ===== */
+/* Bleu nuit tant que la barre est sur le héros (son texte passe dessous), blanche une fois le héros dépassé. Pas de filet : une
+   petite ombre, dès que la page défile. */
+@keyframes sy-entete-nuit { to { background: rgba(9,15,31,.94); box-shadow: 0 4px 16px rgba(9,15,31,.12) } }
+@keyframes sy-entete { 40% { color: #fff } 44% { color: var(--sy-encre) } to { background: #fff; color: var(--sy-encre); border-color: transparent; box-shadow: 0 4px 16px rgba(9,15,31,.12) } }
+@keyframes sy-logo-blanc { 40% { opacity: 1 } 44%, to { opacity: 0 } }
+@keyframes sy-logo-bleu { 40% { opacity: 0 } 44%, to { opacity: 1 } }
+@keyframes sy-derive { from { transform: translateY(calc(var(--d)*1px)) } to { transform: translateY(calc(var(--d)*-1px)) } }
+@keyframes sy-surligne { from { background-size: 0% .42em } }
+@keyframes sy-trait { from { transform: scaleX(0) } }
+@keyframes sy-mot { from { transform: translateY(60%); opacity: 0 } }
+@keyframes sy-clignote { 50% { opacity: 0 } }
+@keyframes sy-courant { to { stroke-dashoffset: -22 } }
+@keyframes sy-bandeau { to { transform: translateX(-33.3333%) } }
+@keyframes sy-fondu { from { opacity: 0 } }
+@keyframes sy-fil-tombe { 0% { transform: translateY(var(--s)) scale(.8); animation-timing-function: cubic-bezier(.2,.7,.3,1) } 8% { transform: none } 12% { transform: none; animation-timing-function: cubic-bezier(.6,0,.9,.5) } 17%,100% { transform: translateY(calc(var(--b)/2 - var(--c)/2 - var(--r))) scale(.5) } }
+@keyframes sy-fil-parait { 0% { opacity: 0 } 5%,16% { opacity: 1 } 17.2%,100% { opacity: 0 } }
+@keyframes sy-fil-anneau { 0%,48% { opacity: 0 } 54%,76% { opacity: 1 } 82%,100% { opacity: 0 } }
+@keyframes sy-fil-tourne { to { transform: rotate(360deg) } }
+@keyframes sy-fil-noyau { 0%,49% { box-shadow: 0 0 26px rgba(110,155,240,.28); transform: none } 53% { box-shadow: 0 0 44px 8px rgba(110,155,240,.75); transform: scale(1.07) } 62%,84% { box-shadow: 0 0 30px 2px rgba(110,155,240,.42); transform: none } 100% { box-shadow: 0 0 26px rgba(110,155,240,.28); transform: none } }
+@keyframes sy-fil-coche { 0%,64% { transform: scale(0); animation-timing-function: cubic-bezier(.3,1.7,.5,1) } 73%,93% { transform: none; animation-timing-function: ease-in } 99%,100% { transform: scale(0) } }
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .sy-page { timeline-scope: --sy-heros }
+    .sy-heros:not(.sy-cheval), .sy-cheval-nuit { view-timeline: --sy-heros block }
+    .sy-entete { position: sticky!important; top: 12px; animation: sy-entete-nuit linear both, sy-entete linear forwards; animation-timeline: scroll(), --sy-heros; animation-range: 16px 80px, exit calc(100% - 88px) exit calc(100% - 68px) }
+    .sy-logo-blanc, .sy-logo-bleu { animation: sy-logo-blanc linear both; animation-timeline: --sy-heros; animation-range: exit calc(100% - 88px) exit calc(100% - 68px) }
+    .sy-logo-bleu { animation-name: sy-logo-bleu }
+    .sy-derive { animation: sy-derive linear both; animation-timeline: view() }
+  }
+  .sy-mot, .sy-entre { animation: sy-mot .9s cubic-bezier(.2,.8,.2,1) var(--delai, 0s) both }
+  .sy-curseur { animation: sy-clignote 1s steps(1) infinite }
+  .sy-courant { animation: sy-courant 1.6s linear infinite }
+  .sy-change { animation: sy-mot .5s ease both }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sy-bandeau-piste { animation: sy-bandeau 44s linear infinite }
+  .sy-bandeau:hover .sy-bandeau-piste { animation-play-state: paused }
+}
+@media (min-width:923px) and (hover:none) {
+  .sy-service-detail { opacity: 1; clip-path: none }
+  .sy-service-photo img { filter: brightness(.72) saturate(.9) }
+  .sy-service-photo::before { opacity: 1 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sy-service-photo img, .sy-service-photo::before, .sy-service-detail { transition: none!important }
+  .sy-service:hover img { transform: none }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sy-fil-tache { animation: sy-fil-tombe 9s infinite backwards,sy-fil-parait 9s linear infinite backwards }
+  .sy-fil-1 { animation-delay: .5s }
+  .sy-fil-2 { animation-delay: 3.5s }
+  .sy-fil-3 { animation-delay: 6.5s }
+  .sy-fil-anneau { animation: sy-fil-anneau 3s .5s infinite backwards,sy-fil-tourne .9s linear infinite }
+  .sy-fil-noyau { animation: sy-fil-noyau 3s .5s ease-out infinite backwards }
+  .sy-fil-coche { animation: sy-fil-coche 3s .95s infinite backwards }
+}
+
+/* ===== 9. Écrans plus petits ===== */
+@media (max-width:820px) {
+  .sy-heros { margin-top: -64px!important }
+  .sy-entete { margin: 0!important; border-radius: 0!important; top: 0!important }
+  .sy-nav, .sy-entete-droite { display: none }
+}
+@media (min-width:1135px) {
+  .sy-g5 h3 { min-height: 2.44em }
+  .sy-g5 p { min-height: 7.5em }
+  .sy-g5 .sy-outil-exemples { margin-top: 0!important }
+}
+@media (max-width:1134px) {
+  .sy-g5 { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .sy-g5>:last-child { grid-column: 1/-1 }
+  .sy-si-large { display: none!important }
+  .sy-si-etroit { display: block }
+}
+@media (max-width:972px) {
+  .sy-g3, .sy-g4 { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .sy-g3>.sy-large:first-child { grid-column: 1/-1 }
+  .sy-large.sy-large-souple { grid-column: auto }
+  .sy-reprise { flex-direction: column; gap: 8px }
+  .sy-reprise svg { display: none }
+  .sy-reprise-etape { flex: none!important; padding: 11px 16px!important; display: flex; justify-content: space-between; align-items: center }
+  .sy-reprise-etape strong { margin: 0!important; font-size: 16px!important }
+}
+@media (max-width:760px) {
+  .sy-g3, .sy-g4, .sy-g5, .sy-g2 { grid-template-columns: minmax(0,1fr) }
+  .sy-g3>.sy-large, .sy-g3>.sy-large:first-child, .sy-g5>:last-child { grid-column: auto }
+  .sy-scene { padding: 0 20px }
+  .sy-cache-tel { display: none!important }
+  /* Du plus petit iPhone au Pro Max, la même largeur de texte (298 px au plus) : les mêmes retours à la ligne. */
+  .sy-principe { flex-direction: column; gap: 14px!important; padding-inline: clamp(24px, 50% - 149px, 38px) }
+  .sy-etiquette { font-size: 12px; padding: 3px 6px }
+  .sy-dossier { padding-top: 170px }
+  .sy-dossier-photo { left: 14px; right: 14px; height: 240px }
+  .sy-dossier-onglet { font-size: 13px; padding: 0 14px }
+}
+@media (max-width:820px) {
+  .sy-heros>.sy-heros-contenu { padding-top: 128px!important; padding-bottom: 56px!important }
+}
+@media (max-width:820px) {
+  .sy-heros:has(.sy-bandeau)>.sy-heros-contenu { padding-top: 110px!important; padding-bottom: 38px!important }
+}
+@media (min-width:540px) {
+  .sy-mot-ecrit { width: var(--case, 3.876em)!important }
+}
+@media (max-width:539px) {
+  .sy-mot-ecrit { display: block; margin: 0 auto }
+  #services h2+p { font-size: 16.5px!important; line-height: 1.55; text-wrap: pretty }
+}
+@media (min-width:923px) {
+  .sy-service-detail { display: block; margin: auto 0; opacity: 0; clip-path: inset(0 0 100% 0); transition: clip-path .6s cubic-bezier(.23,1,.32,1),opacity .3s }
+  .sy-service:last-child .sy-service-detail { margin: 20px 0 0 }
+  .sy-service:hover .sy-service-detail, .sy-service:focus-visible .sy-service-detail { opacity: 1; clip-path: inset(0); transition: clip-path .6s cubic-bezier(.23,1,.32,1),opacity .4s .12s }
+  .sy-service:hover img, .sy-service:focus-visible img { filter: brightness(.72) saturate(.9) }
+  .sy-service:hover .sy-service-photo::before, .sy-service:focus-visible .sy-service-photo::before { opacity: 1 }
+}
+@media (max-width:1062px) {
+  .sy-services { gap: 22px }
+  .sy-service { height: 360px }
+  .sy-service-texte { left: 28px; right: 28px; top: 28px; bottom: 24px }
+  .sy-service:not(:last-child) .sy-service-detail li { padding: 8px 0; font-size: 15px }
+  .sy-service-texte strong { font-size: 29px; max-width: 278px }
+  .sy-service-texte>span { font-size: 16px }
+}
+@media (max-width:820px) {
+  .sy-services { gap: 16px }
+  .sy-service { height: 330px }
+  .sy-service-texte { left: 24px; right: 20px; top: 24px }
+  .sy-service-texte strong { font-size: 26px; max-width: 250px }
+}
+@media (max-width:640px) {
+  .sy-services { grid-template-columns: minmax(0,1fr); gap: 14px }
+  .sy-service { height: 300px; border-radius: 24px }
+  .sy-service-photo { border-radius: 24px 24px 0 24px }
+  .sy-service-texte strong { font-size: 28px; max-width: 285px }
+  .sy-service-photo::after { background: linear-gradient(180deg,rgba(9,16,36,.76) 0,rgba(9,16,36,.75) 44%,rgba(9,16,36,.24) 68%,rgba(9,16,36,.08) 100%) }
+}
+@media (max-width:374px) {
+  .sy-service-texte strong { font-size: 26px }
+}
+@media (min-width:821px) and (max-height:711px) {
+  .sy-heros-accueil>.sy-heros-contenu { padding-top: 104px!important; padding-bottom: 34px!important }
+  .sy-fil { --b: 56px; --c: 32px; --fil: clamp(44px,calc(50vh / var(--sy-z) - 272px),160px); margin-bottom: 18px }
+  .sy-ha-surtitre { margin-bottom: 14px!important }
+  .sy-ha-texte { margin-top: 18px!important; max-width: 880px!important }
+  .sy-ha-boutons { margin-top: 26px!important }
+}
+@media (min-width:641px) and (max-width:820px) {
+  .sy-fil { --fil: clamp(46px,calc(50vh - 304px),460px) }
+}
+@media (max-width:640px) {
+  .sy-heros-accueil>.sy-heros-contenu { padding: 126px 20px 30px!important }
+  .sy-fil { --b: 54px; --c: 30px; --fil: 62px; margin-bottom: 16px }
+  .sy-fil-tache { border-radius: 9px }
+  .sy-fil-coche { width: 21px; height: 21px }
+  .sy-ha-surtitre { margin-bottom: 12px!important; font-size: 11.5px!important; letter-spacing: -.02em }
+  .sy-ha-texte { margin-top: 16px!important; font-size: 16px!important; line-height: 1.55!important }
+  .sy-ha-boutons { margin-top: 24px!important; gap: 10px!important }
+}
+@media (max-width:389px) {
+  .sy-ha-texte { font-size: 15.5px!important; line-height: 1.5!important }
+  .sy-ha-surtitre { font-size: 11px!important }
+}
+@media (max-width:374px) {
+  .sy-heros-accueil>.sy-heros-contenu { padding-bottom: 20px!important }
+  .sy-fil { margin-bottom: 12px }
+  .sy-ha-texte { font-size: 15px!important; margin-top: 12px!important }
+  .sy-ha-boutons { margin-top: 18px!important }
+}
+
+/* ===== 10. Ce que le site a en plus des écrans de la maquette ===== */
+/* Les boutons d'un formulaire sont de vrais <button> : même dessin que les liens. */
+button.sy-bouton, button.sy-appel-bouton { border: 0; font-family: inherit; letter-spacing: inherit; cursor: pointer }
+button.sy-bouton { line-height: inherit }
+button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font-family: inherit; letter-spacing: inherit; line-height: inherit; cursor: pointer }
+.sy-bouton:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none }
+/* Clavier et ancres. */
+.sy-evitement { position: absolute; z-index: 50; left: 24px; top: -90px; background: #fff; color: var(--sy-encre); padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; box-shadow: 0 10px 30px rgba(9,15,31,.2) }
+.sy-evitement:focus { top: 16px }
+.sy-lien-discret { color: inherit; text-decoration: none }
+.sy-lien-discret:hover { color: inherit; text-decoration: underline; text-underline-offset: 3px }
+:where(.sy-page [id]) { scroll-margin-top: 96px }
+@media (max-width:820px) { :where(.sy-page [id]), .sy-legal-section { scroll-margin-top: 78px } }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
+
+/* Un numéro de téléphone ne se coupe pas en fin de ligne. */
+:where(.sy-page a[href^="tel:"]) { white-space: nowrap }
+/* Pages légales : quand le sommaire passe au-dessus du texte, il ne reste plus collé (il le recouvrirait). */
+@media (max-width:972px) { .sy-sommaire { position: static; flex-basis: 100% } }
+
+/* Navigateurs sans animations liées au défilement (Firefox) : l'en-tête suit quand même la page. Un petit script pose
+   « est-sombre » dès que la page défile, « est-defile » une fois le héros dépassé. Tout le reste (apparitions, surligneur)
+   y est simplement déjà en place. */
+@supports not (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .sy-entete { position: sticky; top: 12px; transition: background .35s, color .35s, border-color .35s, box-shadow .35s }
+    .sy-logo-image { transition: opacity .35s }
+    .sy-entete.est-sombre { background: rgba(9,15,31,.94); box-shadow: 0 4px 16px rgba(9,15,31,.12) }
+    .sy-entete.est-defile { background: #fff; color: var(--sy-encre); border-color: transparent }
+    .sy-entete.est-defile .sy-logo-blanc { opacity: 0 }
+    .sy-entete.est-defile .sy-logo-bleu { opacity: 1 }
+  }
+}
+
+/* --- Contact : erreurs et messages du formulaire --- */
+.sy-champ[aria-invalid="true"] { border-bottom-color: #b42318 }
+.sy-erreur { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 500; color: #b42318 }
+.sy-message { grid-column: 1 / -1; margin: 0; padding: 14px 18px; border: 1px solid var(--sy-filet); border-radius: 14px; background: var(--sy-fond); font-size: 16px; line-height: 1.5; color: var(--sy-gris-fonce) }
+.sy-message.est-erreur { border-color: #f3c9c4; background: #fdf3f2; color: #8a1c12 }
+
+/* --- Contact : l'agenda, puis le formulaire de Cal.com, dans la carte du rendez-vous --- */
+.sy-ag { display: grid; grid-template-columns: minmax(0,1fr) 304px; gap: 32px; text-align: left }
+.sy-ag-mois { display: flex; align-items: center; justify-content: space-between; font-size: 19px; font-weight: 600; letter-spacing: -0.02em }
+.sy-ag-fleches { display: flex; gap: 8px }
+.sy-ag-fleche { width: 44px; height: 44px; box-sizing: border-box; padding: 0; border: 1px solid var(--sy-filet); border-radius: 50%; background: #fff; color: var(--sy-encre); display: flex; align-items: center; justify-content: center; cursor: pointer }
+.sy-ag-fleche svg { width: 14px; height: 14px }
+.sy-ag-fleche:hover:not(:disabled) { border-color: var(--sy-bleu) }
+.sy-ag-fleche:disabled { color: #b9c3d4; cursor: default }
+.sy-ag-semaine, .sy-ag-jours { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; text-align: center }
+.sy-ag-semaine { margin: 16px 0 8px; font: 500 13px/1.4 var(--font-geist-mono), monospace; color: var(--sy-gris) }
+.sy-ag-jour { width: 100%; aspect-ratio: 1; max-height: 56px; box-sizing: border-box; padding: 0; border: 0; border-radius: 12px; background: transparent; font: 500 16px var(--font-manrope), sans-serif; color: #98a1b0 }
+.sy-ag-jour.est-vide { visibility: hidden }
+.sy-ag-jour.est-aujourdhui { box-shadow: inset 0 0 0 1px var(--sy-bleu-doux) }
+.sy-ag-jour.est-libre { background: var(--sy-bleu-pale); color: var(--sy-encre); font-weight: 600; cursor: pointer; transition: background .2s }
+.sy-ag-jour.est-libre:hover { background: #d3e0f8 }
+.sy-ag-jour.est-libre[aria-pressed="true"] { background: var(--sy-bleu); color: #fff }
+.sy-ag-cote { min-height: 456px; box-sizing: border-box; border-left: 1px solid var(--sy-filet); padding-left: 32px }
+.sy-ag-titre { margin: 10px 0 18px; font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -0.02em }
+.sy-ag-heures { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px }
+.sy-ag-heure { min-height: 46px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--sy-bleu-doux); border-radius: 999px; background: #fff; font: 600 16px var(--font-manrope), sans-serif; color: var(--sy-encre); cursor: pointer; transition: background .2s, border-color .2s, color .2s }
+.sy-ag-heure:hover { border-color: var(--sy-bleu) }
+.sy-ag-heure[aria-pressed="true"] { border-color: var(--sy-bleu); background: var(--sy-bleu); color: #fff }
+/* Leur place, le temps qu'elles arrivent. */
+.sy-ag-heures.est-attente .sy-ag-heure { border-color: transparent; background: var(--sy-fond); cursor: default }
+@media (prefers-reduced-motion:no-preference) { .sy-ag-heures.est-attente { animation: sy-attente 1.4s ease-in-out infinite alternate } }
+@keyframes sy-attente { to { opacity: .45 } }
+.sy-ag-fuseau { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--sy-gris) }
+.sy-rdv-projet { margin: 0 auto 24px; max-width: 560px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere }
+.sy-rdv-projet span { font-weight: 400; color: var(--sy-gris) }
+.sy-ag-etat { margin: 0; padding: 44px 0; text-align: center; color: var(--sy-gris) }
+.sy-ag-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 26px; border-top: 1px solid var(--sy-filet); padding-top: 22px; text-align: left; font-size: 16px; color: var(--sy-gris) }
+.sy-ag-pied p { margin: 0 }
+.sy-ag-pied b { color: var(--sy-encre); font-weight: 600 }
+.sy-ag-note { margin: 22px 0 0; font-size: 14px; line-height: 1.55; color: var(--sy-gris); text-wrap: balance }
+.sy-ag-note a { white-space: nowrap }
+.sy-ag-panne { padding: 34px 0 26px }
+.sy-ag-panne p { margin: 0 auto 24px; max-width: 460px; color: var(--sy-gris) }
+.sy-ag-cadre { position: relative; min-height: 520px }
+.sy-ag-cadre-cal { opacity: 0; transition: opacity .3s }
+.sy-ag-cadre-cal[data-pret] { opacity: 1 }
+.sy-ag-cadre .sy-ag-etat { position: absolute; inset: 0 }
+@media (max-width:760px) {
+  .sy-ag { grid-template-columns: minmax(0,1fr); gap: 26px }
+  .sy-ag-cote { min-height: 0; border-left: 0; border-top: 1px solid var(--sy-filet); padding: 18px 0 0 }
+  .sy-ag-pied .sy-bouton { width: 100%; text-align: center }
+}
+
+/* ===== Ajouts du site : la feuille de la maquette s'arrête ici. ===== */
+
+/* Un <b> dans un texte déjà en 600 demande la plus forte graisse : 700 dans la maquette, 800 dans la police du site. */
+.sy-ag-mois b { font-weight: 700 }
+
+/* Un champ signalé en erreur reçoit le focus : la page s'arrête 44 px plus haut, pour que son nom ne passe pas sous la barre. */
+.sy-champ { scroll-margin-top: 140px }
+@media (max-width:820px) { .sy-champ { scroll-margin-top: 122px } }
+
+/* Au téléphone, ces textes courts et centrés s'équilibrent aussi : pas de mot seul à la fin. (Pour les longs, que Chrome
+   n'équilibre plus au-delà de six lignes, une espace insécable lie les deux derniers mots dans `src/content`.) */
+@media (max-width:760px) { .sy-objectif, .sy-bref-valeur { text-wrap: balance } }
+
+/* AU TÉLÉPHONE, LES CARTES SONT CENTRÉES COMME LE RESTE (demande d'Antonino, 23/12/2026 : la maquette les laisse à gauche),
+   et leurs textes équilibrés, comme tous les textes centrés. Restent à gauche ce qui se lit en liste ou se remplit : la FAQ,
+   les listes à coches, les mini-écrans, les champs du formulaire, les pages légales et le pied de page. */
+@media (max-width:760px) {
+  .sy-service-texte, .sy-dossier-titre, .sy-dossier-texte, .sy-dossier-action, .sy-avis-texte, .sy-avis-auteur, .sy-cas-texte,
+  .sy-scene-texte, .sy-carte-nuit, .sy-conseil, .sy-choix-bouton, .sy-choix-contenu, .sy-niveau, .sy-limite,
+  .sy-outil-titre, .sy-outil-texte, .sy-flux-titre, .sy-flux>.sy-gris-texte, .sy-effet, .sy-refonte-colonne,
+  .sy-projet-texte, .sy-site-categorie, .sy-site-nom, .sy-site-texte, .sy-site-fait, .sy-telephone-texte,
+  .sy-principe, .sy-metier, .sy-formulaire-pied, .sy-ag-cote, .sy-ag-pied { text-align: center; text-wrap: balance }
+  :is(.sy-scene-texte, .sy-carte-nuit, .sy-choix-contenu, .sy-effet, .sy-refonte-colonne, .sy-projet-texte, .sy-telephone-texte, .sy-principe, .sy-metier, .sy-ag-cote, .sy-ag-pied) p { text-wrap: balance }
+  /* Au-delà de six lignes, le navigateur n'équilibre plus : il évite au moins le mot seul à la fin. */
+  .sy-avis-texte, p.sy-dossier-texte, p.sy-scene-description, p.sy-choix-texte, p.sy-projet-description, .sy-principe .sy-gris-texte { text-wrap: pretty }
+  .sy-service-texte { left: 22px; right: 22px }
+  .sy-dossier-titre, .sy-dossier-texte, .sy-dossier-action { align-self: stretch }
+  .sy-service-texte strong, .sy-cas-resume, .sy-scene-description, .sy-limite-icone, .sy-effet-icone { margin-inline: auto }
+  .sy-conseil>* { flex-basis: 100% }
+  .sy-formulaire-pied, .sy-ag-pied { justify-content: center }
+}
+
+/* LA TAILLE DU SITE SUR ORDINATEUR : 90 % de la maquette (demande d'Antonino, 24/12/2026 : « une page en 100 % doit avoir la même
+   taille que le 90 % actuel »). Téléphones et petites tablettes gardent leurs tailles. Comme `zoom` réduit aussi les vw et les
+   vh, ceux de la feuille sont divisés par --sy-z, et les seuils d'ordinateur sont ceux de la maquette x 0,9 (1260 devient 1134). */
+:root { --sy-z: 1 }
+@supports (zoom:.9) {
+  @media (min-width:821px) {
+    :root { --sy-z: .9 }
+    .sy-page { zoom: .9 }
+  }
+}
+
+/* LE HÉROS FAIT EXACTEMENT LA FENÊTRE : il remonte de la hauteur de la barre, 64 px (et ses 12 px de marge sur ordinateur).
+   D'où une hauteur fixe, que les arrondis au pixel ne peuvent pas décaler. */
+.sy-entete { height: 64px }
+/* Sur ordinateur, tant qu'elle est sur le héros, la barre n'est qu'un contour fin sur fond transparent (demande d'Antonino,
+   24/12/2026). Il s'efface quand elle devient blanche. */
+@media (min-width:821px) {
+  .sy-entete { border: 1px solid rgba(255,255,255,.18) }
+  .sy-entete-ligne { padding-block: 9px }
+}
+.sy-logo-bleu { opacity: 0 }
+
+/* LE BOUTON ☰ ET SON MENU (demandes d'Antonino, 24/12/2026) : ceux du site d'avant. Le bouton : trois traits inégaux, qui
+   deviennent une croix. Le menu : un écran blanc qui sort du bouton (voir « L'OUVERTURE DU MENU », à la fin de la feuille ;
+   sans mouvement, un fondu), de grands liens tous dans la même police, « Services » qui déplie ses quatre services. Sur
+   téléphone, la barre ne garde que le N et ce bouton. Sur ordinateur, le bouton n'existe qu'une fois la barre repliée et
+   le menu est un panneau à droite : voir « LA BARRE SE REPLIE ». */
+.sy-entete-voile, .sy-menu-fond { display: none }
+.sy-menu-bouton { position: relative; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.sy-menu-traits { display: grid; justify-items: end; gap: 5px; width: 22px }
+.sy-menu-traits>span { display: block; width: 22px; border-top: 2px solid currentColor; border-radius: 2px; transition: width .35s cubic-bezier(.2,.8,.2,1), translate .35s cubic-bezier(.2,.8,.2,1), rotate .35s cubic-bezier(.2,.8,.2,1), opacity .2s, border-top-color var(--croix-duree, 0s) linear var(--croix-delai, 0s) }
+.sy-menu-traits>span:nth-child(2) { width: 12px }
+.sy-menu-traits>span:nth-child(3) { width: 17px }
+.est-ouvert .sy-menu-bouton { color: var(--sy-encre) }
+.est-ouvert .sy-menu-traits>span { width: 22px }
+.est-ouvert .sy-menu-traits>span:nth-child(1) { translate: 0 7px; rotate: 45deg }
+.est-ouvert .sy-menu-traits>span:nth-child(2) { opacity: 0 }
+.est-ouvert .sy-menu-traits>span:nth-child(3) { translate: 0 -7px; rotate: -45deg }
+.sy-menu-ecran { position: fixed; z-index: 1; inset: 0; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden auto; overscroll-behavior: contain; padding: 88px 0 env(safe-area-inset-bottom); background: #fff; color: var(--sy-encre); transform: translateX(100%); visibility: hidden; transition: transform .7s cubic-bezier(.7,0,.2,1), visibility 0s .7s }
+.est-ouvert .sy-menu-ecran { transform: none; visibility: visible; transition-delay: 0s }
+.sy-menu-ecran:focus { outline: none }
+html:has(.sy-menu.est-ouvert) { overflow: hidden }
+
+.sy-menu-liens { --taille: clamp(36px, min(15.5vw, 8.4vh), 72px); display: flex; flex-direction: column; margin-block: auto; padding: 0 22px }
+.sy-menu-ligne { display: block; overflow: hidden }
+.sy-menu-lien { display: block; font-size: var(--taille); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em; color: var(--sy-encre); text-decoration: none; transform: translateY(110%); transition: transform .7s cubic-bezier(.2,.8,.2,1), color .3s, font-size .5s cubic-bezier(.2,.8,.2,1) }
+.est-ouvert .sy-menu-lien { transform: none; transition-delay: calc(.12s + var(--i) * .07s), 0s, 0s }
+.est-deplie .sy-menu-lien { font-size: min(var(--taille), clamp(30px, 4.6vh, 38px)) }
+.sy-menu-services { display: inline-flex; align-items: center; gap: .18em; padding: 0; border: 0; background: none; cursor: pointer; font-family: inherit }
+.sy-menu-services svg { width: .4em; height: .4em; transition: transform .4s cubic-bezier(.2,.8,.2,1) }
+.sy-menu-services[aria-expanded="true"] svg { transform: rotate(180deg) }
+.sy-menu-lien:active, .sy-menu-lien:focus-visible { color: #4a78c8 }
+
+.sy-menu-pli { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.8,.2,1) }
+.est-deplie .sy-menu-pli { grid-template-rows: 1fr }
+.sy-menu-pli-boite { min-height: 0; overflow: hidden; margin-inline: -6px; padding-inline: 6px }
+.sy-menu-pli-liste { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; padding: 16px 0 20px; border-bottom: 1px solid #eceef2 }
+.sy-menu-service { display: grid; grid-template-columns: 64px minmax(0,1fr); align-items: center; gap: 14px; color: var(--sy-encre); text-decoration: none }
+.sy-menu-photo { width: 64px; height: 86px; border-radius: 14px; object-fit: cover; background: var(--sy-encre) }
+.sy-menu-service-nom, .sy-menu-service-note { display: block }
+.sy-menu-service-nom { font-size: 16.5px; line-height: 1.25; font-weight: 500 }
+.sy-menu-service-note { margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--sy-gris) }
+.sy-menu-tous { align-self: flex-start; margin-top: 2px; font-size: 15px; line-height: 1.5; font-weight: 600; text-decoration: none }
+.sy-menu-service, .sy-menu-tous { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1) }
+.est-deplie :is(.sy-menu-service, .sy-menu-tous) { opacity: 1; transform: none; transition-delay: calc(.12s + var(--j) * .06s) }
+
+.sy-menu-bas { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 22px 28px }
+.sy-menu-rdv { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 999px; background: var(--sy-bleu); color: #fff; font-size: 14.5px; font-weight: 600; white-space: nowrap; text-decoration: none }
+.sy-menu-bas .sy-langue { font: 600 14px/1.5 var(--font-manrope), sans-serif }
+.sy-menu-bas .sy-langue a { padding: 12px; margin: -12px; color: #6b7484 }
+@media (max-width:820px) {
+  .sy-entete-ligne { height: 64px; box-sizing: border-box; padding: 0 19px 0 32px }
+  .sy-logo-lettres { display: none }
+  .sy-logo-symbole { margin: 0 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sy-menu-ecran { transform: none; opacity: 0; transition: opacity .2s, visibility 0s .2s }
+  .est-ouvert .sy-menu-ecran { opacity: 1 }
+  .sy-menu-lien, .sy-menu-service, .sy-menu-tous { transform: none; transition: none }
+  .sy-menu-pli, .sy-menu-services svg, .sy-menu-traits>span { transition: none }
+}
+
+/* Accueil : sous les deux études de cas, le lien vers toutes les réalisations (la barre de la section ne le porte plus). */
+.sy-realisations-suite { margin-top: -44px; padding: 0 32px 92px; text-align: center }
+@media (max-width:820px) { .sy-realisations-suite { padding: 0 20px 72px } }
+
+/* LES APPARITIONS (demande d'Antonino, 24/12/2026 : « Mettre des animations reveal »). `apparitions.tsx` cache chaque bloc sous
+   l'écran (`data-rv="avant"`), puis le fait entrer une seule fois quand on l'atteint (`data-rv="vu"`, `--rv` : son tour parmi
+   ceux qui arrivent avec lui). Les titres montent de derrière une ligne et leur surligneur se trace, les photos s'ouvrent comme
+   un rideau, les cartes se suivent, et leur contenu un temps après elles. Sans JavaScript, rien n'est jamais caché. */
+@keyframes sy-rv-bloc { from { opacity: 0; transform: translateY(44px) } }
+@keyframes sy-rv-titre { from { opacity: 0; transform: translateY(100%); clip-path: inset(-12% -4% 100%) } 30% { opacity: 1 } to { clip-path: inset(-12% -4% -22%) } }
+@keyframes sy-rv-rideau { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
+@keyframes sy-rv-recul { from { transform: scale(1.18) } }
+@keyframes sy-rv-carte { from { opacity: 0; transform: translateY(70px) scale(.94) } }
+@keyframes sy-rv-ligne { from { opacity: 0; transform: translateY(18px) } }
+@keyframes sy-rv-pop { from { opacity: 0; transform: scale(.6) } }
+@keyframes sy-rv-dossier { from { transform: translateY(110px) } }
+@media print { [data-rv] { opacity: 1!important } }
+@media (prefers-reduced-motion:no-preference) {
+  .sy-page { --rv-courbe: cubic-bezier(.22,1,.36,1) }
+  .sy-trait { transform-origin: left }
+  [data-rv="avant"] { opacity: 0 }
+  [data-rv="vu"] { animation: sy-rv-bloc .9s var(--rv-courbe) var(--rv,0s) backwards }
+  :is(h2, h3)[data-rv="vu"] { animation: sy-rv-titre 1s var(--rv-courbe) var(--rv,0s) backwards }
+  .sy-trait[data-rv="vu"] { animation: sy-trait 1.2s var(--rv-courbe) var(--rv,0s) backwards }
+  .sy-rideau[data-rv="vu"] { animation: sy-rv-rideau 1.1s var(--rv-courbe) var(--rv,0s) backwards }
+  .sy-noeud[data-rv="vu"] { animation: sy-rv-pop .7s cubic-bezier(.3,1.5,.5,1) calc(var(--rv,0s) + .25s) backwards }
+  .sy-appel-carte[data-rv="vu"] { animation: sy-rv-carte 1.1s var(--rv-courbe) var(--rv,0s) backwards }
+  .sy-si-large[data-rv="vu"], .sy-telephone-image[data-rv="vu"] { animation: sy-fondu 1s ease calc(var(--rv,0s) + .1s) backwards }
+
+  /* Ceux dont les pièces entrent chacune à leur façon : la photo, puis le texte. */
+  :is(.sy-cas, .sy-dossier, .sy-centre, .sy-sites-grille>div)[data-rv="vu"] { animation: sy-fondu .35s ease var(--rv,0s) backwards }
+  [data-rv="vu"] :is(.sy-cas-cadre, .sy-inclus-photo, .sy-site-cadre) { animation: sy-rv-rideau 1.1s var(--rv-courbe) var(--rv,0s) backwards }
+  [data-rv="vu"] :is(.sy-zoom, .sy-service-photo img) { animation: sy-rv-recul 1.5s var(--rv-courbe) var(--rv,0s) backwards }
+  [data-rv="vu"] :is(.sy-cas-texte, .sy-inclus-photo~*, .sy-site-cadre~*) { animation: sy-rv-ligne .8s var(--rv-courbe) calc(var(--rv,0s) + .3s) backwards }
+  [data-rv="vu"] .sy-dossier-photo { animation: sy-rv-dossier 1.1s var(--rv-courbe) var(--rv,0s) backwards }
+  [data-rv="vu"] :is(.sy-scene>*, .sy-capture) { animation: sy-rv-bloc .9s var(--rv-courbe) calc(var(--rv,0s) + .2s) backwards }
+
+  /* Les lignes d'une même carte se suivent. */
+  [data-rv="vu"] :is(.sy-faq-item, .sy-conseil, .sy-refonte-ligne, .sy-peppol-point, .sy-flux-etape, .sy-flux-lien) { animation: sy-rv-ligne .7s var(--rv-courbe) calc(var(--rv,0s) + .15s + var(--rang,0)*70ms) backwards }
+  [data-rv="vu"] :nth-child(1) { --rang: 0 }
+  [data-rv="vu"] :nth-child(2) { --rang: 1 }
+  [data-rv="vu"] :nth-child(3) { --rang: 2 }
+  [data-rv="vu"] :nth-child(4) { --rang: 3 }
+  [data-rv="vu"] :nth-child(5) { --rang: 4 }
+  [data-rv="vu"] :nth-child(6) { --rang: 5 }
+  [data-rv="vu"] :nth-child(7) { --rang: 6 }
+  [data-rv="vu"] :nth-child(n+8) { --rang: 7 }
+
+  /* Le surligneur se trace une fois le texte arrivé ; les jauges et les traits d'une carte se tirent. */
+  [data-rv="vu"] .sy-surligne { animation: sy-surligne .8s cubic-bezier(.65,0,.35,1) calc(var(--rv,0s) + .55s) backwards }
+  [data-rv="vu"] .sy-trait { animation: sy-trait 1s var(--rv-courbe) calc(var(--rv,0s) + .45s) backwards }
+
+  /* Une photo qui dérive pendant qu'on défile garde sa dérive. */
+  @supports (animation-timeline: view()) {
+    .sy-derive[data-rv="vu"] { animation: sy-derive linear both, sy-rv-rideau 1.1s var(--rv-courbe) var(--rv,0s) backwards; animation-timeline: view(), auto }
+    .sy-telephone-image.sy-derive[data-rv="vu"] { animation-name: sy-derive, sy-fondu }
+  }
+
+  /* Le héros, à l'arrivée sur la page : le titre mot à mot, puis son texte, ses boutons, et ce qui est calé en bas. */
+  .sy-heros-texte, .sy-ha-texte { animation: sy-rv-ligne .9s var(--rv-courbe) .4s backwards }
+  .sy-ha-boutons { animation: sy-rv-ligne .9s var(--rv-courbe) .6s backwards }
+  .sy-heros-bas, .sy-heros-liens { animation: sy-fondu 1s ease .8s backwards }
+}
+
+/* ===== LA REVUE DES PAGES (24/12/2026) ===== */
+/* Pas de mot seul à la dernière ligne des textes courts. */
+.sy-pour-qui, .sy-cas-resume, .sy-choix-bouton, .sy-niveau-texte, .sy-limite, .sy-objectif, .sy-flux-etape, .sy-faq-intitule { text-wrap: balance }
+.sy-dossier li span, .sy-peppol-point span { text-wrap: pretty }
+/* Une adresse e-mail ne se coupe pas en deux. */
+.sy-demo-acces span { display: inline-block; white-space: nowrap }
+.sy-pied-lien[href^="mailto"] { white-space: nowrap }
+@media (min-width:821px) {
+  /* Les métiers de chaque fondateur sur une seule ligne. */
+  .sy-fondateur-metiers { gap: 6px; margin-inline: -20px }
+  .sy-fondateur-metiers .sy-etiquette { font-size: 13px; padding-inline: 7px }
+}
+@media (max-width:640px) {
+  .sy-appel-bouton { flex: 1 1 100%; white-space: nowrap; padding-inline: 10px; text-align: center }
+  /* « Intelligence artificielle & automatisation » tient sur deux lignes : l'onglet garde alors la place de son arrondi. */
+  .sy-dossier-onglet { box-sizing: border-box; max-width: calc(100% - 44px) }
+  /* « Vos outils » : quatre colonnes sans cadres, comme l'écran d'accueil d'un téléphone. */
+  .sy-noms-outils { gap: 24px 4px; margin-inline: -18px }
+  .sy-nom-outil { gap: 9px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 14px; font-weight: 500 }
+  .sy-nom-outil-logo { width: 62px; height: 62px; border-radius: 16px }
+  .sy-faq-reponse { padding-right: 22px }
+  .sy-heros-lien { padding: 15px 12px 16px }
+}
+@media (max-width:374px) {
+  .sy-appel-bouton { font-size: 15px }
+}
+@media (max-width:349px) { .sy-appel-bouton { white-space: normal } }
+/* Petits téléphones : moins de vide en haut et en bas des héros. */
+@media (max-width:640px) and (max-height:780px) {
+  .sy-heros>.sy-heros-contenu { padding-top: 96px!important; padding-bottom: 34px!important }
+  .sy-heros:has(.sy-bandeau)>.sy-heros-contenu { padding-top: 96px!important; padding-bottom: 22px!important }
+}
+/* Une phrase forte sur quelques lignes : toutes de longueur proche, jamais deux mots seuls à la fin. */
+.sy-phrase, .sy-bref-valeur { text-wrap: balance }
+/* Les étiquettes restent dans leur carte, même en anglais et sur un petit écran. */
+.sy-outil-ligne { gap: 6px }
+@media (min-width:821px) {
+  .sy-outil-ligne .sy-etiquette { font-size: 12px; padding-inline: 5px }
+}
+@media (min-width:821px) and (max-width:1150px) {
+  .sy-mini .sy-etiquette { font-size: 11px; padding-inline: 5px }
+  .sy-mini-bouton { padding-inline: 9px }
+}
+/* Au téléphone, trois cadres l'un dans l'autre serraient trop les cartes de la page Web. */
+@media (max-width:640px) {
+  .sy-cadre-large { padding: 9px!important }
+  .sy-navigateur>.sy-scenes { padding: 9px!important }
+  .sy-navigateur .sy-scene { padding-inline: 13px }
+  .sy-navigateur-adresse { padding-inline: 16px; transform: none }
+}
+@media (max-width:374px) {
+  .sy-navigateur .sy-mini-site { padding-inline: 13px }
+}
+/* « Réduire les animations » activé sur l'appareil : la barre suit la page elle aussi. Rien ne bouge, seules ses couleurs changent. */
+@media (prefers-reduced-motion:reduce) {
+  .sy-entete { position: sticky!important; top: 12px }
+  @supports (animation-timeline:view()) {
+    .sy-page { timeline-scope: --sy-heros }
+    .sy-heros:not(.sy-cheval), .sy-cheval-nuit { view-timeline: --sy-heros block }
+    .sy-entete { animation: sy-entete-nuit linear both, sy-entete linear forwards; animation-timeline: scroll(), --sy-heros; animation-range: 16px 80px, exit calc(100% - 88px) exit calc(100% - 68px) }
+    .sy-logo-blanc, .sy-logo-bleu { animation: sy-logo-blanc linear both; animation-timeline: --sy-heros; animation-range: exit calc(100% - 88px) exit calc(100% - 68px) }
+    .sy-logo-bleu { animation-name: sy-logo-bleu }
+  }
+  @supports not (animation-timeline:view()) {
+    .sy-entete.est-sombre { background: rgba(9,15,31,.94); box-shadow: 0 4px 16px rgba(9,15,31,.12) }
+    .sy-entete.est-defile { background: #fff; color: var(--sy-encre); border-color: transparent }
+    .sy-entete.est-defile .sy-logo-blanc { opacity: 0 }
+    .sy-entete.est-defile .sy-logo-bleu { opacity: 1 }
+  }
+}
+
+/* ===== LE MENU « SERVICES » : LE GRAND PANNEAU (choix A d'Antonino, 24/12/2026) =====
+   Sur ordinateur, au survol de « Services » ou au clavier, la barre devient blanche et se déplie : quatre cartes-photos, une
+   par service, dont la phrase se dévoile au survol, puis le lien vers la page Services. La page s'assombrit derrière (une
+   ombre immense autour de la barre). Tout est en CSS : « Services » reste un lien, le menu n'est jamais indispensable.
+   Échap le referme (`data-ferme`, posé par `EnteteDefilee`). */
+@media (min-width:821px) {
+  .sy-deroulant { position: static }
+  .sy-nav-menu { position: relative }
+  .sy-nav-menu svg { transition: transform .25s cubic-bezier(.22,1,.36,1) }
+  .sy-entete { transition: background-color .3s .15s, color .3s .15s, border-color .3s .15s, border-radius 0s .5s, box-shadow .35s .15s }
+  .sy-logo-image { transition: opacity .3s .15s, filter .3s }
+  /* Fermé : replié sous la barre. Il attend un instant avant de se refermer, le temps que la souris le rejoigne. */
+  .sy-deroulant .sy-panneau { left: -1px; right: -1px; top: 100%; width: auto; max-width: none; border: 0; border-radius: 0 0 16px 16px; padding: 24px 32px 26px; box-shadow: 0 30px 60px rgba(9,15,31,.28); text-align: center; opacity: 1; clip-path: inset(0 -80px 100% -80px); transition: clip-path .35s cubic-bezier(.22,1,.36,1) .15s, visibility 0s .5s }
+  .sy-panneau-grille { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; max-width: 1360px; margin: 0 auto 20px }
+  .sy-panneau-carte { position: relative; display: block; height: clamp(300px, 42vh / var(--sy-z), 390px); border-radius: 16px; overflow: clip; background: var(--sy-nuit); color: #fff; text-decoration: none; opacity: 0; transform: translateY(16px); transition: opacity .35s, transform .5s cubic-bezier(.22,1,.36,1) }
+  .sy-panneau-carte:hover { color: #fff }
+  .sy-panneau-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22,1,.36,1) }
+  .sy-panneau-voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,15,31,.1) 30%, rgba(9,15,31,.88)) }
+  .sy-panneau-corps { position: absolute; left: 22px; right: 22px; bottom: 22px; font-size: 14.5px; line-height: 1.5; font-weight: 400; color: var(--sy-gris-nuit) }
+  .sy-panneau-nom { display: block; margin-bottom: 6px; font-size: 19px; line-height: 1.3; font-weight: 500; letter-spacing: -.02em; color: #fff; text-wrap: balance }
+  .sy-panneau-carte .sy-panneau-note { font-size: inherit; color: inherit }
+  .sy-panneau-phrase { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.22,1,.36,1) }
+  .sy-panneau-phrase>span { overflow: hidden; color: #fff; opacity: 0; transition: opacity .3s }
+  .sy-panneau-phrase>span::before { content: ""; display: block; height: 10px }
+  .sy-panneau-tous { font-size: 15px; font-weight: 600; text-decoration: none }
+  .sy-panneau-tous:hover { text-decoration: underline; text-underline-offset: 4px }
+
+  /* Ouvert : la barre blanche, son logo au N bleu, la page assombrie. */
+  .sy-entete:has(.sy-deroulant:not([data-ferme]):is(:hover, :focus-within)) { animation: none; background: #fff; color: var(--sy-encre); border-color: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 0 0 300vmax rgba(5,8,15,.55); transition-delay: 0s }
+  .sy-entete:has(.sy-deroulant:not([data-ferme]):is(:hover, :focus-within)) .sy-logo-image { animation: none; transition-delay: 0s }
+  .sy-entete:has(.sy-deroulant:not([data-ferme]):is(:hover, :focus-within)) .sy-logo-blanc { opacity: 0 }
+  .sy-entete:has(.sy-deroulant:not([data-ferme]):is(:hover, :focus-within)) .sy-logo-bleu { opacity: 1 }
+  .sy-deroulant:not([data-ferme]):is(:hover, :focus-within) .sy-nav-menu svg { transform: rotate(180deg) }
+  /* De « Services » au panneau, la souris ne quitte jamais le menu. */
+  .sy-deroulant:not([data-ferme]):is(:hover, :focus-within) .sy-nav-menu::after { content: ""; position: absolute; inset: 100% -28px auto; height: 26px }
+  .sy-deroulant:not([data-ferme]):is(:hover, :focus-within) .sy-panneau { visibility: visible; clip-path: inset(0 -80px -120px -80px); transition: clip-path .45s cubic-bezier(.22,1,.36,1), visibility 0s }
+  .sy-deroulant:not([data-ferme]):is(:hover, :focus-within) .sy-panneau-carte { opacity: 1; transform: none; transition-delay: calc(.08s + var(--i) * .05s) }
+  .sy-deroulant[data-ferme] .sy-panneau { visibility: hidden; transition: none }
+  /* La carte visée ressort : les autres s'effacent un peu, sa photo s'approche, sa phrase se déplie. */
+  .sy-deroulant .sy-panneau-grille:has(.sy-panneau-carte:is(:hover, :focus-visible)) .sy-panneau-carte:not(:hover, :focus-visible) { opacity: .55; transition-delay: 0s }
+  .sy-panneau-carte:is(:hover, :focus-visible) .sy-panneau-photo { transform: scale(1.05) }
+  .sy-panneau-carte:is(:hover, :focus-visible) .sy-panneau-phrase { grid-template-rows: 1fr }
+  .sy-panneau-carte:is(:hover, :focus-visible) .sy-panneau-phrase>span { opacity: 1 }
+  .sy-panneau-carte:focus-visible { outline-offset: -3px }
+}
+@media (min-width:821px) and (max-height:760px) {
+  .sy-deroulant .sy-panneau { padding: 12px 32px 18px }
+  .sy-panneau-carte { height: 270px }
+}
+@media (min-width:821px) and (prefers-reduced-motion:reduce) {
+  .sy-entete, .sy-logo-image, .sy-nav-menu svg, .sy-deroulant .sy-panneau, .sy-panneau-carte, .sy-panneau-photo, .sy-panneau-phrase, .sy-panneau-phrase>span { transition-duration: .01s!important; transition-delay: 0s!important }
+  .sy-panneau-carte { transform: none }
+  .sy-panneau-carte:is(:hover, :focus-visible) .sy-panneau-photo { transform: none }
+}
+
+/* ===== LA BARRE SE REPLIE DANS LE BOUTON ☰ (ordinateur ; demande d'Antonino du 24/12/2026 : « comme sur mon site actuel ») =====
+   En haut de la page, rien ne change : le contour fin sur le héros. Dès qu'on fait défiler (`est-replie`, posé par
+   `EnteteDefilee`), les liens, la langue et « Contact » partent l'un après l'autre vers la droite en rétrécissant et se
+   fondent dans le bouton ☰, dont les trois traits se dessinent une fois tout arrivé. Le logo se réduit à son N, qui glisse à
+   la place du S en faisant un tour sur lui-même. Tout en haut, tout en ressort, de droite à gauche. Le chemin de chacun
+   (`--vers-bouton`), son rang (`--rang`, `--rang-retour`) et le recul du N (`--recul-n`) sont mesurés par le script.
+   `est-animee` : la page est arrivée et la barre change d'état, les mouvements sont permis (une page ouverte au milieu, sur
+   une ancre ou rechargée, arrive donc repliée, sans mouvement). Sans JavaScript, la barre reste entière, avec ses couleurs
+   liées au défilement (plus haut). */
+@keyframes sy-n-tour { from { transform: perspective(240px) rotateY(0deg) } to { transform: perspective(240px) rotateY(360deg) } }
+@keyframes sy-n-retour { from { transform: perspective(240px) rotateY(0deg) } to { transform: perspective(240px) rotateY(360deg) } }
+@media (min-width:821px) {
+  /* Le script est là : plus de couleurs liées au défilement, la barre est entière ou repliée. */
+  .sy-entete.est-pliable, .sy-entete.est-pliable .sy-logo-image { animation: none }
+  /* Repliée : ni contour ni fond, et les clics passent à la page. Seuls le N, le bouton et son menu les prennent. */
+  .sy-entete.est-replie { border-color: transparent; pointer-events: none }
+  .sy-entete.est-replie :is(.sy-logo, .sy-menu) { pointer-events: auto }
+
+  /* L'aller : de gauche à droite, chacun file vers le centre du bouton en rétrécissant et s'efface en y arrivant.
+     Le retour : de droite à gauche, une fois le bouton replié, chacun en ressort et file à sa place. */
+  .sy-entete.est-animee :is(.sy-nav-lien, .sy-nav-menu, .sy-entete-droite>.sy-langue, .sy-bouton-contact) { --retour: calc(var(--rang-retour, 0) * 60ms + .16s); transition: translate .6s cubic-bezier(.16,1,.3,1) var(--retour), scale .6s cubic-bezier(.16,1,.3,1) var(--retour), opacity .24s ease var(--retour), visibility 0s linear var(--retour) }
+  .sy-entete.est-replie :is(.sy-nav-lien, .sy-nav-menu, .sy-entete-droite>.sy-langue, .sy-bouton-contact) { translate: var(--vers-bouton, 0px) 0; scale: .25; opacity: 0; visibility: hidden }
+  .sy-entete.est-animee.est-replie :is(.sy-nav-lien, .sy-nav-menu, .sy-entete-droite>.sy-langue, .sy-bouton-contact) { --aller: calc(var(--rang, 0) * 60ms); transition: translate .62s cubic-bezier(.65,0,.35,1) var(--aller), scale .62s cubic-bezier(.65,0,.35,1) var(--aller), opacity .26s ease calc(var(--aller) + .28s), visibility 0s linear calc(var(--aller) + .62s) }
+
+  /* Le bouton ☰ : au bout de la barre, par-dessus « Contact ». Il grandit quand tout s'y est replié, puis ses traits se
+     dessinent depuis la droite, l'un après l'autre. Blanc sur un fond sombre, bleu nuit sur un fond clair. */
+  .sy-menu { position: absolute; top: 7px; right: 9px }
+  .sy-menu-bouton { opacity: 0; scale: .3; visibility: hidden }
+  .sy-entete.est-animee .sy-menu-bouton { transition: opacity .2s ease .12s, scale .35s cubic-bezier(.4,0,1,1) .05s, visibility 0s linear .4s, color .3s ease }
+  .sy-entete.est-replie .sy-menu-bouton { opacity: 1; scale: 1; visibility: visible }
+  .sy-entete.est-animee.est-replie .sy-menu-bouton { transition: opacity .2s ease .4s, scale .6s cubic-bezier(.16,1,.3,1) .4s, visibility 0s linear .4s, color .3s ease }
+  .sy-entete.est-replie[data-fond="clair"] .sy-menu-bouton { color: var(--sy-encre) }
+  .sy-entete .sy-menu-traits>span { scale: 0 1; transform-origin: 100% 50% }
+  .sy-entete.est-animee .sy-menu-traits>span { transition: width .35s cubic-bezier(.2,.8,.2,1), translate .35s cubic-bezier(.2,.8,.2,1), rotate .35s cubic-bezier(.2,.8,.2,1), opacity .2s, scale .4s cubic-bezier(.2,.8,.2,1) var(--trait, 0s), border-top-color var(--croix-duree, 0s) linear var(--croix-delai, 0s) }
+  .sy-entete.est-replie .sy-menu-traits>span { scale: 1 1 }
+  .sy-entete.est-replie .sy-menu-traits>span:nth-child(1) { --trait: .66s }
+  .sy-entete.est-replie .sy-menu-traits>span:nth-child(2) { --trait: .74s }
+  .sy-entete.est-replie .sy-menu-traits>span:nth-child(3) { --trait: .82s }
+  .sy-entete .est-ouvert .sy-menu-traits>span { transform-origin: 50% 50% }
+
+  /* Le logo : « SY » et « ODE » s'effacent, le N glisse à la place du S en faisant un tour. Au retour, il refait son tour
+     en regagnant sa place, puis les lettres reviennent. Replié : blanc sur un fond sombre, noir sur un fond clair (demande
+     d'Antonino, 26/12/2026) : le N blanc, noirci. */
+  .sy-entete.est-animee .sy-logo-lettres { transition: opacity .35s ease .85s }
+  .sy-entete.est-replie .sy-logo-lettres { opacity: 0 }
+  .sy-entete.est-animee.est-replie .sy-logo-lettres { transition: opacity .3s ease }
+  .sy-entete.est-animee .sy-logo-symbole { transition: translate .55s cubic-bezier(.65,0,.35,1); animation: sy-n-retour .9s cubic-bezier(.65,0,.35,1) }
+  .sy-entete.est-replie .sy-logo-symbole { translate: calc(-1 * var(--recul-n, 34px)) 0 }
+  .sy-entete.est-animee.est-replie .sy-logo-symbole { animation: sy-n-tour .9s cubic-bezier(.65,0,.35,1) .05s }
+  .sy-entete.est-replie[data-fond-logo="clair"] .sy-logo-blanc { filter: brightness(0) }
+
+  /* LE VOILE DU HAUT DE L'ÉCRAN, barre repliée : il se floute, de plus en plus vers le haut, sur 170 px. Trois couches de
+     flou (2, 5 et 10 px), chacune effacée par un masque en dégradé et plus courte que la précédente : le flou monte
+     doucement, sans bord. Puis une teinte, effacée en courbe douce : bleu nuit sur une partie sombre de la page (comme sur
+     le site d'avant), blanche sur une partie claire, où le N est noir. Chaque couche apparaît seule : un parent à demi
+     transparent couperait le flou de ses enfants. Il dépasse l'écran de 2 px en haut et sur les côtés (la page le rogne) :
+     aucun liseré net ne reste au bord. */
+  .sy-entete-voile { display: block; position: absolute; z-index: -1; inset: -15px -27px auto; height: 172px; pointer-events: none }
+  .sy-entete-voile>span { position: absolute; inset: 0; opacity: 0 }
+  .sy-entete.est-animee .sy-entete-voile>span { transition: opacity .45s ease }
+  .sy-entete-voile>span:nth-child(1) { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%) }
+  .sy-entete-voile>span:nth-child(2) { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 65%); mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 65%) }
+  .sy-entete-voile>span:nth-child(3) { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 40%); mask-image: linear-gradient(to bottom, #000 0%, transparent 40%) }
+  .sy-entete-voile>span:nth-child(4) { background: linear-gradient(to bottom, rgb(7 12 24 / 55%) 0%, rgb(7 12 24 / 48%) 10%, rgb(7 12 24 / 40%) 20%, rgb(7 12 24 / 32%) 30%, rgb(7 12 24 / 25%) 40%, rgb(7 12 24 / 18%) 50%, rgb(7 12 24 / 12%) 60%, rgb(7 12 24 / 7%) 70%, rgb(7 12 24 / 3.5%) 80%, rgb(7 12 24 / 1.2%) 90%, rgb(7 12 24 / 0%) 100%) }
+  .sy-entete-voile>span:nth-child(5) { background: linear-gradient(to bottom, rgb(255 255 255 / 93%) 0%, rgb(255 255 255 / 90%) 15%, rgb(255 255 255 / 84%) 30%, rgb(255 255 255 / 72%) 40%, rgb(255 255 255 / 54%) 50%, rgb(255 255 255 / 36%) 60%, rgb(255 255 255 / 21%) 70%, rgb(255 255 255 / 10%) 80%, rgb(255 255 255 / 3%) 90%, rgb(255 255 255 / 0%) 100%) }
+  .sy-entete.est-replie .sy-entete-voile>span:nth-child(-n+3), .sy-entete.est-replie[data-voile="sombre"] .sy-entete-voile>span:nth-child(4), .sy-entete.est-replie[data-voile="clair"] .sy-entete-voile>span:nth-child(5) { opacity: 1 }
+
+  /* LE MENU OUVERT : un panneau blanc à droite, sur 60 % de l'écran ; la page s'assombrit et se floute derrière. Les
+     quatre services se déplient en cartes-photos. En bas : la langue à gauche, le rendez-vous à droite. */
+  .sy-menu-fond { display: block; position: fixed; z-index: 1; inset: 0; background: rgb(5 8 15 / 60%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s }
+  .est-ouvert .sy-menu-fond { opacity: 1; visibility: visible; transition-delay: 0s }
+  .sy-menu-ecran { left: auto; width: max(calc(60vw / var(--sy-z)), 700px); padding-top: 96px }
+  .sy-menu-liens { --taille: clamp(40px, calc(6.6vh / var(--sy-z)), 64px); padding: 0 47px 0 64px }
+  .est-deplie .sy-menu-lien { font-size: min(var(--taille), clamp(34px, calc(5.2vh / var(--sy-z)), 52px)) }
+  .sy-menu-pli-liste { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 16px; padding: 20px 0 22px }
+  .sy-menu-service { position: relative; display: block; height: clamp(150px, calc(30vh / var(--sy-z)), 270px); border-radius: 16px; overflow: clip; background: var(--sy-nuit); color: #fff }
+  .sy-menu-service::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,15,31,.05) 35%, rgba(9,15,31,.88)) }
+  .sy-menu-photo { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; transition: transform .8s cubic-bezier(.22,1,.36,1) }
+  .sy-menu-service>span { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px }
+  .sy-menu-service-nom { font-size: 15.5px; text-wrap: balance }
+  .sy-menu-service-note { margin-top: 5px; font-size: 12.5px; line-height: 1.4; color: var(--sy-gris-nuit) }
+  .sy-menu-tous { grid-column: 1 / -1; justify-self: start; margin-top: 4px }
+  .sy-menu-bas { flex-direction: row-reverse; justify-content: space-between; margin: 0 47px 0 64px; padding: 20px 0 30px; border-top: 1px solid #eceef2 }
+}
+/* L'OUVERTURE DU MENU (demandes d'Antonino, 24/12/2026) : celle de l'essai « plein écran », sur ordinateur comme sur
+   téléphone. Le blanc sort du bouton ☰, en haut à droite, et gagne le bas à gauche ; à la fermeture, il y retourne.
+   `--bouton` est le centre du bouton dans l'écran du menu. Les liens montent quand le blanc les atteint. La croix reste
+   foncée tant que du blanc passe sous elle : `--croix-delai` retient sa couleur le temps du retour. Sans mouvement, rien
+   de tout cela : l'écran garde son fondu. */
+@media (prefers-reduced-motion:no-preference) {
+  .sy-menu-ecran { --bouton: calc(100% - 43px) 32px; transform: none; clip-path: circle(0 at var(--bouton)); transition: clip-path .5s cubic-bezier(.7,0,.2,1), visibility 0s .5s }
+  .est-ouvert .sy-menu-ecran { clip-path: circle(150vmax at var(--bouton)); transition: clip-path 1s cubic-bezier(.7,0,.2,1), visibility 0s }
+  .est-ouvert .sy-menu-lien { transition-delay: calc(.22s + var(--i) * .07s), 0s, 0s }
+  .sy-entete .sy-menu-traits>span { --croix-delai: .46s }
+  .sy-entete .est-ouvert .sy-menu-traits>span { border-top-color: var(--sy-encre); --croix-duree: .3s; --croix-delai: 0s }
+}
+@media (min-width:821px) and (prefers-reduced-motion:no-preference) {
+  .sy-menu-ecran { --bouton: calc(100% - 58px) 44px }
+}
+@media (min-width:821px) and (hover:hover) {
+  .sy-menu-bouton:hover .sy-menu-traits>span { width: 22px }
+  .sy-menu-lien:hover { color: #4a78c8 }
+  .sy-menu-service:hover { color: #fff }
+  .sy-menu-service:hover .sy-menu-photo { transform: scale(1.05) }
+}
+/* Sans mouvement : la barre et le bouton changent d'un coup, rien ne file ni ne tourne. */
+@media (min-width:821px) and (prefers-reduced-motion:reduce) {
+  .sy-entete :is(.sy-nav-lien, .sy-nav-menu, .sy-entete-droite>.sy-langue, .sy-bouton-contact, .sy-menu-bouton, .sy-logo-lettres, .sy-logo-symbole), .sy-entete .sy-menu-traits>span, .sy-entete-voile>span, .sy-menu-fond, .sy-menu-photo { transition-duration: .01s!important; transition-delay: 0s!important }
+  .sy-entete.est-replie :is(.sy-nav-lien, .sy-nav-menu, .sy-entete-droite>.sy-langue, .sy-bouton-contact) { translate: none; scale: none }
+  .sy-entete .sy-menu-bouton { scale: none }
+  .sy-entete .sy-logo-symbole { animation: none!important }
+  .sy-menu-service:hover .sy-menu-photo { transform: none }
+}
+
+/* ===== LES 30 DEMANDES D'ANTONINO DU 26/12/2026 ===== */
+
+/* Services, sur téléphone : le héros ne garde que son titre et son texte. Ses quatre liens y prenaient trop de place, et les
+   quatre services viennent juste après. */
+@media (max-width:820px) { .sy-heros-liens { display: none } }
+
+/* La page en cours, en bleu dans la barre et dans le menu ☰ (les pages d'un seul service et les études de cas n'en ont pas).
+   Dans la barre, le bleu suit la couleur du texte : clair sur le bleu nuit, celui de la marque sur le blanc. « Contact » y est
+   déjà un bouton bleu. */
+:is(.sy-nav-lien, .sy-nav-menu)[aria-current="page"] { color: var(--sy-serif-heros); color: color-mix(in srgb, currentColor 32%, #508aef) }
+.sy-menu-lien[aria-current="page"] { color: var(--sy-bleu) }
+
+/* Le pied de page : le fond bleu nuit des héros (`sy-nuit`) et leurs petits points, plutôt que le bleu foncé d'avant. */
+.sy-pied { position: relative; overflow: clip; color: var(--sy-texte-pied) }
+.sy-pied-contenu { position: relative }
+.sy-pied .sy-heros-points { -webkit-mask-image: radial-gradient(60% 100% at 50% 50%, transparent 45%, #000 112%); mask-image: radial-gradient(60% 100% at 50% 50%, transparent 45%, #000 112%) }
+
+/* LE BLEU NUIT S'ARRÊTE À LA MOITIÉ DE LA PREMIÈRE IMAGE : sur l'accueil (« Nos réalisations ») et sur Réalisations (« Sites
+   clients »), à toutes les tailles. `--moitie`, la moitié de la hauteur de cette image, se calcule depuis la largeur de la
+   page : deux images côte à côte sur ordinateur, une seule sur téléphone. */
+.sy-realisations-tete, .sy-realisations-grille { --moitie: calc((min(100%, 1360px) - 92px) / 6) }
+.sy-sites-tete, .sy-sites-grille { --moitie: calc((min(100%, 1360px) - 92px) * .1563) }
+@media (max-width:838px) { .sy-realisations-tete, .sy-realisations-grille { --moitie: calc((100% - 64px) / 3) } }
+@media (max-width:874px) { .sy-sites-tete, .sy-sites-grille { --moitie: calc((100% - 64px) * .3126) } }
+.sy-realisations-tete, .sy-sites-tete { padding-bottom: calc(66px + var(--moitie)) }
+.sy-realisations-grille, .sy-sites-grille { margin-top: calc(-1 * var(--moitie)) }
+
+/* Les captures des sites clients, entières : leur cadre a leurs proportions, plus rien n'est coupé sur les côtés. */
+.sy-site-vignette, .sy-site-cadre { aspect-ratio: 1425 / 891 }
+
+/* Réalisations : l'image de Nexus et celle de Coory ouvrent leur étude de cas. Une pastille le montre, sans survol. */
+.sy-projet-image { position: relative }
+.sy-fleche-ronde { flex: none; display: grid; place-items: center; width: 46px; height: 46px; box-sizing: border-box; border: 1px solid var(--sy-filet); border-radius: 50%; background: #fff; color: var(--sy-bleu); transition: background-color .3s, border-color .3s, color .3s }
+.sy-fleche-ronde svg { width: 20px; height: 20px }
+.sy-vignette:is(:hover, :focus-visible) .sy-fleche-ronde { border-color: var(--sy-bleu); background: var(--sy-bleu); color: #fff }
+.sy-projet-image .sy-fleche-ronde { position: absolute; right: 16px; bottom: 16px; box-shadow: 0 8px 20px rgba(9,15,31,.12) }
+@media (max-width:820px) { .sy-projet-image .sy-fleche-ronde { right: 8px; bottom: 8px; width: 34px; height: 34px } .sy-projet-image .sy-fleche-ronde svg { width: 16px; height: 16px } }
+
+/* Le bandeau des clients, plus petit sur un téléphone de taille normale (iPhone 16 : 393 px). Sur un grand (iPhone 17 Pro
+   Max : 440 px), il garde sa taille. */
+@media (max-width:429px) { .sy-bandeau { --logos: .68 } }
+
+/* À propos. Les photos de l'histoire sont entières et plus petites ; les fondateurs, deux cartes simples aux grandes photos,
+   les mêmes sur ordinateur et sur téléphone ; les logos des clients, en noir, sous « Nos métiers ». */
+.sy-fondateurs { max-width: 1120px; margin: 0 auto }
+.sy-metiers { padding-bottom: 64px }
+.sy-confiance { padding-bottom: 64px; text-align: center }
+.sy-confiance .sy-label { margin: 0 0 6px; padding: 0 20px }
+.sy-confiance img { filter: brightness(0) }
+@media (max-width:820px) { .sy-fondateur-photo { width: 190px; height: 190px } }
+
+/* Jamais un mot seul à la dernière ligne : `src/content/fins-de-ligne.ts` lie les derniers mots de chaque texte. Ici, ce qui
+   reste à la feuille : équilibrer les textes courts et centrés, et laisser la place à ces mots liés sur un très petit écran. */
+.sy-label, .sy-fondateur-texte, .sy-noeud-texte { text-wrap: balance }
+@media (max-width:349px) {
+  .sy-peppol { padding-inline: 18px }
+  .sy-peppol-point { gap: 10px; padding-inline: 14px }
+  .sy-nom-outil { font-size: 12.5px }
+  .sy-faq-question { gap: 12px; padding-inline: 20px }
+  .sy-faq-reponse { padding-left: 49px }
+  .sy-mini { font-size: 13px }
+  .sy-mini .sy-etiquette { font-size: 11px; padding-inline: 5px }
+  .sy-mini-tuile { padding-inline: 8px }
+}
+
+/* Le pied de page : le numéro de chaque fondateur, précédé de son prénom. */
+.sy-pied-prenom { display: inline-block; min-width: 74px; color: var(--sy-bleu-clair) }
+/* Sur téléphone, les deux liens légaux restent côte à côte sous le copyright, dans les deux langues. */
+@media (max-width: 560px) { .sy-pied-copyright { flex-basis: 100% } }
+
+/* L'AUTRE ÉTUDE DE CAS, en bas d'une étude : une petite carte (son image, son nom, son accroche, la pastille), à la place d'un
+   nom géant. Le projet précédent est la même carte, retournée. */
+.sy-autre-section { padding: 72px 32px }
+.sy-autre { display: flex; align-items: center; gap: 28px; max-width: 820px; margin: 0 auto; padding: 16px 30px 16px 16px; color: var(--sy-encre); text-align: center; text-decoration: none }
+.sy-autre-image { flex: 0 0 280px; box-sizing: border-box; padding: 18px; border-radius: 12px; overflow: clip; background: var(--sy-fond) radial-gradient(var(--sy-bleu-doux) 1.3px, transparent 1.7px) 0 0 / 11px 11px }
+.sy-autre-image img { display: block; width: 100%; height: auto }
+.sy-autre-texte { flex: 1; min-width: 0; display: grid; gap: 8px }
+.sy-autre-nom { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.045em }
+.sy-autre-accroche { color: var(--sy-gris); font-size: 17px; line-height: 1.45; text-wrap: balance }
+.sy-autre.est-precedent { flex-direction: row-reverse; padding: 16px 16px 16px 30px }
+.sy-autre.est-precedent .sy-fleche-ronde svg { transform: scaleX(-1) }
+@media (max-width:680px) {
+  .sy-autre-section { padding: 48px 32px }
+  .sy-autre, .sy-autre.est-precedent { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; max-width: 420px; padding: 12px 12px 24px }
+  .sy-autre-image { grid-area: 1 / 1; padding: 6px 17% }
+  .sy-autre .sy-fleche-ronde { grid-area: 1 / 1; place-self: end; margin: 8px; width: 34px; height: 34px }
+  .sy-autre.est-precedent .sy-fleche-ronde { justify-self: start }
+  .sy-autre-nom { font-size: 30px }
+}
+
+/* « Notre méthode » sur téléphone : les trois photos entières, à l'horizontale, posées l'une sur l'autre en quinconce. Côte à
+   côte, elles étaient coupées et on n'y voyait plus personne. */
+@media (max-width:760px) {
+  .sy-trio { grid-template-columns: minmax(0,1fr); gap: 0; margin-inline: max(-16px, (100% - 500px) / 2) }
+  .sy-trio>.sy-trio-photo { width: 80%; height: auto!important; box-sizing: border-box; border: 5px solid #fff; border-radius: 22px; box-shadow: 0 18px 40px rgba(9,15,31,.14) }
+  .sy-trio>.sy-trio-photo:nth-child(2) { position: relative; z-index: 1; width: 100%; margin-top: -34px }
+  .sy-trio>.sy-trio-photo:nth-child(3) { position: relative; z-index: 2; justify-self: end; margin-top: -34px }
+}
+
+/* LE HÉROS DE « RÉALISATIONS » : les plans d'une application et d'un site, au trait, de chaque côté du titre. Ils se dessinent à
+   l'arrivée, puis ne bougent plus. Les deux plans penchent vers le centre, comme posés autour du texte. */
+.sy-heros-fond { position: absolute; inset: 0; overflow: clip }
+/* Un décor discret : petits, très transparents, entiers dans le héros. `--cote` : l'écart avec le bord de la page, et jamais à
+   plus de 820 px du centre (écran très large). */
+.sy-plan { --cote: max(5%, 50% - 820px); position: absolute; width: clamp(240px, 19vw / var(--sy-z), 340px); opacity: .55 }
+.sy-plan svg { display: block; width: 100%; height: auto; overflow: visible }
+.sy-plan-site { top: 16%; right: var(--cote); transform: perspective(1500px) rotateY(-24deg) rotateX(6deg) }
+.sy-plan-application { bottom: 12%; left: var(--cote); transform: perspective(1500px) rotateY(24deg) rotateX(6deg) }
+.sy-plan-fond { fill: rgba(126,162,230,.045) }
+.sy-plan-fond.est-opaque { fill: #131d38 }
+.sy-plan-trait { stroke: rgba(126,162,230,.5); stroke-width: 2.1 }
+.sy-plan-trait.est-doux { stroke: rgba(126,162,230,.36); stroke-width: 2.6 }
+.sy-plan-trait.est-epais { stroke: rgba(126,162,230,.42); stroke-width: 6 }
+.sy-plan-trait.est-clair { stroke: rgba(169,194,240,.85) }
+.sy-plan-trait.est-point { stroke-width: 7; stroke-linecap: round }
+.sy-plan-trait.est-cote { stroke: rgba(126,162,230,.36); stroke-width: 1.8 }
+@media (prefers-reduced-motion:no-preference) {
+  .sy-plan-trait:not(.est-point) { stroke-dasharray: 1; animation: sy-plan-trace 1.5s calc(.25s + var(--i) * .11s) cubic-bezier(.65,0,.35,1) backwards }
+  .sy-plan-trait.est-point, .sy-plan-fond { animation: sy-plan-parait .6s calc(.4s + var(--i, 4) * .11s) ease-out backwards }
+}
+@keyframes sy-plan-trace { from { stroke-dashoffset: 1; opacity: 0 } 12% { opacity: 1 } to { stroke-dashoffset: 0 } }
+@keyframes sy-plan-parait { from { opacity: 0 } }
+/* Sur téléphone, un plan au-dessus du titre et un sous le texte : leur taille suit la hauteur de l'écran, pour ne pas passer
+   dessous. */
+@media (max-width:820px) {
+  .sy-plan { --cote: 26px; width: clamp(120px, 40vh - 100px, 170px); width: clamp(120px, 40svh - 100px, 170px) }
+  .sy-plan-site { top: clamp(66px, 22vh - 70px, 118px); top: clamp(66px, 22svh - 70px, 118px) }
+  .sy-plan-application { bottom: clamp(14px, 30vh - 176px, 82px); bottom: clamp(14px, 30svh - 176px, 82px) }
+  .sy-plan-trait { stroke-width: 3 }
+  .sy-plan-trait.est-doux { stroke-width: 3.4 }
+}
+
+/* LE HÉROS D'« À PROPOS » : deux petits groupes de neurones, en haut à droite et en bas à gauche du titre. Un décor discret : à
+   demi transparent, la même petite taille sur tous les écrans. Une lueur y passe, dans l'un puis dans l'autre. */
+.sy-neurone { --cote: max(5%, 50% - 760px); position: absolute; width: 220px; height: auto; opacity: .5 }
+.sy-neurone-haut { top: 20%; right: var(--cote) }
+.sy-neurone-bas { bottom: clamp(24px, 42% - 240px, 17%); left: var(--cote) }
+.sy-neurone-lien { stroke: rgba(126,162,230,.6); stroke-width: 1.3 }
+.sy-neurone-point { fill: #a9c2f0 }
+.sy-neurone-noyau { fill: #101b36; stroke: #a9c2f0; stroke-width: 1.3 }
+.sy-neurone-coeur { fill: var(--sy-bleu-clair) }
+.sy-neurone-lueur { stroke: #cfe0ff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: .09 2; opacity: 0 }
+@media (prefers-reduced-motion:no-preference) {
+  .sy-neurone-lueur { animation: sy-neurone-passe 9s 1.2s linear infinite }
+  .sy-neurone-bas .sy-neurone-lueur { animation-delay: 5.7s }
+}
+@keyframes sy-neurone-passe { 0% { stroke-dashoffset: .09; opacity: 0; animation-timing-function: ease-in-out } 5%, 27% { opacity: 1 } 32%, 100% { stroke-dashoffset: -1; opacity: 0 } }
+@media (max-width:820px) {
+  .sy-neurone { --cote: 30px; width: clamp(104px, 50vh - 220px, 158px); width: clamp(104px, 50svh - 220px, 158px) }
+  .sy-neurone-haut { top: clamp(58px, 22vh - 86px, 120px); top: clamp(58px, 22svh - 86px, 120px) }
+  .sy-neurone-bas { bottom: clamp(8px, 30vh - 190px, 64px); bottom: clamp(8px, 30svh - 190px, 64px) }
+  .sy-neurone-lien { stroke-width: 1.9 }
+  .sy-neurone-point { stroke: #a9c2f0; stroke-width: 1.6 }
+}
+@media (max-width:820px) and (max-height:620px) { .sy-neurone { display: none } }
+/* Là où le texte prend toute la place (très petit téléphone, petite fenêtre basse), pas de dessin derrière lui. */
+@media (max-width:349px), (min-width:821px) and (max-width:980px) and (max-height:700px) { .sy-plan, .sy-neurone { display: none } }
+
+/* UN HÉROS À CHEVAL (Nexus, Coory, Contact) : le bleu nuit s'arrête au bas du premier écran, et ce qu'on y pose descend sur le
+   blanc qui suit. `--visuel-h` : la hauteur de ce qui est posé ; `--sur-bleu` : la part qui reste sur le bleu. Le texte se
+   centre dans la place qui reste au-dessus ; s'il en manque (fenêtre basse), l'illustration descend. */
+.sy-cheval { --page: calc(100vh / var(--sy-z)); --sur-bleu: .58; overflow: clip visible; background: #fff }
+@supports (height:100svh) { .sy-cheval { --page: calc(100svh / var(--sy-z)) } }
+.sy-cheval-nuit { position: absolute; inset: 0 0 auto; height: var(--page); overflow: clip }
+.sy-cheval>.sy-heros-contenu { min-height: calc(var(--page) - var(--sur-bleu) * var(--visuel-h)); padding: 128px 32px 48px; pointer-events: none }
+.sy-cheval>.sy-heros-contenu>* { pointer-events: auto }
+.sy-cheval-pose { position: relative }
+
+/* L'illustration de Nexus ou de Coory : 900 px sur un écran de 1440, 1116 px sur un très grand écran, à cheval sur le bleu et
+   le blanc. La page est réduite à 90 % sur ordinateur ; l'illustration, qui se règle toute seule sur sa largeur, reprend
+   l'échelle de l'écran. */
+.sy-cheval:is(.sy-cheval-nexus, .sy-cheval-coory) { --visuel-l: min(100vw / var(--sy-z) - 64px, clamp(1000px, .9 * var(--page), 1240px)); --visuel-h: calc(var(--rapport) * var(--visuel-l)) }
+.sy-cheval-nexus { --rapport: .5222; padding-bottom: calc(.05 * var(--visuel-l)) }
+.sy-cheval-coory { --rapport: .625; padding-bottom: calc(.05 * var(--visuel-l)) }
+@media (max-width:820px) { .sy-cheval:is(.sy-cheval-nexus, .sy-cheval-coory) { --visuel-l: calc(100vw - 32px) } }
+@media (max-width:511px) { .sy-cheval:is(.sy-cheval-nexus, .sy-cheval-coory) { --rapport: 1.182; padding-bottom: 40px } }
+:is(.sy-cheval-nexus, .sy-cheval-coory)>.sy-cheval-pose { width: var(--visuel-l); margin: 0 auto; pointer-events: none }
+:is(.sy-cheval-nexus, .sy-cheval-coory)>.sy-cheval-pose>* { zoom: calc(1 / var(--sy-z)) }
+/* La place de Nexus est réservée avant que son moteur se monte ; l'image fixe de secours prend cette même place. */
+.sy-visuel-nexus { display: grid; container-type: inline-size }
+.sy-visuel-nexus>* { grid-area: 1 / 1; min-width: 0 }
+.sy-visuel-nexus>div { min-height: calc(52.22cqi + 4px) }
+@container (max-width:479px) { .sy-visuel-nexus>div { min-height: calc(118.2cqi + 4px) } }
+.sy-visuel-nexus .nxs { font-family: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif }
+
+/* CONTACT, À CHEVAL AUSSI : le titre descend contre la carte du rendez-vous, dont le haut est sur le bleu nuit et le bas sur le
+   blanc. `--visuel-h` est ici la hauteur posée sur le bleu ; elle suit celle de la fenêtre. */
+.sy-cheval-contact { --sur-bleu: 1; --visuel-h: clamp(360px, .42 * var(--page), 620px) }
+.sy-cheval-contact>.sy-heros-contenu { justify-content: flex-end; padding-bottom: calc(45px + clamp(56px, .08 * var(--page), 110px)) }
+.sy-cheval-contact>.sy-cheval-pose { width: min(100% - 64px, 980px); margin: 0 auto; padding-bottom: 84px }
+/* Une coordonnée par ligne dès que trois ne tiennent plus côte à côte. */
+@media (max-width:900px) {
+  .sy-cellules.est-empilees { grid-template-columns: minmax(0,1fr) }
+  .sy-cellules.est-empilees>li+li { border-left: 0; border-top: 1px solid var(--sy-filet) }
+  .sy-cellules.est-empilees .sy-cellule { min-height: 56px }
+}
+@media (max-width:820px) {
+  .sy-cheval-contact { --visuel-h: 380px }
+  .sy-cheval-contact>.sy-heros-contenu { padding-top: clamp(112px, 19vh, 170px)!important; padding-bottom: 84px!important }
+  .sy-cheval-contact>.sy-cheval-pose { width: calc(100% - 32px); padding-bottom: 56px }
+  /* La carte du formulaire, aussi large que celle du rendez-vous. */
+  .sy-ecrire { width: auto; margin-inline: -16px }
+}
+@media (max-width:760px) {
+  .sy-cellules:not(.est-empilees) .sy-cellule { flex-direction: column; gap: 8px; min-height: 86px; padding: 14px 6px; font-size: 14.5px; text-wrap: balance }
+  .sy-rdv-titre { font-size: 27px; text-wrap: balance }
+  .sy-rdv-texte { margin-bottom: 20px; font-size: 16px; line-height: 1.5 }
+  .sy-rdv-corps { padding-block: 24px 26px }
+  .sy-formulaire { gap: 30px; padding: 30px 20px 28px }
+}
+@media (max-width:349px) { .sy-cellules.est-empilees { font-size: 16px } .sy-cellules:not(.est-empilees) .sy-cellule { font-size: 13.5px } }
+
+/* « INCLUS DANS CHAQUE PROJET », L'EXPLICATION (remise le 27/12/2026, à la demande d'Antonino, comme sur l'ancien site) : au
+   survol, ou au toucher, le bleu nuit de la photo descend sur toute la carte et porte deux phrases. La photo et l'explication
+   partagent la même case : la carte est toujours assez haute pour les deux, et rien ne bouge autour d'elle. */
+.sy-grille-inclus { align-items: stretch }
+.sy-inclus { position: relative; display: grid }
+.sy-inclus>* { grid-area: 1 / 1; min-width: 0 }
+.sy-inclus-bascule>summary { position: absolute; z-index: 2; inset: 0; border-radius: 18px }
+.sy-inclus-bascule .sy-plus { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(9,15,31,.4); transition: transform .45s cubic-bezier(.22,1,.36,1) }
+.sy-inclus-bascule .sy-icone { display: block; stroke: #fff }
+.sy-inclus-detail { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 58px 24px 30px; border-radius: 18px; color: var(--sy-texte-nuit); font-size: 16px; line-height: 1.5; visibility: hidden; opacity: 0; clip-path: inset(0 0 40% round 18px); transition: clip-path .5s cubic-bezier(.22,1,.36,1), opacity .25s ease, visibility 0s .25s }
+.sy-inclus-detail p { margin: 0 }
+.sy-inclus-detail .sy-inclus-titre { margin: 0 0 10px; color: #fff }
+.sy-inclus-bascule[open]+.sy-inclus-detail { visibility: visible; opacity: 1; clip-path: inset(0 round 18px); transition-delay: 0s }
+@media (hover:hover) and (pointer:fine) {
+  /* À la souris, le survol suffit : un clic ne laisse pas la carte ouverte. Au clavier, le bouton. */
+  .sy-inclus-bascule>summary { pointer-events: none }
+  .sy-inclus:hover .sy-inclus-detail { visibility: visible; opacity: 1; clip-path: inset(0 round 18px); transition-delay: 0s }
+  .sy-inclus:hover .sy-plus { transform: rotate(45deg) }
+}
+@media (prefers-reduced-motion:reduce) { .sy-inclus-detail, .sy-inclus-bascule .sy-plus { transition: none } }

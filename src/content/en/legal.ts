@@ -8,9 +8,9 @@ export const legal = {
   noticeDescription: "Legal notice for the Synode website: who is responsible for the site, the legal framework, hosting and intellectual property.",
   privacyTitle: "Privacy policy",
   privacyDescription: "What personal data Synode processes, for what purposes, with which providers, for how long, and how you can exercise your rights.",
-  updated: "Last updated",
-  noticeLignes: ["Legal *notice.*"],
-  privacyLignes: ["Privacy", "*policy.*"],
+  updated: "Last updated:",
+  noticeTitre: "Legal *notice.*",
+  privacyTitre: "Privacy *policy.*",
   sommaire: "Contents",
 } as const satisfies SiteContent["legal"];
 
@@ -19,7 +19,7 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: "18 December 2026",
+  updated: { notice: "19 December 2026", privacy: "27 December 2026" },
 
   /* ------------------------------------------------------- Legal notice */
   notice: [
@@ -36,7 +36,7 @@ export const legalTexts: LegalTexts = {
       title: "2. Activity",
       blocks: [
         "Synode provides services to businesses (B2B): software development, artificial intelligence and automation, integration and connected systems, websites and mobile apps.",
-        "These activities are not a regulated profession: they are not subject to any licence, professional body, code of conduct or specific regulator.",
+        "These activities do not fall under any regulated profession: they are not subject to any licence, professional body, code of conduct or specific regulator.",
         "Meetings with Synode are by appointment. The first call and scoping are free of charge. No assignment starts until the client has signed a quote.",
       ],
     },
@@ -94,7 +94,7 @@ export const legalTexts: LegalTexts = {
             "**Booking a call (Cal.com)**: at a minimum, your name, email and the date and time of the appointment, plus the sentence describing your project, if you wrote one on the site.",
             "**Emails** you exchange with us.",
             "**Technical data**: our host Netlify processes connection data, including the IP address. Our server uses the IP address temporarily, in memory and without storing it, to limit repeated form submissions. It holds the email address in the same way, so that only one acknowledgement of receipt is sent per day.",
-            "**Your project in one sentence**: the field at the bottom of several pages runs in your browser. The site sends nothing to us: the sentence is only passed to Cal.com, when you open its booking form.",
+            "**Your project in one sentence**: the field at the bottom of several pages runs in your browser. The site sends nothing to us: the sentence is only passed to Cal.com, when you open its booking form or the “Open on Cal.com” link.",
             "**Prospecting**: if your company appears in our searches, we record the public information from its Google Maps listing (name, address, phone, website, category), the name and role of the contact person where the listing shows them, our qualification notes and the history of our exchanges.",
           ],
         },
@@ -120,16 +120,16 @@ export const legalTexts: LegalTexts = {
         "We use the following providers, who process data on our behalf:",
         {
           list: [
-            "**Brevo** (France): recording requests, notifications and acknowledgements of receipt;",
+            "**Brevo** (France): recording requests and notifications;",
             "**Netlify** (United States): hosting the website and receiving form submissions;",
             "**Cal.com** (United States): managing bookings;",
-            "**Hostinger** (Cyprus): hosting the mailbox;",
+            "**Hostinger** (Cyprus): hosting the mailbox, from which the acknowledgement of receipt is sent;",
             "**Google Ireland** (Ireland): the calendar connected to Cal.com, Google Meet video calls and the Gmail contact inbox;",
             "**Anthropic** (United States): analysing the public information about the companies we prospect, using the Claude AI;",
             "**Supabase** (Singapore): the database for our prospecting tool.",
           ],
         },
-        "Your data is neither sold nor handed over.",
+        "Your data is neither sold nor passed on.",
       ],
     },
     {
@@ -157,9 +157,11 @@ export const legalTexts: LegalTexts = {
         "This website sets no cookies and uses no analytics, no advertising and no social media plugins. It therefore does not display a cookie banner.",
         {
           list: [
-            "**Session storage**: the sentence describing your project, typed into the “Your project in one sentence” field, stays in your browser until you close the tab; it is only sent to Cal.com when you open its booking form (see below).",
-            "**Cal.com**: nothing is requested from Cal.com until you click “Book an appointment”. Your browser then asks it for the available appointment times, without cookies; as with any connection, Cal.com receives your IP address and technical information about your browser. Its booking form only loads once you choose a time: Cal.com then sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. If these times cannot be read, the full Cal.com calendar loads as soon as you click, with the same cookies.",
-            "**Emails**: Brevo measures opens and clicks in anonymised form, without linking them to your address.",
+            "**Session storage**: the sentence describing your project, typed into the “Your project in one sentence” field, stays in your browser until you close the tab; it is only sent to Cal.com when you open its booking form or the “Open on Cal.com” link (see below).",
+            "**Cal.com, the times shown**: on the Contact page, our server asks Cal.com for the available appointment times without passing on anything about you. Your browser itself does not contact Cal.com.",
+            "**Cal.com, the booking**: its form only loads once you have chosen and confirmed a time. As with any connection, Cal.com then receives your IP address and technical information about your browser. It sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. It also keeps the time you chose, with an identifier (“reserverUid”), and a technical program (a “service worker”) in your browser’s storage, where they may remain after you close it.",
+            "**“Open on Cal.com” link**: it opens the calendar directly on Cal.com’s own website, which then uses its own cookies.",
+            "**Emails**: our acknowledgement of receipt is sent from our own mailbox. We measure neither whether it is opened nor whether its links are clicked.",
           ],
         },
       ],

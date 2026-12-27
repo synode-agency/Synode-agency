@@ -1,10 +1,8 @@
 import type { SiteContent } from "../types";
 
-/** La page 404. */
+/** The 404 page in English. */
 export const notFound = {
-  eyebrow: "Error 404",
-  title: "This page does not exist.",
-  accents: ["exist"],
-  text: "The link may be old, or the address may contain a typo.",
-  homeCta: "Back to home",
+  etiquette: "Error 404",
+  titre: "This page *does not exist.*",
+  texte: "The link may be old, or the address may contain a typo.",
 } as const satisfies SiteContent["notFound"];

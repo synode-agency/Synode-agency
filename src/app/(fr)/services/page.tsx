@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { ServicesPage } from "@/components/site/services-page";
+import { ServicesPage } from "@/components/services/services-page";
 import { ROUTES, getContent } from "@/content";
 
 const c = getContent("fr").services;

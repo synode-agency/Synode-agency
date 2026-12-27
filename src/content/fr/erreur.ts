@@ -1,6 +1,6 @@
 /**
- * LA PAGE D'ERREUR (maquette « A », choisie par Antonino le 28/11/2026),
- * affichée quand une page plante (`error.tsx`).
+ * LA PAGE D'ERREUR, affichée quand une page plante (`error.tsx`). Même
+ * dessin que la 404.
  *
  * Hors de l'index des contenus, exprès : la page d'erreur est un composant
  * client, et l'index tirerait tout le contenu du site (les deux langues,
@@ -11,9 +11,8 @@
  */
 export const erreur = {
   documentTitle: "Problème technique",
-  title: "Un problème technique est survenu.",
-  accents: ["technique"],
-  text: "La page n’a pas pu s’afficher. Réessayez dans un instant ; si le problème continue, écrivez-nous à",
-  retry: "Réessayer",
-  homeCta: "Revenir à l’accueil",
+  titre: "Un problème *technique* est survenu.",
+  texte: "La page n’a pas pu s’afficher. Réessayez dans un instant\u00a0; si le problème continue, écrivez-nous à",
+  reessayer: "Réessayer",
+  accueil: "Revenir à l’accueil",
 } as const;

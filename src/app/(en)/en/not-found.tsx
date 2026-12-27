@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NotFoundPage } from "@/components/site/simple-pages";
+import { PageIntrouvable } from "@/components/erreurs/page-introuvable";
 
 /* Filet de sécurité : servie seulement si une page anglaise appelle
    `notFound()`. Les adresses inconnues sous /en reçoivent la 404 globale,
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  return <NotFoundPage locale="en" />;
+  return <PageIntrouvable locale="en" />;
 }

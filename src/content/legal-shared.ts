@@ -2,11 +2,13 @@
  * LE TEXTE DES PAGES LÉGALES, EN FRANÇAIS ET EN ANGLAIS.
  *
  * Texte validé par Antonino le 23/11/2026, revu le 18/12/2026 en attendant
- * la SRL de Synode. L'anglais en est la traduction
- * fidèle : les noms propres, les adresses, les numéros et les articles du
+ * la SRL de Synode. Le 23/12/2026, la politique de confidentialité suit le
+ * nouveau site : trois champs au formulaire, et la phrase du projet qui
+ * accompagne une réservation. L'anglais est la traduction fidèle du
+ * français : les noms propres, les adresses, les numéros et les articles du
  * RGPD ne sont pas traduits.
  *
- * Écriture des paragraphes (lue par `LegalText`, dans `simple-pages.tsx`) :
+ * Écriture des paragraphes (lue dans `components/legal/page-legale.tsx`) :
  *   **texte**            texte en gras
  *   {email}              l'adresse de contact du site, en lien mailto
  *   <<libellé|https://>> lien externe (ou mailto:, ou tel:)
@@ -22,7 +24,8 @@
 export type LegalBlock = string | { list: string[] };
 export type LegalSection = { title: string; blocks: LegalBlock[] };
 export type LegalTexts = {
-  updated: string;
+  /** La date de dernière mise à jour, propre à chaque page. */
+  updated: { notice: string; privacy: string };
   notice: LegalSection[];
   privacy: LegalSection[];
 };

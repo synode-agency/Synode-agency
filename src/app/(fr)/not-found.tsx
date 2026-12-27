@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NotFoundPage } from "@/components/site/simple-pages";
+import { PageIntrouvable } from "@/components/erreurs/page-introuvable";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
    [slug] ont `dynamicParams = false` et tout passe par
    `global-not-found.tsx`. */
 export default function NotFound() {
-  return <NotFoundPage locale="fr" />;
+  return <PageIntrouvable locale="fr" />;
 }
