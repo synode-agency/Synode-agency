@@ -4,6 +4,7 @@ import path from "node:path";
 import { after } from "next/server";
 import type { Locale } from "@/lib/routes";
 import { ACK } from "./ack-email";
+import { envoyer } from "./envoi-smtp";
 
 /**
  * L'ENREGISTREMENT DES DEMANDES, ET LES DEUX EMAILS QUI SUIVENT.
@@ -29,13 +30,15 @@ import { ACK } from "./ack-email";
  *          par défaut, délibérément : une configuration oubliée doit se
  *          voir, pas se taire.
  *
- * Une fois la demande enregistrée, deux emails partent par Brevo : la
- * notification à l'équipe (`CONTACT_TO`) et l'accusé de réception au
- * prospect. Leur échec ne fait jamais échouer une demande enregistrée.
+ * Une fois la demande enregistrée, deux emails partent : la notification à
+ * l'équipe (`CONTACT_TO`), par Brevo, et l'accusé de réception au prospect,
+ * par notre propre boîte, sans suivi (`envoi-smtp.ts`, 27/12/2026). Leur
+ * échec ne fait jamais échouer une demande enregistrée.
  *
- * ⚠ Ce fichier lit `BREVO_API_KEY`, qui donne accès au compte Brevo. Il ne
- * doit jamais être importé depuis un composant client : `server-only`, en
- * tête, fait échouer la construction du site si cela arrive.
+ * ⚠ Ce fichier lit `BREVO_API_KEY`, qui donne accès au compte Brevo, et
+ * `SMTP_PASSWORD`, qui ouvre la boîte. Il ne doit jamais être importé depuis
+ * un composant client : `server-only`, en tête, fait échouer la construction
+ * du site si cela arrive.
  */
 
 const BREVO_API = "https://api.brevo.com/v3";
@@ -329,10 +332,23 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
   }, "la notification");
 }
 
+/* La boîte de l'équipe. Son mot de passe est un « mot de passe d'application »
+   créé chez Hostinger : il se retire sans toucher au vrai. */
+function boiteConfig() {
+  const adresse = process.env.CONTACT_FROM;
+  const motDePasse = process.env.SMTP_PASSWORD;
+  if (!adresse || !motDePasse) return null;
+  return { serveur: process.env.SMTP_HOST || "smtp.hostinger.com", nom: "Synode Agency", adresse, motDePasse };
+}
+
 /**
- * L'accusé de réception au prospect. Son texte est dans `ack-email.ts` (sans
- * signature pour l'instant), en version texte ET HTML : la version texte sert de secours
- * aux messageries qui n'affichent pas le HTML.
+ * L'accusé de réception au prospect. Son texte est dans `ack-email.ts`, en
+ * version texte ET HTML : la version texte sert de secours aux messageries
+ * qui n'affichent pas le HTML.
+ *
+ * ⚠ IL PART DE NOTRE BOÎTE, JAMAIS DE BREVO, même en secours : Brevo mesure
+ * les ouvertures et garde l'adresse IP du lecteur, et la politique de
+ * confidentialité dit que nous ne le faisons pas.
  *
  * ⚠ IL NE REPREND RIEN DE CE QUE LE VISITEUR A TAPÉ, pas même son nom. Le
  * formulaire est public : n'importe qui peut y saisir l'adresse d'un tiers.
@@ -344,16 +360,17 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
  * `src/content/`), l'email non plus.
  */
 export async function sendAcknowledgement(req: ContactRequest): Promise<boolean> {
-  const config = mailConfig();
-  if (!config) return false;
+  const boite = boiteConfig();
+  if (!boite) {
+    console.error("[contact] CONTACT_FROM ou SMTP_PASSWORD manque : pas d'accusé de réception.");
+    return false;
+  }
   const ack = ACK[req.locale];
-
-  return sendEmail(config.apiKey, {
-    sender: { name: "Synode Agency", email: config.from },
-    to: [{ email: req.email }],
-    replyTo: { email: config.to, name: "Synode Agency" },
-    subject: ack.subject,
-    htmlContent: ack.html,
-    textContent: ack.text,
-  }, "l'accusé de réception");
+  try {
+    await envoyer(boite, { a: req.email, sujet: ack.subject, texte: ack.text, html: ack.html });
+    return true;
+  } catch (error) {
+    console.error("[contact] La boîte n'a pas envoyé l'accusé de réception :", error);
+    return false;
+  }
 }

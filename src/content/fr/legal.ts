@@ -92,7 +92,7 @@ export const legalTexts: LegalTexts = {
           list: [
             "**Formulaire de contact** : nom, e-mail et message (obligatoires). S’y ajoutent la date de la demande et la langue de la page.",
             "**Réservation d’un échange (Cal.com)** : au minimum nom, e-mail, date et heure du rendez-vous, et la phrase qui décrit votre projet, si vous l’avez écrite sur le site.",
-            "**E-mails** que vous échangez avec nous, et l’adresse IP depuis laquelle notre accusé de réception est ouvert (voir la section 7).",
+            "**E-mails** que vous échangez avec nous.",
             "**Données techniques** : notre hébergeur Netlify traite les données de connexion, dont l’adresse IP. Notre serveur utilise l’adresse IP temporairement, en mémoire, pour limiter les envois répétés du formulaire, sans l’enregistrer. Il garde de la même façon l’adresse e-mail, pour n’envoyer qu’un accusé de réception par jour.",
             "**Phrase de votre projet** : le champ « Votre projet en une phrase », en bas de plusieurs pages du site, fonctionne dans votre navigateur. Le site ne nous envoie rien : la phrase n’est transmise qu’à Cal.com, lorsque vous ouvrez son formulaire de réservation ou le lien « Ouvrir sur Cal.com ».",
             "**Prospection** : si votre entreprise figure dans nos recherches, nous enregistrons les informations publiques de sa fiche Google Maps (nom, adresse, téléphone, site, catégorie), le nom et la fonction de la personne à contacter lorsqu’ils y figurent, nos notes de qualification et l’historique de nos échanges.",
@@ -120,10 +120,10 @@ export const legalTexts: LegalTexts = {
         "Nous faisons appel aux prestataires suivants, qui traitent les données pour notre compte :",
         {
           list: [
-            "**Brevo** (France) : enregistrement des demandes, notifications et accusé de réception ;",
+            "**Brevo** (France) : enregistrement des demandes et notifications ;",
             "**Netlify** (États-Unis) : hébergement du site et réception du formulaire ;",
             "**Cal.com** (États-Unis) : gestion des réservations ;",
-            "**Hostinger** (Chypre) : hébergement de la boîte e-mail ;",
+            "**Hostinger** (Chypre) : hébergement de la boîte e-mail, d’où part l’accusé de réception ;",
             "**Google Ireland** (Irlande) : agenda relié à Cal.com, visioconférence Google Meet et boîte Gmail de contact ;",
             "**Anthropic** (États-Unis) : analyse, par l’IA Claude, des informations publiques des entreprises que nous prospectons ;",
             "**Supabase** (Singapour) : base de données de notre outil de prospection.",
@@ -161,7 +161,7 @@ export const legalTexts: LegalTexts = {
             "**Cal.com, les heures affichées** : sur la page Contact, c’est notre serveur qui demande à Cal.com les heures de rendez-vous possibles, sans rien lui transmettre de vous. Votre navigateur, lui, ne contacte pas Cal.com.",
             "**Cal.com, la réservation** : son formulaire ne se charge qu’une fois une heure choisie et confirmée. Comme pour toute connexion, Cal.com reçoit alors votre adresse IP et des informations techniques sur votre navigateur. Il dépose un cookie technique de sécurité (« __cf_bm », 30 minutes) et un identifiant de session (« uid »), effacé à la fermeture du navigateur. Il garde aussi, dans le stockage de votre navigateur, l’heure choisie avec un identifiant (« reserverUid ») et un programme technique (« service worker »), qui peuvent y rester après la fermeture.",
             "**Lien « Ouvrir sur Cal.com »** : il ouvre l’agenda directement sur le site de Cal.com, qui utilise alors ses propres cookies.",
-            "**E-mails** : Brevo mesure l’ouverture de notre accusé de réception et les clics sur ses liens. Ces mesures ne sont pas reliées à votre adresse e-mail, mais Brevo garde l’adresse IP utilisée.",
+            "**E-mails** : notre accusé de réception part de notre propre boîte e-mail. Nous ne mesurons ni son ouverture, ni les clics sur ses liens.",
           ],
         },
       ],

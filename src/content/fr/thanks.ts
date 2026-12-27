@@ -4,7 +4,7 @@
  * devient le numéro de Synode, en lien `tel:`.
  *
  * Aucun délai de réponse n'est promis tant qu'il n'est pas tenable.
- * L'accusé de réception part par Brevo après l'enregistrement
+ * L'accusé de réception part de notre boîte après l'enregistrement
  * (`sendAcknowledgement`).
  */
 export const thanks = {

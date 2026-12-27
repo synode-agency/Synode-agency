@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { notifyByEmail, saveRequest, sendAcknowledgement, storeReady, type ContactRequest } from "@/lib/contact-store";
 import { siteUrl } from "@/lib/site-url";
 import { isValidEmail } from "@/lib/form-rules";
@@ -11,9 +11,9 @@ import { isValidEmail } from "@/lib/form-rules";
  *   2. limiter les abus, sur les seules demandes valides ;
  *   3. ENREGISTRER — si ça échoue, on renvoie une erreur et le visiteur
  *      garde son texte ;
- *   4. notifier l'équipe et envoyer l'accusé de réception au prospect — si
- *      ça échoue, la demande est déjà en sécurité, donc on confirme quand
- *      même et le serveur journalise.
+ *   4. notifier l'équipe, puis, une fois la réponse partie, envoyer l'accusé
+ *      de réception au prospect — si ça échoue, la demande est déjà en
+ *      sécurité, donc on confirme quand même et le serveur journalise.
  *
  * Aucun faux succès : sans dépôt configuré, la route répond 503 avec un code
  * que l'interface traduit en message honnête. Le site reste consultable.
@@ -76,8 +76,9 @@ function rateLimited(ip: string) {
 /* Un accusé de réception par adresse et par 24 h, et 40 en tout, au plus. La
    demande, elle, est toujours enregistrée et notifiée : seul l'accusé est
    retenu. Sans cette limite, un robot pouvait faire partir des accusés en
-   série vers l'adresse d'un tiers, et épuiser le quota d'envoi de Brevo (300
-   par jour) au point de couper les notifications des vraies demandes.
+   série vers l'adresse d'un tiers. Ils partent de la boîte de l'équipe, dont
+   l'hébergeur limite les envois par jour : trop d'accusés, et c'est elle qui
+   ne pourrait plus écrire à personne.
    « nom+1@ » et « nom+2@ » arrivent dans la même boîte : ce qui suit le « + »
    ne compte pas. Même réserve que la limite par IP : en mémoire, par
    instance. */
@@ -244,17 +245,18 @@ export async function POST(request: Request) {
   }
 
   /* La demande est en sécurité. Ce qui suit ne peut plus la faire échouer.
-     La notification et l'accusé de réception partent ensemble. */
-  const sendAck = ackAllowed(email);
-  const [notified, acknowledged] = await Promise.all([
-    notifyByEmail(req),
-    sendAck ? sendAcknowledgement(req) : Promise.resolve(true),
-  ]);
-  if (!sendAck) {
+     L'accusé de réception part APRÈS la réponse (`after`) : une boîte e-mail
+     répond moins vite que Brevo, et le visiteur n'a pas à l'attendre. */
+  if (ackAllowed(email)) {
+    after(async () => {
+      if (await sendAcknowledgement(req)) return;
+      console.error(`[contact] Accusé de réception NON envoyé : ${req.receivedAt}`);
+    });
+  } else {
     console.warn(`[contact] Accusé de réception retenu (un par adresse et par jour, 40 en tout) : ${req.receivedAt}`);
-  } else if (!acknowledged) {
-    console.error(`[contact] Accusé de réception NON envoyé : ${req.receivedAt}`);
   }
+
+  const notified = await notifyByEmail(req);
   if (!notified) {
     console.error(
       `[contact] Demande ENREGISTRÉE (${stored.backend}) mais NON notifiée. À relire dans le dépôt : ${req.receivedAt}`,

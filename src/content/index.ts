@@ -66,7 +66,7 @@ export function getContent(locale: Locale): SiteContent {
 }
 
 /** Le texte des pages légales, par langue. */
-export const LEGAL: Record<Locale, LegalTexts> = { fr: legalFr, en: legalEn };
+export const LEGAL: Record<Locale, LegalTexts> = lierLesFins({ fr: legalFr, en: legalEn });
 
 /**
  * Les réalisations, dans l'ordre de leurs cartes. Le premier cas client

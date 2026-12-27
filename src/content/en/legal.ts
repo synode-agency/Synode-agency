@@ -92,7 +92,7 @@ export const legalTexts: LegalTexts = {
           list: [
             "**Contact form**: name, email and message (required). The date of the request and the language of the page are also included.",
             "**Booking a call (Cal.com)**: at a minimum, your name, email and the date and time of the appointment, plus the sentence describing your project, if you wrote one on the site.",
-            "**Emails** you exchange with us, and the IP address from which our acknowledgement of receipt is opened (see section 7).",
+            "**Emails** you exchange with us.",
             "**Technical data**: our host Netlify processes connection data, including the IP address. Our server uses the IP address temporarily, in memory and without storing it, to limit repeated form submissions. It holds the email address in the same way, so that only one acknowledgement of receipt is sent per day.",
             "**Your project in one sentence**: the field at the bottom of several pages runs in your browser. The site sends nothing to us: the sentence is only passed to Cal.com, when you open its booking form or the “Open on Cal.com” link.",
             "**Prospecting**: if your company appears in our searches, we record the public information from its Google Maps listing (name, address, phone, website, category), the name and role of the contact person where the listing shows them, our qualification notes and the history of our exchanges.",
@@ -120,10 +120,10 @@ export const legalTexts: LegalTexts = {
         "We use the following providers, who process data on our behalf:",
         {
           list: [
-            "**Brevo** (France): recording requests, notifications and acknowledgements of receipt;",
+            "**Brevo** (France): recording requests and notifications;",
             "**Netlify** (United States): hosting the website and receiving form submissions;",
             "**Cal.com** (United States): managing bookings;",
-            "**Hostinger** (Cyprus): hosting the mailbox;",
+            "**Hostinger** (Cyprus): hosting the mailbox, from which the acknowledgement of receipt is sent;",
             "**Google Ireland** (Ireland): the calendar connected to Cal.com, Google Meet video calls and the Gmail contact inbox;",
             "**Anthropic** (United States): analysing the public information about the companies we prospect, using the Claude AI;",
             "**Supabase** (Singapore): the database for our prospecting tool.",
@@ -161,7 +161,7 @@ export const legalTexts: LegalTexts = {
             "**Cal.com, the times shown**: on the Contact page, our server asks Cal.com for the available appointment times without passing on anything about you. Your browser itself does not contact Cal.com.",
             "**Cal.com, the booking**: its form only loads once you have chosen and confirmed a time. As with any connection, Cal.com then receives your IP address and technical information about your browser. It sets a technical security cookie (“__cf_bm”, 30 minutes) and a session identifier (“uid”), deleted when you close your browser. It also keeps the time you chose, with an identifier (“reserverUid”), and a technical program (a “service worker”) in your browser’s storage, where they may remain after you close it.",
             "**“Open on Cal.com” link**: it opens the calendar directly on Cal.com’s own website, which then uses its own cookies.",
-            "**Emails**: Brevo measures whether our acknowledgement of receipt is opened and whether its links are clicked. These measurements are not linked to your email address, but Brevo keeps the IP address used.",
+            "**Emails**: our acknowledgement of receipt is sent from our own mailbox. We measure neither whether it is opened nor whether its links are clicked.",
           ],
         },
       ],

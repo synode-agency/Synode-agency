@@ -73,9 +73,10 @@ les nouvelles (`next.config.ts`).
   transmet au rendez-vous (`src/lib/projet.ts`).
 - **Formulaire de contact** : nom, e-mail et message, vérifiés des deux côtés,
   champ piège contre les robots, nombre d'envois limité par adresse IP. Chaque
-  demande est enregistrée dans une liste Brevo, qui envoie ensuite une
-  notification à l'équipe et un accusé de réception au visiteur
-  (`src/lib/contact-store.ts`, `src/lib/ack-email.ts`). Sans configuration, le
+  demande est enregistrée dans une liste Brevo, qui prévient l'équipe
+  (`src/lib/contact-store.ts`). L'accusé de réception du visiteur part de notre
+  propre boîte e-mail, sans mesure d'ouverture ni de clics
+  (`src/lib/ack-email.ts`, `src/lib/envoi-smtp.ts`). Sans configuration, le
   formulaire le dit au lieu d'afficher un faux succès.
 - **Ni cookie, ni mesure d'audience** : le site n'a donc pas besoin de bandeau
   de consentement. Les polices sont servies par le site lui-même.
@@ -96,7 +97,7 @@ les nouvelles (`next.config.ts`).
 | Styles | Une feuille écrite à la main, `src/styles/synode.css` ; Tailwind CSS 4 pour la remise à zéro des styles du navigateur |
 | Polices | Manrope, Geist Mono et Instrument Serif, par `next/font` |
 | Dessins | SVG écrits dans les composants ; lucide-react pour les cartes de visite |
-| Formulaire | Route API Next.js et API Brevo |
+| Formulaire | Route API Next.js, API Brevo, et la boîte e-mail (SMTP) pour l'accusé de réception |
 | Rendez-vous | Cal.com |
 | Hébergement | Netlify |
 
@@ -134,7 +135,8 @@ src/
     ├── routes.ts           Langues, adresses (et leur traduction), ancres
     ├── seo.ts, organization.ts, og-image.tsx, site-url.ts     Référencement
     ├── cal-*.ts, projet.ts                                    Rendez-vous
-    ├── contact-store.ts, ack-email.ts, form-rules.ts          Formulaire
+    ├── contact-store.ts, ack-email.ts, envoi-smtp.ts,         Formulaire
+    │   form-rules.ts
     └── coory-demo.ts, cartes.ts, vcard.ts, signature-email.ts
 public/                     Images, logos, portraits, images de partage (og/)
 scripts/                    Images de partage, QR codes, empreintes de sécurité
@@ -207,6 +209,8 @@ Netlify, et un changement ne s'applique qu'au déploiement suivant.
 | `BREVO_API_KEY` | Clé d'API Brevo, **secrète**, à accès restreint |
 | `BREVO_LIST_ID` | Liste Brevo qui reçoit les demandes |
 | `CONTACT_FROM`, `CONTACT_TO` | Expéditeur des e-mails, destinataire des notifications |
+| `SMTP_PASSWORD` | Mot de passe d'application de la boîte `CONTACT_FROM`, **secret** : l'accusé de réception en part |
+| `SMTP_HOST` | Serveur d'envoi de cette boîte (facultatif, Hostinger par défaut) |
 | `NEXT_PUBLIC_CAL_LINK`, `NEXT_PUBLIC_CAL_LINK_EN` | Le rendez-vous Cal.com, en français et en anglais |
 | `NEXT_PUBLIC_SITE_URL` | Domaine canonique (plan du site, balises canoniques) |
 | `NEXT_PUBLIC_COORY_DEMO_*` | Accès de démonstration affichés sur la page Coory |
@@ -240,8 +244,9 @@ npm run lint         # ESLint
   ne s'exécute pas. Rien à lancer à la main.
 - **Le formulaire** n'accepte que les envois du site, limités par adresse IP :
   par Netlify d'abord (`netlify/edge-functions/limite-contact.ts`), puis par la
-  route. Le fichier qui lit la clé de Brevo (`src/lib/contact-store.ts`) ne peut
-  pas être chargé dans le navigateur.
+  route. Les fichiers qui lisent la clé de Brevo et le mot de passe de la boîte
+  (`src/lib/contact-store.ts`, `src/lib/envoi-smtp.ts`) ne peuvent pas être
+  chargés dans le navigateur.
 - **Les paquets** n'exécutent rien pendant leur installation (`.npmrc`).
   `npm audit` dit lesquels mettre à jour.
 - **Un nouveau dossier de `public/`** s'ajoute aux en-têtes de `netlify.toml`.
