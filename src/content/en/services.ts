@@ -52,7 +52,7 @@ export const services = {
         "Brochure websites, online shops, online booking and\u00a0payments",
         "Client areas and admin dashboards",
         "iPhone and Android apps, published on the app stores",
-        "Performance, accessibility, GDPR",
+        "Performance, accessibility,\u00a0GDPR",
       ],
     },
   },

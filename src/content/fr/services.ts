@@ -65,7 +65,7 @@ export const services = {
         "Sites vitrines, boutiques en ligne, réservation et paiement en ligne",
         "Espaces clients et espace d’administration",
         "Applications iPhone et Android, publiées sur les stores",
-        "Performance, accessibilité, RGPD",
+        "Performance, accessibilité,\u00a0RGPD",
       ],
     },
   },

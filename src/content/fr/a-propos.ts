@@ -55,7 +55,7 @@ export const aPropos = {
       {
         titre: "Du sur-mesure, construit pour durer.",
         resume: "Solide, sécurisé et prêt à évoluer.",
-        texte: "Chaque logiciel, application ou site est pensé pour grandir avec vous, avec des choix techniques expliqués\u00a0simplement.",
+        texte: "Chaque logiciel, application ou site est pensé pour grandir avec vous, avec des choix\u00a0techniques expliqués\u00a0simplement.",
       },
       {
         titre: "Tout est écrit avant de commencer.",
