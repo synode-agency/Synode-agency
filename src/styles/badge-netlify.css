@@ -1,0 +1,16 @@
+/* LE BADGE « POWERED BY NETLIFY », MASQUÉ SUR TOUTES LES PAGES (27/12/2026).
+
+   Netlify l'ajoute lui-même, après chaque page, aux projets de l'offre
+   gratuite : un cadre `#nl-badge-frame`, en bas à droite. Le réglage qui
+   l'enlève est verrouillé sur ce compte (offre payante) : on masque donc le
+   cadre. Il porte un style en ligne, mais sans `display`, d'où le
+   `!important`.
+
+   ⚠ Chaque racine du site doit importer cette feuille : `app/site-shell.tsx`
+   (pages françaises, anglaises et 404) et `app/(carte)/layout.tsx` (cartes
+   de visite virtuelles, où il manquait). `app/global-error.tsx`, qui ne
+   charge aucune feuille, reprend la règle sur place. Si Netlify change
+   l'identifiant du cadre, le badge réapparaîtra. */
+#nl-badge-frame {
+  display: none !important;
+}

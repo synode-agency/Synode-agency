@@ -48,6 +48,8 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
     <html lang="fr">
       <body style={corps}>
         <title>Problème technique · Synode</title>
+        {/* Le badge de Netlify, masqué ici aussi : voir `styles/badge-netlify.css`. */}
+        <style>{"#nl-badge-frame { display: none !important; }"}</style>
         <h1 style={{ margin: "0 auto", maxWidth: 900, fontSize: "clamp(2.25rem, 5vw, 4rem)", fontWeight: 500, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
           Un problème <em style={{ fontFamily: "Georgia, serif", fontWeight: 400, color: "#8fb0ea" }}>technique</em> est survenu.
         </h1>

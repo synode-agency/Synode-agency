@@ -4,6 +4,7 @@ import "./globals.css";
 /* La feuille du site, après Tailwind et hors de tout `@layer` : ses règles
    passent devant les styles de base. */
 import "@/styles/synode.css";
+import "@/styles/badge-netlify.css";
 import { accentFont } from "@/lib/polices";
 
 /* `siteUrl` a déménagé dans `@/lib/site-url` : voir le commentaire là-bas. */
