@@ -20,10 +20,11 @@ la racine et en anglais sous `/en`.
 6. [Installation](#installation)
 7. [Variables d'environnement](#variables-denvironnement)
 8. [Qualité du code](#qualité-du-code)
-9. [Images de partage](#images-de-partage)
-10. [Déploiement](#déploiement)
-11. [Versions précédentes](#versions-précédentes)
-12. [Principes à respecter](#principes-à-respecter)
+9. [Sécurité](#sécurité)
+10. [Images de partage](#images-de-partage)
+11. [Déploiement](#déploiement)
+12. [Versions précédentes](#versions-précédentes)
+13. [Principes à respecter](#principes-à-respecter)
 
 ---
 
@@ -136,7 +137,8 @@ src/
     ├── contact-store.ts, ack-email.ts, form-rules.ts          Formulaire
     └── coory-demo.ts, cartes.ts, vcard.ts, signature-email.ts
 public/                     Images, logos, portraits, images de partage (og/)
-scripts/                    Images de partage et QR codes des cartes
+scripts/                    Images de partage, QR codes, empreintes de sécurité
+netlify/edge-functions/     La limite d'envoi du formulaire, tenue par Netlify
 ```
 
 **Les textes** vivent dans `src/content/`, un dossier par langue avec les mêmes
@@ -227,6 +229,25 @@ npm run lint         # ESLint
 
 ---
 
+## Sécurité
+
+- **Ce que les pages peuvent charger** est écrit en tête de `next.config.ts`
+  (Content-Security-Policy) : tout vient du site, sauf le formulaire de
+  Cal.com. Une ressource d'un autre site (vidéo, carte, mesure d'audience…) ne
+  s'affiche que si son adresse y est ajoutée.
+- **Les scripts écrits dans les pages** reçoivent une empreinte à la fin de
+  `npm run build` (`scripts/empreintes-csp.mjs`) : un script ajouté après coup
+  ne s'exécute pas. Rien à lancer à la main.
+- **Le formulaire** n'accepte que les envois du site, limités par adresse IP :
+  par Netlify d'abord (`netlify/edge-functions/limite-contact.ts`), puis par la
+  route. Le fichier qui lit la clé de Brevo (`src/lib/contact-store.ts`) ne peut
+  pas être chargé dans le navigateur.
+- **Les paquets** n'exécutent rien pendant leur installation (`.npmrc`).
+  `npm audit` dit lesquels mettre à jour.
+- **Un nouveau dossier de `public/`** s'ajoute aux en-têtes de `netlify.toml`.
+
+---
+
 ## Images de partage
 
 L'aperçu qui s'affiche quand on colle un lien du site (LinkedIn, WhatsApp…) est
@@ -252,7 +273,6 @@ Le site est hébergé sur **Netlify** (offre gratuite), branché sur ce dépôt.
   pousser.
 - `synode-agency.be` et `www.synode-agency.be` redirigent vers
   `synode-agency.com` (`netlify.toml`).
-- Un nouveau dossier de `public/` s'ajoute aux en-têtes de `netlify.toml`.
 
 ---
 
