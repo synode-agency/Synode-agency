@@ -1,6 +1,8 @@
+import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { after } from "next/server";
+import type { Locale } from "@/lib/routes";
 import { ACK } from "./ack-email";
 
 /**
@@ -32,7 +34,8 @@ import { ACK } from "./ack-email";
  * prospect. Leur échec ne fait jamais échouer une demande enregistrée.
  *
  * ⚠ Ce fichier lit `BREVO_API_KEY`, qui donne accès au compte Brevo. Il ne
- * doit jamais être importé depuis un composant client.
+ * doit jamais être importé depuis un composant client : `server-only`, en
+ * tête, fait échouer la construction du site si cela arrive.
  */
 
 const BREVO_API = "https://api.brevo.com/v3";
@@ -42,14 +45,7 @@ export type ContactRequest = {
   name: string;
   email: string;
   need: string;
-  company?: string;
-  /** Le sujet choisi dans les pastilles de la page Contact (« Un logiciel »…), dans la langue du visiteur. */
-  topic?: string;
-  phone?: string;
-  website?: string;
-  timeline?: string;
-  budget?: string;
-  locale: string;
+  locale: Locale;
 };
 
 export type StoreResult =
@@ -89,6 +85,8 @@ function brevoFetch(apiKey: string, endpoint: string, body: unknown) {
     headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify(body),
     cache: "no-store",
+    /* La clé ne suit jamais une redirection vers une autre adresse. */
+    redirect: "error",
     /* 4 s au plus : sans délai, un Brevo qui ne répond pas laissait
        l'hébergeur couper la fonction, le visiteur voyait une erreur alors
        que sa demande était peut-être enregistrée, et il la renvoyait. */
@@ -104,27 +102,19 @@ function brevoFetch(apiKey: string, endpoint: string, body: unknown) {
  * S'il en manque, Brevo refuse le contact : on réessaie alors avec l'adresse
  * seule, pour ne jamais perdre la demande, et le serveur le signale.
  */
-/* ⚠ TOUS les attributs partent à chaque demande. Avec `updateEnabled`, une
-   deuxième demande de la même adresse met la fiche à jour : si les champs
-   facultatifs vides étaient omis, ceux de la demande précédente restaient,
-   et la fiche mélangeait deux demandes.
+/* ⚠ SEULEMENT ce que le formulaire demande (27/12/2026). Avec
+   `updateEnabled`, une nouvelle demande de la même adresse réécrit la fiche :
+   l'entreprise, le téléphone ou le budget, notés à la main par l'équipe,
+   repassaient à « Non renseigné » à chaque envoi.
 
-   ⚠ JAMAIS UNE CHAÎNE VIDE : Brevo la refuse avec une erreur 500, et le
-   formulaire échouait (testé le 23/11/2026 avec deux envois de la même
-   adresse). Un champ laissé vide part donc en « Non renseigné ». */
-const NOT_GIVEN = "Non renseigné";
-
+   ⚠ JAMAIS UNE CHAÎNE VIDE : Brevo la refuse avec une erreur 500 (testé le
+   23/11/2026). Les trois champs sont obligatoires, aucun ne peut l'être. */
 function brevoAttributes(req: ContactRequest) {
   return {
     NOM: req.name,
     DEMANDE: req.need,
     DATE_DEMANDE: req.receivedAt.slice(0, 10),
     LANGUE: req.locale,
-    ENTREPRISE: req.company || NOT_GIVEN,
-    TELEPHONE_DEMANDE: req.phone || NOT_GIVEN,
-    SITE_WEB: req.website || NOT_GIVEN,
-    ECHEANCE: req.timeline || NOT_GIVEN,
-    BUDGET: req.budget || NOT_GIVEN,
   };
 }
 
@@ -147,11 +137,10 @@ const escapeHtml = (value: string) =>
   value.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c] ?? c);
 
 function brevoNoteText(req: ContactRequest) {
-  const line = (label: string, value?: string) => `${label} : ${escapeHtml(value || NOT_GIVEN)}`;
   return [
-    `<p><b>Demande du formulaire, ${escapeHtml(req.receivedAt.slice(0, 16).replace("T", " à "))} UTC (${escapeHtml(req.locale)})</b></p>`,
-    `<p>${escapeHtml(req.need).replace(/\r?\n/g, "<br />")}</p>`,
-    `<p>${[line("Nom", req.name), line("Entreprise", req.company), line("Sujet", req.topic), line("Téléphone", req.phone), line("Site", req.website), line("Échéance", req.timeline), line("Budget", req.budget)].join("<br />")}</p>`,
+    `<p><b>Demande du formulaire, ${escapeHtml(req.receivedAt.slice(0, 16).replace("T", " à "))} UTC (${req.locale})</b></p>`,
+    `<p>${escapeHtml(req.need).replace(/\n/g, "<br />")}</p>`,
+    `<p>Nom : ${escapeHtml(req.name)}</p>`,
   ].join("");
 }
 
@@ -163,6 +152,7 @@ async function addBrevoNote(apiKey: string, email: string, req: ContactRequest, 
       const res = await fetch(`${BREVO_API}/contacts/${encodeURIComponent(email)}`, {
         headers: { "api-key": apiKey, accept: "application/json" },
         cache: "no-store",
+        redirect: "error",
         signal: AbortSignal.timeout(4000),
       });
       if (!res.ok) {
@@ -302,6 +292,12 @@ async function sendEmail(apiKey: string, message: Record<string, unknown>, label
   }
 }
 
+/* Brevo lit `{{ … }}`, `{% … %}` et `{# … #}` dans un e-mail comme des
+   commandes de ses modèles : un message qui en contient pourrait être refusé,
+   et la notification perdue. Un espace sans largeur entre les deux signes en
+   refait du texte. La fiche et la note gardent le message exact. */
+const sansCommande = (texte: string) => texte.replace(/\{(?=[{%#])/g, "{\u200b");
+
 /**
  * La notification à l'équipe.
  *
@@ -317,16 +313,10 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
   const lines = [
     `Nom       : ${req.name}`,
     `Email     : ${req.email}`,
-    req.company && `Entreprise: ${req.company}`,
-    req.topic && `Sujet     : ${req.topic}`,
-    req.phone && `Téléphone : ${req.phone}`,
-    req.website && `Site      : ${req.website}`,
-    req.timeline && `Échéance  : ${req.timeline}`,
-    req.budget && `Budget    : ${req.budget}`,
     `Langue    : ${req.locale}`,
     "",
     req.need,
-  ].filter(Boolean);
+  ];
 
   return sendEmail(config.apiKey, {
     sender: { name: "Site Synode Agency", email: config.from },
@@ -334,8 +324,8 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
     /* L'adresse du visiteur en réponse : répondre depuis la boîte suffit,
        sans avoir à recopier son email. */
     replyTo: { email: req.email, name: req.name },
-    subject: `Nouvelle demande de ${req.name}`,
-    textContent: lines.join("\n"),
+    subject: sansCommande(`Nouvelle demande de ${req.name}`),
+    textContent: sansCommande(lines.join("\n")),
   }, "la notification");
 }
 
@@ -356,7 +346,7 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
 export async function sendAcknowledgement(req: ContactRequest): Promise<boolean> {
   const config = mailConfig();
   if (!config) return false;
-  const ack = ACK[req.locale === "en" ? "en" : "fr"];
+  const ack = ACK[req.locale];
 
   return sendEmail(config.apiKey, {
     sender: { name: "Synode Agency", email: config.from },

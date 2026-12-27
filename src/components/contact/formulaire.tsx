@@ -106,7 +106,8 @@ export function FormulaireContact({ locale, copy }: { locale: Locale; copy: Cont
       if (reponse.error === "invalid" && refuses.length) {
         const motifs = { name: textes.name, email: textes.emailInvalide, need: textes.need };
         signaler(Object.fromEntries(refuses.map((nom) => [nom, motifs[nom]])));
-      } else if (reponse.error === "rate_limited") {
+      } else if (res.status === 429) {
+        /* La limite de la route, ou celle de Netlify, qui répond sans détail. */
         setMessage(textes.tropDEnvois);
       } else if (reponse.error === "not_configured") {
         setMessage(textes.nonConfigure);

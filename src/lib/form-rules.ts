@@ -16,8 +16,3 @@ const EMAIL_RE =
 export function isValidEmail(email: string) {
   return EMAIL_RE.test(email);
 }
-
-/** Un site, avec ou sans « https:// » : « exemple.be » suffit. */
-export function isValidWebsite(website: string) {
-  return /^https?:\/\/\S+\.\S+/.test(website) || /^\S+\.\S{2,}/.test(website);
-}

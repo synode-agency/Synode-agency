@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { notifyByEmail, saveRequest, sendAcknowledgement, storeReady, type ContactRequest } from "@/lib/contact-store";
 import { siteUrl } from "@/lib/site-url";
-import { isValidEmail, isValidWebsite } from "@/lib/form-rules";
+import { isValidEmail } from "@/lib/form-rules";
 
 /**
  * La réception d'une demande.
@@ -23,24 +23,17 @@ export const runtime = "nodejs";
 
 /* Les bornes de taille sont doublées côté serveur : le navigateur peut
    mentir, `maxLength` sur un champ n'est qu'un confort. */
-const LIMITS = {
-  name: 120,
-  email: 200,
-  company: 160,
-  topic: 60,
-  phone: 40,
-  website: 300,
-  timeline: 60,
-  budget: 60,
-  need: 4000,
-} as const;
+const LIMITS = { name: 120, email: 200, need: 4000 } as const;
+
+/* Une demande entière pèse au plus une quinzaine de kilo-octets : au-delà de
+   32, elle est refusée sans être analysée. */
+const MAX_BODY = 32_768;
 
 /* Une limitation en mémoire, par adresse IP : 3 demandes par minute et 10
-   par jour. Elle suffit à arrêter un envoi répété depuis un navigateur, et
-   c'est tout ce qu'elle prétend faire : plusieurs instances ne la partagent
-   pas, et un démarrage à froid la remet à zéro. Pour une protection réelle
-   il faudra un compteur partagé, le pare-feu de l'hébergeur ou une
-   vérification anti-robot. */
+   par jour. Chaque instance du serveur tient son propre compte, et un
+   démarrage à froid le remet à zéro : seule, elle laisse passer une rafale.
+   Devant elle, Netlify tient une limite commune à toutes les instances
+   (`netlify/edge-functions/limite-contact.ts`, 27/12/2026). */
 const MINUTE_MS = 60_000;
 const DAY_MS = 24 * 60 * 60_000;
 const MAX_PER_MINUTE = 3;
@@ -66,49 +59,52 @@ function rateLimited(ip: string) {
   const now = Date.now();
   const key = rateKey(ip);
   const recent = (hits.get(key) ?? []).filter((t) => now - t < DAY_MS);
-  recent.push(now);
+  const lastMinute = recent.filter((t) => now - t < MINUTE_MS).length;
+  const limited = lastMinute >= MAX_PER_MINUTE || recent.length >= MAX_PER_DAY;
+  /* Seule une demande acceptée est comptée : même harcelée, une adresse
+     n'occupe jamais plus de dix dates. */
+  if (!limited) recent.push(now);
   hits.set(key, recent);
   /* Sans ce nettoyage, la table grossit indéfiniment sur un serveur de
      longue durée. */
   if (hits.size > 5000) {
     for (const [k, v] of hits) if (v.every((t) => now - t >= DAY_MS)) hits.delete(k);
   }
-  const lastMinute = recent.filter((t) => now - t < MINUTE_MS).length;
-  return lastMinute > MAX_PER_MINUTE || recent.length > MAX_PER_DAY;
+  return limited;
 }
 
-/* Un accusé de réception par adresse et par 24 h, au plus. La demande, elle,
-   est toujours enregistrée et notifiée : seul l'accusé est retenu. Sans
-   cette limite, un robot pouvait faire partir des accusés en série vers
-   l'adresse d'un tiers, et épuiser le quota d'envoi de Brevo (300 par jour)
-   au point de couper les notifications des vraies demandes. Même réserve
-   que la limite par IP : en mémoire, par instance. */
+/* Un accusé de réception par adresse et par 24 h, et 40 en tout, au plus. La
+   demande, elle, est toujours enregistrée et notifiée : seul l'accusé est
+   retenu. Sans cette limite, un robot pouvait faire partir des accusés en
+   série vers l'adresse d'un tiers, et épuiser le quota d'envoi de Brevo (300
+   par jour) au point de couper les notifications des vraies demandes.
+   « nom+1@ » et « nom+2@ » arrivent dans la même boîte : ce qui suit le « + »
+   ne compte pas. Même réserve que la limite par IP : en mémoire, par
+   instance. */
+const MAX_ACKS_PER_DAY = 40;
 const ackSentAt = new Map<string, number>();
 
 function ackAllowed(email: string) {
   const now = Date.now();
-  const key = email.toLowerCase();
-  const last = ackSentAt.get(key);
-  if (last !== undefined && now - last < DAY_MS) return false;
+  const key = email.toLowerCase().replace(/\+[^@]*(?=@)/, "");
+  for (const [k, t] of ackSentAt) if (now - t >= DAY_MS) ackSentAt.delete(k);
+  if (ackSentAt.has(key) || ackSentAt.size >= MAX_ACKS_PER_DAY) return false;
   ackSentAt.set(key, now);
-  if (ackSentAt.size > 5000) {
-    for (const [k, t] of ackSentAt) if (now - t >= DAY_MS) ackSentAt.delete(k);
-  }
   return true;
 }
 
 /* L'appel vient-il du site lui-même ? Le navigateur le dit, et une page
    tierce ne peut pas le masquer : `Sec-Fetch-Site` vaut « same-origin »
    pour le formulaire du site, et `Origin` porte l'adresse de la page qui
-   appelle. Sans en-tête du tout (un outil en ligne de commande), on laisse
-   passer : ce n'est pas le navigateur d'un visiteur détourné, et la limite
-   par IP s'applique. Les hôtes admis couvrent le domaine, l'adresse servie
-   par l'hébergeur et le développement local (localhost, IP du réseau). */
+   appelle. Un navigateur envoie toujours au moins l'un des deux avec un
+   POST : sans aucun, c'est un outil, et il est refusé (27/12/2026). Les hôtes
+   admis couvrent le domaine, l'adresse servie par l'hébergeur et le
+   développement local (localhost, IP du réseau). */
 function fromThisSite(request: Request) {
   const fetchSite = request.headers.get("sec-fetch-site");
   if (fetchSite && fetchSite !== "same-origin") return false;
   const origin = request.headers.get("origin");
-  if (!origin) return true;
+  if (!origin) return fetchSite === "same-origin";
   let originHost: string;
   try {
     originHost = new URL(origin).host;
@@ -126,10 +122,19 @@ function fromThisSite(request: Request) {
   return allowed.has(originHost);
 }
 
-
+/* Un champ d'une ligne perd ses retours à la ligne et ses caractères de
+   contrôle : dans le nom, un retour à la ligne ajoutait de fausses lignes à
+   la notification de l'équipe. Les marques qui retournent le sens de
+   lecture, qui maquillent un texte, partent aussi. */
 function clean(value: unknown, max: number): string {
   if (typeof value !== "string") return "";
-  return value.trim().slice(0, max);
+  return value.replace(/[\p{Cc}\u2028\u2029\u202a-\u202e\u2066-\u2069]+/gu, " ").trim().slice(0, max);
+}
+
+/* Le message garde ses retours à la ligne, et rien d'autre d'invisible. */
+function cleanMessage(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\r\n?/g, "\n").replace(/[^\P{Cc}\n\t]+/gu, "").trim().slice(0, max);
 }
 
 export async function POST(request: Request) {
@@ -158,9 +163,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "bad_request" }, { status: 415 });
   }
 
+  if (Number(request.headers.get("content-length")) > MAX_BODY) {
+    return NextResponse.json({ error: "bad_request" }, { status: 413 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    const parsed: unknown = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) return NextResponse.json({ error: "bad_request" }, { status: 413 });
+    const parsed: unknown = JSON.parse(raw);
     /* `null`, un nombre ou un tableau sont du JSON valide, mais pas une
        demande : sans ce contrôle, la lecture des champs plantait en 500. */
     if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) throw new Error("pas un objet");
@@ -182,7 +193,7 @@ export async function POST(request: Request) {
 
   const name = clean(body.name, LIMITS.name);
   const email = clean(body.email, LIMITS.email);
-  const need = clean(body.need, LIMITS.need);
+  const need = cleanMessage(body.need, LIMITS.need);
 
   const errors: string[] = [];
   if (!name) errors.push("name");
@@ -194,11 +205,6 @@ export async function POST(request: Request) {
      sont deux choses différentes, un champ et un libellé. */
   else if (!isValidEmail(email)) errors.push("email");
   if (need.length < 10) errors.push("need");
-
-  const website = clean(body.website, LIMITS.website);
-  if (website && !isValidWebsite(website)) {
-    errors.push("website");
-  }
 
   if (errors.length) {
     return NextResponse.json({ error: "invalid", fields: errors }, { status: 400 });
@@ -218,16 +224,7 @@ export async function POST(request: Request) {
     name,
     email,
     need,
-    company: clean(body.company, LIMITS.company) || undefined,
-    /* Le sujet des pastilles (page Contact, 19/12/2026) : dans la
-       notification et la note Brevo seulement, pas dans un attribut du
-       contact (un attribut inconnu de Brevo ferait échouer l'envoi). */
-    topic: clean(body.topic, LIMITS.topic) || undefined,
-    phone: clean(body.phone, LIMITS.phone) || undefined,
-    website: website || undefined,
-    timeline: clean(body.timeline, LIMITS.timeline) || undefined,
-    budget: clean(body.budget, LIMITS.budget) || undefined,
-    locale: clean(body.locale, 5) || "fr",
+    locale: body.locale === "en" ? "en" : "fr",
   };
 
   const stored = await saveRequest(req);
@@ -254,7 +251,7 @@ export async function POST(request: Request) {
     sendAck ? sendAcknowledgement(req) : Promise.resolve(true),
   ]);
   if (!sendAck) {
-    console.warn(`[contact] Accusé déjà envoyé à cette adresse dans les 24 h, non renvoyé : ${req.receivedAt}`);
+    console.warn(`[contact] Accusé de réception retenu (un par adresse et par jour, 40 en tout) : ${req.receivedAt}`);
   } else if (!acknowledged) {
     console.error(`[contact] Accusé de réception NON envoyé : ${req.receivedAt}`);
   }
