@@ -19,7 +19,7 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: { notice: "19 décembre 2026", privacy: "26 décembre 2026" },
+  updated: { notice: "19 décembre 2026", privacy: "27 décembre 2026" },
 
   /* --------------------------------------------------- Mentions légales */
   notice: [
@@ -92,9 +92,9 @@ export const legalTexts: LegalTexts = {
           list: [
             "**Formulaire de contact** : nom, e-mail et message (obligatoires). S’y ajoutent la date de la demande et la langue de la page.",
             "**Réservation d’un échange (Cal.com)** : au minimum nom, e-mail, date et heure du rendez-vous, et la phrase qui décrit votre projet, si vous l’avez écrite sur le site.",
-            "**E-mails** que vous échangez avec nous.",
+            "**E-mails** que vous échangez avec nous, et l’adresse IP depuis laquelle notre accusé de réception est ouvert (voir la section 7).",
             "**Données techniques** : notre hébergeur Netlify traite les données de connexion, dont l’adresse IP. Notre serveur utilise l’adresse IP temporairement, en mémoire, pour limiter les envois répétés du formulaire, sans l’enregistrer. Il garde de la même façon l’adresse e-mail, pour n’envoyer qu’un accusé de réception par jour.",
-            "**Phrase de votre projet** : le champ « Votre projet en une phrase », en bas de plusieurs pages du site, fonctionne dans votre navigateur. Le site ne nous envoie rien : la phrase n’est transmise qu’à Cal.com, lorsque vous ouvrez son formulaire de réservation.",
+            "**Phrase de votre projet** : le champ « Votre projet en une phrase », en bas de plusieurs pages du site, fonctionne dans votre navigateur. Le site ne nous envoie rien : la phrase n’est transmise qu’à Cal.com, lorsque vous ouvrez son formulaire de réservation ou le lien « Ouvrir sur Cal.com ».",
             "**Prospection** : si votre entreprise figure dans nos recherches, nous enregistrons les informations publiques de sa fiche Google Maps (nom, adresse, téléphone, site, catégorie), le nom et la fonction de la personne à contacter lorsqu’ils y figurent, nos notes de qualification et l’historique de nos échanges.",
           ],
         },
@@ -157,9 +157,11 @@ export const legalTexts: LegalTexts = {
         "Le site ne dépose aucun cookie et n’utilise ni mesure d’audience, ni publicité, ni module de réseau social. Il n’affiche donc pas de bandeau cookies.",
         {
           list: [
-            "**Stockage de session** : la phrase qui décrit votre projet, écrite dans le champ « Votre projet en une phrase », reste dans votre navigateur jusqu’à la fermeture de l’onglet ; elle n’est transmise à Cal.com que lorsque vous ouvrez son formulaire de réservation (voir ci-dessous).",
-            "**Cal.com** : la page Contact affiche les heures de rendez-vous possibles. C’est notre serveur qui les demande à Cal.com, sans rien lui transmettre de vous : votre navigateur, lui, ne contacte pas Cal.com. Le formulaire de réservation ne se charge qu’une fois une heure choisie et confirmée. Comme pour toute connexion, Cal.com reçoit alors votre adresse IP et des informations techniques sur votre navigateur, et dépose un cookie technique de sécurité (« __cf_bm », 30 minutes) et un identifiant de session (« uid »), effacé à la fermeture du navigateur. Si ces heures ne peuvent pas être lues, un lien vous propose d’ouvrir l’agenda sur le site de Cal.com.",
-            "**E-mails** : Brevo mesure l’ouverture et les clics de manière anonymisée, sans lien avec votre adresse.",
+            "**Stockage de session** : la phrase qui décrit votre projet, écrite dans le champ « Votre projet en une phrase », reste dans votre navigateur jusqu’à la fermeture de l’onglet ; elle n’est transmise à Cal.com que lorsque vous ouvrez son formulaire de réservation ou le lien « Ouvrir sur Cal.com » (voir ci‑dessous).",
+            "**Cal.com, les heures affichées** : sur la page Contact, c’est notre serveur qui demande à Cal.com les heures de rendez-vous possibles, sans rien lui transmettre de vous. Votre navigateur, lui, ne contacte pas Cal.com.",
+            "**Cal.com, la réservation** : son formulaire ne se charge qu’une fois une heure choisie et confirmée. Comme pour toute connexion, Cal.com reçoit alors votre adresse IP et des informations techniques sur votre navigateur. Il dépose un cookie technique de sécurité (« __cf_bm », 30 minutes) et un identifiant de session (« uid »), effacé à la fermeture du navigateur. Il garde aussi, dans le stockage de votre navigateur, l’heure choisie avec un identifiant (« reserverUid ») et un programme technique (« service worker »), qui peuvent y rester après la fermeture.",
+            "**Lien « Ouvrir sur Cal.com »** : il ouvre l’agenda directement sur le site de Cal.com, qui utilise alors ses propres cookies.",
+            "**E-mails** : Brevo mesure l’ouverture de notre accusé de réception et les clics sur ses liens. Ces mesures ne sont pas reliées à votre adresse e-mail, mais Brevo garde l’adresse IP utilisée.",
           ],
         },
       ],
