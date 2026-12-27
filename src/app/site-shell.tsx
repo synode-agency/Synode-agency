@@ -35,7 +35,11 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 export function SiteShell({ lang, children }: { lang: string; children: ReactNode }) {
   return (
     <html lang={lang} data-scroll-behavior="smooth" className={`${manrope.variable} ${geistMono.variable} ${accentFont.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Arrête le script du badge de Netlify : voir `styles/badge-netlify.css`. */}
+        <span id="nl-badge-frame" hidden />
+      </body>
     </html>
   );
 }

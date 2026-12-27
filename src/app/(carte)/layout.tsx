@@ -16,8 +16,8 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
  *
  * Un troisième layout racine, à côté de `(fr)` et `(en)`, parce que ces
  * pages sont plein écran et autonomes : ni le menu ni le pied de page du
- * site, ni ses feuilles de style. Elles ne chargent que `carte.css` et la
- * règle qui masque le badge de Netlify.
+ * site, ni ses feuilles de style. Elles ne chargent que `carte.css` et de
+ * quoi masquer le badge de Netlify.
  *
  * Passer d'une carte au reste du site recharge donc la page entière, comme
  * entre le français et l'anglais. C'est sans effet ici : les liens vers le
@@ -39,7 +39,11 @@ export const viewport: Viewport = {
 export default function CarteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${manrope.variable} ${accentFont.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Arrête le script du badge de Netlify : voir `styles/badge-netlify.css`. */}
+        <span id="nl-badge-frame" hidden />
+      </body>
     </html>
   );
 }
