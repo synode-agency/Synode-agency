@@ -12,6 +12,7 @@ import { Shell } from "@/components/site/shell";
 import { ETUDES, REALISATIONS, ROUTES, getContent, path, type Locale } from "@/content";
 import { cx } from "@/lib/cx";
 import { filAriane } from "@/lib/fil-ariane";
+import { jsonLd } from "@/lib/json-ld";
 import { siteUrl } from "@/lib/site-url";
 import { PlansDuHeros } from "./plans";
 
@@ -59,7 +60,7 @@ export function RealisationsPage({ locale }: { locale: Locale }) {
 
   return (
     <Shell locale={locale} route={ROUTES.work}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
 
       <Heros nom={pieces.presentation} fond={<PlansDuHeros />}>
         <h1 className="sy-h1">{titreHeros(heros.titre)}</h1>

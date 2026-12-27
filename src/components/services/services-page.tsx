@@ -11,6 +11,7 @@ import { SousTitre, Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
 import { ROUTES, getContent, includedAnchor, path, servicePageHref, type Locale } from "@/content";
 import { filAriane } from "@/lib/fil-ariane";
+import { jsonLd } from "@/lib/json-ld";
 import { siteUrl } from "@/lib/site-url";
 import { DossierService } from "./dossier-service";
 
@@ -66,7 +67,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
 
   return (
     <Shell locale={locale} route={ROUTES.services}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
 
       <Heros
         nom={pieces.presentation}

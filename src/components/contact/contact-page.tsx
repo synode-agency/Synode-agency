@@ -6,6 +6,7 @@ import { riche, titreHeros } from "@/components/sections/riche";
 import { Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
 import { ANCHORS, ROUTES, bookingAnchor, getContent, homePath, path, type Locale } from "@/content";
+import { jsonLd } from "@/lib/json-ld";
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
 import { AgendaContact } from "./agenda";
@@ -63,7 +64,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
 
   return (
     <Shell locale={locale} route={ROUTES.contact}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(donnees)} />
 
       <Heros
         nom={pieces.presentation}

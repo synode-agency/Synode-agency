@@ -1,6 +1,52 @@
 import type { NextConfig } from "next";
 import { cartes } from "./src/lib/cartes";
 
+/* ---- CE QUE LES PAGES ONT LE DROIT DE CHARGER (27/12/2026).
+
+   La Content-Security-Policy, source par source : le navigateur refuse tout
+   ce qui n'est pas écrit ici, même si un code étranger se glissait dans une
+   page. Les scripts, styles, images et polices viennent du site ; les données
+   ne partent que vers le site ; personne ne peut afficher le site dans un
+   cadre. Une seule exception, Cal.com : son script et son cadre, chargés
+   après « Confirmer » (`src/lib/cal-embed.ts`).
+
+   ⚠ AJOUTER UNE RESSOURCE D'UN AUTRE SITE (une vidéo, une carte, une mesure
+   d'audience…) demande d'ajouter son adresse ici. Sinon, elle ne s'affiche
+   pas et la console du navigateur le dit : « Content Security Policy ».
+
+   ⚠ LA MÊME RÈGLE SUR TOUTES LES PAGES : on passe d'une page à l'autre sans
+   recharger, et la règle de la première page ouverte reste en vigueur. Une
+   exception réservée à Contact bloquerait la réservation pour qui arrive par
+   l'accueil.
+
+   `'unsafe-inline'` pour les scripts : Next en écrit trois dans chaque page.
+   `scripts/empreintes-csp.mjs`, à la fin de `npm run build`, resserre cette
+   porte : seuls ces trois-là passent. `'unsafe-eval'` et `ws:` ne servent
+   qu'à `npm run dev`. ---- */
+const enDev = process.env.NODE_ENV === "development";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' https://app.cal.com${enDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${enDev ? " ws: wss:" : ""}`,
+  "frame-src https://cal.com https://app.cal.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
+/* Ce que le navigateur sait faire et dont le site n'a pas besoin : fermé, y
+   compris pour le cadre de Cal.com. Le partage et le presse-papiers restent
+   ouverts, les cartes de visite s'en servent. */
+const fonctionsFermees = [
+  "accelerometer", "bluetooth", "camera", "display-capture", "encrypted-media", "geolocation", "gyroscope", "hid",
+  "idle-detection", "local-fonts", "magnetometer", "microphone", "midi", "payment", "publickey-credentials-get",
+  "screen-wake-lock", "serial", "usb", "xr-spatial-tracking",
+].map((nom) => `${nom}=()`).join(", ");
+
 const nextConfig: NextConfig = {
   /* Ne pas annoncer la technologie du site dans chaque réponse HTTP. */
   poweredByHeader: false,
@@ -25,25 +71,18 @@ const nextConfig: NextConfig = {
   /* ---- LES EN-TÊTES DE SÉCURITÉ.
 
      Le site est statique et ne pose aucun cookie, donc l'exposition est
-     faible — mais il porte un formulaire, et ces quatre en-têtes coûtent
-     zéro à servir.
+     faible — mais il porte un formulaire, et ces en-têtes coûtent zéro à
+     servir.
 
-     `X-Frame-Options` empêche qu'on affiche le site dans une iframe pour en
-     détourner les clics. `X-Content-Type-Options` interdit au navigateur de
-     deviner un type de fichier autre que celui annoncé.
-     `Referrer-Policy` ne laisse fuiter que le domaine vers les sites tiers,
-     pas l'adresse complète de la page d'où l'on vient. `Permissions-Policy`
-     renonce explicitement à la caméra, au micro et à la géolocalisation :
-     rien ici n'en a besoin, et le dire ferme la porte à un script tiers.
-
-     Une Content-Security-Policy MINIMALE depuis le 23/11/2026 (constat K15
-     de l'audit) : elle ne restreint AUCUNE source de script, de style,
-     d'image ni de cadre (le calendrier Cal.com continue de se charger),
-     elle interdit seulement qu'une autre page affiche le site dans un
-     cadre, qu'on change l'adresse de base des liens, qu'un formulaire
-     envoie ailleurs que sur le site, et les plugins. Une CSP complète,
-     source par source, reste à écrire : écrite à l'aveugle, elle casse le
-     site en silence.
+     `Content-Security-Policy` et `Permissions-Policy` : voir en haut de ce
+     fichier. `X-Frame-Options` empêche qu'on affiche le site dans une iframe
+     pour en détourner les clics (la CSP le dit aussi, pour les navigateurs
+     récents). `X-Content-Type-Options` interdit au navigateur de deviner un
+     type de fichier autre que celui annoncé. `Referrer-Policy` ne laisse
+     fuiter que le domaine vers les sites tiers, pas l'adresse complète de la
+     page d'où l'on vient. `Cross-Origin-Opener-Policy` coupe le lien avec la
+     page d'un autre site qui aurait ouvert la nôtre. Le HTTPS obligatoire
+     (`Strict-Transport-Security`) est posé par Netlify.
 
      ⚠ Ces en-têtes ne couvrent que les PAGES. Chez Netlify, les images de
      `public/` et les fichiers de `/_next/static` partent du CDN sans
@@ -60,11 +99,12 @@ const nextConfig: NextConfig = {
       source: "/:path*",
       headers: [
         ...(preview ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
-        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Content-Security-Policy", value: csp },
+        { key: "X-Frame-Options", value: "DENY" },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+        { key: "Permissions-Policy", value: fonctionsFermees },
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
       ],
     }];
   },

@@ -12,6 +12,7 @@ import { SousTitre, Tete } from "@/components/sections/tete";
 import { VignetteEtude } from "@/components/sections/vignette-etude";
 import { Shell } from "@/components/site/shell";
 import { A_PROPOS, CASES, ROUTES, bookingHref, getContent, path, type Locale } from "@/content";
+import { jsonLd } from "@/lib/json-ld";
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
 import { CartesServices } from "./cartes-services";
@@ -74,7 +75,7 @@ export function AccueilPage({ locale }: { locale: Locale }) {
 
   return (
     <Shell locale={locale} route={ROUTES.home}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
 
       <Heros
         nom={pieces.presentation}

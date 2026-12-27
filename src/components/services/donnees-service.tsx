@@ -1,5 +1,6 @@
 import { ROUTES, getContent, path, servicePageRoute, type Locale, type ServiceKey } from "@/content";
 import { filAriane } from "@/lib/fil-ariane";
+import { jsonLd } from "@/lib/json-ld";
 import { organizationName } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
 
@@ -38,5 +39,5 @@ export function DonneesService({ locale, service, description }: { locale: Local
     ],
   };
 
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />;
 }

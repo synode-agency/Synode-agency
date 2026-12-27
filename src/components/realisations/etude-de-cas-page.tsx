@@ -13,6 +13,7 @@ import { REALISATIONS, ROUTES, getContent, path, type EtudeDeCas, type Locale } 
 import { COORY_DEMO } from "@/lib/coory-demo";
 import { cx } from "@/lib/cx";
 import { filAriane } from "@/lib/fil-ariane";
+import { jsonLd } from "@/lib/json-ld";
 import { Construit } from "./construit";
 import { Ecrans } from "./ecrans";
 import { CooryVisuel } from "./visuels/coory-visuel";
@@ -40,7 +41,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
 
   return (
     <Shell locale={locale} route={route}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
 
       <Heros
         nom={pieces.presentation}

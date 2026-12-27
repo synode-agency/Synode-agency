@@ -11,6 +11,7 @@ import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
 import { Tete } from "@/components/sections/tete";
 import { Shell } from "@/components/site/shell";
 import { A_PROPOS, ROUTES, getContent, homePath, path, servicePageHref, type Locale } from "@/content";
+import { jsonLd } from "@/lib/json-ld";
 import { organizationAlternateName, organizationName, sameAsField } from "@/lib/organization";
 import { siteUrl } from "@/lib/site-url";
 import { NeuronesDuHeros } from "./neurones";
@@ -65,7 +66,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
 
   return (
     <Shell locale={locale} route={ROUTES.about}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
 
       <Heros nom={pieces.presentation} fond={<NeuronesDuHeros />}>
         <h1 className="sy-h1">{titreHeros(heros.titre)}</h1>
