@@ -1310,6 +1310,8 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 
 /* Le pied de page : le numéro de chaque fondateur, précédé de son prénom. */
 .sy-pied-prenom { display: inline-block; min-width: 74px; color: var(--sy-bleu-clair) }
+/* Sur téléphone, les deux liens légaux restent côte à côte sous le copyright, dans les deux langues. */
+@media (max-width: 560px) { .sy-pied-copyright { flex-basis: 100% } }
 
 /* L'AUTRE ÉTUDE DE CAS, en bas d'une étude : une petite carte (son image, son nom, son accroche, la pastille), à la place d'un
    nom géant. Le projet précédent est la même carte, retournée. */
