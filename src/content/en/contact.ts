@@ -13,7 +13,7 @@ export const contact = {
   agenda: {
     fondateurs: ["Antonino Lo Bianco", "Killian Schoebben"],
     titre: "Choose your appointment",
-    texte: "A free first call, by appointment, with both founders: you owe us nothing. A project only starts once a written scope has been agreed.",
+    texte: "A free first call, by appointment, with both founders: you owe us nothing. A project only starts once you’ve signed a quote.",
     votreProjet: "Your project:",
     guillemets: ["“", "”"],
     enSavoirPlus: "Learn more",

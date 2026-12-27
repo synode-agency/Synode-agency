@@ -57,7 +57,7 @@ export const web = {
     inclus: {
       debut: "Toujours inclus\u00a0:",
       suite:
-        "le français et l’anglais, vitesse de chargement, accessibilité, RGPD, statistiques de visite, et pour les applications iPhone et Android, la publication sur les\u00a0stores.",
+        "vitesse de chargement, accessibilité, RGPD, statistiques de visite, et pour les applications iPhone et Android, la publication sur les stores. Les langues du site sont fixées au\u00a0cadrage.",
     },
   },
 
@@ -119,7 +119,7 @@ export const web = {
     {
       question: "Qui s’occupe de l’hébergement et des mises à jour\u00a0?",
       reponse:
-        "Les mises à jour passent par un abonnement mensuel de maintenance, chiffré dès le devis. L’hébergement est un abonnement à part\u00a0: on le gère pour vous, ou on travaille avec votre hébergeur actuel.",
+        "Nous. L’hébergement et les mises à jour sont compris dans un abonnement mensuel de maintenance, chiffré dès le devis. Si vous avez déjà un hébergeur, on peut travailler avec lui.",
     },
   ],
 } as const;

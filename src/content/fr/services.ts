@@ -4,8 +4,8 @@
  * projet, le chiffrage, les témoignages, l'appel final et les questions.
  *
  * Règles de fond : pas de prix publiés ; le premier appel et le cadrage
- * sont gratuits ; la maintenance et les abonnements des fournisseurs sont
- * annoncés à part.
+ * sont gratuits ; la maintenance est annoncée à part et comprend
+ * l'hébergement ; les abonnements des autres fournisseurs (IA) s'ajoutent.
  */
 export const services = {
   metaTitle: "Services · Logiciels, IA, intégrations, sites web · Synode Agency",
@@ -81,7 +81,7 @@ export const services = {
       titre: "Installation",
       texte: "Site mis en ligne, application publiée, logiciel ou agent IA mis en service, avec vos données.",
       detail:
-        "On s’occupe de la mise en place\u00a0: hébergement et nom de domaine, publication sur l’App Store et Google Play, mise en service sur vos serveurs ou dans le cloud. Les abonnements des fournisseurs restent à part, annoncés dans le devis.",
+        "On s’occupe de la mise en place\u00a0: hébergement et nom de domaine, publication sur l’App Store et Google Play, mise en service sur vos serveurs ou dans le cloud. L’hébergement est compris dans la maintenance, les autres abonnements sont annoncés dans le devis.",
     },
     formation: {
       titre: "Formation",
@@ -101,7 +101,7 @@ export const services = {
       detail: "Après le lancement, on répond à vos questions, on corrige ce qui doit l’être et on ajuste les réglages, pendant toute la prise en main prévue au devis.",
     },
     suite:
-      "Après la livraison, la maintenance (mises à jour de sécurité, corrections, suivi) passe par un abonnement mensuel, chiffré dès le devis. Les services des fournisseurs (hébergement, IA) sont des abonnements à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau\u00a0devis.",
+      "Après la livraison, la maintenance (hébergement, mises à jour de sécurité, corrections, suivi) passe par un abonnement mensuel, chiffré dès le devis. Les services des autres fournisseurs, comme l’IA, sont des abonnements à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau\u00a0devis.",
   },
 
   chiffrage: {
@@ -110,7 +110,7 @@ export const services = {
     etapes: [
       { titre: "Un premier appel gratuit.", texte: "30 minutes pour comprendre votre activité et ce que vous aimeriez améliorer." },
       { titre: "Un cadrage écrit.", texte: "Gratuit lui aussi\u00a0: ce qu’on vous propose, comment, pourquoi, et le prix calculé en détail." },
-      { titre: "Un devis détaillé.", texte: "Le prix du projet et celui de sa maintenance. Les abonnements des fournisseurs sont annoncés à part, dès le départ." },
+      { titre: "Un devis détaillé.", texte: "Le prix du projet et celui de sa maintenance, hébergement compris. Les abonnements des autres fournisseurs sont annoncés à part, dès le départ." },
     ],
   },
 
@@ -129,7 +129,7 @@ export const services = {
     {
       question: "Qui paie les frais d’IA et d’hébergement\u00a0?",
       reponse:
-        "Vous. Ce sont des abonnements à part, au mois ou à l’année selon le fournisseur, annoncés dans le devis. On les gère pour vous, ou vous souscrivez directement auprès des fournisseurs.",
+        "L’hébergement est compris dans votre abonnement de maintenance. Les frais d’IA sont un abonnement à part, au mois ou à l’année selon le fournisseur, annoncé dans le devis. On le gère pour vous, ou vous souscrivez directement auprès du fournisseur.",
     },
     {
       question: "Que deviennent nos données\u00a0?",

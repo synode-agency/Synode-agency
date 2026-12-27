@@ -52,7 +52,7 @@ export const web = {
     },
     inclus: {
       debut: "Always included:",
-      suite: "French and English, fast loading, accessibility, GDPR, visitor analytics and, for iPhone and Android apps, publishing on the app\u00a0stores.",
+      suite: "fast loading, accessibility, GDPR, visitor analytics and, for iPhone and Android apps, publishing on the app stores. The website’s languages are set during\u00a0scoping.",
     },
   },
 
@@ -113,7 +113,7 @@ export const web = {
     {
       question: "Who takes care of hosting and updates?",
       reponse:
-        "Updates are covered by a monthly maintenance subscription, priced upfront in the quote. Hosting is a separate subscription: we manage it for you, or work with your current host.",
+        "We do. Hosting and updates are included in a monthly maintenance subscription, priced upfront in the quote. If you already have a host, we can work with them.",
     },
   ],
 } as const satisfies PageWeb;

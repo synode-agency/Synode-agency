@@ -66,7 +66,7 @@ export const home = {
     {
       question: "How much does it cost?",
       reponse:
-        "The first call and scoping are free of charge. The scope tells you what we propose, how, why and at what price, with the full calculation. The quote then sets the price of the project and of its maintenance, by subscription. Supplier subscriptions (hosting, AI) are shown separately, and each new feature gets its own quote.",
+        "The first call and scoping are free of charge. The scope tells you what we propose, how, why and at what price, with the full calculation. The quote then sets the price of the project and of its maintenance, by subscription, hosting included. Other supplier subscriptions, such as AI, are shown separately, and each new feature gets its own quote.",
     },
     {
       question: "How long does it take?",

@@ -77,7 +77,7 @@ export const home = {
     {
       question: "Combien ça coûte\u00a0?",
       reponse:
-        "Le premier appel et le cadrage sont gratuits. Le cadrage vous dit ce qu’on propose, comment, pourquoi et pour quel prix, avec le détail du calcul. Le devis fixe ensuite le prix du projet et celui de sa maintenance, par abonnement. Les abonnements des fournisseurs (hébergement, IA) sont annoncés à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
+        "Le premier appel et le cadrage sont gratuits. Le cadrage vous dit ce qu’on propose, comment, pourquoi et pour quel prix, avec le détail du calcul. Le devis fixe ensuite le prix du projet et celui de sa maintenance, par abonnement, hébergement compris. Les abonnements des autres fournisseurs, comme l’IA, sont annoncés à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
     },
     {
       question: "Combien de temps faut-il\u00a0?",

@@ -22,7 +22,7 @@ export const contact = {
     fondateurs: ["Antonino Lo Bianco", "Killian Schoebben"],
     titre: "Choisissez votre rendez-vous",
     texte:
-      "Un échange gratuit, sur rendez\u2011vous, avec les deux fondateurs\u00a0: vous ne nous devez rien. Un projet ne démarre qu’après un cadrage écrit et accepté.",
+      "Un échange gratuit, sur rendez\u2011vous, avec les deux fondateurs\u00a0: vous ne nous devez rien. Un projet ne démarre qu’après un devis signé.",
     votreProjet: "Votre projet\u00a0:",
     guillemets: ["«\u00a0", "\u00a0»"],
     enSavoirPlus: "En savoir plus",
