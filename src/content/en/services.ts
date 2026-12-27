@@ -61,10 +61,29 @@ export const services = {
     nom: "Included",
     titre: "Included in _every project_.",
     texte: "Software, AI, integrations, website or app: we don’t stop at delivery. You walk away with a project that is live, understood and documented.",
-    installation: { titre: "Installation", texte: "Website launched, app published, software or AI agent up and running, with your data." },
-    formation: { titre: "Training", texte: "Depending on the project, your team learns to use it: app, software or AI agent." },
-    documentation: { titre: "Documentation", texte: "A clear guide to what was delivered: access, settings, procedures." },
-    accompagnement: { titre: "Support", texte: "After launch, we stay available for the handover period set out in the quote." },
+    voir: "Show details",
+    installation: {
+      titre: "Installation",
+      texte: "Website launched, app published, software or AI agent up and running, with your data.",
+      detail:
+        "We handle the setup: hosting and domain name, publishing on the App Store and Google Play, setup on your servers or in the cloud. Supplier subscriptions are separate and shown in the quote.",
+    },
+    formation: {
+      titre: "Training",
+      texte: "Depending on the project, your team learns to use it: app, software or AI agent.",
+      detail:
+        "We show your team how to use it day to day: editing the website’s content, using the app, the software or the AI agent. We use your own cases, so everyone can work independently.",
+    },
+    documentation: {
+      titre: "Documentation",
+      texte: "A clear guide to what was delivered: access, settings, procedures.",
+      detail: "You get a clear guide: access, settings, procedures and, for an integration, what flows between your tools. Your team, or another provider, can take over.",
+    },
+    accompagnement: {
+      titre: "Support",
+      texte: "After launch, we stay available for the handover period set out in the quote.",
+      detail: "After launch, we answer your questions, fix what needs fixing and fine-tune the settings, throughout the handover period set out in the quote.",
+    },
     suite:
       "After delivery, maintenance (security updates, fixes, ongoing support) is covered by a monthly subscription, priced in the quote from the start. Supplier services (hosting, AI) are separate subscriptions, and each new feature gets its own quote.",
   },

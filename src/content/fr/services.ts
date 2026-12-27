@@ -70,14 +70,36 @@ export const services = {
     },
   },
 
+  /* `detail` : l'explication qui couvre la carte au survol ou au toucher ;
+     `voir` : le nom de son bouton, pour les lecteurs d'écran. */
   inclus: {
     nom: "Inclus",
     titre: "Inclus dans _chaque projet_.",
     texte: "Logiciel, IA, intégration, site ou application\u00a0: on ne s’arrête pas à la livraison. Vous repartez avec un projet en service, compris et documenté.",
-    installation: { titre: "Installation", texte: "Site mis en ligne, application publiée, logiciel ou agent IA mis en service, avec vos données." },
-    formation: { titre: "Formation", texte: "Selon le projet, votre équipe apprend à s’en servir\u00a0: application, logiciel ou agent IA." },
-    documentation: { titre: "Documentation", texte: "Un guide clair de ce qui a été livré\u00a0: accès, réglages, procédures." },
-    accompagnement: { titre: "Accompagnement", texte: "Après le lancement, on reste disponibles pendant la prise en main prévue au devis." },
+    voir: "Voir l’explication",
+    installation: {
+      titre: "Installation",
+      texte: "Site mis en ligne, application publiée, logiciel ou agent IA mis en service, avec vos données.",
+      detail:
+        "On s’occupe de la mise en place\u00a0: hébergement et nom de domaine, publication sur l’App Store et Google Play, mise en service sur vos serveurs ou dans le cloud. Les abonnements des fournisseurs restent à part, annoncés dans le devis.",
+    },
+    formation: {
+      titre: "Formation",
+      texte: "Selon le projet, votre équipe apprend à s’en servir\u00a0: application, logiciel ou agent IA.",
+      detail:
+        "On montre à votre équipe comment s’en servir au quotidien\u00a0: modifier les contenus du site, utiliser l’application, le logiciel ou l’agent IA. Sur vos propres cas, pour que chacun soit autonome.",
+    },
+    documentation: {
+      titre: "Documentation",
+      texte: "Un guide clair de ce qui a été livré\u00a0: accès, réglages, procédures.",
+      detail:
+        "Vous recevez un guide clair\u00a0: accès, réglages, procédures et, pour une intégration, ce qui circule entre vos outils. Votre équipe, ou un autre prestataire, peut tout reprendre.",
+    },
+    accompagnement: {
+      titre: "Accompagnement",
+      texte: "Après le lancement, on reste disponibles pendant la prise en main prévue au devis.",
+      detail: "Après le lancement, on répond à vos questions, on corrige ce qui doit l’être et on ajuste les réglages, pendant toute la prise en main prévue au devis.",
+    },
     suite:
       "Après la livraison, la maintenance (mises à jour de sécurité, corrections, suivi) passe par un abonnement mensuel, chiffré dès le devis. Les services des fournisseurs (hébergement, IA) sont des abonnements à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau\u00a0devis.",
   },

@@ -353,6 +353,7 @@ export function AgendaContact({ locale, copy, id, nouvelOnglet }: { locale: Loca
           ))}
         </div>
         <h2 className="sy-rdv-titre">{copy.titre}</h2>
+        <p className="sy-rdv-texte">{copy.texte}</p>
         <Cellules cellules={PICTOS_INFOS.map((picto, i) => ({ cle: picto, picto, contenu: copy.infos[i] }))} />
 
         <div className="sy-rdv-corps">

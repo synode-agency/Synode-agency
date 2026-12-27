@@ -99,6 +99,7 @@ export function AProposPage({ locale }: { locale: Locale }) {
             style={{ flex: "1.1845 1 237px" }}
           />
         </div>
+        <p className="sy-label sy-histoire-date sy-apparait">{histoire.date}</p>
       </section>
 
       <Barre num={2} nom={fondateurs.nom} />

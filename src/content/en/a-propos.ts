@@ -19,6 +19,7 @@ export const aPropos = {
     texte:
       "It all started with a conversation between two friends, both developers. As we talked about technology and our work, one thing became clear: many companies have the same problems. Tools that aren’t connected, no dedicated software, processes done by hand and a website that doesn’t reflect who they are. That’s how the idea was born: bring our neurons together and form _a strong node_.",
     photos: { tableau: "The two founders at a whiteboard", debout: "One of the founders explains a diagram on screen" },
+    date: "Founded in Brussels in 2026",
   },
 
   fondateurs: {

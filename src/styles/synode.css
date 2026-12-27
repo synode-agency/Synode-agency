@@ -375,7 +375,8 @@ summary::-webkit-details-marker { display: none }
 .sy-rdv-photos { display: flex; justify-content: center; margin: -45px 0 14px }
 .sy-rdv-photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 4px solid #fff; display: block }
 .sy-rdv-photo+.sy-rdv-photo { margin-left: -16px }
-.sy-rdv-titre { margin: 0 0 22px; padding: 0 22px; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.035em }
+.sy-rdv-titre { margin: 0 0 10px; padding: 0 22px; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.035em }
+.sy-rdv-texte { margin: 0 auto 24px; max-width: 720px; box-sizing: border-box; padding: 0 22px; color: var(--sy-gris); text-wrap: balance }
 .sy-rdv-corps { padding: 30px clamp(20px, 4vw / var(--sy-z), 48px) }
 /* Le bandeau de trois cellules, en haut des deux cartes. */
 .sy-cellules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-block: 1px solid var(--sy-filet); background: var(--sy-fond); font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; text-align: center }
@@ -492,6 +493,7 @@ a.sy-cellule:focus-visible { outline-offset: -4px }
 .sy-demo-action { margin-top: 30px }
 .sy-demo-acces { margin: 24px 0 0; font: 500 14px/1.4 var(--font-geist-mono), monospace; line-height: 1.8; color: var(--sy-bleu-fonce) }
 .sy-photos-larges { display: flex; flex-wrap: wrap; gap: 20px; max-width: 800px; margin: 0 auto }
+.sy-histoire-date { margin: 28px 0 0; text-align: center }
 .sy-si-large { display: block; width: 100%; height: 120px }
 .sy-si-etroit { width: 0; height: 44px; margin: 0 auto; border-left: 2px dashed var(--sy-bleu) }
 .sy-choix-bloc { margin-top: 48px }
@@ -1448,7 +1450,29 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 @media (max-width:760px) {
   .sy-cellules:not(.est-empilees) .sy-cellule { flex-direction: column; gap: 8px; min-height: 86px; padding: 14px 6px; font-size: 14.5px; text-wrap: balance }
   .sy-rdv-titre { font-size: 27px; text-wrap: balance }
+  .sy-rdv-texte { margin-bottom: 20px; font-size: 16px; line-height: 1.5 }
   .sy-rdv-corps { padding-block: 24px 26px }
   .sy-formulaire { gap: 30px; padding: 30px 20px 28px }
 }
 @media (max-width:349px) { .sy-cellules.est-empilees { font-size: 16px } .sy-cellules:not(.est-empilees) .sy-cellule { font-size: 13.5px } }
+
+/* « INCLUS DANS CHAQUE PROJET », L'EXPLICATION (remise le 27/12/2026, à la demande d'Antonino, comme sur l'ancien site) : au
+   survol, ou au toucher, le bleu nuit de la photo descend sur toute la carte et porte deux phrases. La photo et l'explication
+   partagent la même case : la carte est toujours assez haute pour les deux, et rien ne bouge autour d'elle. */
+.sy-grille-inclus { align-items: stretch }
+.sy-inclus { position: relative; display: grid }
+.sy-inclus>* { grid-area: 1 / 1; min-width: 0 }
+.sy-inclus-bascule>summary { position: absolute; z-index: 2; inset: 0; border-radius: 18px }
+.sy-inclus-bascule .sy-plus { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(9,15,31,.4); transition: transform .45s cubic-bezier(.22,1,.36,1) }
+.sy-inclus-bascule .sy-icone { display: block; stroke: #fff }
+.sy-inclus-detail { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 58px 24px 30px; border-radius: 18px; color: var(--sy-texte-nuit); font-size: 16px; line-height: 1.5; visibility: hidden; opacity: 0; clip-path: inset(0 0 40% round 18px); transition: clip-path .5s cubic-bezier(.22,1,.36,1), opacity .25s ease, visibility 0s .25s }
+.sy-inclus-detail p { margin: 0 }
+.sy-inclus-detail .sy-inclus-titre { margin: 0 0 10px; color: #fff }
+.sy-inclus-bascule[open]+.sy-inclus-detail { visibility: visible; opacity: 1; clip-path: inset(0 round 18px); transition-delay: 0s }
+@media (hover:hover) and (pointer:fine) {
+  /* À la souris, le survol suffit : un clic ne laisse pas la carte ouverte. Au clavier, le bouton. */
+  .sy-inclus-bascule>summary { pointer-events: none }
+  .sy-inclus:hover .sy-inclus-detail { visibility: visible; opacity: 1; clip-path: inset(0 round 18px); transition-delay: 0s }
+  .sy-inclus:hover .sy-plus { transform: rotate(45deg) }
+}
+@media (prefers-reduced-motion:reduce) { .sy-inclus-detail, .sy-inclus-bascule .sy-plus { transition: none } }

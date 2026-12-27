@@ -20,6 +20,7 @@ export const aPropos = {
     texte:
       "Tout est parti d’une discussion entre deux amis, tous deux développeurs. En parlant de technologie et de nos métiers, un constat s’est imposé\u00a0: beaucoup d’entreprises ont les mêmes problèmes. Des outils qui ne sont pas connectés, pas de logiciel dédié, des processus faits à la main et un site qui ne leur ressemble pas. C’est là qu’est née l’idée de rassembler nos neurones et de former _un nœud solide_.",
     photos: { tableau: "Les deux fondateurs devant un tableau blanc", debout: "L’un des fondateurs explique un schéma affiché à l’écran" },
+    date: "Fondée en 2026 à Bruxelles",
   },
 
   fondateurs: {

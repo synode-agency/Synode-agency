@@ -4,6 +4,7 @@ import { AppelFinal } from "@/components/sections/appel-final";
 import { Barre } from "@/components/sections/barre";
 import { Etapes } from "@/components/sections/etapes";
 import { Heros } from "@/components/sections/heros";
+import { Icone } from "@/components/sections/icone";
 import { Questions } from "@/components/sections/questions";
 import { riche, titreHeros } from "@/components/sections/riche";
 import { TemoignagesCartes } from "@/components/sections/temoignages-cartes";
@@ -112,20 +113,9 @@ export function ServicesPage({ locale }: { locale: Locale }) {
       <Barre num={3} nom={inclus.nom} id={includedAnchor(locale)} />
       <section className="sy-section">
         <Tete titre={inclus.titre} texte={inclus.texte} />
-        <div className="sy-grille sy-grille-haut">
+        <div className="sy-grille sy-grille-haut sy-grille-inclus">
           {INCLUS.map(({ cle, photo }) => (
-            <div key={cle} className="sy-centre sy-apparait">
-              <Image
-                className="sy-inclus-photo"
-                src={photo}
-                alt=""
-                width={1200}
-                height={900}
-                sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 340px"
-              />
-              <h3 className="sy-inclus-titre">{inclus[cle].titre}</h3>
-              <p className="sy-gris-texte">{inclus[cle].texte}</p>
-            </div>
+            <CarteIncluse key={cle} photo={photo} voir={inclus.voir} {...inclus[cle]} />
           ))}
         </div>
         <p className="sy-note-centree sy-apparait">{inclus.suite}</p>
@@ -141,5 +131,41 @@ export function ServicesPage({ locale }: { locale: Locale }) {
       <AppelFinal locale={locale} titre={appel.titre} texte={appel.texte} />
       <Questions locale={locale} num={6} questions={questions} />
     </Shell>
+  );
+}
+
+/**
+ * UNE CHOSE INCLUSE : sa photo, son nom et une phrase. Au survol, ou au
+ * toucher, le bleu nuit de la photo couvre la carte et porte l'explication
+ * (reprise de l'ancien site, demande d'Antonino, 27/12/2026).
+ *
+ * Sans script, comme les questions : un `<details>` dont le bouton couvre
+ * toute la carte ; `name` n'en laisse ouverte qu'une à la fois.
+ */
+function CarteIncluse({ photo, voir, titre, texte, detail }: { photo: string; voir: string; titre: string; texte: string; detail: string }) {
+  return (
+    <div className="sy-inclus sy-centre sy-apparait">
+      <div className="sy-inclus-face">
+        <Image className="sy-inclus-photo" src={photo} alt="" width={1200} height={900} sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 340px" />
+        <h3 className="sy-inclus-titre">{titre}</h3>
+        <p className="sy-gris-texte">{texte}</p>
+      </div>
+      <details className="sy-inclus-bascule" name="inclus">
+        <summary>
+          <span className="sy-invisible">
+            {voir} ({titre})
+          </span>
+          <span className="sy-plus" aria-hidden="true">
+            <Icone trace="M12 5v14M5 12h14" taille={18} epaisseur={1.6} />
+          </span>
+        </summary>
+      </details>
+      <div className="sy-inclus-detail sy-nuit">
+        <p className="sy-inclus-titre" aria-hidden="true">
+          {titre}
+        </p>
+        <p>{detail}</p>
+      </div>
+    </div>
   );
 }
