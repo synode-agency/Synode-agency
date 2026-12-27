@@ -656,7 +656,8 @@ details[open] .sy-plus { transform: rotate(45deg) }
   .sy-g3>.sy-large, .sy-g3>.sy-large:first-child, .sy-g5>:last-child { grid-column: auto }
   .sy-scene { padding: 0 20px }
   .sy-cache-tel { display: none!important }
-  .sy-principe { flex-direction: column; gap: 14px!important }
+  /* Du plus petit iPhone au Pro Max, la même largeur de texte (298 px au plus) : les mêmes retours à la ligne. */
+  .sy-principe { flex-direction: column; gap: 14px!important; padding-inline: clamp(24px, 50% - 149px, 38px) }
   .sy-etiquette { font-size: 12px; padding: 3px 6px }
   .sy-dossier { padding-top: 170px }
   .sy-dossier-photo { left: 14px; right: 14px; height: 240px }
@@ -825,8 +826,6 @@ button.sy-bouton-contour, button.sy-bouton-clair { background: transparent; font
 
 /* ===== Ajouts du site : la feuille de la maquette s'arrête ici. ===== */
 
-/* « synapse » et « node », dans l'histoire de Synode : un peu plus grands que le texte. */
-.sy-histoire .sy-serif { font-size: 1.12em }
 /* Un <b> dans un texte déjà en 600 demande la plus forte graisse : 700 dans la maquette, 800 dans la police du site. */
 .sy-ag-mois b { font-weight: 700 }
 
@@ -1345,19 +1344,20 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 /* LE HÉROS DE « RÉALISATIONS » : les plans d'une application et d'un site, au trait, de chaque côté du titre. Ils se dessinent à
    l'arrivée, puis ne bougent plus. Les deux plans penchent vers le centre, comme posés autour du texte. */
 .sy-heros-fond { position: absolute; inset: 0; overflow: clip }
-/* `--cote` : contre le bord de la page, mais jamais à plus de 1130 px du centre (écran très large). */
-.sy-plan { --cote: max(-2.5%, 50% - 1130px); position: absolute; width: clamp(300px, 33vw / var(--sy-z), 640px) }
+/* Un décor discret : petits, très transparents, entiers dans le héros. `--cote` : l'écart avec le bord de la page, et jamais à
+   plus de 820 px du centre (écran très large). */
+.sy-plan { --cote: max(5%, 50% - 820px); position: absolute; width: clamp(240px, 19vw / var(--sy-z), 340px); opacity: .55 }
 .sy-plan svg { display: block; width: 100%; height: auto; overflow: visible }
-.sy-plan-site { top: calc(92px + 3vh / var(--sy-z)); right: var(--cote); transform: perspective(1500px) rotateY(-24deg) rotateX(6deg) }
-.sy-plan-application { bottom: 5%; left: var(--cote); transform: perspective(1500px) rotateY(24deg) rotateX(6deg) }
+.sy-plan-site { top: 16%; right: var(--cote); transform: perspective(1500px) rotateY(-24deg) rotateX(6deg) }
+.sy-plan-application { bottom: 12%; left: var(--cote); transform: perspective(1500px) rotateY(24deg) rotateX(6deg) }
 .sy-plan-fond { fill: rgba(126,162,230,.045) }
 .sy-plan-fond.est-opaque { fill: #131d38 }
-.sy-plan-trait { stroke: rgba(126,162,230,.5); stroke-width: 1.4 }
-.sy-plan-trait.est-doux { stroke: rgba(126,162,230,.3); stroke-width: 2 }
+.sy-plan-trait { stroke: rgba(126,162,230,.5); stroke-width: 2.1 }
+.sy-plan-trait.est-doux { stroke: rgba(126,162,230,.36); stroke-width: 2.6 }
 .sy-plan-trait.est-epais { stroke: rgba(126,162,230,.42); stroke-width: 6 }
 .sy-plan-trait.est-clair { stroke: rgba(169,194,240,.85) }
 .sy-plan-trait.est-point { stroke-width: 7; stroke-linecap: round }
-.sy-plan-trait.est-cote { stroke: rgba(126,162,230,.28); stroke-width: 1 }
+.sy-plan-trait.est-cote { stroke: rgba(126,162,230,.36); stroke-width: 1.8 }
 @media (prefers-reduced-motion:no-preference) {
   .sy-plan-trait:not(.est-point) { stroke-dasharray: 1; animation: sy-plan-trace 1.5s calc(.25s + var(--i) * .11s) cubic-bezier(.65,0,.35,1) backwards }
   .sy-plan-trait.est-point, .sy-plan-fond { animation: sy-plan-parait .6s calc(.4s + var(--i, 4) * .11s) ease-out backwards }
@@ -1367,37 +1367,38 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 /* Sur téléphone, un plan au-dessus du titre et un sous le texte : leur taille suit la hauteur de l'écran, pour ne pas passer
    dessous. */
 @media (max-width:820px) {
-  .sy-plan { --cote: -5%; width: clamp(170px, 60vh - 211px, 380px); width: clamp(170px, 60svh - 211px, 380px) }
-  .sy-plan-site { top: clamp(66px, 10vh, 100px) }
-  .sy-plan-application { bottom: 4% }
+  .sy-plan { --cote: 26px; width: clamp(120px, 40vh - 100px, 170px); width: clamp(120px, 40svh - 100px, 170px) }
+  .sy-plan-site { top: clamp(66px, 22vh - 70px, 118px); top: clamp(66px, 22svh - 70px, 118px) }
+  .sy-plan-application { bottom: clamp(14px, 30vh - 176px, 82px); bottom: clamp(14px, 30svh - 176px, 82px) }
+  .sy-plan-trait { stroke-width: 3 }
+  .sy-plan-trait.est-doux { stroke-width: 3.4 }
 }
 
-/* LE HÉROS D'« À PROPOS » : deux neurones reliés, de part et d'autre du titre. Une impulsion va du premier au second, qui
-   s'allume, puis revient : un aller-retour en 9 secondes. Un dessin en largeur, un autre pour le téléphone. */
-.sy-neurones { position: absolute; inset: 0; width: 100%; height: 100% }
-.sy-neurones-large { width: min(100%, 2600px); margin: 0 auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent) }
-.sy-neurones-haut { display: none }
-@media (max-width:599px) { .sy-neurones-large { display: none } .sy-neurones-haut { display: block } }
-.sy-neurone-fil { stroke: rgba(126,162,230,.3); stroke-width: 1.3 }
-.sy-neurone-branche { stroke: rgba(126,162,230,.46); stroke-width: 1.8 }
-.sy-neurone-fin { stroke: rgba(126,162,230,.34); stroke-width: 1.2 }
-.sy-neurone-noeud { fill: #101b36; stroke: rgba(169,194,240,.6); stroke-width: 1.3 }
-.sy-neurone-bout { fill: rgba(169,194,240,.6) }
-.sy-neurone-halo { opacity: .4; transform-box: fill-box; transform-origin: center }
-.sy-neurone-corps { fill: #101b36; stroke: rgba(169,194,240,.55); stroke-width: 1.4 }
+/* LE HÉROS D'« À PROPOS » : deux petits groupes de neurones, en haut à droite et en bas à gauche du titre. Un décor discret : à
+   demi transparent, la même petite taille sur tous les écrans. Une lueur y passe, dans l'un puis dans l'autre. */
+.sy-neurone { --cote: max(5%, 50% - 760px); position: absolute; width: 220px; height: auto; opacity: .5 }
+.sy-neurone-haut { top: 20%; right: var(--cote) }
+.sy-neurone-bas { bottom: clamp(24px, 42% - 240px, 17%); left: var(--cote) }
+.sy-neurone-lien { stroke: rgba(126,162,230,.6); stroke-width: 1.3 }
+.sy-neurone-point { fill: #a9c2f0 }
+.sy-neurone-noyau { fill: #101b36; stroke: #a9c2f0; stroke-width: 1.3 }
 .sy-neurone-coeur { fill: var(--sy-bleu-clair) }
-.sy-impulsion { opacity: 0 }
-.sy-impulsion path { stroke: #cfe0ff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: .045 2; stroke-dashoffset: .045 }
-.sy-impulsion .est-halo { stroke: rgba(126,162,230,.3); stroke-width: 9 }
+.sy-neurone-lueur { stroke: #cfe0ff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: .09 2; opacity: 0 }
 @media (prefers-reduced-motion:no-preference) {
-  .sy-impulsion { animation: sy-impulsion-parait 9s .8s linear infinite }
-  .sy-impulsion path { animation: sy-impulsion-passe 9s .8s linear infinite }
-  .sy-neurone-halo { animation: sy-neurone-allume 9s .8s ease-out infinite }
-  .sy-impulsion.est-retour, .sy-impulsion.est-retour path, .sy-neurone:not(.est-second) .sy-neurone-halo { animation-delay: 5.3s }
+  .sy-neurone-lueur { animation: sy-neurone-passe 9s 1.2s linear infinite }
+  .sy-neurone-bas .sy-neurone-lueur { animation-delay: 5.7s }
 }
-@keyframes sy-impulsion-parait { 0%, 44%, 100% { opacity: 0 } 3%, 41% { opacity: 1 } }
-@keyframes sy-impulsion-passe { from { stroke-dashoffset: .045; animation-timing-function: cubic-bezier(.45,.05,.55,.95) } 44%, to { stroke-dashoffset: -1 } }
-@keyframes sy-neurone-allume { 0%, 40% { opacity: .4; transform: none } 46% { opacity: 1; transform: scale(1.3) } 68%, 100% { opacity: .4; transform: none } }
+@keyframes sy-neurone-passe { 0% { stroke-dashoffset: .09; opacity: 0; animation-timing-function: ease-in-out } 5%, 27% { opacity: 1 } 32%, 100% { stroke-dashoffset: -1; opacity: 0 } }
+@media (max-width:820px) {
+  .sy-neurone { --cote: 30px; width: clamp(104px, 50vh - 220px, 158px); width: clamp(104px, 50svh - 220px, 158px) }
+  .sy-neurone-haut { top: clamp(58px, 22vh - 86px, 120px); top: clamp(58px, 22svh - 86px, 120px) }
+  .sy-neurone-bas { bottom: clamp(8px, 30vh - 190px, 64px); bottom: clamp(8px, 30svh - 190px, 64px) }
+  .sy-neurone-lien { stroke-width: 1.9 }
+  .sy-neurone-point { stroke: #a9c2f0; stroke-width: 1.6 }
+}
+@media (max-width:820px) and (max-height:620px) { .sy-neurone { display: none } }
+/* Là où le texte prend toute la place (très petit téléphone, petite fenêtre basse), pas de dessin derrière lui. */
+@media (max-width:349px), (min-width:821px) and (max-width:980px) and (max-height:700px) { .sy-plan, .sy-neurone { display: none } }
 
 /* UN HÉROS À CHEVAL (Nexus, Coory, Contact) : le bleu nuit s'arrête au bas du premier écran, et ce qu'on y pose descend sur le
    blanc qui suit. `--visuel-h` : la hauteur de ce qui est posé ; `--sur-bleu` : la part qui reste sur le bleu. Le texte se
@@ -1409,9 +1410,10 @@ html:has(.sy-menu.est-ouvert) { overflow: hidden }
 .sy-cheval>.sy-heros-contenu>* { pointer-events: auto }
 .sy-cheval-pose { position: relative }
 
-/* L'illustration de Nexus ou de Coory : toute la largeur du site, et plus grande encore sur un très grand écran. La page est
-   réduite à 90 % sur ordinateur ; l'illustration, qui se règle toute seule sur sa largeur, reprend l'échelle de l'écran. */
-.sy-cheval:is(.sy-cheval-nexus, .sy-cheval-coory) { --visuel-l: min(100vw / var(--sy-z) - 64px, max(1440px, 1.25 * var(--page))); --visuel-h: calc(var(--rapport) * var(--visuel-l)) }
+/* L'illustration de Nexus ou de Coory : 900 px sur un écran de 1440, 1116 px sur un très grand écran, à cheval sur le bleu et
+   le blanc. La page est réduite à 90 % sur ordinateur ; l'illustration, qui se règle toute seule sur sa largeur, reprend
+   l'échelle de l'écran. */
+.sy-cheval:is(.sy-cheval-nexus, .sy-cheval-coory) { --visuel-l: min(100vw / var(--sy-z) - 64px, clamp(1000px, .9 * var(--page), 1240px)); --visuel-h: calc(var(--rapport) * var(--visuel-l)) }
 .sy-cheval-nexus { --rapport: .5222; padding-bottom: calc(.05 * var(--visuel-l)) }
 .sy-cheval-coory { --rapport: .625; padding-bottom: calc(.05 * var(--visuel-l)) }
 @media (max-width:820px) { .sy-cheval:is(.sy-cheval-nexus, .sy-cheval-coory) { --visuel-l: calc(100vw - 32px) } }
